@@ -8,11 +8,33 @@ from .genkai_reconciliation import review_spec
 def separate_columns(pair, audit, lineage):
     """Check right-to-left order even when narrow side readings touch the next column."""
     right, left = pair
-    if right['xyxy'][0] > left['xyxy'][2]:
+    if 'touching_edges' not in audit and right['xyxy'][0] > left['xyxy'][2]:
         return True
     columns = audit.get('body_boxes', [])
     ruby = audit.get('ruby_boxes', [])
     regions = lineage.get('ocr_regions', [])
+    if 'touching_edges' in audit:
+        # Genkai 136: the OCR pads the two 縁 columns into the gutter.
+        # Require one inspected pair of body boxes, separated axes and
+        # disjoint horizontal bounds for every other combination.
+        edges = audit['touching_edges']
+        ids = right['ocr_boxes'] + left['ocr_boxes']
+        if (len(edges) != 2 or len(set(ids)) != len(ids)
+                or any(not 0 <= i < len(regions) for i in ids)):
+            return False
+        contacts = [(a,b) for a in right['ocr_boxes'] for b in left['ocr_boxes']
+                    if regions[a][2] <= regions[b][4]]
+        if contacts != [tuple(pin['box'] for pin in edges)]:
+            return False
+        for pin in edges:
+            start,end,*rect = regions[pin['box']]
+            if (pin['xyxy'] != rect or not pin['note'] or
+                    pin['quote'] != lineage['ocr'][start:end]):
+                return False
+        x,y,u,v = edges[0]['xyxy']
+        a,b,c,d = edges[1]['xyxy']
+        return (0 <= c-x <= 2 and min(u-x,c-a) >= 40
+                and min(v,d)-max(y,b) >= 200)
     if 'next_tier' in audit:
         continuation=audit['next_tier']
         ids=left['ocr_boxes']

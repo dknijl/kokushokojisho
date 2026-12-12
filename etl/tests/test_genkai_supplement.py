@@ -94,3 +94,30 @@ class NonIndexedColumn(TestCase):
             self.assertEqual(window['text'],text)
             self.assertNotIn('expected_fields',window)
             self.assertIn('○實ガー。熟ユ。熟ス。',window['text'])
+
+
+class AdjacentGenkaiColumns(TestCase):
+    def test_only_the_two_inspected_body_edges_may_touch(self):
+        path=Path('config/extraction/genkai-136-reconciliation.json')
+        audit=json.loads(path.read_bytes())['ordered_pairs']['GENKAI:004947']
+        right,left=audit['touching_edges']
+        pair=[dict(xyxy=pin['xyxy'],ocr_boxes=[pin['box']]) for pin in (right,left)]
+        def evidence():
+            ocr=''
+            regions=[None]*(left['box']+1)
+            for pin in right,left:
+                i=len(ocr)
+                ocr+=pin['quote']
+                regions[pin['box']]=[i,len(ocr),*pin['xyxy']]
+            return dict(ocr=ocr,ocr_regions=regions)
+        lineage=evidence()
+        self.assertTrue(separate_columns(pair,audit,lineage))
+        self.assertFalse(separate_columns(pair,{},lineage))
+        self.assertFalse(separate_columns(pair[::-1],audit,lineage))
+        self.assertFalse(separate_columns(pair,audit,dict(lineage,ocr='')))
+        left['xyxy'][2]+=1
+        self.assertFalse(separate_columns(pair,audit,evidence()))
+        left['xyxy'][2]-=1
+        pair[1]['ocr_boxes'].append(0)
+        lineage['ocr_regions'][0]=lineage['ocr_regions'][left['box']]
+        self.assertFalse(separate_columns(pair,audit,lineage))
