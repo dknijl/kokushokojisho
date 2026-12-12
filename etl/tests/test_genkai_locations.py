@@ -13,6 +13,15 @@ from scripts.genkai_locations import align, tier, locate, outer_column
 
 
 class LocationTests(unittest.TestCase):
+    def test_mixed_kana_noun_does_not_anchor_the_shorter_prefix(self):
+        # Genkai 137. OCR gives どん for ごん in 閻浮提金.
+        entries=[dict(reading='エンブダ',headwords=['閻浮提'],part_of_speech='名'),
+                 dict(reading='エンブダごん',headwords=['閻浮提金'],part_of_speech='名')]
+        gold=dict(key='エンブダどん',text='エンブ·ダーどん(名)閣浮提金')
+        self.assertEqual(list(align(entries,[gold])),[(None,'missing'),(gold,'approximate')])
+        short=dict(key='エンブダ',text='エンブ-ダ(名)閻浮提')
+        self.assertEqual(list(align(entries,[short,gold])),[(short,'literal'),(gold,'approximate')])
+
     def test_short_last_column_requires_three_aligned_tiers(self):
         starts=[367,1233,2074]
         # Genkai 135, left leaf. The running head and the repeated OCR

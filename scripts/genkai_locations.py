@@ -84,7 +84,7 @@ def score(entry,candidate):
     marker, end, body = tail.partition(')')
     # The POS glyph itself may be an OCR error, e.g. (行) in 109.
     closed_noun = bool(end and len(marker)==1 and entry.get('part_of_speech')=='名'
-                       and all('ぁ'<=c<='ゖ' for c in candidate['key'])
+                       and all('ぁ'<=c<='ゖ' or 'ァ'<=c<='ヶ' for c in candidate['key'])
                        and before.translate(str.maketrans('', '', '-ー·・{、'))==candidate['key'])
     kana=similarity(form,candidate['key'],whole=closed_noun)
     # In 123 an OCR divider appears as 」 inside the kana of 内藏寮.

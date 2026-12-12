@@ -1,4 +1,5 @@
 """Real NINJAL index coverage, exact TSV locations, API and legacy preservation."""
+import argparse
 import json
 import csv
 from collections import defaultdict
@@ -15,6 +16,10 @@ from kokusho_etl.langextract.image_page import prepare_section
 from kokusho_etl.langextract.genkai_binding import image_spellings,physical
 from kokusho_etl.langextract.genkai_reconciliation import review_spec,legacy_ranges
 from kokusho_etl.storage import digest,canonical as encode
+from kokusho_etl.genkai_drafts import image_drafts, inflections
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--data-only',action='store_true',help='Check the dictionary in PostgreSQL without PostgREST')
+args=parser.parse_args()
 lock,files,entries,bindings,legacy,report=prepare_index()
 
 
@@ -209,6 +214,16 @@ with connect(publisher=True) as conn:
                     assert c['source_url']==p['source_url'] and c['canvas_id']==p['iiif_canvas_id']
                 assert all(image_pages.get((h['page'],m['prompt_version']),ocr_pages[h['page']])['input_sha256']==h['sha256']
                            for h in m['input_hashes'])
+                if 'editorial_draft' in d:
+                    aid=d['editorial_draft']
+                    assert aid['index_id']==e['key'] and aid['page']==e['page']
+                    draft=image_drafts(aid['page'])['entries'][e['key']]
+                    assert digest(encode(draft))==aid['draft_sha256'] and draft['quote']==m['raw_text']
+                    for sense,note in zip(d['senses'],draft['senses'],strict=True):
+                        assert sense['definition_original']==note['original']==sense['citations'][0]['quote']
+                        assert sense['definition_modern']==note['modern'] and sense['modernization_status']=='ai_draft'
+                        assert sense['review_status']=='provisional'
+                    assert all(f in d['forms'] for f in inflections(draft,d['reading'],aid))
                 if e['key'] in additional or 'previous_ocr_senses' in m:
                     assert [s['definition_original'] for s in d['senses']]==[v['text'] for v in fields['definition']]
     # Account separately for held OCR joins and image-verified resegmentation.
@@ -362,61 +377,64 @@ with connect(publisher=True) as conn:
 def rpc(name,body):
     request=urllib.request.Request('http://api:3000/rpc/'+name,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(request,timeout=30) as response:return json.load(response)
-corrected={}
-for e in map(physical,entries):
-    if 'index_page' not in e:
-        continue
-    hit,=rpc('lookup_word',{'q':e['key']})['candidates']
-    idx=hit['headword_index']
-    assert idx==rpc('get_entry',{'entry_id':hit['entry_id']})['headword_index']
-    assert idx['location']==e['printed_location'] and idx['location_review']['status']=='ai_unreviewed'
-    assert idx['fields']=={k:v for k,v in e['row'].items() if k!='_provenance'}
-    cite,=idx['citations']
-    assert cite['page']==396 and cite['source_url']==e['image_url']
-    assert cite['canvas_id']=='https://dl.ndl.go.jp/api/iiif/992954/canvas/396'
-    pos=e['row']['_provenance']
-    assert cite['quote']==raw[pos['start']:pos['end']]
-    corrected[e['key']]=hit['entry_id']
-assert len(corrected)==44
-report['corrected_image_links']=corrected
-for old,new in redirects.items():
-    detail=rpc('get_entry',{'entry_id':old})
-    assert detail['id']==new and detail['previous_entry_id']==old
-    audit=detail['machine_extraction']['image_correction']
-    if 'targets' in audit:
-        assert audit['targets'][0]['id']==new
-        boxes=set()
-        for target,key in zip(audit['targets'],audit['parts'],strict=True):
-            child=rpc('get_entry',{'entry_id':target['id']})
-            assert all(child[k]==v for k,v in target.items())
-            assert child['machine_extraction']['image_correction']==audit
-            assert child['headword_index']['entry_id']==key
-            located=set(child['machine_extraction']['image_reference']['ocr_boxes'])
-            assert located and not located&boxes
-            boxes.update(located)
-for key in ['GENKAI:000868','GENKAI:000869','GENKAI:001994']:
-    found=rpc('lookup_word',{'q':key})['candidates'];assert len(found)==1
-    d=rpc('get_entry',{'entry_id':found[0]['entry_id'],'q':key})
-    assert isinstance(d['senses'],list)
-    index=d['headword_index'];assert index['license']==LICENSE and index['entry_id']==key
-    assert index['citations'][0]['source_url'].startswith('https://dl.ndl.go.jp/pid/992954/1/')
-    assert d['id'] in {x['id'] for x in rpc('search_entries',{'q':key,'query_mode':'literal'})}
-    assert found[0]['headword_index']['license']==LICENSE
-assert rpc('lookup_word',{'q':'GENKAI:001994'})['candidates'][0]['senses'][0]['definition_kind']=='modern'
-if headers:
-    sample=rpc('lookup_word',{'q':'GENKAI:009298'})['candidates'][0]
-    assert sample['headword']=='極' and sample['senses'][0]['definition_kind']=='modern'
-    d=rpc('get_entry',{'entry_id':sample['entry_id'],'q':'行き着くところ'})
-    s=d['senses'][0]
-    assert s['definition_original']=='極マル處。ハテ。ツマリ。' and s['modern_highlights']
-    assert s['modernization_status']=='ai_draft' and s['review_status']=='provisional'
-    assert s['citations'][0]['source_url']=='https://dl.ndl.go.jp/pid/992954/1/198'
-    assert d['id'] in {r['id'] for r in rpc('search_entries',{'q':'行き着くところ','query_mode':'literal'})}
-    report['header_example']=d['id']
-    matches=rpc('lookup_text',{'q':'身共、蓬生にて先例を聞く。','max_candidates':5})['matches']
-    modern={match['surface'] for match in matches for candidate in match['candidates']
-            if candidate['senses'] and candidate['senses'][0]['definition_kind']=='modern'}
-    assert {'身共','蓬生','先例'}<=modern
+if args.data_only:
+    report["scope"]="PostgreSQL dictionary data and source evidence only"
+else:
+    corrected={}
+    for e in map(physical,entries):
+        if 'index_page' not in e:
+            continue
+        hit,=rpc('lookup_word',{'q':e['key']})['candidates']
+        idx=hit['headword_index']
+        assert idx==rpc('get_entry',{'entry_id':hit['entry_id']})['headword_index']
+        assert idx['location']==e['printed_location'] and idx['location_review']['status']=='ai_unreviewed'
+        assert idx['fields']=={k:v for k,v in e['row'].items() if k!='_provenance'}
+        cite,=idx['citations']
+        assert cite['page']==396 and cite['source_url']==e['image_url']
+        assert cite['canvas_id']=='https://dl.ndl.go.jp/api/iiif/992954/canvas/396'
+        pos=e['row']['_provenance']
+        assert cite['quote']==raw[pos['start']:pos['end']]
+        corrected[e['key']]=hit['entry_id']
+    assert len(corrected)==44
+    report['corrected_image_links']=corrected
+    for old,new in redirects.items():
+        detail=rpc('get_entry',{'entry_id':old})
+        assert detail['id']==new and detail['previous_entry_id']==old
+        audit=detail['machine_extraction']['image_correction']
+        if 'targets' in audit:
+            assert audit['targets'][0]['id']==new
+            boxes=set()
+            for target,key in zip(audit['targets'],audit['parts'],strict=True):
+                child=rpc('get_entry',{'entry_id':target['id']})
+                assert all(child[k]==v for k,v in target.items())
+                assert child['machine_extraction']['image_correction']==audit
+                assert child['headword_index']['entry_id']==key
+                located=set(child['machine_extraction']['image_reference']['ocr_boxes'])
+                assert located and not located&boxes
+                boxes.update(located)
+    for key in ['GENKAI:000868','GENKAI:000869','GENKAI:001994']:
+        found=rpc('lookup_word',{'q':key})['candidates'];assert len(found)==1
+        d=rpc('get_entry',{'entry_id':found[0]['entry_id'],'q':key})
+        assert isinstance(d['senses'],list)
+        index=d['headword_index'];assert index['license']==LICENSE and index['entry_id']==key
+        assert index['citations'][0]['source_url'].startswith('https://dl.ndl.go.jp/pid/992954/1/')
+        assert d['id'] in {x['id'] for x in rpc('search_entries',{'q':key,'query_mode':'literal'})}
+        assert found[0]['headword_index']['license']==LICENSE
+    assert rpc('lookup_word',{'q':'GENKAI:001994'})['candidates'][0]['senses'][0]['definition_kind']=='modern'
+    if headers:
+        sample=rpc('lookup_word',{'q':'GENKAI:009298'})['candidates'][0]
+        assert sample['headword']=='極' and sample['senses'][0]['definition_kind']=='modern'
+        d=rpc('get_entry',{'entry_id':sample['entry_id'],'q':'行き着くところ'})
+        s=d['senses'][0]
+        assert s['definition_original']=='極マル處。ハテ。ツマリ。' and s['modern_highlights']
+        assert s['modernization_status']=='ai_draft' and s['review_status']=='provisional'
+        assert s['citations'][0]['source_url']=='https://dl.ndl.go.jp/pid/992954/1/198'
+        assert d['id'] in {r['id'] for r in rpc('search_entries',{'q':'行き着くところ','query_mode':'literal'})}
+        report['header_example']=d['id']
+        matches=rpc('lookup_text',{'q':'身共、蓬生にて先例を聞く。','max_candidates':5})['matches']
+        modern={match['surface'] for match in matches for candidate in match['candidates']
+                if candidate['senses'] and candidate['senses'][0]['definition_kind']=='modern'}
+        assert {'身共','蓬生','先例'}<=modern
 report.update(canonical_counts=counts,legacy_preserved=len(seen),langextract_additional_index_meanings=len(additional-headers),
               current_index_only=37329-len(additional),status='verified')
 report['page_coverage']=page_coverage(entries,published,report['current_index_only'])
