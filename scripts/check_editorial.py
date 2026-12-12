@@ -38,6 +38,10 @@ review=['# 現代語説明案と原辞書の根拠','',f"{report['modern_entries
  '|読み|現代語の説明案|根拠原文|NDL出典|','|---|---|---|---|']
 for draft in sorted(drafts,key=lambda d:(d['reading'],d['key'])):
  for sense in draft['senses']:
-  review.append('|'+ '|'.join([draft['reading'],sense['modern'].replace('|','｜'),sense['original'].replace('|','｜'),f"[{sense['source_id']}・{sense['page']}コマ{'（AI補正翻刻）' if 'image_reference' in draft else ''}]({sense['url']})"])+'|')
+  source=f"[{sense['source_id']}・{sense['page']}コマ{'（AI補正翻刻）' if 'image_reference' in draft else ''}]({sense['url']})"
+  if 'continuation' in sense:
+   tail=sense['continuation']
+   source+=f"・[続き {tail['page']}コマ]({tail['url']})"
+  review.append('|'+ '|'.join([draft['reading'],sense['modern'].replace('|','｜'),sense['original'].replace('|','｜'),source])+'|')
 Path('docs/reader-review.md').write_text('\n'.join(review)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k not in ('volumes','drafts')},ensure_ascii=False))

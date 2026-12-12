@@ -17,6 +17,6 @@
 
 [旧OCRの保留記録](evidence/dictionary-coverage.json)は初回抽出時の境界不明などを含み、未収録の語数には換算できない。原辞書に語義がない場合は補わない。公開翻刻の行数は公開された範囲を母数とし、原本全体の進捗とは区別する。
 
-『言海』の[コマ別件数](evidence/genkai-page-coverage.tsv)では、140コマの75項目中、語義付きが72件。このうち71件は今回の画像照合分で、65件に語義を追加し、6件を訂正した。判読保留4件のうち1件は旧OCRの語義が残り、3件は索引のみ。「興米」の140コマへの続きは公開保留。
+『言海』の[コマ別件数](evidence/genkai-page-coverage.tsv)では、140コマの75項目中、語義付きが72件。このうち71件は今回の画像照合分で、65件に語義を追加し、6件を訂正した。判読保留4件のうち1件は旧OCRの語義が残り、3件は索引のみ。「興米」の[140コマへの続き](evidence/genkai-140-extension.json)は、139コマの同じ語義に追記した。
 
 [言海の索引照合](genkai-index.md)・[140コマの登録と保留](evidence/genkai-140-section.json)・[公開翻刻の取り込み](jisho-goi-import.md)・[KRMの取り込み](krm-import.md)・[現代語説明の集計](evidence/modern-coverage.json)

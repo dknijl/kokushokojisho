@@ -7,6 +7,7 @@ from extraction_reports import REPORTS, iroha_release
 from kokusho_etl.genkai_drafts import image_drafts, inflections
 from kokusho_etl.langextract.runtime import read_run
 from kokusho_etl.langextract.image_page import verify_responses
+from kokusho_etl.langextract.genkai_extension import verify_extension
 from kokusho_etl.storage import canonical, digest
 
 
@@ -38,7 +39,7 @@ def verify_report(name):
         assert set(ledger)==set(ids)
     checked={}
     for key in ids:
-        detail=rpc('get_entry',entry_id=key)
+        detail=verify_extension(rpc('get_entry',entry_id=key))
         machine=detail['machine_extraction']
         record=candidates[machine['record_sha256']]
         if ledger:

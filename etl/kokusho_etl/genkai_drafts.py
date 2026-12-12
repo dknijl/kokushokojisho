@@ -82,8 +82,33 @@ def genkai_ledgers():
     return sorted([*folder.glob('genkai-*-section.json'), *folder.glob('genkai-*-entry-*.json')])
 
 
+def append_continuation(senses, release, index):
+    """Include the second source without counting a continuation as another sense."""
+    page = release['citations'][-1]['page']
+    draft = json.loads(Path(f'data/editorial/genkai-continuation-{page}.json').read_bytes())
+    start, tail = release['citations']
+    sense, = senses
+    if (release['status'] != 'verified' or release['review_status'] != 'provisional'
+            or draft['status'] != 'ai_draft' or digest(canonical(draft)) != release['draft_sha256']
+            or any(draft[k] != release[k] for k in ('entry_id','index_id','run_id','record_sha256'))
+            or index != draft['index_id'] or page != sense['page'] + 1 or draft['page'] != page
+            or (start['page'],start['source_url'],start['quote']) !=
+               (sense['page'],sense['url'],sense['original'])
+            or tail['quote'] != draft['original'] or tail['source_id'] != sense['source_id']):
+        raise ValueError('Unverified continuation in modern reading aids')
+    return [dict(sense, original=sense['original'] + tail['quote'],
+                 modern=sense['modern'] + draft['modern'],
+                 continuation=dict(page=page,url=tail['source_url'],quote=tail['quote']))]
+
+
 def published_drafts():
     """Rebuild the reading-aid catalogue from published IDs, not proposed rows."""
+    extensions = {}
+    for path in Path('docs/evidence').glob('genkai-*-extension.json'):
+        release = json.loads(path.read_bytes())
+        if release['entry_id'] in extensions:
+            raise ValueError('Duplicate continuation')
+        extensions[release['entry_id']] = release
     for path in genkai_ledgers():
         ledger = json.loads(path.read_bytes())
         release = ledger.get('publication') or {}
@@ -101,7 +126,12 @@ def published_drafts():
                     or evidence['image_sha256'] != spec['image_sha256']
                     or evidence['ocr_boxes'] != item['boxes'] or item['status'] != 'provisional'):
                 raise ValueError('Reading aid differs from published evidence')
+            senses = [dict(**s, url=ledger['source_url'], source_id=spec['source_id'], page=spec['page'])
+                      for s in row['senses']]
+            if identifier in extensions:
+                senses = append_continuation(senses, extensions.pop(identifier), index)
             yield dict(id=identifier, key=index, reading=item['index_reading'], image_reference=evidence,
                        forms=[f['text'] for f in inflections(row, item['index_reading'], evidence)],
-                       senses=[dict(**s, url=ledger['source_url'], source_id=spec['source_id'], page=spec['page'])
-                               for s in row['senses']])
+                       senses=senses)
+    if extensions:
+        raise ValueError('Continuation without a published opening')

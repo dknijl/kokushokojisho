@@ -14,6 +14,7 @@ from kokusho_etl.langextract.corpus import load_profile,source_pages
 from kokusho_etl.langextract.publication import reading_key
 from kokusho_etl.langextract.image_page import prepare_section
 from kokusho_etl.langextract.genkai_binding import image_spellings,physical
+from kokusho_etl.langextract.genkai_extension import verify_extension
 from kokusho_etl.langextract.genkai_reconciliation import review_spec,legacy_ranges
 from kokusho_etl.storage import digest,canonical as encode
 from kokusho_etl.genkai_drafts import image_drafts, inflections
@@ -157,11 +158,23 @@ with connect(publisher=True) as conn:
         selected=sorted({by_key[d['entry_id']]['page'] for d in machine_rows})
         ocr_pages={p['page']:p for p in source_pages(load_profile('genkai'),selected)}
         image_pages={}
+        extensions={r['detail']['entry_id']:r['detail'] for r in conn.execute(
+            "SELECT detail FROM published.provisional_releases WHERE source_id LIKE 'genkai-extension:%'")}
         with conn.cursor(name='verify_genkai_machine') as cursor:
             cursor.itersize=32
             cursor.execute("SELECT detail FROM published.entry_details WHERE detail->'machine_extraction'?'index_binding'")
             for row in cursor:
-                d=row['detail'];m=d['machine_extraction'];b=m['index_binding'];e=by_key[b['entry_id']]
+                # Validate the full joined definition before replaying the opening run.
+                current=row['detail']
+                receipt=extensions.pop(current['id'],None)
+                assert ('image_continuation' in current)==(receipt is not None)
+                if receipt:
+                    assert digest(encode(current))==receipt['detail_sha256']
+                    assert current['senses'][0]['citations']==receipt['citations']
+                d=verify_extension(row['detail'])
+                if receipt:
+                    assert digest(encode(d))==receipt['previous_detail_sha256']
+                m=d['machine_extraction'];b=m['index_binding'];e=by_key[b['entry_id']]
                 assert (m['source_entry_key'],m['record_sha256']) in canonical
                 assert b['tsv_sha256']==lock['files'][lock['table']]['sha256'] and b['version']=='202510'
                 assert d['headword_index']['fields']=={k:v for k,v in e['row'].items() if k!='_provenance'}
@@ -226,6 +239,7 @@ with connect(publisher=True) as conn:
                     assert all(f in d['forms'] for f in inflections(draft,d['reading'],aid))
                 if e['key'] in additional or 'previous_ocr_senses' in m:
                     assert [s['definition_original'] for s in d['senses']]==[v['text'] for v in fields['definition']]
+        assert not extensions
     # Account separately for held OCR joins and image-verified resegmentation.
     legacy_by_key={e['id']:e for e in legacy['entries']};seen=set()
     held=set();resegmented=set()
