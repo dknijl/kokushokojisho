@@ -7,6 +7,21 @@ from scripts.compare_image_samples import first_pass, summarize, variant_agreeme
 
 
 class ImageSummaryTests(unittest.TestCase):
+    def test_interrupted_trial_is_not_reused_or_counted_twice(self):
+        from scripts.genkai_spread_report import interrupted_trial,read_run,ROOT
+        first='ae9eb24c3f6790d3656052e80569b735a69a361ad3200aa33c84e6486e04dde0'
+        second='e8c85ecb183211526921e7a5fa5ac31d409d843c794b0de9269188aff7eb8f49'
+        if not all((ROOT/i/'plan.json').exists() for i in [first,second]):
+            self.skipTest('requires local Genkai 125 inference records')
+        plan=read_run(second)['plan']
+        trial=interrupted_trial(first,plan)
+        self.assertEqual((trial['completed'],trial['unfinished'],trial['reused']),(39,9,0))
+        self.assertEqual([e['status_code'] for e in trial['errors']],[404])
+        for overrides in [dict(pages=[]),dict(profile={}),dict(windows=plan['windows'][1:]),
+                          dict(recovery=[dict(parent=first)])]:
+            with self.assertRaises(ValueError):
+                interrupted_trial(first,{**plan,**overrides})
+
     def test_reference_trials_share_ocr_transcription_and_field_assessments(self):
         from scripts.iroha_revision_report import same_transcription
         page=dict(raw_text='飛泉 同',lineage=dict(ocr='飛泉',image_sha256='image',

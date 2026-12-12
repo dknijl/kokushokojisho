@@ -150,6 +150,10 @@ def complete_pairs(items, pairs, hold):
             else:
                 valid = not moves or (len({m['previous_id'] for m in moves}) == 2
                                       and len({m['audit_sha256'] for m in moves}) == 1)
+                if any('disjoint_homonyms' in move for move in moves):
+                    valid = valid and all(
+                        move.get('disjoint_homonyms') == [other['previous_id']]
+                        for move, other in zip(moves, reversed(moves)))
             if None in members or not valid:
                 hold(item['record'], 'incomplete_ordered_pair')
                 continue

@@ -1,5 +1,44 @@
 import { test, expect } from "./support";
 
+test("Genkai retains unrelated meanings at the two old homograph URLs", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the Genkai image import.");
+  for (const [id, meaning, other] of [
+    ["68900507155412129", "つらつらと。つくづくと。", "眠気を催すさま。"],
+    ["217863805018722095", "眠気を催すさま。うとうと。", "つらつらと。"],
+  ] as const) {
+    await page.goto(`/entries/${id}`);
+    const senses = page.locator(".dictionary-senses");
+    await expect(senses).toContainText(meaning);
+    await expect(senses).not.toContainText(other);
+    await expect(senses.locator('a[href="https://dl.ndl.go.jp/pid/992954/1/125"]').first()).toBeVisible();
+  }
+});
+
+test("Genkai retains a keyword spanning scans in the second sense only", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the Genkai image import.");
+  await page.goto("/entries/455227809914590284?q=ウトンズ&mode=literal");
+  const senses = page.locator(".dictionary-senses");
+  await expect(senses).toHaveCount(2);
+  await expect(senses.first().locator(".original blockquote")).toHaveText("親シマズ。オロソカニナス。");
+  await expect(senses.first().locator("mark")).toHaveCount(0);
+  await expect(senses.nth(1).locator(".original blockquote mark")).toHaveText("ウトンズ");
+  for (const frame of [125, 126]) {
+    await expect(senses.nth(1).locator(`a[href="https://dl.ndl.go.jp/pid/992954/1/${frame}"]`)).toBeVisible();
+  }
+});
+
+test("Genkai retains both citations and omits the margin in a continued definition", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the Genkai image import.");
+  await page.goto("/entries/589398818898051129?q=うづもる&mode=literal");
+  const senses = page.locator(".dictionary-senses");
+  await expect(senses.locator("blockquote").first()).toHaveText("うづもるニ同ジ。");
+  await expect(senses.locator("blockquote mark").first()).toHaveText("うづもる");
+  for (const frame of [124, 125]) {
+    await expect(senses.locator(`a[href="https://dl.ndl.go.jp/pid/992954/1/${frame}"]`).first()).toBeVisible();
+  }
+  await expect(page.locator(".machine-extraction")).toContainText("機械抽出・未校正");
+});
+
 test("recovered braced headwords are searchable in all five volumes", async ({request,page}) => {
   test.skip(process.env.LIVE_OCR !== "1", "Requires the acquired NDL dictionary corpus.");
   const cases=[['愛錢家','1870620',20],['杞憂','1870644',8],['自由行動','1870670',8],['圖案家','1870700',6],['風候','1870727',9]] as const;

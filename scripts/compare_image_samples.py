@@ -92,6 +92,13 @@ def compare(name,folder):
     stages=[p['usage'] for p in evidence.get('parents',[])]+[evidence['usage']]
     if [u['run_id'] for u in stages]!=[r['parent'] for r in plan.get('recovery',[])]+[run]:
         raise ValueError('Missing inference stage for '+name)
+    trials=evidence.get('interrupted_trials',[])
+    if trials:
+        if any(not t['interrupted'] or t['reused'] or t['usage']['run_id']!=t['run_id'] for t in trials):
+            raise ValueError('Expected independent, interrupted model trials')
+        stages=[t['usage'] for t in trials]+stages
+        if len({u['run_id'] for u in stages})!=len(stages):
+            raise ValueError('Interrupted trial counted twice')
     if evidence.get('same_input_trials'):
         if plan.get('recovery'):
             raise ValueError('Overlapping trial and recovery histories')

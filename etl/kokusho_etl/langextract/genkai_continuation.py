@@ -305,6 +305,19 @@ def verify_legacy(old, pages, review):
         raise ValueError('Unaccounted margin or following entry')
     expected=[]
     extension=review.get('missing_tail')
+    if extension is not None:
+        # A running title may have been appended to the incomplete entry.
+        # Check its exact position and text in the excluded margin as well as
+        # in the old citations below. Never discard a body box to make a join.
+        margin=review['margin']
+        evidence=review.get('trailing_margin', [])
+        if len(set(margin))!=len(margin) or len(evidence)!=len(margin):
+            raise ValueError('Missing trailing margin evidence')
+        ref=left['lineage']
+        for box,proof in zip(margin,evidence,strict=True):
+            a,b,*xyxy=ref['ocr_regions'][box]
+            if proof!=dict(box=box,xyxy=xyxy,quote=ref['ocr'][a:b]):
+                raise ValueError('Changed trailing margin evidence')
     for page,part,kept,extras in zip(pages,pages[0]['lineage']['joined']['parts'],
             review['boxes'],[review['margin'],boxes],strict=True):
         ref=page['lineage']
@@ -313,8 +326,11 @@ def verify_legacy(old, pages, review):
         if extension is not None and page is pages[1]:
             # The original publication stopped at the page break. Require
             # the complete first fragment and pin the entire new prefix.
-            if (not review.get('redirect_unindexed') or count!=1 or not expected
-                    or review['margin'] or extras or review.get('additional_ruby')
+            # Several senses may repeat the same whole-entry citations.
+            # Their count is pinned above and every copy is checked below.
+            if (not review.get('redirect_unindexed') or not expected
+                    or (count > 1 and not pages[0]['lineage']['expected_fields']['definition'][-1].endswith(part['text']))
+                    or extras or review.get('additional_ruby')
                     or not matches_legacy_lines(old['original_text'],[c[-1] for c in expected])
                     or part['page']!=pages[0]['page']+1
                     or part['ocr_ranges']!=right['lineage']['leading_fragment']['ocr_ranges']

@@ -254,7 +254,12 @@ def _publication_plan(records, existing, snapshot, catalog):
                     overlaps.append(other['id'])
         separate=redirect and not pair and 'transfer' not in redirect and (
             'parts' in redirect or (disjoint and redirect.get('disjoint_homonyms')==sorted(disjoint)))
-        if not separate:
+        # Two separate OCR rows can share the exact same spelling, reading
+        # and POS. Defer just the pinned sibling to complete_pairs, which
+        # checks the reciprocal move and rejects either missing half.
+        sibling = (pair and 'single_donor' not in pair and redirect
+                   and len(disjoint) == 1 and redirect.get('disjoint_homonyms') == disjoint)
+        if not separate and not sibling:
             overlaps+=disjoint
         receiving=redirect and 'transfer' in redirect and redirect['transfer']['keys'][1]==entry['key']
         if overlaps and not receiving:

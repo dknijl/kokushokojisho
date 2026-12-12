@@ -163,6 +163,43 @@ class NumberedContinuation(unittest.TestCase):
             verify_legacy(self.old,self.pages,dict(self.audit,previous_sense_count=1))
 
 
+@unittest.skipUnless(ARCHIVE.with_name('126-before.json').is_file(), 'needs Genkai 125/126 scans')
+class TruncatedNumberedEntry(unittest.TestCase):
+    def test_only_final_sense_extends_and_both_legacy_citations_must_match(self):
+        profile=load_profile('genkai')
+        _,pages=prepare_joined(profile,source_pages(profile,[125,126]))
+        audit=json.loads(Path('config/extraction/genkai-126-join.json').read_bytes())
+        old,=[r for r in json.loads(ARCHIVE.with_name('125-before.json').read_bytes())
+              if r['id']==audit['previous_id']]
+        self.assertEqual(pages[0]['lineage']['expected_fields']['definition'],
+                         ['親シマズ。オロソカニナス。','親シムヲ好マズ。忌ミキラフ。ツレナクスル。ウトンズ。'])
+        verify_legacy(old,pages,audit)
+        for i in range(2):
+            changed=deepcopy(old)
+            changed['senses'][i]['citations'].pop()
+            with self.assertRaisesRegex(ValueError,'citation mismatch'):
+                verify_legacy(changed,pages,dict(audit,previous_sha256=digest(canonical(changed))))
+
+
+@unittest.skipUnless(ARCHIVE.with_name('125-before.json').is_file(), 'needs Genkai 124/125 scans')
+class TruncatedWithMargin(unittest.TestCase):
+    def test_verify_running_title_before_extending_definition(self):
+        profile=load_profile('genkai')
+        _,pages=prepare_joined(profile,source_pages(profile,[124,125]))
+        audit=json.loads(Path('config/extraction/genkai-125-join.json').read_bytes())
+        old,=[r for r in json.loads(ARCHIVE.with_name('124-before.json').read_bytes())
+              if r['id']==audit['previous_id']]
+        self.assertTrue(old['original_text'].endswith('うつま'))
+        self.assertEqual(''.join(p['raw_text'] for p in pages),'うづま-る(自動・規・一)【埋】うづもるニ同ジ。')
+        verify_legacy(old,pages,audit)
+        proof,=audit['trailing_margin']
+        for update in [dict(trailing_margin=[]),dict(trailing_margin=[dict(proof,quote='うづま')]),
+                       dict(trailing_margin=[dict(proof,xyxy=[0,0,0,0])]),dict(margin=[246]),
+                       dict(margin=[],trailing_margin=[])]:
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                verify_legacy(old,pages,{**audit,**update})
+
+
 @unittest.skipUnless(ARCHIVE.with_name('120-before.json').is_file(), 'needs Genkai 120/121 snapshot')
 class TruncatedContinuation(unittest.TestCase):
     @classmethod

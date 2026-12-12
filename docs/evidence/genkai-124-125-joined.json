@@ -1,0 +1,402 @@
+{
+  "run_id": "3d2f97eab775db788dafebd476890a8d906ddf2ac0e1d09d1fcb800ccd1961e9",
+  "joined": {
+    "index_id": "GENKAI:004061",
+    "following_id": "GENKAI:004062",
+    "status": "provisional",
+    "headword": "埋",
+    "parts": [
+      {
+        "page": 124,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+        "image_sha256": "464c7c015f32258e6b6d802ed7aa256723e74911a5b63deb04677bb64b681861",
+        "ocr_sha256": "ebe0887977d088a093125ff481c1a0bf0415932e4f41d5603c461ba18395b29b",
+        "xyxy": [
+          741,
+          2107,
+          804,
+          2907
+        ],
+        "ocr_ranges": [
+          {
+            "box": 246,
+            "char_start": 2244,
+            "char_end": 2259
+          },
+          {
+            "box": 244,
+            "char_start": 2228,
+            "char_end": 2238
+          },
+          {
+            "box": 245,
+            "char_start": 2238,
+            "char_end": 2244
+          }
+        ],
+        "ocr": "うづま·る·ル·レ·ラ·リ·レ(自動)(税、二)到うづもるニ同",
+        "text": "うづま-る(自動・規・一)【埋】うづもるニ同",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "page": 125,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/125",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/125",
+        "image_sha256": "202971443932a9667e08b411392a4e8e0fbc37eb5d94874d8940a7db081b8e4b",
+        "ocr_sha256": "e7cb2d517e3e4fa0d271442081ae615455162ffe94b44894e11c0340c90dbd88",
+        "xyxy": [
+          4261,
+          447,
+          4309,
+          504
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 2
+          }
+        ],
+        "ocr": "ジ。",
+        "text": "ジ。",
+        "start": 22,
+        "end": 24
+      }
+    ],
+    "note": "124コマ左頁下段末の「うづま-る」の「うづもるニ同」に続く125コマ右頁上段の冒頭「ジ。」。右欄外の「うづみ」と、次の列の「うづみ-び」は含めない。",
+    "reading_sha256": "48458a395d39bc2657dd8598acdeb7bd0f17dfef3a8db6764f8a7cdcda43d268"
+  },
+  "audit": {
+    "index_id": "GENKAI:004061",
+    "following_id": "GENKAI:004062",
+    "previous_id": "589398818898051129",
+    "previous_sha256": "4544bc3ba9a9ee72c81c688f2ff9c9c4c3c9f803e9e3289488871c2e8acbd805",
+    "record_sha256": "722a654c3cb43f349e58a37d94c2020d7cf6ab37aca4bb82939ae3cca422bd93",
+    "boxes": [
+      [
+        246,
+        244,
+        245
+      ],
+      [
+        0
+      ]
+    ],
+    "margin": [
+      247
+    ],
+    "trailing_margin": [
+      {
+        "box": 247,
+        "xyxy": [
+          637,
+          2135,
+          692,
+          2240
+        ],
+        "quote": "うつま"
+      }
+    ],
+    "following_boxes": [],
+    "redirect_unindexed": true,
+    "missing_tail": {
+      "page": 125,
+      "sha256": "1b6eb842ba59970430012367caf7b607b4f1ecb39f75dd0e96ff607391cf8f92"
+    },
+    "note": "124コマの左端、本文の枠外にある「うつま」は欄外見出し。枠内の最終列の末尾「同」は次コマ冒頭の「ジ。」に続く。"
+  },
+  "extraction": {
+    "source_entry_key": "lx:bec2ce233ff9821e54189afef8d2aa67a9a27b5c0e4599f98a5eb392a503756e",
+    "raw_text": "うづま-る(自動・規・一)【埋】うづもるニ同ジ。",
+    "source_segments": [
+      {
+        "char_end": 22,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+        "image_region": [
+          741,
+          2107,
+          63,
+          800
+        ],
+        "ocr_ranges": [
+          {
+            "box": 246,
+            "char_start": 2244,
+            "char_end": 2259
+          },
+          {
+            "box": 244,
+            "char_start": 2228,
+            "char_end": 2238
+          },
+          {
+            "box": 245,
+            "char_start": 2238,
+            "char_end": 2244
+          }
+        ],
+        "page": 124,
+        "page_id": "992954_124_fragment_9768249d15b6a32c3a5c26ae12714d30132d53c3f9a813190b83ee82a5ff233c",
+        "raw_text": "うづま-る(自動・規・一)【埋】うづもるニ同",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 2,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/125",
+        "image_region": [
+          4261,
+          447,
+          48,
+          57
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 2
+          }
+        ],
+        "page": 125,
+        "page_id": "992954_125_fragment_631831f055d121fa1865b46125b9cb77676071336ece6266d87f96e0deeb26d9",
+        "raw_text": "ジ。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/125",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "うづもるニ同ジ。",
+          "source_segments": [
+            {
+              "char_end": 22,
+              "char_start": 16,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+              "image_region": [
+                741,
+                2107,
+                63,
+                800
+              ],
+              "page": 124,
+              "page_id": "992954_124_fragment_9768249d15b6a32c3a5c26ae12714d30132d53c3f9a813190b83ee82a5ff233c",
+              "raw_text": "うづもるニ同",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 2,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/125",
+              "image_region": [
+                4261,
+                447,
+                48,
+                57
+              ],
+              "page": 125,
+              "page_id": "992954_125_fragment_631831f055d121fa1865b46125b9cb77676071336ece6266d87f96e0deeb26d9",
+              "raw_text": "ジ。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/125",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "埋",
+          "source_segments": [
+            {
+              "char_end": 15,
+              "char_start": 14,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+              "image_region": [
+                741,
+                2107,
+                63,
+                800
+              ],
+              "page": 124,
+              "page_id": "992954_124_fragment_9768249d15b6a32c3a5c26ae12714d30132d53c3f9a813190b83ee82a5ff233c",
+              "raw_text": "埋",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "自動・規・一",
+          "source_segments": [
+            {
+              "char_end": 12,
+              "char_start": 6,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+              "image_region": [
+                741,
+                2107,
+                63,
+                800
+              ],
+              "page": 124,
+              "page_id": "992954_124_fragment_9768249d15b6a32c3a5c26ae12714d30132d53c3f9a813190b83ee82a5ff233c",
+              "raw_text": "自動・規・一",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "うづま-る",
+          "source_segments": [
+            {
+              "char_end": 5,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+              "image_region": [
+                741,
+                2107,
+                63,
+                800
+              ],
+              "page": 124,
+              "page_id": "992954_124_fragment_9768249d15b6a32c3a5c26ae12714d30132d53c3f9a813190b83ee82a5ff233c",
+              "raw_text": "うづま-る",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 124,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+          "image_sha256": "464c7c015f32258e6b6d802ed7aa256723e74911a5b63deb04677bb64b681861",
+          "ocr_sha256": "ebe0887977d088a093125ff481c1a0bf0415932e4f41d5603c461ba18395b29b",
+          "xyxy": [
+            741,
+            2107,
+            804,
+            2907
+          ],
+          "ocr_ranges": [
+            {
+              "box": 246,
+              "char_start": 2244,
+              "char_end": 2259
+            },
+            {
+              "box": 244,
+              "char_start": 2228,
+              "char_end": 2238
+            },
+            {
+              "box": 245,
+              "char_start": 2238,
+              "char_end": 2244
+            }
+          ],
+          "ocr": "うづま·る·ル·レ·ラ·リ·レ(自動)(税、二)到うづもるニ同",
+          "text": "うづま-る(自動・規・一)【埋】うづもるニ同",
+          "start": 0,
+          "end": 22
+        },
+        {
+          "page": 125,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/125",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/125",
+          "image_sha256": "202971443932a9667e08b411392a4e8e0fbc37eb5d94874d8940a7db081b8e4b",
+          "ocr_sha256": "e7cb2d517e3e4fa0d271442081ae615455162ffe94b44894e11c0340c90dbd88",
+          "xyxy": [
+            4261,
+            447,
+            4309,
+            504
+          ],
+          "ocr_ranges": [
+            {
+              "box": 0,
+              "char_start": 0,
+              "char_end": 2
+            }
+          ],
+          "ocr": "ジ。",
+          "text": "ジ。",
+          "start": 22,
+          "end": 24
+        }
+      ],
+      "index_id": "GENKAI:004061",
+      "transcription_sha256": "48458a395d39bc2657dd8598acdeb7bd0f17dfef3a8db6764f8a7cdcda43d268",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "722a654c3cb43f349e58a37d94c2020d7cf6ab37aca4bb82939ae3cca422bd93"
+  },
+  "usage": {
+    "run_id": "3d2f97eab775db788dafebd476890a8d906ddf2ac0e1d09d1fcb800ccd1961e9",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 1373,
+    "output_tokens_measured": 84,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 15.016575957881287,
+    "invocation_wall_seconds_measured": 15.037129333009943,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 1.596049316894183,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "917144046452690668"
+    ],
+    "errors": [],
+    "import_id": "2dae5b0c5d3ef4ab4489720cda9f84c796d6ce73a489558e059f046f8c7213dc",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "6bc61ac9a37edc7f3ff13b7bad7a35c6070d4ee5142c96878b97d72957f63013",
+    "redirects": {
+      "589398818898051129": "917144046452690668"
+    },
+    "review_status": "provisional",
+    "run_id": "3d2f97eab775db788dafebd476890a8d906ddf2ac0e1d09d1fcb800ccd1961e9",
+    "status": "published"
+  }
+}

@@ -107,6 +107,19 @@ class OrderedPairs(unittest.TestCase):
             self.assertEqual(complete_pairs(trial,pairs,lambda k,r:errors.append(k)),[])
             self.assertEqual(errors,self.keys)
 
+    def test_two_same_spelling_ocr_donors_require_reciprocal_pins(self):
+        pairs,_=self.bind()
+        items=[dict(record=k,detail=dict(headword_index=dict(entry_id=k)),
+                    redirect=dict(previous_id=k,audit_sha256='same',
+                                  disjoint_homonyms=[self.keys[1-i]]))
+               for i,k in enumerate(self.keys)]
+        self.assertEqual(complete_pairs(items,pairs,self.fail),items)
+        for wrong in ([], [self.keys[1]], ['unrelated'], self.keys):
+            items[1]['redirect']['disjoint_homonyms']=wrong
+            self.assertEqual(complete_pairs(items,pairs,lambda *_:None),[])
+        items[1]['redirect'].pop('disjoint_homonyms')
+        self.assertEqual(complete_pairs(items,pairs,lambda *_:None),[])
+
     def test_ibiru_narrow_annotations_do_not_swap_columns(self):
         from kokusho_etl.langextract.genkai_homonyms import separate_columns
         spec=review_spec(110)['ordered_pairs']['GENKAI:003018']

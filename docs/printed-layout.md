@@ -15,16 +15,11 @@
 
 ## 実行
 
-既存のNDLマニフェストと全文OCRに加え、次の画像を使う。保存済みなら再取得不要。
+保存済みのNDLマニフェストと全文OCRを使い、コマ番号とCanvasが一致する画像を取得する。例えば『言海』125コマでは、画像IDは `R0000125`。数字だけの `125` は別の画像を返す。保存時に画像URL、Canvas、OCRと画像のハッシュを `.iiif.json` に記録する。再実行時はハッシュが一致する保存済み画像を再利用する。画像を取得した段階では辞書項目を登録しない。
 
 ```sh
-for spec in jirin-863016/50 jirin-863016/51 jirin-863016/52 genkai-992954/97 genkai-992954/98 genkai-992954/99 genkai-992954/100 genkai-992954/101 genkai-992954/102 genkai-992954/103 genkai-992954/104 genkai-992954/105; do
-  folder=${spec%/*}
-  pid=${folder#*-}
-  frame=$(printf 'R%07d' "${spec#*/}")
-  mkdir -p "data/processed/$folder"
-  curl --proto '=https' --proto-redir '=https' -fsSL "https://dl.ndl.go.jp/api/iiif/$pid/$frame/full/full/0/default.jpg" -o "data/processed/$spec.jpg"
-done
+uv run python scripts/fetch_printed_scans.py jirin 50 51 52
+uv run python scripts/fetch_printed_scans.py genkai 97 98 99 100 101 102 103 104 105
 extract_printed() {
   uv run kokusho-dictionary lx extract --printed-layout --provider ollama \
     --model dk9b:latest --base-url http://127.0.0.1:11434 --workers 1 --passes 1 \
@@ -664,3 +659,16 @@ Ollama dk9b:latest の実測は120コマで68応答、入力75,387、出力10,81
 | 連結した「うつ」 | 単独の照合 | 対象外 | 3 | 2,445・701 | 100.55 |
 
 Ollama dk9b:latest を使用し、外部推論料金なし。電力費未計測。保留や再推論も使用量に含む。全てAIによる画像判読との比較で、独立した人手評価は未実施。再推論に範囲指定を使った123コマの23区間と124コマの25区間では、項目境界の特定を補助している。
+
+## 言海125・126コマ
+
+| NDL原画像 | 索引項目 | 判読保留 | 項目境界一致 | 原文照合通過 | 公開項目・語義 | 現代語説明付き項目 |
+|---|---:|---:|---:|---:|---:|---:|
+| [125](https://dl.ndl.go.jp/pid/992954/1/125) | 71 | 13 | 71/71 | 58 | [52・63](evidence/genkai-125-section.json) | 48 |
+| [126](https://dl.ndl.go.jp/pid/992954/1/126) | 76 | 10 | 75/76 | 65 | [61・68](evidence/genkai-126-section.json) | 58 |
+
+このほかに、[うづまる](evidence/genkai-124-125-joined.json)は「同」と「ジ。」、[うとむ](evidence/genkai-125-126-joined.json)は第二義の「ウ」と「トンズ。」を連結して公開した。第一義は125コマだけを引用する。125コマの二つの「うつらうつら」は、左右の欄と二つの旧引用の対応を相互に検証してから別々に登録した。
+
+125コマはOllamaのモデルが実行途中でHTTP 404を返した。39区間の成功と失敗1回を別に記録し、予測は転用せず、両コマとも同一ホストのOpenAI互換APIで Qwen4-35B-A3B-abliterated-UD-Q4_K_M を使用した。125コマは中断分を含め成功102回、入力118,340・出力21,367トークン、累計889.60秒。126コマは成功56回、入力61,659・出力13,989トークン、累計470.59秒。外部推論料なし。電力費は未計測。
+
+[判読できた見出しの比較](evidence/image-sample-comparison.json)では、125コマの適合率・再現率・F1は各100%、126コマは98.51%・100%・99.25%。旧OCRから位置を確認できた候補での一致は順に6/34件、4/30件。基準はAIによる補正翻刻で、独立した人手評価は未実施。125コマの14区間、126コマの7区間は再推論時に範囲を指定した。「うなゐこ」は「童。」が第一義末尾と第二義の両方にあり、単独の部分一致では位置を確定できず保留した。ほかに既存公開項目との衝突で125コマ6件、126コマ4件を保留した。表は単独コマでの処理時点を示し、後の連結分を含まない。

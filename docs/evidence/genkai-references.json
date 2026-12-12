@@ -25,12 +25,14 @@
     121,
     122,
     123,
-    124
+    124,
+    125,
+    126
   ],
   "counts": {
-    "unique": 32,
+    "unique": 34,
     "ambiguous": 3,
-    "missing": 7
+    "missing": 8
   },
   "database_written": false,
   "rows": [
@@ -1025,6 +1027,73 @@
         "GENKAI:004100"
       ],
       "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004139",
+      "entry_id": "466051584935420060",
+      "record_sha256": "aa911923c18064650a910a01f2338377ff727a0f8917e2ff6c9f76cbbcb75bf8",
+      "run_id": "ba689d04e3840a234c1c4a22e952d666c466da8180797595accd3c06e949ebd4",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/126",
+      "range": [
+        395,
+        408
+      ],
+      "quote": "はちはいどうふノ條ヲ見ヨ。",
+      "region": [
+        2885,
+        390,
+        117,
+        800
+      ],
+      "term": "はちはいどうふ",
+      "targets": [
+        "GENKAI:029721"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004195",
+      "entry_id": "683676732762136362",
+      "record_sha256": "2bffdb8d7d9ee448c562998ea7fe32da13dc1e4c9a677f3fce2bd7d9ea8b4977",
+      "run_id": "ba689d04e3840a234c1c4a22e952d666c466da8180797595accd3c06e949ebd4",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/126",
+      "range": [
+        2617,
+        2625
+      ],
+      "quote": "硫黄ノ條ヲ見ヨ。",
+      "region": [
+        2264,
+        2066,
+        83,
+        753
+      ],
+      "term": "硫黄",
+      "targets": [
+        "GENKAI:036989"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004203",
+      "entry_id": "587169805676314673",
+      "record_sha256": "ae0bc1f9c0aa64504633e1bed04026d2955b2ecad0da9dab3f7606b584b18614",
+      "run_id": "ba689d04e3840a234c1c4a22e952d666c466da8180797595accd3c06e949ebd4",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/126",
+      "range": [
+        2946,
+        2956
+      ],
+      "quote": "うばそくノ條ヲ見ヨ。",
+      "region": [
+        1325,
+        2078,
+        61,
+        630
+      ],
+      "term": "うばそく",
+      "targets": [],
+      "status": "missing"
     }
   ]
 }

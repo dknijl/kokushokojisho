@@ -8,7 +8,7 @@ from kokusho_etl.langextract.image_page import verify_responses
 from kokusho_etl.langextract.recovery import interrupted_windows
 from kokusho_etl.langextract.genkai_binding import load_catalog,record_match_key
 from kokusho_etl.storage import digest,canonical
-from genkai_continuation import continuation
+from kokusho_etl.langextract.genkai_continuation import continuation
 
 
 def repeated_reading(slot,record):
@@ -28,7 +28,33 @@ def repeated_reading(slot,record):
     return True
 
 
-def make_report(run):
+def interrupted_trial(identity, plan, root=ROOT):
+    """Meter a prior model separately. No predictions from it enter this run."""
+    original=read_run(identity,root)['plan']
+    directory=root/identity
+    if (original.get('recovery') or (directory/'complete.json').exists()
+            or original['pages']!=plan['pages'] or original['profile']!=plan['profile']
+            or original['windows']!=plan['windows'][:len(original['windows'])]
+            or any(s['parent']==identity for s in plan.get('recovery',[]))):
+        raise ValueError('Expected an independent interrupted trial of the same image and transcription')
+    missing=interrupted_windows(original,directory)
+    done=[w for w in original['windows'] if w['id'] not in missing]
+    verify_responses(dict(original,windows=done),directory)
+    errors=[]
+    for key in sorted(missing):
+        for path in sorted((directory/'chunks'/key/'requests').glob('*.attempt-*.json')):
+            event=json.loads(path.read_bytes())
+            errors.append(dict(chunk_id=key,error_class=event['error_class'],
+                               status_code=event.get('status_code'),sha256=digest(path.read_bytes())))
+    usage=statistics(identity,root)
+    if usage['unfinished_invocations']:
+        raise ValueError('Interrupted trial has no final outcome')
+    return dict(run_id=identity,provider=original['settings']['provider'],model=original['settings']['model'],
+                completed=len(done),unfinished=len(missing),errors=errors,usage=usage,
+                reused=0,interrupted=True)
+
+
+def make_report(run, interrupted=()):
     plan=read_run(run)['plan']
     page,=plan['pages']
     profile=plan['profile']
@@ -115,7 +141,8 @@ def make_report(run):
         prev=folder.parent/parent
         older=json.loads(max(prev.glob('comparison-*.json'),key=lambda f:f.stat().st_mtime).read_bytes())
         parents.append(dict(run_id=parent,usage=statistics(parent),metrics=older['metrics']))
-    cumulative={k:sum(u[k] for u in [stats]+[r['usage'] for r in parents]) for k in
+    trials=[interrupted_trial(identity,plan) for identity in dict.fromkeys(interrupted)]
+    cumulative={k:sum(u[k] for u in [stats]+[r['usage'] for r in parents+trials]) for k in
         ('input_tokens_measured','output_tokens_measured','successful_requests','request_seconds','failed_attempts')}
     summary=dict(assisted_intervals=len(result.get('assisted_intervals', [])),
                  index_rows=index_count,publication_holds=len(held),published=pub['entries'],
@@ -127,6 +154,8 @@ def make_report(run):
               cumulative_usage=cumulative,reference='AI image reading, no independent human review',
               sheet_sha256=digest(Path(f"config/extraction/transcriptions/992954-{page['page']}.txt").read_bytes()),
               rows=rows)
+    if trials:
+        data['interrupted_trials']=trials
     joined=continuation(page)
     if joined:
         data['continuation']=joined
@@ -137,4 +166,6 @@ def make_report(run):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('run')
-    make_report(parser.parse_args().run)
+    parser.add_argument('--interrupted-run',action='append',default=[])
+    args=parser.parse_args()
+    make_report(args.run,args.interrupted_run)
