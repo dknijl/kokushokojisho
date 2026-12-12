@@ -133,12 +133,21 @@ def summarize(samples):
     pages=[s for s in samples if 'parent_interval' not in s]
     if len({s['source'] for s in pages})!=len(pages):
         raise ValueError('Multiple assessments of the same page')
-    if any(s['source'] not in {p['source'] for p in pages} for s in samples):
+    sources={(p['dictionary'],p['source']) for p in pages}
+    rechecks=[s for s in samples if 'parent_interval' in s]
+    if any((s['dictionary'],s['source']) not in sources for s in rechecks):
         raise ValueError('Entry recheck has no page assessment')
+    intervals=set()
+    for sample in rechecks:
+        region=sample['parent_interval']
+        key=sample['source'],region['start'],region['end']
+        if key in intervals:
+            raise ValueError('Duplicate entry recheck')
+        intervals.add(key)
     result={}
     for name in sorted({s['dictionary'] for s in samples}):
         rows=[s for s in pages if s['dictionary']==name]
-        retries=[s for s in samples if s['dictionary']==name and 'parent_interval' in s]
+        retries=[s for s in rechecks if s['dictionary']==name]
         stages={}
         for row in rows+retries:
             for stage in row['stages']:

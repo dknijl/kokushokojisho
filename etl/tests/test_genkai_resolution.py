@@ -11,6 +11,29 @@ from kokusho_etl.langextract.image_page import SECTIONS
 
 
 class ImageBoxRevision(unittest.TestCase):
+    @unittest.skipUnless(Path('data/processed/genkai-992954/126.jpg').is_file(), 'needs Genkai scan 126')
+    def test_recheck_has_local_offsets_but_the_same_ocr_coordinates(self):
+        from kokusho_etl.langextract.corpus import load_profile,source_pages
+        from kokusho_etl.langextract.image_page import prepare_entry,prepare_section
+        from kokusho_etl.langextract.image_report import genkai_ledger
+        profile=load_profile('genkai')
+        pages=source_pages(profile,[126])
+        _,(whole,)=prepare_section(profile,pages)
+        config,(single,)=prepare_entry(profile,pages,'GENKAI:004165')
+        region=single['lineage']['parent_interval']
+        slot,=single['lineage']['slots']
+        old,=[s for s in whole['lineage']['slots'] if s['index_id']==slot['index_id']]
+        self.assertEqual((slot['start'],slot['end']),(0,len(single['raw_text'])))
+        self.assertEqual(region['sha256'],whole['input_sha256'])
+        self.assertEqual(whole['raw_text'][region['start']:region['end']],single['raw_text'])
+        self.assertEqual(slot['ocr_ranges'],old['ocr_ranges'])
+        self.assertNotIn('leading_fragment',single['lineage'])
+        self.assertNotEqual(genkai_ledger(single),genkai_ledger(whole))
+        self.assertEqual(prepare_section(profile,pages,version=config['version']),(config,[single]))
+        for invalid in ('GENKAI:004136','GENKAI:004209','GENKAI:００４１６５'):
+            with self.assertRaises(ValueError):
+                prepare_entry(profile,pages,invalid)
+
     def test_retry_preserves_completed_passages_and_targets_only_slots(self):
         original=dict(id='page')
         slot=dict(id='slot',scope='image_slot')

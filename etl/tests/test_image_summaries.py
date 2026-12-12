@@ -83,6 +83,21 @@ class ImageSummaryTests(unittest.TestCase):
         self.assertEqual((first['samples'],first['unavailable']),(1,1))
         self.assertEqual(first['intervals_exact'],[67,74])
 
+    def test_recheck_adds_cost_and_publication_but_not_another_reference(self):
+        data=json.loads(Path('docs/evidence/image-sample-comparison.json').read_bytes())['samples']
+        page=data['genkai-126-section']
+        retry=data['genkai-126-entry-004165']
+        before=summarize([page])['genkai']
+        after=summarize([page,retry])['genkai']
+        for field in ('samples','first_pass','clear_headwords','reading_exact','intervals_exact'):
+            self.assertEqual(before[field],after[field])
+        self.assertEqual(after['published'],before['published']+1)
+        self.assertEqual(after['usage']['successful_requests'],before['usage']['successful_requests']+1)
+        with self.assertRaisesRegex(ValueError,'no page assessment'):
+            summarize([retry])
+        with self.assertRaisesRegex(ValueError,'Duplicate entry recheck'):
+            summarize([page,retry,retry])
+
     def test_duplicate_page_or_unknown_usage(self):
         a,b=self.pages
         with self.assertRaises(ValueError):
