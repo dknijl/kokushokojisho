@@ -44,8 +44,8 @@ def record_match_key(record):
     return (spans[0]['page'], next(iter(readings)), reading_key(head['text'],'genkai'), pos[0]['text'])
 
 
-def image_spellings(entry, image_sha256):
-    """Additional facsimile spelling only for a pinned row on the reviewed scan."""
+def printed_headwords(entry, image_sha256):
+    """Return the printed sequence, preserving the order of the pinned index row."""
     heads=entry['headwords']
     if not image_sha256 or not isinstance(entry.get('page'),int):
         return heads
@@ -62,7 +62,13 @@ def image_spellings(entry, image_sha256):
             or not spec['note'] or indexed not in heads or indexed.count('産')!=1
             or printed!=indexed.replace('産','產')):
         raise ValueError('Unverified Genkai image spelling')
-    return [*heads,printed]
+    return [printed if head==indexed else head for head in heads]
+
+
+def image_spellings(entry, image_sha256):
+    """Index spellings plus facsimile spellings verified for this row and scan."""
+    heads=entry['headwords']
+    return [*heads,*(h for h in printed_headwords(entry,image_sha256) if h not in heads)]
 
 
 def index_coverage(entries, catalog, pages):

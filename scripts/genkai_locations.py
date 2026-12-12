@@ -92,6 +92,20 @@ def score(entry,candidate):
     heads=[h for h in entry['headwords'] if h!=form and h in after
            and not (closed_noun and body.startswith((h+'ニ同ジ',h+'ノ條ヲ見ヨ')))]
     written=max(map(len,heads),default=0)
+    # 129: うままれら〓右馬〓. The POS and final kanji are illegible.
+    # Require the two intact leading kanji immediately after the marker
+    # and compare the entire kana, not the prefix shared with うまれ.
+    key=candidate['key']
+    if (not written and entry.get('part_of_speech')=='名'
+            and len(key)==len(form)+1 and all('ぁ'<=c<='ゖ' for c in key)
+            and candidate['text'].startswith(key+'〓')
+            and any(len(h)>=3 and all('一'<=c<='鿿' for c in h)
+                    and candidate['text'].startswith(key+'〓'+h[:-1]+'〓')
+                    for h in entry['headwords'])):
+        whole=similarity(form,key,whole=True)
+        if whole>=0.6:
+            kana=whole
+            written=2
     if kana<0.6 and not (written>=2 or (written and kana>=0.45)):
         return 0
     # Inflection columns can start with a complete shorter homophone.

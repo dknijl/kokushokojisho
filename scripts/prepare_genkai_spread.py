@@ -12,7 +12,7 @@ from pathlib import Path
 from kokusho_etl.langextract.genkai_numbers import SENSE_NUMBERS
 from kokusho_etl.langextract.corpus import load_profile,source_pages
 from kokusho_etl.langextract.printed_layout import prepare,provider_ranges
-from kokusho_etl.langextract.genkai_binding import image_spellings,load_catalog
+from kokusho_etl.langextract.genkai_binding import image_spellings,load_catalog,printed_headwords
 from kokusho_etl.storage import digest
 
 CONFIG=Path('config/extraction')
@@ -88,7 +88,8 @@ def build(n, *, revised=True):
             raise ValueError('An absent POS requires a matching empty index field and a hold')
         form,*variants=form.split('|')
         head=form if form!='-' else kana
-        if variants and (form=='-' or [head,*variants]!=entry['headwords'] or not all(variants)):
+        if variants and (form=='-' or [head,*variants]!=printed_headwords(entry,layout['image_sha256'])
+                         or not all(variants)):
             raise ValueError('Printed variant order differs from index')
         if (kana.replace('-','')!=entry['reading'] or pos!=entry['part_of_speech'] or
                 head.replace('-','') not in image_spellings(entry,layout['image_sha256'])) and not hold:

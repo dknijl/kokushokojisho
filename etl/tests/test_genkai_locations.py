@@ -13,6 +13,14 @@ from scripts.genkai_locations import align, tier, locate
 
 
 class LocationTests(unittest.TestCase):
+    def test_damaged_ryo_heading_does_not_claim_the_preceding_noun(self):
+        short=dict(reading='うまれ',headwords=['生'],part_of_speech='名')
+        long=dict(reading='うまれう',headwords=['右馬寮'],part_of_speech='名')
+        ocr=dict(key='うままれら',text='うままれら〓右馬〓うまのつかさヲ見ヨ。')
+        self.assertEqual(list(align([short,long],[ocr])),[(None,'missing'),(ocr,'approximate')])
+        for text in ['うままれら〓右〓〓','うままれら〓本文右馬〓','うままれら〓右馬屋']:
+            self.assertEqual(list(align([long],[dict(ocr,text=text)])),[(None,'missing')])
+
     def test_broken_divider_requires_the_complete_heading_before_noun_marker(self):
         entry = dict(reading='うちのくらのつかさ',headwords=['うちのくらのつかさ'],part_of_speech='名')
         ocr = dict(key='うちのくら',text='{うちの-くら」のつかさ名內藏寮ニ同ジ。')

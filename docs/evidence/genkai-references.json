@@ -29,12 +29,14 @@
     125,
     126,
     127,
-    128
+    128,
+    129,
+    130
   ],
   "counts": {
-    "unique": 38,
+    "unique": 40,
     "ambiguous": 3,
-    "missing": 8
+    "missing": 9
   },
   "database_written": false,
   "rows": [
@@ -1188,6 +1190,73 @@
         "GENKAI:029998"
       ],
       "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004383",
+      "entry_id": "48919454183667040",
+      "record_sha256": "de3069946be492de9e4e080229c31ba8fa73e9d99fbf413646e1a58cffdfbdc3",
+      "run_id": "5dc846c59c537475494b0db0ee7c819f15be15528ec02ecd2bf6bc9b6290ad95",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/129",
+      "range": [
+        365,
+        375
+      ],
+      "quote": "うまのつかさヲ見ヨ。",
+      "region": [
+        3118,
+        469,
+        64,
+        643
+      ],
+      "term": "うまのつかさ",
+      "targets": [
+        "GENKAI:004359"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004401",
+      "entry_id": "818009651265005510",
+      "record_sha256": "22cfbc9c0de600ec1a64252337784e9a56e62ab0e6a250a83fcf9b4938554a0c",
+      "run_id": "5dc846c59c537475494b0db0ee7c819f15be15528ec02ecd2bf6bc9b6290ad95",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/129",
+      "range": [
+        1008,
+        1019
+      ],
+      "quote": "うみやなぎノ條ヲ見ヨ。",
+      "region": [
+        2679,
+        1255,
+        61,
+        686
+      ],
+      "term": "うみやなぎ",
+      "targets": [
+        "GENKAI:004439"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004452",
+      "entry_id": "936808092020395631",
+      "record_sha256": "4632f69f469c95234e018d3da52fa647f64d58e45707c29e4ea695444242ab14",
+      "run_id": "7595523765ffd8d2831e3cb7d34b90aaf1345412253d0379516ba277c353ca05",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/130",
+      "range": [
+        259,
+        268
+      ],
+      "quote": "へんるうだヲ見ヨ。",
+      "region": [
+        3414,
+        445,
+        63,
+        585
+      ],
+      "term": "へんるうだ",
+      "targets": [],
+      "status": "missing"
     }
   ]
 }

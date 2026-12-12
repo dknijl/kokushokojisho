@@ -414,6 +414,14 @@ class PrintedEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             image_spellings(dict(row,headwords=['産']),pin['image_sha256'])
 
+    def test_printed_variant_stays_in_second_position_without_altering_index(self):
+        from kokusho_etl.langextract.genkai_binding import image_spellings,printed_headwords
+        pin=json.loads(Path('config/extraction/transcriptions/992954-129-spellings.json').read_bytes())
+        row=dict(page=129,key='GENKAI:004445',headwords=['生','産'])
+        self.assertEqual(printed_headwords(row,pin['image_sha256']),['生','產'])
+        self.assertEqual(image_spellings(row,pin['image_sha256']),['生','産','產'])
+        self.assertEqual(row['headwords'],['生','産'])
+
     def test_image_offsets_never_stand_in_for_ocr_offsets(self):
         span=dict(page=100,char_start=0,char_end=5,evidence_kind='image_transcription_unreviewed',
                   ocr_ranges=[dict(box=2,char_start=6,char_end=8)])
