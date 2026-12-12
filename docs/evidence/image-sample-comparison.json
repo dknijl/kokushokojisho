@@ -3,86 +3,86 @@
   "scope": "Clear slots only for headwords. OCR baseline restricted to first citation in one clear OCR box group. Different inputs. Assisted intervals use image boundaries in the prompt. No full-page recall inference.",
   "dictionaries": {
     "genkai": {
-      "samples": 40,
-      "runs": 151,
+      "samples": 41,
+      "runs": 152,
       "usage": {
-        "successful_requests": 2668,
+        "successful_requests": 2715,
         "failed_attempts": 1,
         "input_tokens_measured": 2825086,
         "output_tokens_measured": 430743,
-        "request_seconds": 26413.95480510057,
-        "invocation_wall_seconds_measured": 23037.67124624015,
-        "usage_unavailable_requests": 136,
+        "request_seconds": 29208.86782510183,
+        "invocation_wall_seconds_measured": 23215.379815031076,
+        "usage_unavailable_requests": 183,
         "possible_unrecorded_requests": true,
         "estimated_usd": null
       },
       "assisted_intervals": 580,
-      "published": 2132,
-      "held": 618,
+      "published": 2200,
+      "held": 626,
       "missing": 44,
       "spurious_readings": 0,
       "recheck_publications": 1,
       "first_pass": {
-        "samples": 39,
+        "samples": 40,
         "unavailable": 1,
         "spurious_readings": 0,
-        "eligible": 1629,
+        "eligible": 1703,
         "headwords": [
-          1705,
-          2189
+          1779,
+          2263
         ],
         "head_reading_pairs": [
-          1698,
-          2189
+          1772,
+          2263
         ],
         "intervals_exact": [
-          2435,
-          2761
+          2517,
+          2843
         ]
       },
       "clear_headwords": {
-        "matches": 2245,
-        "predictions": 2287,
-        "references": 2257,
-        "precision": 0.9816353301268037,
-        "recall": 0.9946832077979619,
-        "f1": 0.9881161971830986
+        "matches": 2319,
+        "predictions": 2361,
+        "references": 2331,
+        "precision": 0.9822109275730623,
+        "recall": 0.9948519948519948,
+        "f1": 0.9884910485933504
       },
       "ocr_parser_anchored_headwords": {
-        "matches": 146,
-        "predictions": 1093,
-        "references": 2257,
-        "precision": 0.13357731015553523,
-        "recall": 0.06468763845813026,
-        "f1": 0.08716417910447762
+        "matches": 151,
+        "predictions": 1123,
+        "references": 2331,
+        "precision": 0.13446126447016918,
+        "recall": 0.06477906477906478,
+        "f1": 0.08743485813549508
       },
       "head_reading_pairs": [
-        2244,
-        2257
+        2318,
+        2331
       ],
       "reading_exact": [
-        2249,
-        2257
+        2323,
+        2331
       ],
       "definition_lists_exact": [
-        2230,
-        2257
+        2304,
+        2331
       ],
       "variant_lists_exact": [
-        13,
-        13
+        14,
+        14
       ],
       "intervals_exact": [
-        2799,
-        2843
+        2881,
+        2925
       ],
       "ungrounded": [
         31,
-        2844
+        2926
       ],
       "all_fields": [
-        2704,
-        2843
+        2786,
+        2925
       ],
       "intervals_per_second": null
     },
@@ -7003,6 +7003,107 @@
         "output_tokens_measured": 0,
         "successful_requests": 44,
         "request_seconds": 302.59163303440437,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-138-section": {
+      "run_id": "61a12624515d47f930a004bf1e4368b798e040023c67924297dffc15775b32b9",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/138",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "61a12624515d47f930a004bf1e4368b798e040023c67924297dffc15775b32b9",
+          "successful_requests": 47,
+          "failed_attempts": 0,
+          "input_tokens_measured": 0,
+          "output_tokens_measured": 0,
+          "usage_unavailable_requests": 47,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 2794.9130200012587,
+          "invocation_wall_seconds_measured": 177.70856879092753,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 18.052027664316974,
+          "model_versions": [],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "61a12624515d47f930a004bf1e4368b798e040023c67924297dffc15775b32b9",
+        "spurious_readings": 0,
+        "eligible": 74,
+        "intervals_exact": [
+          82,
+          82
+        ],
+        "head_reading_pairs": [
+          74,
+          74
+        ],
+        "headwords": [
+          74,
+          74
+        ]
+      },
+      "published": 68,
+      "head_reading_pairs": [
+        74,
+        74
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "648d364e034d9f1015033d1089407922c0ea5e3a0ff628fbe1a5fe61292c20b8",
+      "baseline": "data/reviews/genkai-138-baseline.json",
+      "baseline_sha256": "1ba21d7adfb1e5b78058d8c127cc325ed7c0eb8d30d4898fc802d33ba9fb9087",
+      "clear_headwords": {
+        "matches": 74,
+        "predictions": 74,
+        "references": 74,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 5,
+        "predictions": 30,
+        "references": 74,
+        "precision": 0.16666666666666666,
+        "recall": 0.06756756756756757,
+        "f1": 0.09615384615384616
+      },
+      "reading_exact": [
+        74,
+        74
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        74,
+        74
+      ],
+      "intervals_exact": [
+        82,
+        82
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        82
+      ],
+      "all_fields": [
+        82,
+        82
+      ],
+      "held": 8,
+      "usage": {
+        "input_tokens_measured": 0,
+        "output_tokens_measured": 0,
+        "successful_requests": 47,
+        "request_seconds": 2794.9130200012587,
         "failed_attempts": 0
       }
     },
