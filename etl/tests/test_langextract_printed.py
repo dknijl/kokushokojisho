@@ -414,6 +414,19 @@ class PrintedEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             image_spellings(dict(row,headwords=['産']),pin['image_sha256'])
 
+    def test_genkai_139_preserves_index_and_printed_spellings(self):
+        from kokusho_etl.langextract.genkai_binding import image_spellings, index_spelling
+        pin=json.loads(Path('config/extraction/transcriptions/992954-139-spellings.json').read_bytes())
+        for key,(indexed,printed) in pin['entries'].items():
+            row=dict(page=139,key=key,headwords=[indexed])
+            self.assertEqual(image_spellings(row,pin['image_sha256']),[indexed,printed])
+            self.assertEqual(index_spelling(row,pin['image_sha256'],printed),indexed)
+            with self.assertRaises(ValueError):
+                index_spelling(row,pin['image_sha256'],'別項目')
+            self.assertEqual(row['headwords'],[indexed])
+            with self.assertRaises(ValueError):
+                image_spellings(row,'0'*64)
+
     def test_printed_variant_stays_in_second_position_without_altering_index(self):
         from kokusho_etl.langextract.genkai_binding import image_spellings,printed_headwords
         pin=json.loads(Path('config/extraction/transcriptions/992954-129-spellings.json').read_bytes())

@@ -13,6 +13,22 @@ ARCHIVE=Path('data/processed/genkai-992954/116-before.json')
 
 
 class SenseBoundary(unittest.TestCase):
+    def test_published_okoshigome_requires_the_same_opening_and_tail(self):
+        from kokusho_etl.langextract.genkai_continuation import READINGS, check_published_prefix
+        review=json.loads(READINGS.read_bytes())['140']
+        pin=review['opening_publication']
+        row=json.loads(Path('docs/evidence/genkai-139-section.json').read_bytes())['rows'][-1]
+        text=row['transcription']
+        slot=dict(index_id=row['index_id'],start=0,end=len(text),ocr_boxes=row['boxes'])
+        prev=dict(page=139,raw_text=text,lineage=dict(slots=[slot]))
+        carry=dict(text=pin['next_ocr'],ocr_ranges=[dict(box=1),dict(box=2)])
+        page=dict(lineage=dict(image_sha256=pin['next_image_sha256'],leading_fragment=carry))
+        check_published_prefix(prev,page,pin)
+        for change in (dict(next_boxes=[1,2,3]),dict(next_ocr=review['transcription']),
+                       dict(next_image_sha256='0'*64),dict(record_sha256='0'*64)):
+            with self.assertRaises(ValueError):
+                check_published_prefix(prev,page,{**pin,**change})
+
     def test_blank_headword_is_counted_only_as_a_failed_attempt(self):
         from kokusho_etl.langextract.joined_report import rejected_prediction
         report=json.loads(Path('docs/evidence/genkai-132-133-joined.json').read_bytes())

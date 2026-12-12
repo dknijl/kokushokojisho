@@ -57,10 +57,15 @@ def printed_headwords(entry, image_sha256):
     if not pair:
         return heads
     indexed,printed=pair
+    # Only allow the specific differences seen on the pinned scan. Keep
+    # the NINJAL row unchanged and never normalize unrelated entries.
+    changes = {('産','產'), ('緑','綠'), ('青','靑'), ('説','說'),
+               ('圏','圈'), ('状','狀'), ('黒','黑')}
     if (spec['source_id']!='992954' or spec['page']!=entry['page']
             or spec['image_sha256']!=image_sha256 or spec['status']!='ai_unreviewed'
-            or not spec['note'] or indexed not in heads or indexed.count('産')!=1
-            or printed!=indexed.replace('産','產')):
+            or not spec['note'] or indexed not in heads or indexed==printed
+            or len(indexed)!=len(printed)
+            or any(a!=b and (a,b) not in changes for a,b in zip(indexed,printed))):
         raise ValueError('Unverified Genkai image spelling')
     return [printed if head==indexed else head for head in heads]
 
@@ -69,6 +74,13 @@ def image_spellings(entry, image_sha256):
     """Index spellings plus facsimile spellings verified for this row and scan."""
     heads=entry['headwords']
     return [*heads,*(h for h in printed_headwords(entry,image_sha256) if h not in heads)]
+
+
+def index_spelling(entry, image_sha256, printed):
+    """Recover the exact corresponding TSV spelling without reversing a normalization."""
+    heads = printed_headwords(entry, image_sha256)
+    indexed, = (h for h,p in zip(entry['headwords'], heads, strict=True) if p == printed)
+    return indexed
 
 
 def index_coverage(entries, catalog, pages):
@@ -326,7 +338,8 @@ def _publication_plan(records, existing, snapshot, catalog):
             'page':entry['page']})
         if printed not in entry['headwords']:
             detail['machine_extraction']['index_binding'].update(
-                policy='reviewed_image_spelling_v1',index_spelling=printed.replace('產','産'),
+                policy='reviewed_image_spelling_v1',
+                index_spelling=index_spelling(entry,page['lineage']['image_sha256'],printed),
                 image_sha256=page['lineage']['image_sha256'])
         if pair:
             detail['machine_extraction']['index_binding'].update(

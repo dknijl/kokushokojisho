@@ -65,13 +65,31 @@ def opening_reading(before, fields, review):
     return new+before[len(old):], dict(fields, reading=[new])
 
 
+def check_published_prefix(previous, page, pin):
+    """Allow review of an overlooked tail without replacing a published item."""
+    ledger=json.loads(Path(f"docs/evidence/genkai-{previous['page']}-section.json").read_bytes())
+    last=ledger['rows'][-1]
+    slot=previous['lineage']['slots'][-1]
+    ref=page['lineage']
+    carry=ref['leading_fragment']
+    if (ledger['run_id']!=pin['run_id'] or last['status']!='provisional'
+            or last['entry_id']!=pin['entry_id'] or last['record_sha256']!=pin['record_sha256']
+            or last['index_id']!=slot['index_id'] or last['boxes']!=slot['ocr_boxes']
+            or last['transcription']!=previous['raw_text'][slot['start']:slot['end']]
+            or ref['image_sha256']!=pin['next_image_sha256'] or carry['text']!=pin['next_ocr']
+            or [s['box'] for s in carry['ocr_ranges']]!=pin['next_boxes']):
+        raise ValueError('Published prefix or following OCR changed')
+
+
 def pair(previous,page,review):
     first=previous['lineage']['slots'][-1]
     ref=page['lineage']
     carry=ref['leading_fragment']
     head=ref['slots'][0]
+    if not first['hold'] and 'opening_publication' in review:
+        check_published_prefix(previous,page,review['opening_publication'])
     if (previous['source_id']!=page['source_id'] or previous['page']+1!=page['page']
-            or first['end']!=len(previous['raw_text']) or not first['hold']
+            or first['end']!=len(previous['raw_text']) or (not first['hold'] and 'opening_publication' not in review)
             or first['index_id']!=review['index_id'] or carry['index_id']!=first['index_id']
             or head['index_id']==first['index_id'] or not review['transcription']
             or not review['note'] or not carry['ocr_ranges']):
