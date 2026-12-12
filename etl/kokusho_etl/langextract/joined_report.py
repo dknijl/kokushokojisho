@@ -23,6 +23,14 @@ def fragment(part):
     <p>連結後の文字位置 [{part['start']}, {part['end']})</p></section>"""
 
 
+def rejected_prediction(error):
+    if error['reason']=='continuation_mismatch':
+        return True
+    # Empty headings fail schema validation before the continuation check.
+    return (error['reason']=='invalid_attribute_shape:headword'
+            and error.get('candidate',{}).get('attributes',{}).get('headword')=='')
+
+
 def prior_attempts(root, pages, review):
     """Account for rejected LX responses only on the identical pair of source fragments."""
     seen=set()
@@ -40,7 +48,7 @@ def prior_attempts(root, pages, review):
         path,=(root/run/'validation').glob('*.json')
         result=json.loads(path.read_bytes())
         if (result['run_id']!=run or result['entries'] or not result['errors']
-                or any(e['reason']!='continuation_mismatch' for e in result['errors'])):
+                or not all(map(rejected_prediction,result['errors']))):
             raise ValueError('Not a rejected continuation')
         yield dict(run_id=run,reason=item['reason'],validation_sha256=digest(path.read_bytes()),
                    errors=result['errors'],usage=statistics(run,root))

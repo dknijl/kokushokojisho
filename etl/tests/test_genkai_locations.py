@@ -21,6 +21,13 @@ class LocationTests(unittest.TestCase):
         for text in ['うままれら〓右〓〓','うままれら〓本文右馬〓','うままれら〓右馬屋']:
             self.assertEqual(list(align([long],[dict(ocr,text=text)])),[(None,'missing')])
 
+    def test_kanji_in_note_cannot_break_a_homonym_tie(self):
+        rows=[dict(reading='うろこ',headwords=[h],part_of_speech='名') for h in ('鱗','うろこ')]
+        kana=dict(key='うろお',text='うろお名〔鱗ノ義、狀似タレバイフ〕頭垢。')
+        self.assertEqual(list(align(rows,[kana])),[(None,'ambiguous')]*2)
+        framed=dict(key='うろこ',text='うろこ(名)鱗〔いろこノ轉〕')
+        self.assertEqual(list(align(rows,[framed,kana])),[(framed,'literal'),(kana,'approximate')])
+
     def test_broken_divider_requires_the_complete_heading_before_noun_marker(self):
         entry = dict(reading='うちのくらのつかさ',headwords=['うちのくらのつかさ'],part_of_speech='名')
         ocr = dict(key='うちのくら',text='{うちの-くら」のつかさ名內藏寮ニ同ジ。')

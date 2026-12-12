@@ -88,6 +88,9 @@ def score(entry,candidate):
             and before.translate(str.maketrans('','','-ー·・{、'))==candidate['key']):
         kana=max(kana,0.9)
     after=candidate['text'][max(1,len(form)-1):len(form)+11]
+    # In 133 the kana-only うろこ has 名〔鱗ノ義…〕. The etymology
+    # mentions the preceding homonym, not a framed spelling of this entry.
+    after=after.partition('〔')[0]
     # A cross-reference is not a printed spelling of the candidate.
     heads=[h for h in entry['headwords'] if h!=form and h in after
            and not (closed_noun and body.startswith((h+'ニ同ジ',h+'ノ條ヲ見ヨ')))]

@@ -13,6 +13,19 @@ ARCHIVE=Path('data/processed/genkai-992954/116-before.json')
 
 
 class SenseBoundary(unittest.TestCase):
+    def test_blank_headword_is_counted_only_as_a_failed_attempt(self):
+        from kokusho_etl.langextract.joined_report import rejected_prediction
+        report=json.loads(Path('docs/evidence/genkai-132-133-joined.json').read_bytes())
+        rejected,=report['rejected_attempts']
+        error,=rejected['errors']
+        self.assertTrue(rejected_prediction(error))
+        self.assertFalse(rejected_prediction(dict(error,reason='unknown')))
+        self.assertFalse(rejected_prediction(dict(error,candidate={})))
+        self.assertEqual(report['cumulative_usage']['successful_requests'],2)
+        fields=report['extraction']['fields']
+        self.assertEqual(fields['headword'][0]['text'],'うれ-ふ')
+        self.assertEqual(len(fields['definition']),4)
+
     def test_new_scan_starts_at_second_sense(self):
         from kokusho_etl.langextract.genkai_continuation import numbered_parts
         path=Path('config/extraction/genkai-132-section.json')

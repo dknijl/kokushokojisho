@@ -33,12 +33,13 @@
     129,
     130,
     131,
-    132
+    132,
+    133
   ],
   "counts": {
-    "unique": 42,
+    "unique": 43,
     "ambiguous": 6,
-    "missing": 9
+    "missing": 10
   },
   "database_written": false,
   "rows": [
@@ -1377,6 +1378,50 @@
         "GENKAI:004660"
       ],
       "status": "ambiguous"
+    },
+    {
+      "index_id": "GENKAI:004704",
+      "entry_id": "780484108009142827",
+      "record_sha256": "f4aa49d3370ea2777f06fe96f474ca34b69bd96c7b10216b6d7dc249c13c0992",
+      "run_id": "615081c437302bff888c83d9c004d5391bde5b494595e07320a7dd0582cccd58",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/133",
+      "range": [
+        741,
+        749
+      ],
+      "quote": "ふゐふゐヲ見ヨ。",
+      "region": [
+        3292,
+        1257,
+        61,
+        545
+      ],
+      "term": "ふゐふゐ",
+      "targets": [],
+      "status": "missing"
+    },
+    {
+      "index_id": "GENKAI:004723",
+      "entry_id": "760673581303353270",
+      "record_sha256": "15fb834ec4a7706fbaafdf91ee2d057e083c07ca27d5ee86e772b4b4d004aeb2",
+      "run_id": "615081c437302bff888c83d9c004d5391bde5b494595e07320a7dd0582cccd58",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/133",
+      "range": [
+        1485,
+        1494
+      ],
+      "quote": "衞門府ノ條ヲ見ヨ。",
+      "region": [
+        2534,
+        2032,
+        60,
+        705
+      ],
+      "term": "衞門府",
+      "targets": [
+        "GENKAI:039079"
+      ],
+      "status": "unique"
     }
   ]
 }

@@ -136,6 +136,22 @@ def annotated_verb_example(profile, pages):
                 extraction_text=text,attributes=fields)])
 
 
+def numbered_verb_example(profile, pages):
+    """Use the two senses of いどむ on a separate image, without a framed heading."""
+    n=107
+    if any(page['page']==n for page in pages):
+        raise ValueError('Example overlaps the extraction pages')
+    _,(sample,)=prepare_section(profile,source_pages(profile,[n]))
+    ref=sample['lineage']
+    text='いど-む(他動・規・一)(一)競ヒ爭フ。張合フ。爭(二)戀慕ヲシカクル。挑'
+    slot,=[s for s in ref['slots'] if sample['raw_text'][s['start']:s['end']]==text]
+    if slot['hold'] or ref['image_sha256']!='8e8a0316f1b22ad64ceaa943d19b39a708e7872c8e67549ec692e43b4d2ea7e3':
+        raise ValueError('Changed numbered verb example')
+    return dict(text=text,page=n,source_url=sample['source_url'],xywh=[3052,419,128,797],
+                image_sha256=ref['image_sha256'],extractions=[dict(extraction_class='entry',
+                extraction_text=text,attributes=dict(slot['expected_fields'],headword=slot['headword']))])
+
+
 def prepare_joined(profile, raw, *, version=None):
     """Present only the two inspected fragments to LX, retaining independent offsets."""
     if profile['source_id']!='992954' or len(raw)!=2 or raw[0]['page']+1!=raw[1]['page']:
@@ -149,7 +165,9 @@ def prepare_joined(profile, raw, *, version=None):
     joined=pair(before,after,review)
     latest=review.get('profile_version',1)
     single_note='opening_note' in review
-    if (latest not in range(1,6) or (latest>1 and 'deferred_senses' not in review and not single_note)
+    numbered='numbered' in review
+    if (latest not in range(1,6) or (latest>1 and 'deferred_senses' not in review and not single_note and not numbered)
+            or (numbered and (latest>2 or 'deferred_senses' in review))
             or (single_note and (latest not in (2,3) or 'deferred_senses' in review or 'numbered' in review))):
         raise ValueError('Invalid continuation profile')
     versions={f'genkai-joined-{final-1}-{final}-{n}':n for n in range(1,latest+1)}
@@ -197,6 +215,17 @@ def prepare_joined(profile, raw, *, version=None):
     elif 'numbered' in review:
         _,fields['definition']=numbered_parts(before['raw_text'][slot['start']:slot['end']],
                                                fields['definition'],review)
+        if revision==2:
+            if fields['headword']!=fields['reading'] or '【' in joined['parts'][0]['text']:
+                raise ValueError('Expected a kana-only heading')
+            example=numbered_verb_example(profile,raw)
+            first_profile=dict(first_profile,examples=[example],example_image_sha256=example['image_sha256'],
+                schema_fields=['headword','reading','part_of_speech','definition'],
+                required_fields=['reading','part_of_speech','definition'],
+                prompt='仮名見出しの一項目。entryに全文を引用する。最初の丸括弧より前の仮名をハイフンも含めて'
+                       'headwordとreadingの両方に同じ形で引用。丸括弧内はpart_of_speech。'
+                       '漢数字の番号ごとにdefinitionを分け、番号を除き用例と末尾の漢字もすべて原文通りに転記する。')
+            first_profile.pop('numbered_senses',None)
     elif any(marker in tail for marker in ('(一)','(二)','(三)','【')):
         raise ValueError('Expected an uninterrupted final definition')
     else:
