@@ -1,5 +1,20 @@
 import { test, expect } from "./support";
 
+test("Genkai retains repeated wording in two distinct numbered senses", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the Genkai image import.");
+  await page.goto("/entries/827582064006221897?q=童&mode=literal");
+  const senses = page.locator(".dictionary-senses");
+  await expect(senses).toHaveCount(3);
+  await expect(senses.locator(".original blockquote")).toHaveText([
+    "うなゐニ髮ヲ結ヒタル童。", "童。", "おきなぐさ。(花戶ノ語)",
+  ]);
+  for (const index of [0, 1]) {
+    await expect(senses.nth(index).locator(".original blockquote mark")).toHaveText("童");
+    await expect(senses.nth(index).locator('a[href="https://dl.ndl.go.jp/pid/992954/1/126"]')).toBeVisible();
+  }
+  await expect(senses.last().locator("mark")).toHaveCount(0);
+});
+
 test("Genkai retains unrelated meanings at the two old homograph URLs", async ({ page }) => {
   test.skip(process.env.LIVE_OCR !== "1", "Requires the Genkai image import.");
   for (const [id, meaning, other] of [

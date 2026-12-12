@@ -105,7 +105,10 @@ def compare(name,folder):
         stages=[t['usage'] for t in evidence['same_input_trials']]+stages
         if len({u['run_id'] for u in stages})!=len(stages):
             raise ValueError('Duplicate inference trial')
-    return dict(run_id=run,dictionary=plan['profile']['dictionary'],source=report['source_url'],
+    extra={}
+    if 'parent_interval' in evidence:
+        extra['parent_interval']=evidence['parent_interval']
+    return dict(run_id=run,dictionary=plan['profile']['dictionary'],source=report['source_url'],**extra,
                 reference='AI image transcription, development sample',
                 stages=stages,first_pass=first_pass(evidence),
                 published=evidence['publication']['entries']+evidence.get('retained_entries',0),
@@ -127,13 +130,17 @@ def compare(name,folder):
 
 def summarize(samples):
     """Micro-average final predictions over distinct pages, charging each stage once."""
-    if len({s['source'] for s in samples})!=len(samples):
+    pages=[s for s in samples if 'parent_interval' not in s]
+    if len({s['source'] for s in pages})!=len(pages):
         raise ValueError('Multiple assessments of the same page')
+    if any(s['source'] not in {p['source'] for p in pages} for s in samples):
+        raise ValueError('Entry recheck has no page assessment')
     result={}
     for name in sorted({s['dictionary'] for s in samples}):
-        rows=[s for s in samples if s['dictionary']==name]
+        rows=[s for s in pages if s['dictionary']==name]
+        retries=[s for s in samples if s['dictionary']==name and 'parent_interval' in s]
         stages={}
-        for row in rows:
+        for row in rows+retries:
             for stage in row['stages']:
                 if stages.setdefault(stage['run_id'],stage)!=stage:
                     raise ValueError('Conflicting usage for one inference run')
@@ -149,6 +156,10 @@ def summarize(samples):
             usage['estimated_usd']=sum(u['estimated_usd'] for u in billed)
         totals={key:sum(s[key] for s in rows) for key in (
             'assisted_intervals','published','held','missing','spurious_readings')}
+        if retries:
+            # Count actual requests and newly released IDs, never a second reference page.
+            totals['recheck_publications']=sum(s['published'] for s in retries)
+            totals['published']+=totals['recheck_publications']
         initial=[s['first_pass'] for s in rows if s['first_pass'] is not None]
         totals['first_pass']=dict(samples=len(initial),unavailable=len(rows)-len(initial))
         for key in ('spurious_readings','eligible'):

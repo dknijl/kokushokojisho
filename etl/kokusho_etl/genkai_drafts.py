@@ -77,9 +77,14 @@ def add_drafts(items, page):
         detail['forms'].extend(item['inflections'])
 
 
+def genkai_ledgers():
+    folder=Path('docs/evidence')
+    return sorted([*folder.glob('genkai-*-section.json'), *folder.glob('genkai-*-entry-*.json')])
+
+
 def published_drafts():
     """Rebuild the reading-aid catalogue from published IDs, not proposed rows."""
-    for path in sorted(Path('docs/evidence').glob('genkai-*-section.json')):
+    for path in genkai_ledgers():
         ledger = json.loads(path.read_bytes())
         release = ledger.get('publication') or {}
         included = release.get('image_drafts', {})

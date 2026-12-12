@@ -88,11 +88,13 @@ def audit():
     reviews=json.loads(Path('config/extraction/genkai-reference-review.json').read_bytes())
     rows=[]
     pages=[]
-    for path in sorted(Path('docs/evidence').glob('genkai-*-section.json')):
+    from kokusho_etl.genkai_drafts import genkai_ledgers
+    for path in genkai_ledgers():
         evidence=json.loads(path.read_bytes())
         if not evidence.get('summary',{}).get('index_rows'):
             continue
-        pages.append(int(path.stem.split('-')[1]))
+        if not evidence.get('parent_interval'):
+            pages.append(int(path.stem.split('-')[1]))
         rows.extend(page_references(evidence,index,reviews))
     if set(reviews)!={row['index_id'] for row in rows if row.get('pending_review')}:
         raise ValueError('Missing source of pending correction')

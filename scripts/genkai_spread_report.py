@@ -5,8 +5,9 @@ from pathlib import Path
 
 from kokusho_etl.langextract.runtime import ROOT,read_run,statistics
 from kokusho_etl.langextract.image_page import verify_responses
+from kokusho_etl.langextract.image_report import genkai_ledger
 from kokusho_etl.langextract.recovery import interrupted_windows
-from kokusho_etl.langextract.genkai_binding import load_catalog,record_match_key
+from kokusho_etl.langextract.genkai_binding import image_spellings,load_catalog,record_match_key
 from kokusho_etl.storage import digest,canonical
 from kokusho_etl.langextract.genkai_continuation import continuation
 
@@ -60,6 +61,10 @@ def make_report(run, interrupted=()):
     profile=plan['profile']
     catalog=load_catalog(profile)
     keys=[e for e in catalog['entries'] if e['page']==page['page']]
+    focus=page['lineage'].get('parent_interval')
+    if focus:
+        target,=page['lineage']['slots']
+        keys=[e for e in keys if e['key']==target['index_id']]
     index_count=len(keys)
     from kokusho_etl.langextract.publication import reading_key
     for i,slot in enumerate(page['lineage']['slots']):
@@ -105,8 +110,11 @@ def make_report(run, interrupted=()):
                 row['publication_hold']=held[record['source_entry_key']]
                 row['reasons']=[row['publication_hold']['reason']]
             else:
+                heads=image_spellings(index,page['lineage']['image_sha256'])
                 assert record_match_key(record) in [
-                    (index['page'],index['reading'],head,index['part_of_speech']) for head in index['headwords']]
+                    (index['page'],index['reading'],head,index['part_of_speech']) for head in heads]
+                if heads!=index['headwords']:
+                    row.update(printed_spelling=slot['headword'])
                 row.update(status='provisional',entry_id=next(ids),senses=len(record['fields']['definition']))
         assert row['status']=='provisional' or row['reasons']
         rows.append(row)
@@ -156,10 +164,11 @@ def make_report(run, interrupted=()):
               rows=rows)
     if trials:
         data['interrupted_trials']=trials
-    joined=continuation(page)
-    if joined:
+    if focus:
+        data['parent_interval']=focus
+    elif joined:=continuation(page):
         data['continuation']=joined
-    Path(f"docs/evidence/genkai-{page['page']}-section.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    genkai_ledger(page).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print(summary,cumulative)
 
 

@@ -183,6 +183,7 @@ def validate_run(identity, root=ROOT):
                     located = locate_unaligned(extraction, window['text'])
                 entry = validate_extraction(located, window['text'],
                     framed=run['plan']['profile'].get('framed_headwords', False),
+                    numbered_alignment=run['plan']['profile'].get('numbered_alignment',False),
                     clipped_left=window['clipped_left'], clipped_right=window['clipped_right'])
                 if located is not extraction:
                     entry['alignment_method'] = 'unique_verbatim_quote'

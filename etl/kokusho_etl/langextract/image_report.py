@@ -87,6 +87,14 @@ def compare(plan,directory,entries):
     return result
 
 
+def genkai_ledger(page):
+    suffix='section'
+    if 'parent_interval' in page['lineage']:
+        slot,=page['lineage']['slots']
+        suffix='entry-'+slot['index_id'].split(':')[1]
+    return Path('docs/evidence')/f"genkai-{page['page']}-{suffix}.json"
+
+
 def report(identity,root=ROOT):
     plan = read_run(identity,root)['plan']
     if plan['profile'].get('input_kind')!='image_transcription':
@@ -114,7 +122,7 @@ def report(identity,root=ROOT):
                           example=sample,page=str(example_page),json=snapshot.name).items():
         template = template.replace('{{'+key+'}}',escape(value))
     if data['rows'] and 'index_id' in data['rows'][0]:
-        ledger=Path('docs/evidence')/f"genkai-{page['page']}-section.json"
+        ledger=genkai_ledger(page)
         publication=json.loads(ledger.read_bytes()) if ledger.exists() else {}
         if publication.get('run_id')==identity:
             pointers=Path('docs/evidence/genkai-references.json')

@@ -27,10 +27,11 @@
     123,
     124,
     125,
-    126
+    126,
+    127
   ],
   "counts": {
-    "unique": 34,
+    "unique": 37,
     "ambiguous": 3,
     "missing": 8
   },
@@ -1094,6 +1095,75 @@
       "term": "うばそく",
       "targets": [],
       "status": "missing"
+    },
+    {
+      "index_id": "GENKAI:004227",
+      "entry_id": "657851671301721414",
+      "record_sha256": "7c6be0ffefab065d152db3b5a776e06b48e0f4717d6f9eed49147794f105c433",
+      "run_id": "f13975d6f8b740715284a9f4ef1a14c61b94c5f14768635bc95eec14f21864d7",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/127",
+      "range": [
+        921,
+        932
+      ],
+      "quote": "ぬばたまのノ條ヲ見ヨ。",
+      "region": [
+        2867,
+        1245,
+        58,
+        718
+      ],
+      "term": "ぬばたまの",
+      "targets": [
+        "GENKAI:028189"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004276",
+      "entry_id": "976141527406363178",
+      "record_sha256": "614f1eb113f34f971b3cf734f46a82935287ce35035d13e93eda824dfa2a24b2",
+      "run_id": "f13975d6f8b740715284a9f4ef1a14c61b94c5f14768635bc95eec14f21864d7",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/127",
+      "range": [
+        2706,
+        2715
+      ],
+      "quote": "兵衞府ノ條ヲ見ヨ。",
+      "region": [
+        2246,
+        2050,
+        119,
+        776
+      ],
+      "term": "兵衞府",
+      "targets": [
+        "GENKAI:031505"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004277",
+      "entry_id": "186472607203130446",
+      "record_sha256": "6d9d81548ab5360236321b3c03ebd5a481d212ac2c21ca32ffa3b2b9b0958380",
+      "run_id": "f13975d6f8b740715284a9f4ef1a14c61b94c5f14768635bc95eec14f21864d7",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/127",
+      "range": [
+        2732,
+        2741
+      ],
+      "quote": "兵衞府ノ條ヲ見ヨ。",
+      "region": [
+        2172,
+        2050,
+        70,
+        791
+      ],
+      "term": "兵衞府",
+      "targets": [
+        "GENKAI:031505"
+      ],
+      "status": "unique"
     }
   ]
 }

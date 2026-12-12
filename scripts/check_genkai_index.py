@@ -12,7 +12,7 @@ from kokusho_etl.provisional import public_detail
 from kokusho_etl.langextract.corpus import load_profile,source_pages
 from kokusho_etl.langextract.publication import reading_key
 from kokusho_etl.langextract.image_page import prepare_section
-from kokusho_etl.langextract.genkai_binding import physical
+from kokusho_etl.langextract.genkai_binding import image_spellings,physical
 from kokusho_etl.langextract.genkai_reconciliation import review_spec,legacy_ranges
 from kokusho_etl.storage import digest,canonical as encode
 lock,files,entries,bindings,legacy,report=prepare_index()
@@ -161,7 +161,14 @@ with connect(publisher=True) as conn:
                 assert b['tsv_sha256']==lock['files'][lock['table']]['sha256'] and b['version']=='202510'
                 assert d['headword_index']['fields']=={k:v for k,v in e['row'].items() if k!='_provenance'}
                 fields={f['name']:f['values'] for f in m['fields']}
-                assert len(fields['headword'])==1 and reading_key(fields['headword'][0]['text'],'genkai') in e['headwords']
+                assert len(fields['headword'])==1
+                head=reading_key(fields['headword'][0]['text'],'genkai')
+                if head not in e['headwords']:
+                    assert b['policy']=='reviewed_image_spelling_v1'
+                    assert b['image_sha256']==m['image_reference']['image_sha256']
+                    assert b['matched_headword']==head and b['index_spelling'] in e['headwords']
+                    assert head in image_spellings(e,b['image_sha256'])
+                    assert any(f['text']==head for f in d['forms'])
                 assert all(c['page']==e['page'] for c in fields['headword'][0]['citations'])
                 readings={reading_key(v['text'],'genkai') for name in ('reading','historical_reading') for v in fields.get(name,[])}
                 assert readings=={e['reading']} and [v['text'] for v in fields['part_of_speech']]==[e['part_of_speech']]

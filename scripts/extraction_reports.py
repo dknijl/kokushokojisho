@@ -35,6 +35,9 @@ REPORTS = [
     ('言海　99コマ・左頁中段の一部','genkai-99-section','genkai-992954'),
     ('言海　100コマ・見開き6段の一部','genkai-100-section','genkai-992954'),
     *genkai_reports(),
+    *((f"言海　{path.stem.split('-')[1]}コマ・再判定 " +
+       json.loads(path.read_bytes())['rows'][0]['index_reading'],path.stem,'genkai-992954')
+      for path in sorted(Path('docs/evidence').glob('genkai-*-entry-*.json'))),
     *((f"言海　{path.stem.split('-')[1]}〜{path.stem.split('-')[2]}コマ・"
        + json.loads(path.read_bytes())['joined']['headword'],path.stem,'genkai-992954')
       for path in sorted(Path('docs/evidence').glob('genkai-*-joined.json'))),

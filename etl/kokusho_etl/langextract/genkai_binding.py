@@ -44,6 +44,27 @@ def record_match_key(record):
     return (spans[0]['page'], next(iter(readings)), reading_key(head['text'],'genkai'), pos[0]['text'])
 
 
+def image_spellings(entry, image_sha256):
+    """Additional facsimile spelling only for a pinned row on the reviewed scan."""
+    heads=entry['headwords']
+    if not image_sha256 or not isinstance(entry.get('page'),int):
+        return heads
+    path=Path('config/extraction/transcriptions')/f"992954-{entry['page']}-spellings.json"
+    if not path.is_file():
+        return heads
+    spec=json.loads(path.read_bytes())
+    pair=spec['entries'].get(entry['key'])
+    if not pair:
+        return heads
+    indexed,printed=pair
+    if (spec['source_id']!='992954' or spec['page']!=entry['page']
+            or spec['image_sha256']!=image_sha256 or spec['status']!='ai_unreviewed'
+            or not spec['note'] or indexed not in heads or indexed.count('産')!=1
+            or printed!=indexed.replace('産','產')):
+        raise ValueError('Unverified Genkai image spelling')
+    return [*heads,printed]
+
+
 def index_coverage(entries, catalog, pages):
     """Measure reciprocal matches to the printed index, not sense accuracy."""
     index = [row for row in catalog['entries'] if row['page'] in pages]
@@ -185,7 +206,11 @@ def _publication_plan(records, existing, snapshot, catalog):
         raise ValueError('Structured index identity mismatch')
     index_by_key = {e['key']:e for e in catalog['entries']}; by_match = defaultdict(list)
     for e in catalog['entries']:
-        for h in set(e['headwords']): by_match[(e['page'], e['reading'], h, e['part_of_speech'])].append(e['key'])
+        if e['page'] not in pages:
+            continue
+        ref=pages[e['page']].get('lineage',{})
+        for h in set(image_spellings(e,ref.get('image_sha256'))):
+            by_match[(e['page'], e['reading'], h, e['part_of_speech'])].append(e['key'])
     candidates = {r['source_entry_key']: by_match.get(record_match_key(r), []) for r in records}
     from .genkai_homonyms import ordered_pairs, complete_pairs
     pairs = ordered_pairs(records, candidates, pages, index_by_key)
@@ -219,6 +244,15 @@ def _publication_plan(records, existing, snapshot, catalog):
         # Existing OCR meanings remain authoritative. A different segmentation
         # cannot be attached to them merely because the heading happens to match.
         page = pages.get(entry['page'])
+        printed=record_match_key(record)[2]
+        if printed not in entry['headwords']:
+            ref=page['lineage']
+            span,=record['source_segments']
+            if (record.get('image_reference',{}).get('image_sha256')!=ref['image_sha256']
+                    or not any(s['index_id']==entry['key'] and s['headword']==printed and not s['hold']
+                               and (s['start'],s['end'])==(span['char_start'],span['char_end'])
+                               for s in ref['slots'])):
+                hold(record,'unverified_image_spelling'); continue
         audit = reviewed_overlap(base,record,entry,page) if base['senses'] and not prior else None
         resegmented = not prior and (bool(audit) or verified_headword_split(base,record,page_texts))
         if not prior and not resegmented and base['senses'] and (base['original_text'] != record['raw_text'] or
@@ -284,6 +318,10 @@ def _publication_plan(records, existing, snapshot, catalog):
             'matched_headword':record['fields']['headword'][0]['text'],
             'matched_reading':entry['reading'], 'matched_part_of_speech':entry['part_of_speech'],
             'page':entry['page']})
+        if printed not in entry['headwords']:
+            detail['machine_extraction']['index_binding'].update(
+                policy='reviewed_image_spelling_v1',index_spelling=printed.replace('產','産'),
+                image_sha256=page['lineage']['image_sha256'])
         if pair:
             detail['machine_extraction']['index_binding'].update(
                 policy='same_tier_image_order_pair_v1', ordered_pair=pair)

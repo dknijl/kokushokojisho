@@ -386,6 +386,34 @@ class PrintedEvidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'attribute_ambiguous'):
             validate_extraction(prediction,both,framed=True)
 
+    def test_three_sense_alignment_requires_complete_printed_order(self):
+        from kokusho_etl.langextract.grounding import numbered_offsets
+        source=json.loads(Path('data/editorial/genkai-image-126.json').read_bytes())['entries']['GENKAI:004165']
+        raw=source['quote']
+        values=[s['original'] for s in source['senses']]
+        prediction=dict(extraction_class='entry',extraction_text=raw,
+                        char_interval=dict(start_pos=0,end_pos=len(raw)),
+                        attributes=dict(headword='髫髮子',definition=values))
+        with self.assertRaisesRegex(ValueError,'attribute_ambiguous'):
+            validate_extraction(prediction,raw,framed=True)
+        entry=validate_extraction(prediction,raw,framed=True,numbered_alignment=True)
+        self.assertEqual([x['start'] for x in entry['fields']['definition']],[16,31,36])
+        for wrong in (values[:2],values[::-1],[values[0],values[1],values[1]]):
+            self.assertIsNone(numbered_offsets(raw,wrong))
+        for text in (raw.replace('(二)',''),raw.replace('(二)','(三)'),raw+'童。'):
+            self.assertIsNone(numbered_offsets(text,values))
+
+    def test_printed_spelling_only_on_pinned_image_and_row(self):
+        from kokusho_etl.langextract.genkai_binding import image_spellings
+        pin=json.loads(Path('config/extraction/transcriptions/992954-127-spellings.json').read_bytes())
+        row=dict(page=127,key='GENKAI:004269',headwords=['初産'])
+        self.assertEqual(image_spellings(row,pin['image_sha256']),['初産','初產'])
+        self.assertEqual(image_spellings(dict(row,key='GENKAI:004268'),pin['image_sha256']),['初産'])
+        with self.assertRaises(ValueError):
+            image_spellings(row,'0'*64)
+        with self.assertRaises(ValueError):
+            image_spellings(dict(row,headwords=['産']),pin['image_sha256'])
+
     def test_image_offsets_never_stand_in_for_ocr_offsets(self):
         span=dict(page=100,char_start=0,char_end=5,evidence_kind='image_transcription_unreviewed',
                   ocr_ranges=[dict(box=2,char_start=6,char_end=8)])

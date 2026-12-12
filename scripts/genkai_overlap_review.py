@@ -8,7 +8,7 @@ from pathlib import Path
 import argparse
 import json
 
-from kokusho_etl.langextract.genkai_binding import load_catalog,record_match_key
+from kokusho_etl.langextract.genkai_binding import image_spellings,load_catalog,record_match_key
 from kokusho_etl.langextract.genkai_reconciliation import (
     legacy_ranges, partition_member, reviewed_overlap, review_spec,
 )
@@ -82,7 +82,7 @@ def propose(snapshot,old,decisions=None):
     keys=defaultdict(set)
     for e in load_catalog(profile)['entries']:
         if e['page']==page['page']:
-            for head in e['headwords']:
+            for head in image_spellings(e,ref['image_sha256']):
                 keys[e['page'],e['reading'],head,e['part_of_speech']].add(e['key'])
     spec=dict(source_id='992954',page=page['page'],image_sha256=ref['image_sha256'])
     if decisions is not None and any(decisions.get(k)!=v for k,v in spec.items()):

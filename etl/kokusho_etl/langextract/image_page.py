@@ -45,8 +45,37 @@ def overlaps(region,bounds):
     return max(l,x)<min(r,x2) and max(t,y)<min(b,y2)
 
 
+def prepare_entry(profile,pages,key):
+    """Re-infer one reviewed interval while retaining its complete OCR mapping."""
+    if (profile['dictionary']!='genkai' or not key.startswith('GENKAI:') or len(key)!=13
+            or not key[7:].isascii() or not key[7:].isdigit()):
+        raise ValueError('Expected a Genkai index identifier')
+    config,(page,)=prepare_section(profile,pages)
+    ref=page['lineage']
+    matches=[s for s in ref['slots'] if s.get('index_id')==key]
+    if len(matches)!=1 or matches[0]['hold'] or not matches[0].get('ocr_ranges'):
+        raise ValueError('No legible image interval for this index identifier')
+    slot,=matches
+    a,b=slot['start'],slot['end']
+    text=page['raw_text'][a:b]
+    sha=digest(text.encode())
+    lineage=dict(ref,slots=[dict(slot,start=0,end=len(text))],
+                 parent_interval=dict(start=a,end=b,sha256=page['input_sha256'],version=config['version']),
+                 excluded=sorted(set(range(len(ref['ocr_regions'])))-set(slot['ocr_boxes'])),
+                 status='指定した一項目のみ。画像に基づくAI補正翻刻、未校正。')
+    lineage.pop('leading_fragment',None)
+    selected=dict(page,id=ref['ocr_id']+'_entry_'+key[7:]+'_'+sha,raw_text=text,
+                  input_sha256=sha,line_regions=[[0,len(text),*slot['xyxy']]],lineage=lineage)
+    config=dict(config,version='genkai-entry-'+key[7:]+'-1',numbered_alignment=True)
+    return config,[selected]
+
+
 def prepare_section(profile,pages,*,version=None):
     """Only explicitly selected portions, never presented as a complete page."""
+    if version and version.startswith('genkai-entry-'):
+        if not version.endswith('-1'):
+            raise ValueError('Unknown image entry profile')
+        return prepare_entry(profile,pages,'GENKAI:'+version[len('genkai-entry-'):-2])
     if version and version.startswith('genkai-joined-'):
         from .genkai_continuation import prepare_joined
         return prepare_joined(profile,pages,version=version)

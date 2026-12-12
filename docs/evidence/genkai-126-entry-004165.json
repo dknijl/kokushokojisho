@@ -1,0 +1,134 @@
+{
+  "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/126",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 3
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "4e36188e8150a87028b8613c6e5af0abb16a82616c6d4da645fb952bd92a02f9",
+    "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "827582064006221897"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "827582064006221897": {
+        "draft_sha256": "ac9ed7b9134db22e4c8a44abfa5cda571cf6b3b484b2d1a9791e9d9db6c262de",
+        "image_sha256": "dcbff32415761abd4e94be7d067039fb68705afd79d0262a5726a8f7e345a35d",
+        "index_id": "GENKAI:004165",
+        "ocr_boxes": [
+          172,
+          173,
+          174,
+          175,
+          320,
+          321
+        ],
+        "page": 126,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "570c078fc09ced0b34223496ce42042d149cf9c2af8f83368660bfc4b4dc8c61",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "c4beed200da5a2ecbe94ec50f38111002992be2a855bd0a46e5291685e61ae5b",
+    "review_status": "provisional",
+    "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 789,
+    "output_tokens_measured": 174,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 11.621147459140047,
+    "invocation_wall_seconds_measured": 11.976072791963816,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 4.007991670876363,
+    "model_versions": [
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_M"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 789,
+    "output_tokens_measured": 174,
+    "successful_requests": 1,
+    "request_seconds": 11.621147459140047,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "a45ed27ac763c2fc1fd45304611a793a19618e54c984450d5c33ad5e9a8c62c9",
+  "rows": [
+    {
+      "index_id": "GENKAI:004165",
+      "location": "右頁下段",
+      "index_reading": "うなゐこ",
+      "index_spellings": [
+        "髫髮子"
+      ],
+      "transcription": "うなゐ-こ(名)【髫髮子】(一)うなゐニ髮ヲ結ヒタル童。(二)童。(三)おきなぐさ。(花戶ノ語)",
+      "start": 0,
+      "end": 48,
+      "boxes": [
+        172,
+        173,
+        174,
+        175,
+        320,
+        321
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2a8f3c1db740c024c1892caf816aa81feb92e4265a149479eadaca4f7c0e75cd",
+      "entry_id": "827582064006221897",
+      "senses": 3
+    }
+  ],
+  "parent_interval": {
+    "end": 1566,
+    "sha256": "9957151767ca6e83000d73d5f168b27ef1f5282fc2259253374f2f9011ddf4ec",
+    "start": 1518,
+    "version": "genkai-spread-126-1"
+  }
+}

@@ -10,7 +10,25 @@ FIELDS = frozenset(('headword','reading','historical_reading','definition',
                     'citations','category','annotations'))
 
 
-def validate_extraction(extraction, text, *, clipped_left=False, clipped_right=False, framed=False):
+def numbered_offsets(raw, values):
+    """Accept repeated text only within an exact, complete list in print order."""
+    from .genkai_numbers import SENSE_NUMBERS
+    if not 2<=len(values)<=len(SENSE_NUMBERS) or raw.count('【')!=1 or raw.count('】')!=1:
+        return None
+    body=raw.partition('】')[2]
+    cursor=len(raw)-len(body)
+    offsets=[]
+    for number,value in zip(SENSE_NUMBERS,values):
+        marker='('+number+')'
+        if not raw.startswith(marker+value,cursor) or any('('+n+')' in value for n in SENSE_NUMBERS):
+            return None
+        offsets.append(cursor+len(marker))
+        cursor+=len(marker)+len(value)
+    return offsets if cursor==len(raw) else None
+
+
+def validate_extraction(extraction, text, *, clipped_left=False, clipped_right=False, framed=False,
+                        numbered_alignment=False):
     """Return independently grounded fields or reject the whole candidate."""
     if extraction.get('extraction_class') != 'entry':
         raise ValueError('unsupported_extraction_class')
@@ -54,7 +72,10 @@ def validate_extraction(extraction, text, *, clipped_left=False, clipped_right=F
                     # 珍 has 美 in both the variant list and the gloss.
                     # Bind only the complete, ordered list adjacent to the head.
                     offset = raw.index('】〈')+2+sum(len(item)+1 for item in values[:position])
-                elif (framed and name=='definition' and len(values)==2
+                elif (framed and name=='definition' and numbered_alignment
+                      and (offsets:=numbered_offsets(raw,values)) is not None):
+                    offset=offsets[position]
+                elif (framed and name=='definition' and not numbered_alignment and len(values)==2
                       and raw.count('】')==raw.count('(一)')==raw.count('(二)')==1
                       and '(三)' not in raw
                       and raw.endswith('】(一)'+values[0]+'(二)'+values[1])):

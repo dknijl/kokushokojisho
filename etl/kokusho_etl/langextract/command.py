@@ -20,6 +20,8 @@ def add_parser(commands, page_range):
     for name in ('requests-per-minute', 'timeout', 'input-usd-per-million', 'output-usd-per-million'):
         extract.add_argument('--' + name, type=float)
     extract.add_argument('--resume', action='store_true')
+    extract.add_argument('--image-entry', metavar='GENKAI:NNNNNN',
+                         help='Infer one inspected Genkai item from a spread selected by --page')
     extract.add_argument('--image-continuation', action='store_true',
                          help='Extract a verified entry spanning two adjacent Genkai scans')
     extract.add_argument('--split-failed',metavar='PARENT_RUN',
@@ -114,6 +116,12 @@ def dispatch(args):
         raise ValueError('--isolate-missing requires --retry-image')
     if getattr(args,'retry_image',None) and not args.image_section:
         raise ValueError('--retry-image requires --image-section')
+    if getattr(args,'image_entry',None):
+        if (not args.page or len(pages)!=1 or len(args.page)!=1 or args.image_section or args.printed_layout
+                or args.image_continuation or args.split_failed or args.dictionary!='genkai'):
+            raise ValueError('Select one Genkai page and one image entry')
+        from .image_page import prepare_entry
+        return run_group(args,settings,*prepare_entry(profile,pages,args.image_entry))
     if getattr(args,'image_continuation',False):
         if args.image_section or args.printed_layout or args.split_failed or not args.page:
             raise ValueError('Select a continuation alone with --page START-END')

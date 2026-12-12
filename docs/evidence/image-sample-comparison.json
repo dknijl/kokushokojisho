@@ -3,85 +3,86 @@
   "scope": "Clear slots only for headwords. OCR baseline restricted to first citation in one clear OCR box group. Different inputs. Assisted intervals use image boundaries in the prompt. No full-page recall inference.",
   "dictionaries": {
     "genkai": {
-      "samples": 29,
-      "runs": 125,
+      "samples": 30,
+      "runs": 128,
       "usage": {
-        "successful_requests": 2062,
+        "successful_requests": 2123,
         "failed_attempts": 1,
-        "input_tokens_measured": 2283402,
-        "output_tokens_measured": 322795,
-        "request_seconds": 18910.14819896221,
-        "invocation_wall_seconds_measured": 18934.057187908795,
+        "input_tokens_measured": 2351741,
+        "output_tokens_measured": 336022,
+        "request_seconds": 19386.276572250295,
+        "invocation_wall_seconds_measured": 19410.87410907587,
         "usage_unavailable_requests": 1,
         "possible_unrecorded_requests": true,
         "estimated_usd": null
       },
-      "assisted_intervals": 517,
-      "published": 1474,
-      "held": 443,
+      "assisted_intervals": 522,
+      "published": 1538,
+      "held": 461,
       "missing": 40,
       "spurious_readings": 0,
+      "recheck_publications": 1,
       "first_pass": {
-        "samples": 28,
+        "samples": 29,
         "unavailable": 1,
         "spurious_readings": 0,
-        "eligible": 1003,
+        "eligible": 1064,
         "headwords": [
-          1045,
-          1500
+          1107,
+          1566
         ],
         "head_reading_pairs": [
-          1038,
-          1500
+          1100,
+          1566
         ],
         "intervals_exact": [
-          1602,
-          1897
+          1682,
+          1981
         ]
       },
       "clear_headwords": {
-        "matches": 1556,
-        "predictions": 1593,
-        "references": 1568,
-        "precision": 0.9767733835530445,
-        "recall": 0.9923469387755102,
-        "f1": 0.9844985763998735
+        "matches": 1622,
+        "predictions": 1660,
+        "references": 1634,
+        "precision": 0.9771084337349397,
+        "recall": 0.99265605875153,
+        "f1": 0.9848208864602307
       },
       "ocr_parser_anchored_headwords": {
-        "matches": 90,
-        "predictions": 755,
-        "references": 1568,
-        "precision": 0.11920529801324503,
-        "recall": 0.05739795918367347,
-        "f1": 0.07748600947051226
+        "matches": 104,
+        "predictions": 792,
+        "references": 1634,
+        "precision": 0.13131313131313133,
+        "recall": 0.06364749082007344,
+        "f1": 0.08573784006595218
       },
       "head_reading_pairs": [
-        1555,
-        1568
+        1621,
+        1634
       ],
       "reading_exact": [
-        1560,
-        1568
+        1626,
+        1634
       ],
       "definition_lists_exact": [
-        1541,
-        1568
+        1607,
+        1634
       ],
       "variant_lists_exact": [
         9,
         9
       ],
       "intervals_exact": [
-        1939,
-        1979
+        2023,
+        2063
       ],
       "ungrounded": [
-        27,
-        1977
+        28,
+        2062
       ],
       "all_fields": [
-        1851,
-        1979
+        1935,
+        2063
       ],
       "intervals_per_second": null
     },
@@ -5585,6 +5586,239 @@
         "output_tokens_measured": 13989,
         "successful_requests": 56,
         "request_seconds": 470.5938551223371,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-127-section": {
+      "run_id": "f13975d6f8b740715284a9f4ef1a14c61b94c5f14768635bc95eec14f21864d7",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/127",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "bb6c1863fc963b88be6b55f4ff95efabe588cfca434933e073bf245168a69f84",
+          "successful_requests": 55,
+          "failed_attempts": 0,
+          "input_tokens_measured": 64079,
+          "output_tokens_measured": 12306,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 433.4055924548302,
+          "invocation_wall_seconds_measured": 433.70603283308446,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.357518130784416,
+          "model_versions": [
+            "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_M"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "f13975d6f8b740715284a9f4ef1a14c61b94c5f14768635bc95eec14f21864d7",
+          "reused_chunks": 55,
+          "parent_run": "bb6c1863fc963b88be6b55f4ff95efabe588cfca434933e073bf245168a69f84",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3471,
+          "output_tokens_measured": 747,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 31.10163337411359,
+          "invocation_wall_seconds_measured": 31.134815542027354,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_M"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "bb6c1863fc963b88be6b55f4ff95efabe588cfca434933e073bf245168a69f84",
+        "spurious_readings": 0,
+        "eligible": 61,
+        "intervals_exact": [
+          80,
+          84
+        ],
+        "head_reading_pairs": [
+          62,
+          66
+        ],
+        "headwords": [
+          62,
+          66
+        ]
+      },
+      "published": 63,
+      "head_reading_pairs": [
+        66,
+        66
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 5,
+      "comparison_sha256": "35e20e7f7a4ceda495eced2a23df2f1bd0ab8b7ef8cf6a6f2b0b6c69fe9ff5c6",
+      "baseline": "data/reviews/genkai-127-baseline.json",
+      "baseline_sha256": "c20ba21ee88918a992ff276a251f7818237ba70d9d4c6fb5d9c7d9cf49d522e2",
+      "clear_headwords": {
+        "matches": 66,
+        "predictions": 67,
+        "references": 66,
+        "precision": 0.9850746268656716,
+        "recall": 1.0,
+        "f1": 0.9924812030075187
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 14,
+        "predictions": 37,
+        "references": 66,
+        "precision": 0.3783783783783784,
+        "recall": 0.21212121212121213,
+        "f1": 0.27184466019417475
+      },
+      "reading_exact": [
+        66,
+        66
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        66,
+        66
+      ],
+      "intervals_exact": [
+        84,
+        84
+      ],
+      "missing": 0,
+      "ungrounded": [
+        1,
+        85
+      ],
+      "all_fields": [
+        84,
+        84
+      ],
+      "held": 18,
+      "usage": {
+        "input_tokens_measured": 67550,
+        "output_tokens_measured": 13053,
+        "successful_requests": 60,
+        "request_seconds": 464.5072258289438,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-126-entry-004165": {
+      "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/126",
+      "parent_interval": {
+        "end": 1566,
+        "sha256": "9957151767ca6e83000d73d5f168b27ef1f5282fc2259253374f2f9011ddf4ec",
+        "start": 1518,
+        "version": "genkai-spread-126-1"
+      },
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 789,
+          "output_tokens_measured": 174,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 11.621147459140047,
+          "invocation_wall_seconds_measured": 11.976072791963816,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 4.007991670876363,
+          "model_versions": [
+            "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_M"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "3d1a2d5cb2c0d25f875240f5da91a0fa80c5dcdb07057848e47cb17fd4358f6f",
+        "spurious_readings": 0,
+        "eligible": 1,
+        "intervals_exact": [
+          1,
+          1
+        ],
+        "head_reading_pairs": [
+          1,
+          1
+        ],
+        "headwords": [
+          1,
+          1
+        ]
+      },
+      "published": 1,
+      "head_reading_pairs": [
+        1,
+        1
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "7f73d5af01fa530f49cc77c79403ccd25dceacbfa45e9c2b739aa1acb2517b28",
+      "baseline": "data/reviews/genkai-126-baseline.json",
+      "baseline_sha256": "cd39fef8273bb71dc70b7b26ff674257a24e7847ec9fb54ff405d3453f707135",
+      "clear_headwords": {
+        "matches": 1,
+        "predictions": 1,
+        "references": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 0,
+        "predictions": 0,
+        "references": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "reading_exact": [
+        1,
+        1
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        1,
+        1
+      ],
+      "intervals_exact": [
+        1,
+        1
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        1
+      ],
+      "all_fields": [
+        1,
+        1
+      ],
+      "held": 0,
+      "usage": {
+        "input_tokens_measured": 789,
+        "output_tokens_measured": 174,
+        "successful_requests": 1,
+        "request_seconds": 11.621147459140047,
         "failed_attempts": 0
       }
     },
