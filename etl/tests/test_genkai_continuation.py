@@ -12,7 +12,40 @@ from kokusho_etl.storage import canonical, digest
 ARCHIVE=Path('data/processed/genkai-992954/116-before.json')
 
 
+class SenseBoundary(unittest.TestCase):
+    def test_new_scan_starts_at_second_sense(self):
+        from kokusho_etl.langextract.genkai_continuation import numbered_parts
+        path=Path('config/extraction/genkai-132-section.json')
+        entry=json.loads(path.read_bytes())['groups'][-1][-1]
+        initial,=entry['fields']['definition']
+        opening='うれ-ふ(他動・規・二)(一)'+initial
+        later=['歎キ思フ。シンパイニオモフ。アンジル。憂','悲ム。ナゲク。愁','病ム。患']
+        tail='(二)'+later[0]+'(三)'+later[1]+'(四)'+later[2]
+        audit=dict(first_fragment=opening,completion='',later_senses=later,
+                   note='132コマ末の愁訴で第一義が終わる。133コマ冒頭は第二義。')
+        def check(text, **changes):
+            return numbered_parts(entry['quote'],[initial],
+                                  dict(transcription=text,numbered={**audit,**changes}))
+        self.assertEqual(check(tail),(opening,[initial,*later]))
+        for text in (tail[3:],tail.replace('(二)','(三)'), '愁訴'+tail):
+            with self.assertRaises(ValueError):
+                check(text)
+        with self.assertRaises(ValueError):
+            check(' '+tail,completion=' ')
+
+
 class RubyGeometry(unittest.TestCase):
+    def test_odd_width_rounding_requires_the_pinned_column_and_short_ruby(self):
+        from kokusho_etl.langextract.genkai_continuation import aligned_ruby
+        regions={404:[3202,3204,788,2506,818,2551],406:[3208,3230,743,2225,802,2843]}
+        ruby=dict(box=404,main_box=406)
+        self.assertTrue(aligned_ruby(regions,[406,404],ruby))
+        self.assertFalse(aligned_ruby(regions,[406,404],dict(box=404)))
+        for box in [[788,2506,819,2551],[803,2506,833,2551],
+                    [788,2224,818,2300],[788,2225,818,2534]]:
+            regions[404]=[3202,3204,*box]
+            self.assertFalse(aligned_ruby(regions,[406,404],ruby))
+
     def test_rejected_responses_included_once_in_continuation_usage(self):
         report=json.loads(Path('docs/evidence/genkai-123-124-joined.json').read_bytes())
         rejected=report['rejected_attempts']

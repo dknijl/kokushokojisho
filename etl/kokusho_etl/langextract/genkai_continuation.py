@@ -38,12 +38,14 @@ def numbered_parts(before,definitions,review):
     end=audit['completion']
     rest=audit['later_senses']
     numbers=SENSE_NUMBERS[1:]
+    # A scan starting with (二) has no trailing text from the preceding sense.
+    fragments=[initial] if end=='' else [initial,end]
     if (not initial or not before.endswith(initial) or not audit['note']
             or left!=before[:-len(initial)]+'(一)'+initial
             or not isinstance(rest,list) or not 1<=len(rest)<=len(numbers)
             or any(not isinstance(d,str) or not d.strip() or '〓' in d
                    or any('('+n+')' in d for n in ('一',*numbers))
-                   or any(c in d for c in '【】') for d in [initial,end,*rest])
+                   or any(c in d for c in '【】') for d in [*fragments,*rest])
             or review['transcription']!=end+''.join('('+n+')'+s for n,s in zip(numbers,rest))):
         raise ValueError('Inconsistent numbered image continuation')
     return left,[initial+end,*rest]
@@ -263,7 +265,15 @@ def aligned_ruby(regions, kept, ruby):
         if i==ruby['box'] or (anchor is not None and anchor!=i):
             continue
         l,t,r,d=regions[i][2:]
-        if not (0<2*(u-x)<=r-l and x+u>l+r and y<v<=d):
+        if not (0<u-x and x+u>l+r and y<v<=d):
+            continue
+        if 2*(u-x)>r-l:
+            # At 131/賣先 the 59 px column has a 30 px annotation.
+            # Allow rounding up only on a pinned right edge, fully inside
+            # the column height. Never combine two rounding allowances.
+            if (anchor==i and 2*(u-x)==r-l+1 and l<x<=r<u
+                    and t<=y and 2*(v-y)<d-t):
+                return True
             continue
         if t<=y:
             return True

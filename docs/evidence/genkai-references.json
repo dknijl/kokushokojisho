@@ -31,11 +31,13 @@
     127,
     128,
     129,
-    130
+    130,
+    131,
+    132
   ],
   "counts": {
-    "unique": 40,
-    "ambiguous": 3,
+    "unique": 42,
+    "ambiguous": 6,
     "missing": 9
   },
   "database_written": false,
@@ -1257,6 +1259,124 @@
       "term": "へんるうだ",
       "targets": [],
       "status": "missing"
+    },
+    {
+      "index_id": "GENKAI:004560",
+      "entry_id": "349491856306169407",
+      "record_sha256": "df5e85800e24f1f99bdc4f9db7d98143705b2fc2d1f8eb144a39a9ad73ab177f",
+      "run_id": "fccb6c84d64df2b5f3952bb27313fbbf57ac19505ef7f0bc39d0ca5a47da0982",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/131",
+      "range": [
+        1539,
+        1548
+      ],
+      "quote": "ゆはずノ條ヲ見ヨ。",
+      "region": [
+        2636,
+        2054,
+        56,
+        579
+      ],
+      "term": "ゆはず",
+      "targets": [
+        "GENKAI:036870"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004632",
+      "entry_id": "1096873318752934124",
+      "record_sha256": "bff6876330913aa88cd40feb01cd973502857f2de313d8bd29c161221bfd6b76",
+      "run_id": "43e5aab8527756cd91f09cd71e0b4bbef14abc5c13a9e4de4959b587d2a2c63d",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/132",
+      "range": [
+        888,
+        895
+      ],
+      "quote": "粟ノ條ヲ見ヨ。",
+      "region": [
+        2931,
+        1225,
+        74,
+        567
+      ],
+      "term": "粟",
+      "targets": [
+        "GENKAI:000830",
+        "GENKAI:021005"
+      ],
+      "status": "ambiguous"
+    },
+    {
+      "index_id": "GENKAI:004639",
+      "entry_id": "1144054666917843100",
+      "record_sha256": "5ece015544a58e905169c8bf7e22eb1e7d7db36ecfc4a40d2df97c2c76815272",
+      "run_id": "43e5aab8527756cd91f09cd71e0b4bbef14abc5c13a9e4de4959b587d2a2c63d",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/132",
+      "range": [
+        1150,
+        1160
+      ],
+      "quote": "うるしねノ條ヲ見ヨ。",
+      "region": [
+        3771,
+        2088,
+        61,
+        643
+      ],
+      "term": "うるしね",
+      "targets": [
+        "GENKAI:004649"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004663",
+      "entry_id": "265684467041320068",
+      "record_sha256": "d1dc6a96b6fb636720b85db5a171e913e625091a0c984db4bba8387bf9b1c175",
+      "run_id": "43e5aab8527756cd91f09cd71e0b4bbef14abc5c13a9e4de4959b587d2a2c63d",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/132",
+      "range": [
+        2394,
+        2401
+      ],
+      "quote": "閏ノ條ヲ見ヨ。",
+      "region": [
+        1483,
+        1231,
+        78,
+        603
+      ],
+      "term": "閏",
+      "targets": [
+        "GENKAI:004658",
+        "GENKAI:004660"
+      ],
+      "status": "ambiguous"
+    },
+    {
+      "index_id": "GENKAI:004664",
+      "entry_id": "946852197023325189",
+      "record_sha256": "a92eb8c1addb53f4bf6b9ea5feb4338b5878e115c1f9ff5dd9bd767777894fbd",
+      "run_id": "43e5aab8527756cd91f09cd71e0b4bbef14abc5c13a9e4de4959b587d2a2c63d",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/132",
+      "range": [
+        2414,
+        2421
+      ],
+      "quote": "閏ノ條ヲ見ヨ。",
+      "region": [
+        1415,
+        1229,
+        77,
+        607
+      ],
+      "term": "閏",
+      "targets": [
+        "GENKAI:004658",
+        "GENKAI:004660"
+      ],
+      "status": "ambiguous"
     }
   ]
 }
