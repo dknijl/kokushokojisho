@@ -60,7 +60,7 @@ def printed_headwords(entry, image_sha256):
     # Only allow the specific differences seen on the pinned scan. Keep
     # the NINJAL row unchanged and never normalize unrelated entries.
     changes = {('産','產'), ('緑','綠'), ('青','靑'), ('説','說'),
-               ('圏','圈'), ('状','狀'), ('黒','黑')}
+               ('圏','圈'), ('状','狀'), ('黒','黑'), ('唖','啞')}
     if (spec['source_id']!='992954' or spec['page']!=entry['page']
             or spec['image_sha256']!=image_sha256 or spec['status']!='ai_unreviewed'
             or not spec['note'] or indexed not in heads or indexed==printed

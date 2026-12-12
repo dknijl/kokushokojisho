@@ -53,19 +53,30 @@ def separate_columns(pair, audit, lineage):
                 and min(a for a,b,c,d in end)>right['xyxy'][2])
     # A two-column gloss can finish beside the next entry's small reading.
     # Detach that one inspected annotation only for the geometry test.
-    if 'left_ruby' in audit:
-        pin = audit['left_ruby']
+    if 'left_ruby' in audit or 'trailing_left_ruby' in audit:
+        trailing = 'trailing_left_ruby' in audit
+        pin = audit['trailing_left_ruby' if trailing else 'left_ruby']
         box = pin['box']
-        if (not pin['note'] or not left['ocr_boxes'] or box != left['ocr_boxes'][0]
+        if (not pin['note'] or not left['ocr_boxes'] or box != left['ocr_boxes'][-1 if trailing else 0]
                 or not right['ocr_boxes'] or len(left['ocr_boxes']) < 2
                 or any(not 0 <= b < len(regions) for s in pair for b in s['ocr_boxes'])):
             return False
         a,b,x,y,u,v = regions[box]
-        body = [regions[j][2:] for j in left['ocr_boxes'][1:]]
+        ids = left['ocr_boxes'][:-1] if trailing else left['ocr_boxes'][1:]
+        body = [regions[j][2:] for j in ids]
         edge = min(regions[j][2] for j in right['ocr_boxes'])
+        if trailing:
+            # Scan 140: the ruby beside 刻 lies entirely below the shorter
+            # right-hand 押切 and alongside the final box of the left one.
+            l,t,r,bottom = body[-1]
+            aligned = (max(regions[j][5] for j in right['ocr_boxes']) < y
+                       and t <= y < v <= bottom and l+r < 2*x < 2*edge
+                       and x+u < min(regions[j][2]+regions[j][4] for j in right['ocr_boxes']))
+        else:
+            aligned = x+u < 2*edge
         return (pin['xyxy'] == [x,y,u,v] and lineage['ocr'][a:b] == pin['quote']
                 and max(c for _,_,c,_ in body) < edge < u
-                and x+u < 2*edge and 0 < u-x < min(c-a for a,_,c,_ in body)
+                and aligned and 0 < u-x < min(c-a for a,_,c,_ in body)
                 and any(a+c < 2*x and max(b,y) < min(d,v) for a,b,c,d in body))
     if len(columns) != 2 or len(ruby) != 2:
         return False

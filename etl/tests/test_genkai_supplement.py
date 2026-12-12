@@ -97,6 +97,22 @@ class NonIndexedColumn(TestCase):
 
 
 class AdjacentGenkaiColumns(TestCase):
+    def test_second_oshikiri_ruby_below_first_definition(self):
+        pin = dict(box=2, quote='ホ', note='刻の右', xyxy=[1789,1817,1818,1869])
+        audit = dict(trailing_left_ruby=pin)
+        pair = [dict(xyxy=[1803,1228,1861,1776],ocr_boxes=[0]),
+                dict(xyxy=[1736,1228,1818,1941],ocr_boxes=[1,2])]
+        regions = [[0,1,1803,1568,1861,1776],[1,2,1741,1578,1794,1941.0],[2,3,*pin['xyxy']]]
+        lineage = dict(ocr='割秣ホ',ocr_regions=regions)
+        self.assertTrue(separate_columns(pair,audit,lineage))
+        self.assertFalse(separate_columns(pair,{},lineage))
+        self.assertFalse(separate_columns(pair,audit,dict(lineage,ocr='割秣字')))
+        regions[0][-1] = 1830
+        self.assertFalse(separate_columns(pair,audit,lineage))
+        regions[0][-1] = 1776
+        regions[1][-1] = 1850
+        self.assertFalse(separate_columns(pair,audit,lineage))
+
     def test_only_the_two_inspected_body_edges_may_touch(self):
         path=Path('config/extraction/genkai-136-reconciliation.json')
         audit=json.loads(path.read_bytes())['ordered_pairs']['GENKAI:004947']

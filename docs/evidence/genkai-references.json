@@ -40,12 +40,13 @@
     136,
     137,
     138,
-    139
+    139,
+    140
   ],
   "counts": {
-    "unique": 50,
+    "unique": 52,
     "ambiguous": 6,
-    "missing": 10
+    "missing": 11
   },
   "database_written": false,
   "rows": [
@@ -1587,6 +1588,73 @@
       "term": "むかへび",
       "targets": [
         "GENKAI:035175"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:005230",
+      "entry_id": "942448433166873850",
+      "record_sha256": "a4639317d157f9326ec35644440db043200901bd48ccc127952f0fdcd3477f30",
+      "run_id": "c7a5897a1366bc587306d2a68e0b029484c886979a96560d86da177f84b82ad1",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/140",
+      "range": [
+        287,
+        295
+      ],
+      "quote": "怠狀ノ條ヲ見ヨ。",
+      "region": [
+        3284,
+        373,
+        82,
+        580
+      ],
+      "term": "怠狀",
+      "targets": [],
+      "status": "missing"
+    },
+    {
+      "index_id": "GENKAI:005233",
+      "entry_id": "1528148521210589",
+      "record_sha256": "9aa979fc3c91a2df916a160507e0922a6073a5a8c9e1a7157ea3040c1c1826f0",
+      "run_id": "c7a5897a1366bc587306d2a68e0b029484c886979a96560d86da177f84b82ad1",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/140",
+      "range": [
+        413,
+        425
+      ],
+      "quote": "おことはじめノ條ヲ見ヨ。",
+      "region": [
+        2888,
+        371,
+        56,
+        643
+      ],
+      "term": "おことはじめ",
+      "targets": [
+        "GENKAI:005234"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:005235",
+      "entry_id": "348726375122664386",
+      "record_sha256": "418f6f4fbb04b30087f2d32f1804d8d35e3ed7c9a5c1c9de7aab903076cbdabd",
+      "run_id": "c7a5897a1366bc587306d2a68e0b029484c886979a96560d86da177f84b82ad1",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/140",
+      "range": [
+        575,
+        587
+      ],
+      "quote": "おことはじめノ條ヲ見ヨ。",
+      "region": [
+        4131,
+        1233,
+        53,
+        673
+      ],
+      "term": "おことはじめ",
+      "targets": [
+        "GENKAI:005234"
       ],
       "status": "unique"
     }
