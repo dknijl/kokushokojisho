@@ -18,8 +18,6 @@ CHECKS=[
  ('database-http-publication',['python3','scripts/integration.py']),
  ('browser-flows',['./scripts/compose','run','--rm','--no-deps','browser-tests']),
  ('dependency-audit',['./scripts/compose','run','--rm','--no-deps','node','audit','--audit-level=moderate']),
- ('backup',['python3','scripts/backup.py']),
- ('restore',['python3','scripts/restore_check.py']),
 ]
 
 
@@ -38,7 +36,13 @@ def source_hash():
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--plan',action='store_true');p.add_argument('--status',type=Path)
 p.add_argument('--live-data',action='store_true',help='Also require browser acceptance against acquired NDL OCR sources')
+p.add_argument('--check-restore',action='store_true',help='Explicitly create a temporary backup and test restoring it')
 args=p.parse_args()
+if args.check_restore:
+    CHECKS.extend([
+        ('backup',['python3','scripts/backup.py']),
+        ('restore',['python3','scripts/restore_check.py']),
+    ])
 if args.live_data:
     CHECKS.insert(5,('editorial-evidence',['./scripts/compose','run','--rm','--no-deps','--entrypoint','python','etl','scripts/check_editorial.py']))
 if args.live_data:
@@ -54,7 +58,9 @@ if args.plan:
     print(json.dumps(CHECKS,indent=2));raise SystemExit(0)
 if args.status:
     report=json.loads(args.status.read_text())
-    valid=report['source_hash']==source_hash() and report['completionReady']
+    valid=(report['source_hash']==source_hash() and report['completionReady']
+           and (not args.check_restore or report.get('restore_checked',False))
+           and (not args.live_data or report.get('live_ocr_acceptance',False)))
     print(json.dumps({'current':valid,'result':str(args.status)}));raise SystemExit(0 if valid else 1)
 identity=source_hash()
 os.environ['LIVE_OCR']='1' if args.live_data else '0'
@@ -62,6 +68,7 @@ results=run_checks(CHECKS,subprocess.run)
 report={'checked_at':dt.datetime.now(dt.timezone.utc).isoformat(),'source_hash':identity,'checks':results,
         'completionReady':len(results)==len(CHECKS) and all(r['exit_code']==0 for r in results) and source_hash()==identity,
         'scope':'software integration; excludes scholarly review, production deployment and performance targets',
-        'live_ocr_acceptance':args.live_data}
+        'live_ocr_acceptance':args.live_data,
+        'restore_checked':any(r['check']=='restore' and r['exit_code']==0 for r in results)}
 Path('docs/evidence/verification.json').write_text(json.dumps(report,indent=2)+'\n')
 raise SystemExit(0 if report['completionReady'] else 1)

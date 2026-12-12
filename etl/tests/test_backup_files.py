@@ -1,5 +1,8 @@
 import hashlib
 from pathlib import Path
+import json
+import subprocess
+import sys
 from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -8,6 +11,20 @@ from scripts.backup_files import file_digest, run_checks
 
 
 class VerificationBackupTests(TestCase):
+    def test_verification_only_dumps_when_explicitly_requested(self):
+        for flags in ([], ['--live-data'], ['--check-restore'], ['--live-data','--check-restore']):
+            with self.subTest(flags=flags):
+                plan = json.loads(subprocess.check_output(
+                    [sys.executable, 'scripts/verify.py', '--plan', *flags]))
+                steps = [name for name, _ in plan if name in ('backup', 'restore')]
+                self.assertEqual(steps, ['backup', 'restore'] if '--check-restore' in flags else [])
+
+    def test_routine_checks_do_not_touch_backup_directory(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/'absent'
+            run_checks([('tests',['tests'])], lambda cmd: CompletedProcess(cmd, 0), root)
+            self.assertFalse(root.exists())
+
     def test_only_the_current_scratch_copy_is_removed(self):
         steps = [('setup', ['setup']), ('backup', ['backup']), ('restore', ['restore'])]
         for failure in (None, 'backup', 'restore'):

@@ -32,7 +32,7 @@ The archive contains the first acquisition probes and the later CLI-tracked cont
 
 ## Backup and restore
 
-Each `make verify` run uses a private temporary directory under `data/backups` for its backup and restore test. It restores its own dump and removes the temporary copy when the run exits, including on test failure. Use `make backup` for a retained snapshot. Earlier snapshots are left untouched.
+Routine verification, including `--live-data`, skips backups. Only `python3 scripts/verify.py --check-restore` adds the restore test. It creates a private temporary copy under `data/backups` and removes it on exit, including on failure. Use `make backup` for a retained snapshot. Earlier snapshots are left untouched.
 
 `make backup` writes a custom-format PostgreSQL logical dump plus raw/processed/review files into a private timestamped directory under `data/backups`, with SHA-256 manifest. Store an additional protected copy off this machine for real operation. The script does not transmit backups externally.
 
