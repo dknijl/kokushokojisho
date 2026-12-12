@@ -1,0 +1,9 @@
+{
+  "base_version":"iroha-image-10",
+  "image_sha256":"77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked":[],
+  "profile":{
+    "version":"iroha-image-11",
+    "prompt":"入力は和漢辞書の一列。上から順に一行を一項目として、記号・空白を含む全文をentryに転記する。大字の見出しをheadwordとする。字下の漢文のうち参照（同、已上同、又作など）はannotationsに全文を引用する。意味を述べる漢文の独立した説明文だけがdefinitionである。片仮名は必ず全てreadingの配列に入れる。音注二つと訓一つが一行にある場合は三つを順に別要素にする。片仮名はdefinitionではない。漢字だけの行にはreadingキーを絶対に出力しない。「同」は必ずannotations。前後から読みを補わない。判読不能の〓を変更しない。"
+  }
+}

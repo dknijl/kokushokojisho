@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "source_entry_key", "headword_original", "original_text", "segments", "senses", "forms", "requires_review", "boundary_complete", "ocr_status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_entry_key": {"type": "string", "minLength": 1, "maxLength": 200},
+    "headword_original": {"type": "string", "minLength": 1, "maxLength": 200},
+    "reading_original": {"type": ["string", "null"]},
+    "part_of_speech": {"type": ["string", "null"]},
+    "original_text": {"type": "string", "minLength": 1, "maxLength": 100000},
+    "segments": {"type": "array", "minItems": 1, "maxItems": 1000, "items": {"$ref": "#/$defs/span"}},
+    "senses": {"type": "array", "minItems": 1, "maxItems": 100, "items": {
+      "type": "object", "required": ["definition_original", "definition_modern", "evidence"],
+      "properties": {
+        "source_label": {"type": ["string", "null"]},
+        "definition_original": {"type": "string", "minLength": 1},
+        "definition_modern": {"type": "string", "maxLength": 10000},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/span"}}
+      }, "additionalProperties": false
+    }},
+    "forms": {"type": "array", "maxItems": 100, "items": {
+      "type": "object", "required": ["text", "type", "evidence"],
+      "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 200},
+        "type": {"enum": ["variant", "historical_kana", "modern_kana", "inflected"]},
+        "evidence": {"$ref": "#/$defs/span"}}, "additionalProperties": false
+    }},
+    "requires_review": {"type": "boolean"},
+    "boundary_complete": {"type": "boolean"},
+    "ocr_status": {"enum": ["uncorrected", "corrected", "human_verified"]},
+    "extraction_status": {"const": "machine_extracted"}
+  },
+  "additionalProperties": false,
+  "$defs": {"span": {
+    "type": "object", "required": ["page_key", "start", "end", "quote", "bbox"],
+    "properties": {
+      "page_key": {"type": "string"}, "start": {"type": "integer", "minimum": 0},
+      "end": {"type": "integer", "minimum": 1}, "quote": {"type": "string", "minLength": 1},
+      "bbox": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 0}, "minItems": 4, "maxItems": 4}
+    }, "additionalProperties": false
+  }}
+}

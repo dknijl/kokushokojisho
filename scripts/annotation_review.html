@@ -1,0 +1,259 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title><!--TITLE-->　原文の確認</title>
+<style>
+*{box-sizing:border-box}body{color:#20383f;background:#faf9f4;margin:0 auto;padding:1rem 3vw;max-width:1440px;font:16px/1.65 system-ui,sans-serif}
+h1{font:600 1.45rem serif}h2{font-size:1.05rem}a{color:#13595d}
+header,.row,h2{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}header,h2{justify-content:space-between}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,36%);gap:2rem}
+#pages,aside{max-height:76vh;overflow:auto;padding:.25rem 1rem 1rem;min-width:0}
+#pages{padding-top:0;background:white;border:1px solid #cedad6}
+aside{padding-left:0}aside>*{margin:.55rem 0}
+.original{white-space:pre-wrap;overflow-wrap:anywhere;font:1.18rem/2.08 serif;user-select:text}
+::selection{background:#ffe098;color:black}::highlight(annotated){background:#e4f1ec}::highlight(active){background:#ffedb8}
+h2{position:sticky;top:0;padding:.65rem 0;background:white;border-bottom:1px solid #d7ded8;user-select:none}
+button,.load,select,input[type=text],textarea{padding:.5rem;border:1px solid #97b4b0;border-radius:4px;background:white;color:#15575c;font:inherit;max-width:100%}
+select,input[type=text],textarea{width:100%;color:#20383f}#extra{flex:1;min-width:6rem}
+button,.load{cursor:pointer}button:hover,.load:hover{background:#e1eeea}button.primary{background:#175b5f;color:white}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #bd652b}
+#status{color:#9b361e;font-weight:500}#chosen,#current,#fields{overflow-wrap:anywhere;max-height:10rem;overflow:auto}
+#chosen{background:#fff3d2;padding:.45rem .65rem}
+#current{border-left:3px solid #245c5e;padding-left:.75rem}
+#fields button{font-size:.8rem;padding:.08rem .4rem;margin:.2rem .3rem}
+small,summary{color:#445f63}summary{cursor:pointer}details{border-top:1px solid #c5d2ce;padding:.8rem 0}details label{display:block;margin:.6rem 0}
+input[type=checkbox]{width:1.1rem;height:1.1rem;vertical-align:middle}
+@media(max-width:800px){main{display:block}#pages{height:38vh}aside{padding:0;max-height:none}header h1{margin:.4rem 0}}
+</style>
+<header><h1><!--TITLE--></h1><div class="row"><a href="index.html">資料一覧</a>
+<button id="save">下書きを保存</button><button id="open">下書きを開く</button><input id="resume" type="file" accept=".json" hidden></div></header>
+<p>① 項目全体を選んで「項目を追加」　② その中から見出し・読み・語義を一つずつ選んで記録</p>
+<main><section id="pages" aria-label="国立国会図書館の未校正OCR"></section>
+<aside>
+<div id="chosen">原文を選択してください</div>
+<div class="row"><button class="primary" id="add">項目を追加</button><button id="resize">範囲を変更</button>
+<button id="remove">項目を削除</button></div>
+<div id="status" role="status"></div>
+<label for="items" id="count">項目一覧</label><select id="items"></select>
+<div id="current"></div>
+<div class="row"><button id="headword">見出し</button><button id="reading">読み</button><button id="definition">語義</button></div>
+<div class="row"><select aria-label="その他の属性" id="extra"></select><button id="other">属性を記録</button></div>
+<div id="fields"></div>
+<small>原文どおりに指定します。誤読や境界の判断は下の確認方法に記録してください。下書きは自動保存されません。</small>
+<details><summary>全項目の確認と書き出し</summary>
+<div id="checks"></div>
+<label>確認者名<input type="text" id="reviewer" autocomplete="off"></label>
+<label>確認方法・判断が難しかった箇所<textarea id="method" rows="3"></textarea></label>
+<label><input type="checkbox" id="attest">原典を参照し、予測結果を見ずに全コマの全項目を確認しました</label>
+<button class="primary" disabled id="finish">確認済みデータを書き出す</button>
+</details>
+</aside></main>
+<small>国立国会図書館デジタルコレクションの未校正OCR（PDM）を使用。原典リンク以外は端末内で動作します。</small>
+<script id="data" type="application/json"><!--SOURCE--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {originals,pages,source_id,dictionary}=JSON.parse($('data').textContent);
+const names={headword:'見出し',reading:'読み',definition:'語義',historical_reading:'歴史的仮名遣い',
+ part_of_speech:'品詞',variants:'異表記',onyomi:'音読み',kunyomi:'訓読み',examples:'用例',
+ citations:'引用文献',category:'分類',annotations:'注記'};
+const nodes=[],checks=[],points=originals.map(p=>Array.from(p.raw_text));
+const rowIndex=id=>originals.findIndex(p=>p.id===id);
+const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const msg=text=>$('status').textContent=text;
+let entries=[],active=-1,selection=null,dirty=false;
+function requireThat(ok,text){if(!ok)throw Error(text)}
+function act(fn){try{msg('');fn()}catch(e){msg(e.message)}}
+for(const [k,title] of Object.entries(names).slice(3))$('extra').add(new Option(title,k));
+for(const p of originals){
+ const h=make('h2',p.page+'コマ');
+ const link=make('a','NDLの原典を開く ↗');
+ link.href=p.source_url; link.target='_blank';link.rel='noopener noreferrer';h.append(link);
+ const raw=make('div',p.raw_text);raw.className='original';
+ nodes.push(raw);$('pages').append(h,raw);
+ const check=document.createElement('input');check.type='checkbox';check.onchange=ready;
+ const label=document.createElement('label');label.append(check,p.page+'コマの確認が完了');
+ checks.push(check);$('checks').append(label);
+}
+function textFor(spans){
+ requireThat(Array.isArray(spans)&&spans.length,'原文の位置がありません');
+ let previous;
+ return spans.map(s=>{
+  const n=rowIndex(s.page_id),a=s.char_start,b=s.char_end;
+  requireThat(n>=0&&Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>a&&b<=points[n].length,'原文の範囲が不正です');
+  if(previous)requireThat(rowIndex(previous.page_id)===n-1&&previous.char_end===points[n-1].length&&a===0,'コマの範囲が不連続です');
+  previous=s;
+  return points[n].slice(a,b).join('');
+ }).join('\n');
+}
+const overlaps=(a,b)=>a.some(s=>b.some(t=>s.page_id===t.page_id&&s.char_start<t.char_end&&t.char_start<s.char_end));
+const contains=(outer,inner)=>inner.every(s=>outer.some(t=>t.page_id===s.page_id&&t.char_start<=s.char_start&&t.char_end>=s.char_end));
+function validate(list,complete=false){
+ requireThat(Array.isArray(list)&&(!complete||list.length>0),'項目がありません');
+ const ids=new Set();
+ list.forEach((e,i)=>{
+  requireThat(typeof e.id==='string'&&e.id&&!ids.has(e.id),'項目IDが重複しています');ids.add(e.id);
+  textFor(e.source_segments);
+  requireThat(!list.slice(0,i).some(other=>overlaps(other.source_segments,e.source_segments)),'他の項目と範囲が重なっています');
+  requireThat(e.fields&&typeof e.fields==='object'&&!Array.isArray(e.fields),'属性が不正です');
+  if(complete)requireThat(e.fields.headword?.length===1,'全項目に見出しを指定してください');
+  for(const [k,values] of Object.entries(e.fields)){
+   requireThat(Object.hasOwn(names,k)&&Array.isArray(values)&&(k!=='headword'||values.length<=1),'属性が不正です');
+   const positions=new Set();
+   for(const f of values){
+    requireThat(textFor(f.source_segments)===f.text,'属性の文字列が原文と一致しません');
+    requireThat(contains(e.source_segments,f.source_segments),'項目の範囲を超えています');
+    const key=f.source_segments.map(s=>[s.page_id,s.char_start,s.char_end].join(':')).join('/');
+    requireThat(!positions.has(key),'すでに記録済みです');positions.add(key);
+   }
+  }
+ });
+}
+function endpoint(node,offset){
+ const n=nodes.findIndex(box=>box.contains(node));
+ if(n<0)return null;
+ const pos=node===nodes[n]?(offset?points[n].length:0):Array.from(node.data.slice(0,offset)).length;
+ return {n,pos};
+}
+document.addEventListener('selectionchange',()=>{
+ const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+ const range=sel.getRangeAt(0);
+ const a=endpoint(range.startContainer,range.startOffset),b=endpoint(range.endContainer,range.endOffset);
+ if(!a||!b){selection=null;$('chosen').textContent='原文の中で選択してください';return}
+ const spans=[];
+ for(let n=a.n;n<=b.n;n++){
+  const start=n===a.n?a.pos:0,end=n===b.n?b.pos:points[n].length;
+  if(end>start)spans.push({page_id:originals[n].id,char_start:start,char_end:end});
+ }
+ if(!spans.length)return;
+ selection=spans;
+ $('chosen').textContent=originals[a.n].page+'コマ '+a.pos+' 〜 '+originals[b.n].page+'コマ '+b.pos+'　'+textFor(spans);
+});
+
+function clearSelection(){
+ selection=null;getSelection().removeAllRanges();$('chosen').textContent='原文を選択してください';
+}
+function paint(){
+ if(!CSS.highlights)return;
+ const all=new Highlight(),current=new Highlight();
+ entries.forEach((e,i)=>e.source_segments.forEach(s=>{
+  const n=rowIndex(s.page_id),node=nodes[n].firstChild;
+  const offset=k=>points[n].slice(0,k).join('').length;
+  const range=new Range();
+  range.setStart(node,offset(s.char_start));range.setEnd(node,offset(s.char_end));
+  (i===active?current:all).add(range);
+ }));
+ CSS.highlights.set('annotated',all);CSS.highlights.set('active',current);
+}
+function ready(){
+ $('finish').disabled=!(entries.length&&entries.every(e=>e.fields.headword?.length===1)&&
+  checks.every(c=>c.checked)&&$('attest').checked&&$('reviewer').value.trim()&&$('method').value.trim());
+}
+function render(){
+ const missing=entries.filter(e=>!e.fields.headword?.length).length;
+ $('count').textContent='登録 '+entries.length+'件　見出し未指定 '+missing+'件';
+ $('items').replaceChildren();
+ entries.forEach((e,i)=>{
+  const start=e.source_segments[0],p=originals[rowIndex(start.page_id)];
+  const name=e.fields.headword?.[0]?.text||'未指定　'+textFor(e.source_segments).slice(0,18);
+  $('items').add(new Option(p.page+'コマ '+start.char_start+'　'+name,i));
+ });
+ $('items').selectedIndex=active;
+ const entry=entries[active];
+ $('current').textContent=entry?textFor(entry.source_segments):'項目が選択されていません';
+ $('fields').replaceChildren();
+ if(entry)for(const [k,values] of Object.entries(entry.fields))values.forEach((v,i)=>{
+  const line=make('div',names[k]+'　'+v.text);
+  const remove=make('button','外す');
+  remove.onclick=()=>act(()=>edit(list=>list[active].fields[k].splice(i,1)));
+  line.append(remove);$('fields').append(line);
+ });
+ paint();ready();
+}
+function resetReview(){
+ for(const check of checks)check.checked=false;
+ $('attest').checked=false;
+}
+function edit(change){
+ const list=structuredClone(entries);
+ const index=change(list);
+ validate(list);
+ entries=list;
+ if(typeof index==='number')active=index;
+ resetReview();clearSelection();dirty=true;render();
+}
+function selected(){
+ requireThat(selection,'原文の範囲を選択してください');
+ return selection;
+}
+function editing(){
+ requireThat(entries[active],'項目を選んでください');
+}
+$('add').onclick=()=>act(()=>edit(list=>{
+ list.push({id:crypto.randomUUID(),source_segments:selected(),fields:{}});
+ return list.length-1;
+}));
+$('resize').onclick=()=>act(()=>{
+ editing();edit(list=>{list[active].source_segments=selected()});
+});
+$('remove').onclick=()=>act(()=>{
+ editing();if(!confirm('選択中の項目を削除しますか？'))return;
+ edit(list=>{list.splice(active,1);return Math.min(active,list.length-1)});
+});
+function addField(k){
+ act(()=>{
+  editing();
+  const spans=selected(),field={text:textFor(spans),source_segments:spans};
+  requireThat(contains(entries[active].source_segments,spans),'選択した位置が項目の範囲を超えています');
+  if(k==='headword'&&entries[active].fields.headword?.length&&!confirm('見出しを差し替えますか？'))return;
+  edit(list=>{
+   const fs=list[active].fields;
+   if(k==='headword')fs.headword=[field];
+   else (fs[k]??=[]).push(field);
+  });
+ });
+}
+for(const name of ['headword','reading','definition'])$(name).onclick=()=>addField(name);
+$('other').onclick=()=>addField($('extra').value);
+$('items').onchange=()=>{
+ active=$('items').selectedIndex;clearSelection();render();
+ const s=entries[active].source_segments[0],n=rowIndex(s.page_id);
+ const r=new Range();r.setStart(nodes[n].firstChild,points[n].slice(0,s.char_start).join('').length);r.collapse(true);
+ $('pages').scrollTop+=r.getBoundingClientRect().top-$('pages').getBoundingClientRect().top-90;
+};
+for(const id of ['reviewer','method','attest'])$(id).oninput=()=>{dirty=true;ready()};
+$('open').onclick=()=>$('resume').click();
+$('resume').onchange=async event=>{
+ const file=event.target.files[0];event.target.value='';if(!file)return;
+ try{
+  const d=JSON.parse(await file.text());
+  requireThat(d.schema_version===1&&d.dictionary===dictionary&&d.source_id===source_id&&
+   d.pages?.length===pages.length&&pages.every((p,i)=>d.pages[i].page_id===p.page_id&&
+   d.pages[i].input_sha256===p.input_sha256),'資料または原文が異なります');
+  validate(d.entries);
+  if(dirty&&!confirm('保存していない変更を破棄して開きますか？'))return;
+  entries=d.entries;active=entries.length?0:-1;
+  $('reviewer').value=d.review?.reviewer||'';$('method').value=d.review?.method||'';
+  resetReview();clearSelection();dirty=false;render();msg('下書きを開きました');
+ }catch(e){msg(e.message)}
+};
+function download(confirmed){
+ validate(entries,confirmed);
+ if(confirmed){
+  ready();requireThat(!$('finish').disabled,'確認が完了していません');
+  if(!confirm('全コマの全項目を人手で確認した記録として書き出しますか？'))return;
+ }
+ const review={status:confirmed?'human_confirmed':'draft',reviewer:$('reviewer').value.trim(),
+  reviewed_at:confirmed?new Date().toISOString():'',method:$('method').value.trim(),
+  all_pages_exhaustively_annotated:confirmed};
+ const dataset={schema_version:1,dictionary,source_id,pages,review,entries};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(dataset,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=dictionary+'-'+source_id+(confirmed?'-gold.json':'-draft.json');
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ dirty=false;msg('ダウンロード先にファイルがあることを確認してください');
+}
+$('save').onclick=()=>act(()=>download(false));
+$('finish').onclick=()=>act(()=>download(true));
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+render();
+</script></html>

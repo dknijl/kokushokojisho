@@ -1,0 +1,10 @@
+{
+  "base_version": "iroha-image-16",
+  "image_sha256": "77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked": [],
+  "profile": {
+    "version": "iroha-image-17",
+    "prompt": "入力は和漢辞書の一列。上から順に一行を一項目として、記号・空白を含む全文をentryに転記する。大字の見出しをheadwordとする。字下の漢文のうち「也」で終わる説明文はdefinition、参照（同、已上同、又作など）はannotationsに全文を引用する。片仮名の音訓が明記されるときだけreadingを出力し、片仮名のまとまりごとに配列にする。三つの片仮名語は全て読みである。漢字だけの行にはreadingキーを絶対に出力しない。「同」は漢文の注記。前後から読みを補わない。判読不能の〓を変更しない。",
+    "isolate_variant_notes": true
+  }
+}

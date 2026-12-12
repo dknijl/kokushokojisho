@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} ｜ 原画像照合</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:1.25rem;background:#faf9f5;color:#20383c;font:16px/1.7 system-ui}
+h1,h2,h3,p{margin:.4rem 0} h1{font:600 clamp(22px,3vw,34px) serif}
+a,summary{color:#115b60}summary,button{cursor:pointer}
+nav{display:flex;gap:1em;flex-wrap:wrap}small{color:#566}
+#metrics{margin:1em 0;padding:.8em 0;border-block:1px solid #c8d4ce;display:flex;gap:1em;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(240px,36%) 1fr;gap:1em}
+aside{position:sticky;top:.5em;height:fit-content}
+canvas{max-width:100%;max-height:62vh;display:block;margin:auto}
+button{color:inherit;background:white;border:1px solid #9aaba6;padding:.4rem .75rem;font-size:inherit}
+button[aria-pressed=true]{background:#145c61;color:white}
+article{padding:1em;border-top:1px solid #c9d1c9;cursor:pointer;overflow-wrap:anywhere}
+article.selected{background:#e4eee9;border-left:4px solid #145c61}
+h3{font-size:1.05em} strong{color:#91412c} .ok{color:#135854}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin:.8rem 0}
+@media(max-width:680px){main{display:block}aside{background:#faf9f5;top:0;z-index:1}canvas{max-height:28vh}article{scroll-margin-top:40vh}}
+</style>
+<header><h1>{{title}}</h1>
+<nav><a href="{{source}}">国立国会図書館 · 原典（PDM）</a><a href="../{{image}}">全体画像</a><a href="../{{example}}">抽出例の原画像 · {{page}}コマ</a><a href="{{json}}">全照合データ</a></nav>
+<p id="notice"></p><section id="metrics"></section>
+<small>境界は補正翻刻との一致を集計。見出し・読みの分母は判読保留のない枠に限定。読みのある枠と、読みがないのに追加した枠を別々に集計。人による独立評価は未実施。</small>
+<details><summary>OCR全文・補正翻刻・モデル記録</summary><pre id="raw"></pre></details>
+<details id="carry" hidden><summary></summary><div style="display:flex;gap:1em;flex-wrap:wrap"></div></details>
+<button aria-pressed="true">すべて</button> <button>保留</button> <button>照合通過</button>
+</header>
+<main><aside><h2 id="title"></h2><canvas></canvas><label><input id="overlay" type="checkbox"> OCRの検出範囲を重ねる</label></aside><section id="list"></section></main>
+<script>
+const data=/*REPORT*/;
+const $=id=>document.getElementById(id), m=data.metrics, img=new Image(), canvas=document.querySelector('aside canvas')
+$('notice').textContent=data.lineage.status
+if(data.assisted_intervals) $('notice').textContent+='　うち'+data.assisted_intervals.length+'枠は画像上の境界で分割して再推論。境界の一致にはこの補助を含みます。'
+$('raw').textContent='NDL OCR\n'+data.lineage.ocr+'\n\n補正翻刻\n'+data.transcription+'\n\n全出力（境界不一致を含む）\n'+JSON.stringify(data.predictions,null,2)+'\n\n'+JSON.stringify(data.usage,null,2)
+for(const [name,v] of Object.entries({'画像の枠':m.slots,'境界一致':m.aligned,'未抽出':m.missing,'全属性一致':m.field_matches,'見出し':m.head_matches+'/'+m.clear,'読み':m.reading_matches+'/'+m.explicit_readings,'語義':m.definitions?m.definition_matches+'/'+m.definitions:'対象なし','対応':m.pair_matches+'/'+m.explicit_readings,'読みの誤付与':m.spurious_readings,'翻刻外の文字列':m.ungrounded,'通過':m.eligible,'保留':m.held})){
+ const el=document.createElement('b');el.textContent=name+' '+v;$('metrics').append(el)
+}
+if(data.superseded_predictions) $('raw').textContent+='\n再推論前の出力\n'+JSON.stringify(data.superseded_predictions,null,2)
+if(data.publication){
+ const summary=data.publication
+ $('notice').textContent+='　未校正公開 '+summary.published+'件・'+summary.published_senses+'語義 ／ 保留 '+summary.held+'件（うち既存項目との競合 '+summary.publication_holds+'件）'
+ const partial=data.rows.filter(r=>r.entry_id&&r.deferred).length
+ if(partial) $('notice').textContent+='　公開中のうち'+partial+'件は一部の欄を判読保留'
+ const pending=data.rows.filter(r=>r.reference_review).map(r=>r.headword)
+ if(pending.length) $('notice').textContent+='　参照先の再確認が必要な項目　'+pending.join('、')
+ if(data.same_input_trials){
+   const first=data.same_input_trials[0].metrics
+   $('notice').textContent+='　同じ翻刻での読みの誤付与　初回'+first.spurious_readings+'件／今回'+data.metrics.spurious_readings+'件'
+   $('raw').textContent+='\n同じ翻刻の先行試行\n'+JSON.stringify(data.same_input_trials,null,2)
+ }
+ $('raw').textContent+='\nこの版の推論記録（再試行を含む）\n'+JSON.stringify(data.cumulative_usage,null,2)
+ const buttons=document.querySelectorAll('button')
+ buttons[2].textContent='未校正公開'
+}
+let current=0
+if(data.continuation){
+ const joint=data.continuation, panel=$('carry')
+ panel.hidden=false
+ panel.querySelector('summary').textContent='前コマからの続き　'+joint.headword+'　'+joint.index_id+(joint.run_id?'（未校正・暫定公開）':'（未校正・保留）')
+ if(joint.run_id){
+  const link=document.createElement('a')
+  link.href='../'+joint.run_id+'/index.html'
+  link.textContent='連結した語義と抽出結果を見る'
+  panel.append(link)
+ }
+ for(const part of joint.parts){
+  const box=document.createElement('section'), crop=document.createElement('canvas'), sheet=new Image()
+  const [x,y,r,b]=part.xyxy
+  box.style.flex='1 1 15em'
+  const link=document.createElement('a')
+  link.href=part.source_url;link.textContent=part.page+'コマの原画像'
+  const note=document.createElement('p')
+  note.textContent='画像からの転記　'+part.text
+  const raw=document.createElement('small')
+  raw.textContent='OCR　'+part.ocr
+  box.append(link,crop,note,raw)
+  panel.querySelector('div').append(box)
+  sheet.onload=()=>{
+   crop.width=r-x+12;crop.height=b-y+12
+   crop.getContext('2d').drawImage(sheet,6-x,6-y)
+  }
+  sheet.src='../'+part.page+'.jpg'
+ }
+ panel.append(joint.note+'　次の項目は '+joint.following_id+'。')
+}
+function select(i){
+ current=i
+ const r=data.rows[i], [x,y,right,bottom]=r.xyxy
+ $('title').textContent=(i+1)+'　'+r.category+'　'+r.headword
+ document.querySelectorAll('article').forEach(a=>a.classList.toggle('selected',Number(a.dataset.index)===i))
+ if(!img.naturalWidth)return
+ canvas.width=right-x;canvas.height=bottom-y
+ const ctx=canvas.getContext('2d');ctx.drawImage(img,-x,-y)
+ if($('overlay').checked) for(const b of r.boxes){
+   const [l,t,u,v]=b.xyxy
+   ctx.strokeStyle='#007499';ctx.lineWidth=2;ctx.strokeRect(l-x,t-y,u-l,v-t)
+ }
+}
+function render(mode){
+ $('list').replaceChildren()
+ data.rows.forEach((r,i)=>{
+  const available=data.publication?Boolean(r.entry_id):r.accepted
+  if(mode===1&&available||mode===2&&!available)return
+  const a=document.createElement('article');a.dataset.index=i;a.tabIndex=0
+  a.onclick=a.onfocus=()=>select(i)
+  const line=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;a.append(el);return el}
+  line('h3',(i+1)+'　'+r.category+'　'+r.headword)
+  if(r.index_id)line('small',r.index_id+'　')
+  if(r.publication_hold)line('strong','公開保留・既存項目との重なり　'+r.publication_hold.existing_ids.join('、'))
+  else if(r.entry_id)line('strong','未校正公開　ID '+r.entry_id).className='ok'
+  else line('strong',r.accepted?'照合通過・未校正':r.reasons.join(' ／ ')).className=r.accepted?'ok':''
+  line('p','OCR　'+r.boxes.map(b=>b.text+' 〔'+b.id+'〕').join(' '))
+  if(r.ocr_ranges)line('small','元のOCRの文字位置　'+r.ocr_ranges.map(s=>s.char_start+'–'+s.char_end).join('、'))
+  line('p','補正翻刻　'+r.text)
+  if(r.reference_review){
+    line('strong','訂正候補・未反映　'+r.reference_review.proposed)
+    line('p',r.reference_review.note)
+  }
+  if(r.deferred){
+   line('strong','一部判読保留　'+r.deferred.note)
+   line('p','保留箇所を含む旧翻刻　'+r.deferred.previous)
+  }
+  if(r.normalization)line('p',r.normalization)
+  line('p','LLM　'+(r.predictions.map(p=>JSON.stringify(p.attributes)).join(' ／ ')||'一致する範囲なし'))
+  if(!r.boundary)for(const p of data.predictions.filter(p=>p.start<r.end&&p.end>r.start)){
+   line('p','境界が異なる出力　'+p.text+' 〔'+p.start+'–'+p.end+'〕')
+  }
+  line('small','画像 '+r.xyxy.join(', ')+' ｜ 翻刻 '+r.start+'–'+r.end)
+  $('list').append(a)
+ })
+ const first=$('list').firstElementChild;if(first)select(Number(first.dataset.index))
+}
+const buttons=document.querySelectorAll('button')
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));render(i)})
+$('overlay').onchange=()=>select(current)
+img.onload=()=>select(current);img.src='../{{image}}';render(0)
+</script></html>

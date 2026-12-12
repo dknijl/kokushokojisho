@@ -1,0 +1,1060 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 100,
+    "input_kind": "image_transcription",
+    "version": "genkai-continuous-4",
+    "image_sha256": "60d84e570465c4fab59e467688ee7ae562580fa56a42b7331494dcff61ff54a6",
+    "ocr_sha256": "72370377f75d4d13461f9e5c4813a55b33e097a949887e0a9e4c5a65e9f7d38b",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition",
+      "examples",
+      "annotations"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "status": "原画像で確認した6段の抜粋。見出し枠を【】、語内の区切りを-とし、傍訓を本文に混ぜず、同じ抜粋の項目間は改行せずに推論。AI判読・未校正。",
+  "passages": [
+    "いそ-ね(名)【磯根】磯トイフニ同ジ。いそ-ね(名)【磯寐】磯邊ニ宿リテ寐ルコト。",
+    "いそ-ひよどり(名)【磯鵯】いそつぐみニ同ジ。",
+    "いそ-まつ(名)【磯松】(一)磯邊ニ生ヒタル松。(二)小キ灌木ノ名、伊豆ノ海邊ニ生ズ、幹ハわさびノ根ノ如ク、細葉、枝ノ上ニ集リ着ク、葉ノ間ヨリ莖ヲ出シテ、細花簇リ開ク、五瓣ニシテ、紅又黃ナリ。イシハナビ。",
+    "いそ-やき(名)【磯燒】餅菓子ノ名、うどんのこニ淡キ醬油ヲ和シタルモノヲ、銅版ノ上ニテ薄ク燒キ作リテ、あづきノ餡ヲ包メルモノ。",
+    "いた-いたぐさ(名)【痛痛草】いらくさニ同ジ。",
+    "いた-きれ(名)【板切】板ヲ挽キテ用ヰタル殘片。",
+    "いた-ぐら(名)【板倉】板ヲ壁トシテ造レル倉。(土藏ニ對ス)",
+    "いた-ごし(名)【板輿】腰輿ニテ、儀式ヲ正ス時ニ用ヰルモノ、前ニ簾ヲ掛ケ、他ノ三面ハ板ニテ張リ、屋ノ四方ニ棟ヲ立ツ。別名、木輿。棟立。四方輿。",
+    "いだし-うちぎ(名)【出袿】うちぎノ條ヲ見ヨ。いたし-かゆし(句)【痛癢】搔ケバ痛シ、搔カネバ癢シ。(利ト害ト兩樣ニ亙リテ如何ハセムノ意)いた-じき(名)【板敷】床ノ、疊無クシテ、板ノミ敷キタル處。地板いた-じとみ(名)【板蔀】板ニテ造レル蔀。いた-じめ(名)【板締】染模樣ノ一法、模樣ノ部ニ、板ヲ〓テ締メ置キテ、地ヲ色ニ染メ、模樣ヲ白ク出スモノ。",
+    "いた-だたみ(名)【板疊】板ヲ心トシテ作レル疊",
+    "いたづら-ごと(名)【徒言】無益ノ言。いたづら-ぢに(名)【徒死】無益ニ死ヌルコト。"
+  ],
+  "groups": [
+    [
+      {
+        "quote": "いそ-ね(名)【磯根】磯トイフニ同ジ。",
+        "xyxy": [
+          3920,
+          361,
+          3989,
+          953
+        ],
+        "range": [
+          65,
+          81
+        ],
+        "location": "右頁上段",
+        "fields": {
+          "headword": [
+            "磯根"
+          ],
+          "reading": [
+            "いそ-ね"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "磯トイフニ同ジ。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いそ-ね(名)【磯寐】磯邊ニ宿リテ寐ルコト。",
+        "xyxy": [
+          3856,
+          359,
+          3920,
+          1057
+        ],
+        "range": [
+          81,
+          101
+        ],
+        "location": "右頁上段",
+        "fields": {
+          "headword": [
+            "磯寐"
+          ],
+          "reading": [
+            "いそ-ね"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "磯邊ニ宿リテ寐ルコト。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いそ-ひよどり(名)【磯鵯】いそつぐみニ同ジ。",
+        "xyxy": [
+          3535,
+          366,
+          3599,
+          1075
+        ],
+        "range": [
+          202,
+          223
+        ],
+        "location": "右頁上段",
+        "fields": {
+          "headword": [
+            "磯鵯"
+          ],
+          "reading": [
+            "いそ-ひよどり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いそつぐみニ同ジ。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いそ-まつ(名)【磯松】(一)磯邊ニ生ヒタル松。(二)小キ灌木ノ名、伊豆ノ海邊ニ生ズ、幹ハわさびノ根ノ如ク、細葉、枝ノ上ニ集リ着ク、葉ノ間ヨリ莖ヲ出シテ、細花簇リ開ク、五瓣ニシテ、紅又黃ナリ。イシハナビ。",
+        "xyxy": [
+          2957,
+          361,
+          3271,
+          1201
+        ],
+        "range": [
+          284,
+          381
+        ],
+        "location": "右頁上段",
+        "fields": {
+          "headword": [
+            "磯松"
+          ],
+          "reading": [
+            "いそ-まつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "磯邊ニ生ヒタル松。",
+            "小キ灌木ノ名、伊豆ノ海邊ニ生ズ、幹ハわさびノ根ノ如ク、細葉、枝ノ上ニ集リ着ク、葉ノ間ヨリ莖ヲ出シテ、細花簇リ開ク、五瓣ニシテ、紅又黃ナリ。イシハナビ。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いそ-やき(名)【磯燒】餅菓子ノ名、うどんのこニ淡キ醬油ヲ和シタルモノヲ、銅版ノ上ニテ薄ク燒キ作リテ、あづきノ餡ヲ包メルモノ。",
+        "xyxy": [
+          3472,
+          1220,
+          3669,
+          2060
+        ],
+        "range": [
+          671,
+          733
+        ],
+        "location": "右頁中段",
+        "fields": {
+          "headword": [
+            "磯燒"
+          ],
+          "reading": [
+            "いそ-やき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "餅菓子ノ名、うどんのこニ淡キ醬油ヲ和シタルモノヲ、銅版ノ上ニテ薄ク燒キ作リテ、あづきノ餡ヲ包メルモノ。"
+          ]
+        },
+        "hold": "うどんのこ の末尾の判読に疑い。"
+      }
+    ],
+    [
+      {
+        "quote": "いた-いたぐさ(名)【痛痛草】いらくさニ同ジ。",
+        "xyxy": [
+          2762,
+          1221,
+          2828,
+          1967
+        ],
+        "range": [
+          928,
+          949
+        ],
+        "location": "右頁中段",
+        "fields": {
+          "headword": [
+            "痛痛草"
+          ],
+          "reading": [
+            "いた-いたぐさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いらくさニ同ジ。"
+          ]
+        },
+        "hold": "くの濁点が不鮮明。"
+      }
+    ],
+    [
+      {
+        "quote": "いた-きれ(名)【板切】板ヲ挽キテ用ヰタル殘片。",
+        "xyxy": [
+          3545,
+          2080,
+          3618,
+          2885
+        ],
+        "range": [
+          1190,
+          1211
+        ],
+        "location": "右頁下段",
+        "fields": {
+          "headword": [
+            "板切"
+          ],
+          "reading": [
+            "いた-きれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "板ヲ挽キテ用ヰタル殘片。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いた-ぐら(名)【板倉】板ヲ壁トシテ造レル倉。(土藏ニ對ス)",
+        "xyxy": [
+          3022,
+          2072,
+          3150,
+          2911
+        ],
+        "range": [
+          1345,
+          1374
+        ],
+        "location": "右頁下段",
+        "fields": {
+          "headword": [
+            "板倉"
+          ],
+          "reading": [
+            "いた-ぐら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "板ヲ壁トシテ造レル倉。(土藏ニ對ス)"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いた-ごし(名)【板輿】腰輿ニテ、儀式ヲ正ス時ニ用ヰルモノ、前ニ簾ヲ掛ケ、他ノ三面ハ板ニテ張リ、屋ノ四方ニ棟ヲ立ツ。別名、木輿。棟立。四方輿。",
+        "xyxy": [
+          2694,
+          2071,
+          2902,
+          2913
+        ],
+        "range": [
+          1426,
+          1504
+        ],
+        "location": "右頁下段",
+        "fields": {
+          "headword": [
+            "板輿"
+          ],
+          "reading": [
+            "いた-ごし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "腰輿ニテ、儀式ヲ正ス時ニ用ヰルモノ、前ニ簾ヲ掛ケ、他ノ三面ハ板ニテ張リ、屋ノ四方ニ棟ヲ立ツ。別名、木輿。棟立。四方輿。"
+          ]
+        },
+        "hold": "見出しの濁点と別名の字体を保留。"
+      }
+    ],
+    [
+      {
+        "quote": "いだし-うちぎ(名)【出袿】うちぎノ條ヲ見ヨ。",
+        "xyxy": [
+          1780,
+          370,
+          1848,
+          1104
+        ],
+        "range": [
+          1731,
+          1754
+        ],
+        "location": "左頁上段",
+        "fields": {
+          "headword": [
+            "出袿"
+          ],
+          "reading": [
+            "いだし-うちぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "うちぎノ條ヲ見ヨ。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いたし-かゆし(句)【痛癢】搔ケバ痛シ、搔カネバ癢シ。(利ト害ト兩樣ニ亙リテ如何ハセムノ意)",
+        "xyxy": [
+          1643,
+          383,
+          1780,
+          1214
+        ],
+        "range": [
+          1754,
+          1798
+        ],
+        "location": "左頁上段",
+        "fields": {
+          "headword": [
+            "痛癢"
+          ],
+          "reading": [
+            "いたし-かゆし"
+          ],
+          "part_of_speech": [
+            "句"
+          ],
+          "definition": [
+            "搔ケバ痛シ、搔カネバ癢シ。(利ト害ト兩樣ニ亙リテ如何ハセムノ意)"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いた-じき(名)【板敷】床ノ、疊無クシテ、板ノミ敷キタル處。地板",
+        "xyxy": [
+          1513,
+          383,
+          1643,
+          1215
+        ],
+        "range": [
+          1798,
+          1827
+        ],
+        "location": "左頁上段",
+        "fields": {
+          "headword": [
+            "板敷"
+          ],
+          "reading": [
+            "いた-じき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "床ノ、疊無クシテ、板ノミ敷キタル處。地板"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いた-じとみ(名)【板蔀】板ニテ造レル蔀。",
+        "xyxy": [
+          1449,
+          383,
+          1513,
+          1066
+        ],
+        "range": [
+          1827,
+          1844
+        ],
+        "location": "左頁上段",
+        "fields": {
+          "headword": [
+            "板蔀"
+          ],
+          "reading": [
+            "いた-じとみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "板ニテ造レル蔀。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いた-じめ(名)【板締】染模樣ノ一法、模樣ノ部ニ、板ヲ〓テ締メ置キテ、地ヲ色ニ染メ、模樣ヲ白ク出スモノ。",
+        "xyxy": [
+          1259,
+          381,
+          1449,
+          1220
+        ],
+        "range": [
+          1844,
+          1896
+        ],
+        "location": "左頁上段",
+        "fields": {
+          "headword": [
+            "板締"
+          ],
+          "reading": [
+            "いた-じめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染模樣ノ一法、模樣ノ部ニ、板ヲ〓テ締メ置キテ、地ヲ色ニ染メ、模樣ヲ白ク出スモノ。"
+          ]
+        },
+        "hold": "板ヲの次の字が不鮮明。"
+      }
+    ],
+    [
+      {
+        "quote": "いた-だたみ(名)【板疊】板ヲ心トシテ作レル疊",
+        "xyxy": [
+          1916,
+          1234,
+          1992,
+          2023
+        ],
+        "range": [
+          2283,
+          2305
+        ],
+        "location": "左頁中段",
+        "fields": {
+          "headword": [
+            "板疊"
+          ],
+          "reading": [
+            "いた-だたみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "板ヲ心トシテ作レル疊"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いたづら-ごと(名)【徒言】無益ノ言。",
+        "xyxy": [
+          945,
+          2085,
+          1010,
+          2717
+        ],
+        "range": [
+          3169,
+          3186
+        ],
+        "location": "左頁下段",
+        "fields": {
+          "headword": [
+            "徒言"
+          ],
+          "reading": [
+            "いたづら-ごと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "無益ノ言。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いたづら-ぢに(名)【徒死】無益ニ死ヌルコト。",
+        "xyxy": [
+          880,
+          2084,
+          945,
+          2803
+        ],
+        "range": [
+          3186,
+          3208
+        ],
+        "location": "左頁下段",
+        "fields": {
+          "headword": [
+            "徒死"
+          ],
+          "reading": [
+            "いたづら-ぢに"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "無益ニ死ヌルコト。"
+          ]
+        },
+        "hold": "死の読みの字形が不鮮明。索引と不一致。"
+      }
+    ]
+  ],
+  "prior_profiles": {
+    "genkai-continuous-1": {
+      "dictionary": "genkai",
+      "source_id": "992954",
+      "volume": "1-4",
+      "page": 100,
+      "input_kind": "image_transcription",
+      "version": "genkai-continuous-1",
+      "image_sha256": "60d84e570465c4fab59e467688ee7ae562580fa56a42b7331494dcff61ff54a6",
+      "ocr_sha256": "72370377f75d4d13461f9e5c4813a55b33e097a949887e0a9e4c5a65e9f7d38b",
+      "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition",
+        "examples",
+        "annotations"
+      ],
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "genkai-continuous-2": {
+      "dictionary": "genkai",
+      "source_id": "992954",
+      "volume": "1-4",
+      "page": 100,
+      "input_kind": "image_transcription",
+      "version": "genkai-continuous-2",
+      "image_sha256": "60d84e570465c4fab59e467688ee7ae562580fa56a42b7331494dcff61ff54a6",
+      "ocr_sha256": "72370377f75d4d13461f9e5c4813a55b33e097a949887e0a9e4c5a65e9f7d38b",
+      "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition",
+        "examples",
+        "annotations"
+      ],
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3760,
+            1220,
+            128,
+            485
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            },
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いごき(名)【動】うごきノ訛。",
+              "attributes": {
+                "headword": "動",
+                "reading": [
+                  "いごき"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "うごきノ訛。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "framed_headwords": true
+    },
+    "genkai-continuous-3": {
+      "dictionary": "genkai",
+      "source_id": "992954",
+      "volume": "1-4",
+      "page": 100,
+      "input_kind": "image_transcription",
+      "version": "genkai-continuous-3",
+      "image_sha256": "60d84e570465c4fab59e467688ee7ae562580fa56a42b7331494dcff61ff54a6",
+      "ocr_sha256": "72370377f75d4d13461f9e5c4813a55b33e097a949887e0a9e4c5a65e9f7d38b",
+      "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition",
+        "examples",
+        "annotations"
+      ],
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3760,
+            1220,
+            128,
+            485
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            },
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いごき(名)【動】うごきノ訛。",
+              "attributes": {
+                "headword": "動",
+                "reading": [
+                  "いごき"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "うごきノ訛。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1315,
+            2080,
+            127,
+            681
+          ],
+          "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+              "attributes": {
+                "headword": "漁火",
+                "reading": [
+                  "いさり-び"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "漁ニ用ヰル炬火。"
+                ]
+              }
+            },
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+              "attributes": {
+                "headword": "漁舟",
+                "reading": [
+                  "いさり-ぶね"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "漁リスル舟。獵船。"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "framed_headwords": true
+    }
+  }
+}

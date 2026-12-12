@@ -1,0 +1,38 @@
+import type { Mode } from "./api";
+
+// Group the NDL witnesses; one dictionary may span several editions or volumes.
+export const dictionaries = [
+  {key:"ruiju",name:"類聚名義抄",ids:Array.from({length:10},(_,i)=>String(2586891+i))},
+  {key:"iroha",name:"色葉字類抄",ids:["1182105","1182119","3438233","3438234","3438235"]},
+  {key:"setsuyo",name:"節用集",ids:["1286982","3439535"]},
+  {key:"jirin",name:"辞林",ids:["863016"]},
+  {key:"genkai",name:"言海",ids:["992954"]},
+  {key:"dai",name:"大日本国語辞典",ids:["1870620","1870644","1870670","1870700","1870727"]},
+];
+
+export function readLocation(url: URL) {
+  const rawPage = Number(url.searchParams.get("page") ?? 0);
+  return {
+    path: url.pathname,
+    q: url.searchParams.get("q") ?? "",
+    dictionary: dictionaries.find(d=>d.key===url.searchParams.get("dictionary"))?.key ?? "",
+    source: url.searchParams.get("source") ?? "",
+    mode: (url.searchParams.get("mode") === "query"
+      ? "query"
+      : "literal") as Mode,
+    page:
+      Number.isInteger(rawPage) && rawPage >= 0 && rawPage <= 100 ? rawPage : 0,
+  };
+}
+export function ocrUrl(q: string, mode: Mode, page = 0, source = "") {
+  const params = new URLSearchParams({ q, mode });
+  if (page) params.set("page", String(page));
+  if (source) params.set("source", source);
+  return `/ocr?${params}`;
+}
+export function searchUrl(q: string, mode: Mode, page = 0, dictionary = "") {
+  const params = new URLSearchParams({ q, mode });
+  if (page) params.set("page", String(page));
+  if (dictionary) params.set("dictionary", dictionary);
+  return `/search?${params}`;
+}

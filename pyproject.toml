@@ -1,0 +1,24 @@
+[project]
+name = "kojimaru"
+version = "0.1.0"
+description = "Source-grounded extraction for the Kokusho dictionary"
+readme = "README.md"
+authors = [
+    { name = "dknijl", email = "kuriki.daichi@nijl.ac.jp" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langextract[openai]==1.7.2",
+    "kokusho-etl",
+]
+
+[project.scripts]
+kojimaru = "kojimaru:main"
+kokusho-dictionary = "kokusho_etl.cli:main"
+
+[tool.uv.sources]
+kokusho-etl = { path = "etl", editable = true }
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"

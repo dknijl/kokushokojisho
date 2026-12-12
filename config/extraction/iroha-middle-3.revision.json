@@ -1,0 +1,12 @@
+{
+  "base_version": "iroha-image-6",
+  "image_sha256": "77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked": [
+    {"column":3,"row":3,"observed":["田",["テン","タ"],""],"note":"田の下の小字は右にテン、左にタ。画像の当該箇所を拡大して再判読。AI判読・未校正。"}
+  ],
+  "profile": {
+    "version": "iroha-image-7",
+    "schema_fields": ["headword","reading","annotations"],
+    "prompt": "古辞書の縦書き一列の翻刻。字の大小と配置をもとに見出し、片仮名の音訓、漢文の注記を区別する。各段は改行で区切られる。各段の全文を空白・記号も含めて一字も変えずにentryに写す。headwordは先頭の大字。readingにはこの段に明記された片仮名の音訓だけを原順で一つずつ配列に入れる。片仮名のない段ではreadingを出力しない。漢字の注文はannotationsにそのまま一つの文字列で入れる。同、已上同、又作を含む注記を読みとして扱わない。〓はそのまま残す。前後の項目からの補完、訂正、現代語化は禁止。"
+  }
+}

@@ -1,0 +1,5335 @@
+{
+  "independent_human_review": false,
+  "scope": "Clear slots only for headwords. OCR baseline restricted to first citation in one clear OCR box group. Different inputs. Assisted intervals use image boundaries in the prompt. No full-page recall inference.",
+  "dictionaries": {
+    "genkai": {
+      "samples": 27,
+      "runs": 115,
+      "usage": {
+        "successful_requests": 1904,
+        "failed_attempts": 0,
+        "input_tokens_measured": 2103403,
+        "output_tokens_measured": 287439,
+        "request_seconds": 17549.955221375218,
+        "invocation_wall_seconds_measured": 17572.18257078412,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "estimated_usd": null
+      },
+      "assisted_intervals": 496,
+      "published": 1361,
+      "held": 419,
+      "missing": 39,
+      "spurious_readings": 0,
+      "first_pass": {
+        "samples": 26,
+        "unavailable": 1,
+        "spurious_readings": 0,
+        "eligible": 900,
+        "headwords": [
+          933,
+          1376
+        ],
+        "head_reading_pairs": [
+          926,
+          1376
+        ],
+        "intervals_exact": [
+          1465,
+          1750
+        ]
+      },
+      "clear_headwords": {
+        "matches": 1432,
+        "predictions": 1468,
+        "references": 1444,
+        "precision": 0.9754768392370572,
+        "recall": 0.9916897506925207,
+        "f1": 0.9835164835164835
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 80,
+        "predictions": 691,
+        "references": 1444,
+        "precision": 0.11577424023154848,
+        "recall": 0.055401662049861494,
+        "f1": 0.07494145199063232
+      },
+      "head_reading_pairs": [
+        1431,
+        1444
+      ],
+      "reading_exact": [
+        1436,
+        1444
+      ],
+      "definition_lists_exact": [
+        1417,
+        1444
+      ],
+      "variant_lists_exact": [
+        9,
+        9
+      ],
+      "intervals_exact": [
+        1793,
+        1832
+      ],
+      "ungrounded": [
+        26,
+        1830
+      ],
+      "all_fields": [
+        1706,
+        1832
+      ],
+      "intervals_per_second": null
+    },
+    "iroha": {
+      "samples": 1,
+      "runs": 2,
+      "usage": {
+        "successful_requests": 21,
+        "failed_attempts": 0,
+        "input_tokens_measured": 14248,
+        "output_tokens_measured": 2107,
+        "request_seconds": 113.90776220522821,
+        "invocation_wall_seconds_measured": 114.4852282081265,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "estimated_usd": null
+      },
+      "assisted_intervals": 0,
+      "published": 20,
+      "held": 8,
+      "missing": 0,
+      "spurious_readings": 0,
+      "first_pass": {
+        "samples": 1,
+        "unavailable": 0,
+        "spurious_readings": 2,
+        "eligible": 18,
+        "headwords": [
+          20,
+          20
+        ],
+        "head_reading_pairs": [
+          13,
+          13
+        ],
+        "intervals_exact": [
+          28,
+          28
+        ]
+      },
+      "clear_headwords": {
+        "matches": 20,
+        "predictions": 20,
+        "references": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 1,
+        "references": 20,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.09523809523809523
+      },
+      "head_reading_pairs": [
+        13,
+        13
+      ],
+      "reading_exact": [
+        13,
+        13
+      ],
+      "definition_lists_exact": [
+        3,
+        3
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "intervals_exact": [
+        28,
+        28
+      ],
+      "ungrounded": [
+        0,
+        28
+      ],
+      "all_fields": [
+        27,
+        28
+      ],
+      "intervals_per_second": 0.24457303739743497
+    },
+    "jirin": {
+      "samples": 1,
+      "runs": 1,
+      "usage": {
+        "successful_requests": 3,
+        "failed_attempts": 0,
+        "input_tokens_measured": 1735,
+        "output_tokens_measured": 573,
+        "request_seconds": 24.332967083202675,
+        "invocation_wall_seconds_measured": 24.375788250006735,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "estimated_usd": null
+      },
+      "assisted_intervals": 0,
+      "published": 7,
+      "held": 0,
+      "missing": 0,
+      "spurious_readings": 0,
+      "first_pass": {
+        "samples": 1,
+        "unavailable": 0,
+        "spurious_readings": 0,
+        "eligible": 7,
+        "headwords": [
+          7,
+          7
+        ],
+        "head_reading_pairs": [
+          7,
+          7
+        ],
+        "intervals_exact": [
+          7,
+          7
+        ]
+      },
+      "clear_headwords": {
+        "matches": 7,
+        "predictions": 7,
+        "references": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 5,
+        "predictions": 6,
+        "references": 7,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307693
+      },
+      "head_reading_pairs": [
+        7,
+        7
+      ],
+      "reading_exact": [
+        7,
+        7
+      ],
+      "definition_lists_exact": [
+        7,
+        7
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "intervals_exact": [
+        7,
+        7
+      ],
+      "ungrounded": [
+        0,
+        7
+      ],
+      "all_fields": [
+        7,
+        7
+      ],
+      "intervals_per_second": 0.28717020053692277
+    },
+    "setsuyo": {
+      "samples": 1,
+      "runs": 1,
+      "usage": {
+        "successful_requests": 13,
+        "failed_attempts": 0,
+        "input_tokens_measured": 8626,
+        "output_tokens_measured": 2084,
+        "request_seconds": 110.67751228879206,
+        "invocation_wall_seconds_measured": 110.7303442498669,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "estimated_usd": null
+      },
+      "assisted_intervals": 0,
+      "published": 15,
+      "held": 46,
+      "missing": 0,
+      "spurious_readings": 1,
+      "first_pass": {
+        "samples": 1,
+        "unavailable": 0,
+        "spurious_readings": 1,
+        "eligible": 15,
+        "headwords": [
+          17,
+          17
+        ],
+        "head_reading_pairs": [
+          14,
+          14
+        ],
+        "intervals_exact": [
+          61,
+          61
+        ]
+      },
+      "clear_headwords": {
+        "matches": 17,
+        "predictions": 17,
+        "references": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 8,
+        "references": 17,
+        "precision": 0.125,
+        "recall": 0.058823529411764705,
+        "f1": 0.08
+      },
+      "head_reading_pairs": [
+        14,
+        14
+      ],
+      "reading_exact": [
+        14,
+        14
+      ],
+      "definition_lists_exact": [
+        5,
+        5
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "intervals_exact": [
+        61,
+        61
+      ],
+      "ungrounded": [
+        0,
+        61
+      ],
+      "all_fields": [
+        48,
+        61
+      ],
+      "intervals_per_second": 0.550887838498464
+    }
+  },
+  "samples": {
+    "iroha-middle-3-v21": {
+      "run_id": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+      "dictionary": "iroha",
+      "source": "https://dl.ndl.go.jp/pid/3438234/1/3",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 5262,
+          "invocation_wall_seconds_measured": 45.6297470421996,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 929,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 45.574433541856706,
+          "run_id": "16b78b882565f1a957c12637fea1b24f931915f787877e1a96f6a38c64b0c313",
+          "source_characters_per_second": 4.974824861292007,
+          "successful_requests": 6,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        },
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 8986,
+          "invocation_wall_seconds_measured": 68.8554811659269,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 1178,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 68.3333286633715,
+          "run_id": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+          "source_characters_per_second": 3.2967600568062085,
+          "successful_requests": 15,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        }
+      ],
+      "first_pass": {
+        "run_id": "16b78b882565f1a957c12637fea1b24f931915f787877e1a96f6a38c64b0c313",
+        "spurious_readings": 2,
+        "eligible": 18,
+        "intervals_exact": [
+          28,
+          28
+        ],
+        "head_reading_pairs": [
+          13,
+          13
+        ],
+        "headwords": [
+          20,
+          20
+        ]
+      },
+      "published": 20,
+      "head_reading_pairs": [
+        13,
+        13
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "4e5b9e9a0450af213774f5e47f76e3acf67ef0ab4fdddc71121c7c7612319ad8",
+      "baseline": "data/reviews/iroha-middle-3-baseline.json",
+      "baseline_sha256": "091c6ccdf4ffc0743b0192b4430d65e3624935b53e9da659064c504f0121eef5",
+      "clear_headwords": {
+        "matches": 20,
+        "predictions": 20,
+        "references": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 1,
+        "references": 20,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.09523809523809523
+      },
+      "reading_exact": [
+        13,
+        13
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        3,
+        3
+      ],
+      "intervals_exact": [
+        28,
+        28
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        28
+      ],
+      "all_fields": [
+        27,
+        28
+      ],
+      "held": 8,
+      "usage": {
+        "successful_requests": 21,
+        "failed_attempts": 0,
+        "request_seconds": 113.90776220522821,
+        "input_tokens_measured": 14248,
+        "output_tokens_measured": 2107
+      }
+    },
+    "setsuyo-101": {
+      "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+      "dictionary": "setsuyo",
+      "source": "https://dl.ndl.go.jp/pid/3439535/1/101",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 8626,
+          "invocation_wall_seconds_measured": 110.7303442498669,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 2084,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 110.67751228879206,
+          "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+          "source_characters_per_second": 5.021207183690918,
+          "successful_requests": 13,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        }
+      ],
+      "first_pass": {
+        "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+        "spurious_readings": 1,
+        "eligible": 15,
+        "intervals_exact": [
+          61,
+          61
+        ],
+        "head_reading_pairs": [
+          14,
+          14
+        ],
+        "headwords": [
+          17,
+          17
+        ]
+      },
+      "published": 15,
+      "head_reading_pairs": [
+        14,
+        14
+      ],
+      "spurious_readings": 1,
+      "assisted_intervals": 0,
+      "comparison_sha256": "3b56ee5c39e56fd8512805d8fa97b1d022f0fb2d5af77a6bbded31ed0fcc0442",
+      "baseline": "data/reviews/setsuyo-101-102-baseline.json",
+      "baseline_sha256": "1603e964bc2fbaad674941c8728e8c165c9b629593db561b8da5f585ffcb825f",
+      "clear_headwords": {
+        "matches": 17,
+        "predictions": 17,
+        "references": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 8,
+        "references": 17,
+        "precision": 0.125,
+        "recall": 0.058823529411764705,
+        "f1": 0.08
+      },
+      "reading_exact": [
+        14,
+        14
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        5,
+        5
+      ],
+      "intervals_exact": [
+        61,
+        61
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        61
+      ],
+      "all_fields": [
+        48,
+        61
+      ],
+      "held": 46,
+      "usage": {
+        "estimated_usd": null,
+        "failed_attempts": 0,
+        "input_tokens_measured": 8626,
+        "invocation_wall_seconds_measured": 110.7303442498669,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "output_tokens_measured": 2084,
+        "possible_unrecorded_requests": false,
+        "pricing_source": "operator_supplied_rates",
+        "request_seconds": 110.67751228879206,
+        "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+        "source_characters_per_second": 5.021207183690918,
+        "successful_requests": 13,
+        "unfinished_invocations": 0,
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+        "usage_unavailable_requests": 0
+      }
+    },
+    "genkai-98-section": {
+      "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/98",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1164,
+          "invocation_wall_seconds_measured": 277.2516296659596,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 300,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 277.22055399999954,
+          "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+          "source_characters_per_second": 0.33543535925126555,
+          "successful_requests": 2,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        }
+      ],
+      "first_pass": {
+        "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+        "spurious_readings": 0,
+        "eligible": 3,
+        "intervals_exact": [
+          4,
+          4
+        ],
+        "head_reading_pairs": [
+          3,
+          3
+        ],
+        "headwords": [
+          3,
+          3
+        ]
+      },
+      "published": 3,
+      "head_reading_pairs": [
+        3,
+        3
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "eeb94ce489a3e567d128ec5669f2ff5ccb9098cb2f51f8c99f82a13951eb7d54",
+      "baseline": "data/reviews/genkai-98-100-baseline.json",
+      "baseline_sha256": "05205b17ef6c0f10e8e5e1272933c6530c4009a7f107824526b206e572653245",
+      "clear_headwords": {
+        "matches": 3,
+        "predictions": 3,
+        "references": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 1,
+        "references": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "reading_exact": [
+        3,
+        3
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        3,
+        3
+      ],
+      "intervals_exact": [
+        4,
+        4
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        4
+      ],
+      "all_fields": [
+        3,
+        4
+      ],
+      "held": 1,
+      "usage": {
+        "estimated_usd": null,
+        "failed_attempts": 0,
+        "input_tokens_measured": 1164,
+        "invocation_wall_seconds_measured": 277.2516296659596,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "output_tokens_measured": 300,
+        "possible_unrecorded_requests": false,
+        "pricing_source": "operator_supplied_rates",
+        "request_seconds": 277.22055399999954,
+        "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+        "source_characters_per_second": 0.33543535925126555,
+        "successful_requests": 2,
+        "unfinished_invocations": 0,
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+        "usage_unavailable_requests": 0
+      }
+    },
+    "genkai-99-section": {
+      "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/99",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1164,
+          "invocation_wall_seconds_measured": 141.71925075002946,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 272,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 141.7019132920541,
+          "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+          "source_characters_per_second": 0.6773956219210399,
+          "successful_requests": 2,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        }
+      ],
+      "first_pass": {
+        "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+        "spurious_readings": 0,
+        "eligible": 2,
+        "intervals_exact": [
+          3,
+          3
+        ],
+        "head_reading_pairs": [
+          2,
+          2
+        ],
+        "headwords": [
+          2,
+          2
+        ]
+      },
+      "published": 2,
+      "head_reading_pairs": [
+        2,
+        2
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "f757c8f520c4ded4e0540db1e105d01216dfeb55848b7b89c8a38d424a4add31",
+      "baseline": "data/reviews/genkai-98-100-baseline.json",
+      "baseline_sha256": "05205b17ef6c0f10e8e5e1272933c6530c4009a7f107824526b206e572653245",
+      "clear_headwords": {
+        "matches": 2,
+        "predictions": 2,
+        "references": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 0,
+        "predictions": 2,
+        "references": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "reading_exact": [
+        2,
+        2
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        2,
+        2
+      ],
+      "intervals_exact": [
+        3,
+        3
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        3
+      ],
+      "all_fields": [
+        2,
+        3
+      ],
+      "held": 1,
+      "usage": {
+        "estimated_usd": null,
+        "failed_attempts": 0,
+        "input_tokens_measured": 1164,
+        "invocation_wall_seconds_measured": 141.71925075002946,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "output_tokens_measured": 272,
+        "possible_unrecorded_requests": false,
+        "pricing_source": "operator_supplied_rates",
+        "request_seconds": 141.7019132920541,
+        "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+        "source_characters_per_second": 0.6773956219210399,
+        "successful_requests": 2,
+        "unfinished_invocations": 0,
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+        "usage_unavailable_requests": 0
+      }
+    },
+    "genkai-100-section": {
+      "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/100",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 11309,
+          "invocation_wall_seconds_measured": 112.75622333306819,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 1747,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 112.66522900038399,
+          "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+          "source_characters_per_second": 5.640486894646456,
+          "successful_requests": 11,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        }
+      ],
+      "first_pass": {
+        "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+        "spurious_readings": 0,
+        "eligible": 12,
+        "intervals_exact": [
+          17,
+          17
+        ],
+        "head_reading_pairs": [
+          12,
+          12
+        ],
+        "headwords": [
+          12,
+          12
+        ]
+      },
+      "published": 12,
+      "head_reading_pairs": [
+        12,
+        12
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "85edd748fa5642a9623c2e149fb7baf85e52472ab2913143884cb8737617c981",
+      "baseline": "data/reviews/genkai-98-100-baseline.json",
+      "baseline_sha256": "05205b17ef6c0f10e8e5e1272933c6530c4009a7f107824526b206e572653245",
+      "clear_headwords": {
+        "matches": 12,
+        "predictions": 12,
+        "references": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 1,
+        "references": 12,
+        "precision": 1.0,
+        "recall": 0.08333333333333333,
+        "f1": 0.15384615384615385
+      },
+      "reading_exact": [
+        12,
+        12
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        12,
+        12
+      ],
+      "intervals_exact": [
+        17,
+        17
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        17
+      ],
+      "all_fields": [
+        17,
+        17
+      ],
+      "held": 5,
+      "usage": {
+        "estimated_usd": null,
+        "failed_attempts": 0,
+        "input_tokens_measured": 11309,
+        "invocation_wall_seconds_measured": 112.75622333306819,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "output_tokens_measured": 1747,
+        "possible_unrecorded_requests": false,
+        "pricing_source": "operator_supplied_rates",
+        "request_seconds": 112.66522900038399,
+        "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+        "source_characters_per_second": 5.640486894646456,
+        "successful_requests": 11,
+        "unfinished_invocations": 0,
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+        "usage_unavailable_requests": 0
+      }
+    },
+    "genkai-101-section": {
+      "run_id": "e084999a4ed6e5dfbf0bcc11b8036bdcbfcbc12512b978ec90cd728a032571d4",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/101",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "503d877db8f04160bcf62ef754ef472a8aad937d3ad9fc4aab2a461f7693a16a",
+          "successful_requests": 54,
+          "failed_attempts": 0,
+          "input_tokens_measured": 66862,
+          "output_tokens_measured": 8351,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 449.92839162261225,
+          "invocation_wall_seconds_measured": 450.5693747079931,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.372893468742601,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "703442e44e7fdb182bc70c00e8855257f72bb2346483d64cc2e9ec195f88f41e",
+          "reused_chunks": 43,
+          "parent_run": "503d877db8f04160bcf62ef754ef472a8aad937d3ad9fc4aab2a461f7693a16a",
+          "successful_requests": 11,
+          "failed_attempts": 0,
+          "input_tokens_measured": 16017,
+          "output_tokens_measured": 2341,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 124.27115316619165,
+          "invocation_wall_seconds_measured": 124.43984483298846,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "e084999a4ed6e5dfbf0bcc11b8036bdcbfcbc12512b978ec90cd728a032571d4",
+          "reused_chunks": 54,
+          "parent_run": "703442e44e7fdb182bc70c00e8855257f72bb2346483d64cc2e9ec195f88f41e",
+          "successful_requests": 7,
+          "failed_attempts": 0,
+          "input_tokens_measured": 6296,
+          "output_tokens_measured": 550,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 31.275017792126164,
+          "invocation_wall_seconds_measured": 31.38314566691406,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "503d877db8f04160bcf62ef754ef472a8aad937d3ad9fc4aab2a461f7693a16a",
+        "spurious_readings": 0,
+        "eligible": 31,
+        "intervals_exact": [
+          67,
+          74
+        ],
+        "head_reading_pairs": [
+          31,
+          44
+        ],
+        "headwords": [
+          33,
+          44
+        ]
+      },
+      "published": 38,
+      "head_reading_pairs": [
+        42,
+        44
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 7,
+      "comparison_sha256": "5639d4e515292523b6246accffc452714217faa7d3b59fb09bfb75a2643a941d",
+      "baseline": "data/reviews/genkai-101-baseline.json",
+      "baseline_sha256": "c61db786c2c7f38f2cbbdb299637ab5204d0c6ddfc1070d47ca3526f900e419c",
+      "clear_headwords": {
+        "matches": 42,
+        "predictions": 45,
+        "references": 44,
+        "precision": 0.9333333333333333,
+        "recall": 0.9545454545454546,
+        "f1": 0.9438202247191011
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 5,
+        "predictions": 21,
+        "references": 44,
+        "precision": 0.23809523809523808,
+        "recall": 0.11363636363636363,
+        "f1": 0.15384615384615385
+      },
+      "reading_exact": [
+        44,
+        44
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        43,
+        44
+      ],
+      "intervals_exact": [
+        72,
+        74
+      ],
+      "missing": 2,
+      "ungrounded": [
+        0,
+        73
+      ],
+      "all_fields": [
+        61,
+        74
+      ],
+      "held": 32,
+      "usage": {
+        "input_tokens_measured": 89175,
+        "output_tokens_measured": 11242,
+        "successful_requests": 72,
+        "request_seconds": 605.4745625809301,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-102-section": {
+      "run_id": "ac7753f7412e64df9a4792fdfe41999dfe311a5385ec389e1716318d23e89ac3",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/102",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "a7207cd994bdd69778d563715c5775b63633ca2d4b310e532551b20bca7ae031",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 62802,
+          "output_tokens_measured": 7965,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 426.76385625079274,
+          "invocation_wall_seconds_measured": 427.31776937493123,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.451129412796169,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "b5a1c09281dc7f90d9bde6f8d719f15a0163d507c6882319faa984ae4aa73782",
+          "reused_chunks": 39,
+          "parent_run": "a7207cd994bdd69778d563715c5775b63633ca2d4b310e532551b20bca7ae031",
+          "successful_requests": 9,
+          "failed_attempts": 0,
+          "input_tokens_measured": 13482,
+          "output_tokens_measured": 2371,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 117.67425124906003,
+          "invocation_wall_seconds_measured": 117.82840608409606,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "ac7753f7412e64df9a4792fdfe41999dfe311a5385ec389e1716318d23e89ac3",
+          "reused_chunks": 48,
+          "parent_run": "b5a1c09281dc7f90d9bde6f8d719f15a0163d507c6882319faa984ae4aa73782",
+          "successful_requests": 8,
+          "failed_attempts": 0,
+          "input_tokens_measured": 6070,
+          "output_tokens_measured": 590,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 32.44511070800945,
+          "invocation_wall_seconds_measured": 32.56269120797515,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "a7207cd994bdd69778d563715c5775b63633ca2d4b310e532551b20bca7ae031",
+        "spurious_readings": 0,
+        "eligible": 36,
+        "intervals_exact": [
+          62,
+          74
+        ],
+        "head_reading_pairs": [
+          36,
+          50
+        ],
+        "headwords": [
+          37,
+          50
+        ]
+      },
+      "published": 48,
+      "head_reading_pairs": [
+        49,
+        50
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 8,
+      "comparison_sha256": "bd8ac11daa37c5a50be24486a092fb279a3b5112b52f160b758facc77efd9855",
+      "baseline": "data/reviews/genkai-102-baseline.json",
+      "baseline_sha256": "56f2d904bc99d0c21b4f53d680bf7490c5ce15c7cf03a5d3c09be08364d8b9cf",
+      "clear_headwords": {
+        "matches": 49,
+        "predictions": 51,
+        "references": 50,
+        "precision": 0.9607843137254902,
+        "recall": 0.98,
+        "f1": 0.9702970297029703
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 27,
+        "references": 50,
+        "precision": 0.037037037037037035,
+        "recall": 0.02,
+        "f1": 0.025974025974025976
+      },
+      "reading_exact": [
+        50,
+        50
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        49,
+        50
+      ],
+      "intervals_exact": [
+        71,
+        74
+      ],
+      "missing": 3,
+      "ungrounded": [
+        2,
+        73
+      ],
+      "all_fields": [
+        67,
+        74
+      ],
+      "held": 25,
+      "usage": {
+        "input_tokens_measured": 82354,
+        "output_tokens_measured": 10926,
+        "successful_requests": 65,
+        "request_seconds": 576.8832182078622,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-103-section": {
+      "run_id": "bae301d46fca4f2edb19a8b82fc0d3983995f1eb1ec9d4d9fc8b4aabca3836c3",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/103",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "34104074d7dc2149ca5c74bba6ceac11adaded66887b88f9c65adf8b000fd35e",
+          "successful_requests": 58,
+          "failed_attempts": 0,
+          "input_tokens_measured": 70989,
+          "output_tokens_measured": 7944,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 439.36822792026214,
+          "invocation_wall_seconds_measured": 440.0022058747709,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.2408727898668035,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "bae301d46fca4f2edb19a8b82fc0d3983995f1eb1ec9d4d9fc8b4aabca3836c3",
+          "reused_chunks": 58,
+          "parent_run": "34104074d7dc2149ca5c74bba6ceac11adaded66887b88f9c65adf8b000fd35e",
+          "successful_requests": 11,
+          "failed_attempts": 0,
+          "input_tokens_measured": 9364,
+          "output_tokens_measured": 906,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 52.18799083610065,
+          "invocation_wall_seconds_measured": 52.33999783289619,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "34104074d7dc2149ca5c74bba6ceac11adaded66887b88f9c65adf8b000fd35e",
+        "spurious_readings": 0,
+        "eligible": 36,
+        "intervals_exact": [
+          67,
+          74
+        ],
+        "head_reading_pairs": [
+          39,
+          47
+        ],
+        "headwords": [
+          39,
+          47
+        ]
+      },
+      "published": 37,
+      "head_reading_pairs": [
+        45,
+        47
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 11,
+      "comparison_sha256": "417081dbca95a731c56a9a29691d8d06b7756d0db243f9483884ccb910091f3e",
+      "baseline": "data/reviews/genkai-103-baseline.json",
+      "baseline_sha256": "90fabf8ab81ac2450e4679b51665a389c29679944b59640e45881d64558de021",
+      "clear_headwords": {
+        "matches": 45,
+        "predictions": 47,
+        "references": 47,
+        "precision": 0.9574468085106383,
+        "recall": 0.9574468085106383,
+        "f1": 0.9574468085106383
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 7,
+        "predictions": 32,
+        "references": 47,
+        "precision": 0.21875,
+        "recall": 0.14893617021276595,
+        "f1": 0.17721518987341772
+      },
+      "reading_exact": [
+        47,
+        47
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        44,
+        47
+      ],
+      "intervals_exact": [
+        74,
+        74
+      ],
+      "missing": 0,
+      "ungrounded": [
+        2,
+        74
+      ],
+      "all_fields": [
+        64,
+        74
+      ],
+      "held": 32,
+      "usage": {
+        "input_tokens_measured": 80353,
+        "output_tokens_measured": 8850,
+        "successful_requests": 69,
+        "request_seconds": 491.5562187563628,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-104-section": {
+      "run_id": "01996bc1a3e514056d379af1a479978bc26843999d664857a5f45fa4493225c3",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/104",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "37235e2cad620c8c86b57e414f15f4769005b8e21ddbe1f932363801336e0b80",
+          "successful_requests": 50,
+          "failed_attempts": 0,
+          "input_tokens_measured": 64404,
+          "output_tokens_measured": 7865,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 415.1603153687902,
+          "invocation_wall_seconds_measured": 415.7344845000189,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.543276097895742,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "9e757b447683be1b97f97db94f22324c0d690a98a65b536925fc2b6471cac019",
+          "reused_chunks": 50,
+          "parent_run": "37235e2cad620c8c86b57e414f15f4769005b8e21ddbe1f932363801336e0b80",
+          "successful_requests": 16,
+          "failed_attempts": 0,
+          "input_tokens_measured": 13115,
+          "output_tokens_measured": 1253,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 75.10600275080651,
+          "invocation_wall_seconds_measured": 75.3010414999444,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "4a57bcfcb16083bba6ef2b68447986e9abff344aae124a2114d0b2ebca4c3592",
+          "reused_chunks": 66,
+          "parent_run": "9e757b447683be1b97f97db94f22324c0d690a98a65b536925fc2b6471cac019",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 4651,
+          "output_tokens_measured": 723,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 37.30690237483941,
+          "invocation_wall_seconds_measured": 37.37952325004153,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "01996bc1a3e514056d379af1a479978bc26843999d664857a5f45fa4493225c3",
+          "reused_chunks": 71,
+          "parent_run": "4a57bcfcb16083bba6ef2b68447986e9abff344aae124a2114d0b2ebca4c3592",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2509,
+          "output_tokens_measured": 304,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 15.701433957088739,
+          "invocation_wall_seconds_measured": 15.775701832957566,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "37235e2cad620c8c86b57e414f15f4769005b8e21ddbe1f932363801336e0b80",
+        "spurious_readings": 0,
+        "eligible": 36,
+        "intervals_exact": [
+          62,
+          78
+        ],
+        "head_reading_pairs": [
+          37,
+          52
+        ],
+        "headwords": [
+          37,
+          52
+        ]
+      },
+      "published": 48,
+      "head_reading_pairs": [
+        52,
+        52
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 16,
+      "comparison_sha256": "dedd298d46f1c386702073015a404d820094a60c095fcefd6cc6b727e4a79a56",
+      "baseline": "data/reviews/genkai-104-baseline.json",
+      "baseline_sha256": "af56fb9377b10b227f1fe102d27d7c84d3bee75c7a2aa3d8bf13c5c3cc3535a2",
+      "clear_headwords": {
+        "matches": 52,
+        "predictions": 55,
+        "references": 52,
+        "precision": 0.9454545454545454,
+        "recall": 1.0,
+        "f1": 0.9719626168224299
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 3,
+        "predictions": 22,
+        "references": 52,
+        "precision": 0.13636363636363635,
+        "recall": 0.057692307692307696,
+        "f1": 0.08108108108108109
+      },
+      "reading_exact": [
+        52,
+        52
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        51,
+        52
+      ],
+      "intervals_exact": [
+        72,
+        78
+      ],
+      "missing": 6,
+      "ungrounded": [
+        2,
+        76
+      ],
+      "all_fields": [
+        68,
+        78
+      ],
+      "held": 27,
+      "usage": {
+        "input_tokens_measured": 84679,
+        "output_tokens_measured": 10145,
+        "successful_requests": 74,
+        "request_seconds": 543.2746544515248,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-105-section": {
+      "run_id": "88e9f937062ae44ca49de7bca1d32e4e5f654f60cecf68541d1cfcf0df3ef7e5",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/105",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "d7c6118f3985b82bfb4593a57a5438bd234380c46110ab87ba32d40db71b7771",
+          "successful_requests": 60,
+          "failed_attempts": 0,
+          "input_tokens_measured": 75813,
+          "output_tokens_measured": 8111,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 451.7991826282814,
+          "invocation_wall_seconds_measured": 452.4894244170282,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.160388343162505,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "9d7aca462ae1e68bd47c2ed8dfe15f7d27fa2c7463b573dfc32cf8443d6f2a1d",
+          "reused_chunks": 60,
+          "parent_run": "d7c6118f3985b82bfb4593a57a5438bd234380c46110ab87ba32d40db71b7771",
+          "successful_requests": 29,
+          "failed_attempts": 0,
+          "input_tokens_measured": 23565,
+          "output_tokens_measured": 2408,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 135.50771091436036,
+          "invocation_wall_seconds_measured": 135.80005366611294,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "f996c016f40516fdbd6d173cb05beedbbece426c6f8d9e9a43c1109e3c5a7880",
+          "reused_chunks": 89,
+          "parent_run": "9d7aca462ae1e68bd47c2ed8dfe15f7d27fa2c7463b573dfc32cf8443d6f2a1d",
+          "successful_requests": 13,
+          "failed_attempts": 0,
+          "input_tokens_measured": 11740,
+          "output_tokens_measured": 1930,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 102.93486378900707,
+          "invocation_wall_seconds_measured": 103.10659895907156,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "88e9f937062ae44ca49de7bca1d32e4e5f654f60cecf68541d1cfcf0df3ef7e5",
+          "reused_chunks": 102,
+          "parent_run": "f996c016f40516fdbd6d173cb05beedbbece426c6f8d9e9a43c1109e3c5a7880",
+          "successful_requests": 4,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3509,
+          "output_tokens_measured": 481,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 25.766266416059807,
+          "invocation_wall_seconds_measured": 25.829213000135496,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "d7c6118f3985b82bfb4593a57a5438bd234380c46110ab87ba32d40db71b7771",
+        "spurious_readings": 0,
+        "eligible": 37,
+        "intervals_exact": [
+          57,
+          86
+        ],
+        "head_reading_pairs": [
+          39,
+          66
+        ],
+        "headwords": [
+          39,
+          66
+        ]
+      },
+      "published": 61,
+      "head_reading_pairs": [
+        65,
+        66
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 29,
+      "comparison_sha256": "9c61d77efa2128f83fd96f92223d5763bdb2849920e8ac65bf0592749028d3a3",
+      "baseline": "data/reviews/genkai-105-baseline.json",
+      "baseline_sha256": "30c4a5c4e1a31d4b2a1a94a8fc223b7ea7eeb684347e9170cc85b65b4b55ae4b",
+      "clear_headwords": {
+        "matches": 65,
+        "predictions": 68,
+        "references": 66,
+        "precision": 0.9558823529411765,
+        "recall": 0.9848484848484849,
+        "f1": 0.9701492537313433
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 5,
+        "predictions": 35,
+        "references": 66,
+        "precision": 0.14285714285714285,
+        "recall": 0.07575757575757576,
+        "f1": 0.09900990099009901
+      },
+      "reading_exact": [
+        65,
+        66
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        65,
+        66
+      ],
+      "intervals_exact": [
+        82,
+        86
+      ],
+      "missing": 4,
+      "ungrounded": [
+        1,
+        86
+      ],
+      "all_fields": [
+        80,
+        86
+      ],
+      "held": 21,
+      "usage": {
+        "input_tokens_measured": 114627,
+        "output_tokens_measured": 12930,
+        "successful_requests": 106,
+        "request_seconds": 716.0080237477086,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-106-section": {
+      "run_id": "6f7129c1e3f3166b41539d5355ff1479f963a50c886d81eab69ce62a71a68c5c",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/106",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "f040601e832e28257dae334e108a9270702c474a8c852cd8f4b075fac1eb308a",
+          "successful_requests": 54,
+          "failed_attempts": 0,
+          "input_tokens_measured": 66296,
+          "output_tokens_measured": 8357,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 476.86799187748693,
+          "invocation_wall_seconds_measured": 477.1256221670192,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 6.880787464502958,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "b2bab6465ae5e2b7bc34e3a2dca35fbf8200866a056afd98248d9613c77148fa",
+          "reused_chunks": 54,
+          "parent_run": "f040601e832e28257dae334e108a9270702c474a8c852cd8f4b075fac1eb308a",
+          "successful_requests": 24,
+          "failed_attempts": 0,
+          "input_tokens_measured": 19699,
+          "output_tokens_measured": 1927,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 196.7786339172162,
+          "invocation_wall_seconds_measured": 196.87515062489547,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "1d19c877ce20cd06da19875adcb9425f8fcfed2b087e5fb06340b60872c2504e",
+          "reused_chunks": 78,
+          "parent_run": "b2bab6465ae5e2b7bc34e3a2dca35fbf8200866a056afd98248d9613c77148fa",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3524,
+          "output_tokens_measured": 701,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 85.04428724921308,
+          "invocation_wall_seconds_measured": 85.09426145791076,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "6f7129c1e3f3166b41539d5355ff1479f963a50c886d81eab69ce62a71a68c5c",
+          "reused_chunks": 83,
+          "parent_run": "1d19c877ce20cd06da19875adcb9425f8fcfed2b087e5fb06340b60872c2504e",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1289,
+          "output_tokens_measured": 172,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 24.183218999765813,
+          "invocation_wall_seconds_measured": 24.230285624973476,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "f040601e832e28257dae334e108a9270702c474a8c852cd8f4b075fac1eb308a",
+        "spurious_readings": 0,
+        "eligible": 47,
+        "intervals_exact": [
+          72,
+          82
+        ],
+        "head_reading_pairs": [
+          47,
+          71
+        ],
+        "headwords": [
+          47,
+          71
+        ]
+      },
+      "published": 69,
+      "head_reading_pairs": [
+        71,
+        71
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 24,
+      "comparison_sha256": "bf86f04d881ee73f2d4e059b9f229e5102f9c1fb473f1556895047e43f988a25",
+      "baseline": "data/reviews/genkai-106-baseline.json",
+      "baseline_sha256": "00d0fd068e39bb91447d7d60a8328f44ff4e0f5b8dea0faf33fa42ad0e4c1402",
+      "clear_headwords": {
+        "matches": 71,
+        "predictions": 71,
+        "references": 71,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 4,
+        "predictions": 27,
+        "references": 71,
+        "precision": 0.14814814814814814,
+        "recall": 0.056338028169014086,
+        "f1": 0.08163265306122448
+      },
+      "reading_exact": [
+        71,
+        71
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        71,
+        71
+      ],
+      "intervals_exact": [
+        82,
+        82
+      ],
+      "missing": 0,
+      "ungrounded": [
+        1,
+        82
+      ],
+      "all_fields": [
+        78,
+        82
+      ],
+      "held": 11,
+      "usage": {
+        "input_tokens_measured": 90808,
+        "output_tokens_measured": 11157,
+        "successful_requests": 85,
+        "request_seconds": 782.874132043682,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-107-section": {
+      "run_id": "4ac00a5172c854fab84449fdd5d1ec3b2cea3793d8030485c186b02a5829f24b",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/107",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "a947a4960a224e01e7c1c63f341b1f9e2f0a7773ee61f06ec00dd61dd6aeb8cd",
+          "successful_requests": 50,
+          "failed_attempts": 0,
+          "input_tokens_measured": 64084,
+          "output_tokens_measured": 7905,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 552.2989042068366,
+          "invocation_wall_seconds_measured": 552.5146102500148,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 5.8713379516463435,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "2ee346ab2c913ad3ed472fc21e5d9f926e9d9a22934dedaad9fb49d2e73a8667",
+          "reused_chunks": 50,
+          "parent_run": "a947a4960a224e01e7c1c63f341b1f9e2f0a7773ee61f06ec00dd61dd6aeb8cd",
+          "successful_requests": 20,
+          "failed_attempts": 0,
+          "input_tokens_measured": 16212,
+          "output_tokens_measured": 1629,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 86.4086399578955,
+          "invocation_wall_seconds_measured": 86.62553095794283,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "6cab61e7ea70282378df13518bcb83b8afaaf6f97b51bae3239e06942562da63",
+          "reused_chunks": 70,
+          "parent_run": "2ee346ab2c913ad3ed472fc21e5d9f926e9d9a22934dedaad9fb49d2e73a8667",
+          "successful_requests": 6,
+          "failed_attempts": 0,
+          "input_tokens_measured": 4497,
+          "output_tokens_measured": 930,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 44.18257850012742,
+          "invocation_wall_seconds_measured": 44.28573437500745,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "4ac00a5172c854fab84449fdd5d1ec3b2cea3793d8030485c186b02a5829f24b",
+          "reused_chunks": 76,
+          "parent_run": "6cab61e7ea70282378df13518bcb83b8afaaf6f97b51bae3239e06942562da63",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1291,
+          "output_tokens_measured": 181,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 8.889935292070732,
+          "invocation_wall_seconds_measured": 8.955564083065838,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "a947a4960a224e01e7c1c63f341b1f9e2f0a7773ee61f06ec00dd61dd6aeb8cd",
+        "spurious_readings": 0,
+        "eligible": 28,
+        "intervals_exact": [
+          59,
+          67
+        ],
+        "head_reading_pairs": [
+          28,
+          48
+        ],
+        "headwords": [
+          29,
+          48
+        ]
+      },
+      "published": 45,
+      "head_reading_pairs": [
+        48,
+        48
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 20,
+      "comparison_sha256": "a8e23941c632a7d3275f04793dd00292b502fcb86a45f607489356ec684974e0",
+      "baseline": "data/reviews/genkai-107-baseline.json",
+      "baseline_sha256": "5b8ed9de0877941a2d7f862f818fe65f30b11c71e8700d10277c813e79565c19",
+      "clear_headwords": {
+        "matches": 48,
+        "predictions": 48,
+        "references": 48,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 6,
+        "predictions": 25,
+        "references": 48,
+        "precision": 0.24,
+        "recall": 0.125,
+        "f1": 0.1643835616438356
+      },
+      "reading_exact": [
+        48,
+        48
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        48,
+        48
+      ],
+      "intervals_exact": [
+        66,
+        67
+      ],
+      "missing": 1,
+      "ungrounded": [
+        1,
+        67
+      ],
+      "all_fields": [
+        63,
+        67
+      ],
+      "held": 19,
+      "usage": {
+        "input_tokens_measured": 86084,
+        "output_tokens_measured": 10645,
+        "successful_requests": 78,
+        "request_seconds": 691.7800579569302,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-108-section": {
+      "run_id": "ec2b9cb9df6eea8485b03d26dd8289296e8c0995236e28af4e202bf6e11c341e",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/108",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "1c812a17a3db780e6e257484f30e8ee7e1ca9899e44260a0b2f709828f93582a",
+          "successful_requests": 43,
+          "failed_attempts": 0,
+          "input_tokens_measured": 58459,
+          "output_tokens_measured": 8749,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 449.13116517011076,
+          "invocation_wall_seconds_measured": 449.64658462512307,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.279050062681446,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "a739c74333674221213e30c356d122e7ebb27530a208fe3533b6a4eaa8112c57",
+          "reused_chunks": 43,
+          "parent_run": "1c812a17a3db780e6e257484f30e8ee7e1ca9899e44260a0b2f709828f93582a",
+          "successful_requests": 26,
+          "failed_attempts": 0,
+          "input_tokens_measured": 20478,
+          "output_tokens_measured": 2570,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 141.16736716544256,
+          "invocation_wall_seconds_measured": 141.42703825002536,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "b5d12c4b402980084ed2af1223ce8436ff1826633d24913bd293617f3d0d8bf9",
+          "reused_chunks": 69,
+          "parent_run": "a739c74333674221213e30c356d122e7ebb27530a208fe3533b6a4eaa8112c57",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2809,
+          "output_tokens_measured": 476,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 25.426352000096813,
+          "invocation_wall_seconds_measured": 25.47534399991855,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "ec2b9cb9df6eea8485b03d26dd8289296e8c0995236e28af4e202bf6e11c341e",
+          "reused_chunks": 72,
+          "parent_run": "b5d12c4b402980084ed2af1223ce8436ff1826633d24913bd293617f3d0d8bf9",
+          "successful_requests": 0,
+          "failed_attempts": 0,
+          "input_tokens_measured": 0,
+          "output_tokens_measured": 0,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 0,
+          "invocation_wall_seconds_measured": 0.021717416821047664,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "1c812a17a3db780e6e257484f30e8ee7e1ca9899e44260a0b2f709828f93582a",
+        "spurious_readings": 0,
+        "eligible": 30,
+        "intervals_exact": [
+          62,
+          70
+        ],
+        "head_reading_pairs": [
+          31,
+          56
+        ],
+        "headwords": [
+          31,
+          56
+        ]
+      },
+      "published": 56,
+      "head_reading_pairs": [
+        56,
+        56
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 26,
+      "comparison_sha256": "c5c834ad9974ec0625a037c31a93118d6526036dd562abd6b9f6046981ea96f6",
+      "baseline": "data/reviews/genkai-108-baseline.json",
+      "baseline_sha256": "5f4e59ecff15aada63e8b96c7804c707ea8db56e0f1843b913f68e9ad2d4270b",
+      "clear_headwords": {
+        "matches": 56,
+        "predictions": 57,
+        "references": 56,
+        "precision": 0.9824561403508771,
+        "recall": 1.0,
+        "f1": 0.9911504424778761
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 7,
+        "predictions": 24,
+        "references": 56,
+        "precision": 0.2916666666666667,
+        "recall": 0.125,
+        "f1": 0.175
+      },
+      "reading_exact": [
+        56,
+        56
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        56,
+        56
+      ],
+      "intervals_exact": [
+        70,
+        70
+      ],
+      "missing": 0,
+      "ungrounded": [
+        1,
+        71
+      ],
+      "all_fields": [
+        70,
+        70
+      ],
+      "held": 14,
+      "usage": {
+        "input_tokens_measured": 81746,
+        "output_tokens_measured": 11795,
+        "successful_requests": 72,
+        "request_seconds": 615.7248843356501,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-109-section": {
+      "run_id": "972b460b15ed4da38fe335fe91e57a55c4ed18d489ff3c170227f1bccf74297f",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/109",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "4b9e56974605df618d51ec01c80d4101ebc43d30ca3ee7971d2c82cdb322f8a5",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 61405,
+          "output_tokens_measured": 8136,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 431.59920070692897,
+          "invocation_wall_seconds_measured": 432.07957712491043,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.519448203544095,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "e3eaec2685c04f3137efe2f00bcda46de2b693aaae7e4afeab4af7f4f366d0a5",
+          "reused_chunks": 48,
+          "parent_run": "4b9e56974605df618d51ec01c80d4101ebc43d30ca3ee7971d2c82cdb322f8a5",
+          "successful_requests": 20,
+          "failed_attempts": 0,
+          "input_tokens_measured": 16660,
+          "output_tokens_measured": 1582,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 88.09204416698776,
+          "invocation_wall_seconds_measured": 88.30339516699314,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "eb1e4094ecc7f76eaa34a0c722c52f2c3115fa6511094c357b20b2637913715b",
+          "reused_chunks": 68,
+          "parent_run": "e3eaec2685c04f3137efe2f00bcda46de2b693aaae7e4afeab4af7f4f366d0a5",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2801,
+          "output_tokens_measured": 445,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 23.075719374930486,
+          "invocation_wall_seconds_measured": 23.153267125133425,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "dbe4ffa72e1089fc819458c5045cbda931ba2f414474e5bdc3b38dcb2ab9829f",
+          "reused_chunks": 71,
+          "parent_run": "eb1e4094ecc7f76eaa34a0c722c52f2c3115fa6511094c357b20b2637913715b",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2696,
+          "output_tokens_measured": 273,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 14.818316166754812,
+          "invocation_wall_seconds_measured": 14.889817458111793,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "972b460b15ed4da38fe335fe91e57a55c4ed18d489ff3c170227f1bccf74297f",
+          "reused_chunks": 74,
+          "parent_run": "dbe4ffa72e1089fc819458c5045cbda931ba2f414474e5bdc3b38dcb2ab9829f",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1079,
+          "output_tokens_measured": 197,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 9.218661833787337,
+          "invocation_wall_seconds_measured": 9.25254216697067,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "4b9e56974605df618d51ec01c80d4101ebc43d30ca3ee7971d2c82cdb322f8a5",
+        "spurious_readings": 0,
+        "eligible": 40,
+        "intervals_exact": [
+          67,
+          75
+        ],
+        "head_reading_pairs": [
+          43,
+          60
+        ],
+        "headwords": [
+          43,
+          60
+        ]
+      },
+      "published": 58,
+      "head_reading_pairs": [
+        60,
+        60
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 20,
+      "comparison_sha256": "cc0612cd4af88ceb3a0876e466843f197dbd5c4862b2beb8e667f26a6b6b6fb9",
+      "baseline": "data/reviews/genkai-109-baseline.json",
+      "baseline_sha256": "c2d2119ab09959830a4deec7b68a53f9a6abc5cde95f6ca244c877313feeb32a",
+      "clear_headwords": {
+        "matches": 60,
+        "predictions": 60,
+        "references": 60,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 2,
+        "predictions": 34,
+        "references": 60,
+        "precision": 0.058823529411764705,
+        "recall": 0.03333333333333333,
+        "f1": 0.0425531914893617
+      },
+      "reading_exact": [
+        60,
+        60
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        60,
+        60
+      ],
+      "intervals_exact": [
+        75,
+        75
+      ],
+      "missing": 0,
+      "ungrounded": [
+        1,
+        75
+      ],
+      "all_fields": [
+        72,
+        75
+      ],
+      "held": 15,
+      "usage": {
+        "input_tokens_measured": 84641,
+        "output_tokens_measured": 10633,
+        "successful_requests": 76,
+        "request_seconds": 566.8039422493894,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-110-section": {
+      "run_id": "671c6edd97ffb5cc43c61860a42d9f5346ba9cf61363351788ea09b8c684f2bd",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/110",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "5da42e552dee4244ded4c473989af289956a0a229cad59a9a8c996da90e76515",
+          "successful_requests": 51,
+          "failed_attempts": 0,
+          "input_tokens_measured": 63615,
+          "output_tokens_measured": 8070,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 473.7332210417371,
+          "invocation_wall_seconds_measured": 473.9374871670734,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 6.283529116468032,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "fa330dd6ebb04f83549ce5eb81a84544ec91588f58297a62f6e9a11855b3a3ee",
+          "reused_chunks": 51,
+          "parent_run": "5da42e552dee4244ded4c473989af289956a0a229cad59a9a8c996da90e76515",
+          "successful_requests": 33,
+          "failed_attempts": 0,
+          "input_tokens_measured": 26109,
+          "output_tokens_measured": 2711,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 164.9475760848727,
+          "invocation_wall_seconds_measured": 165.0721819999162,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "c28ddcf65f7e796e2de36fa3e667e5a2044bc7cba2467e6ab533e173f1ee5923",
+          "reused_chunks": 84,
+          "parent_run": "fa330dd6ebb04f83549ce5eb81a84544ec91588f58297a62f6e9a11855b3a3ee",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 4267,
+          "output_tokens_measured": 695,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 39.49442708166316,
+          "invocation_wall_seconds_measured": 39.54648191714659,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "83b4b9b0b3608aa1bd8431203db264fc19ac37e732b6f55bb3d34f48a615bdf8",
+          "reused_chunks": 89,
+          "parent_run": "c28ddcf65f7e796e2de36fa3e667e5a2044bc7cba2467e6ab533e173f1ee5923",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 761,
+          "output_tokens_measured": 113,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 6.165512000210583,
+          "invocation_wall_seconds_measured": 6.229422958102077,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "671c6edd97ffb5cc43c61860a42d9f5346ba9cf61363351788ea09b8c684f2bd",
+          "reused_chunks": 90,
+          "parent_run": "83b4b9b0b3608aa1bd8431203db264fc19ac37e732b6f55bb3d34f48a615bdf8",
+          "successful_requests": 0,
+          "failed_attempts": 0,
+          "input_tokens_measured": 0,
+          "output_tokens_measured": 0,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 0,
+          "invocation_wall_seconds_measured": 0.03366529103368521,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "5da42e552dee4244ded4c473989af289956a0a229cad59a9a8c996da90e76515",
+        "spurious_readings": 0,
+        "eligible": 52,
+        "intervals_exact": [
+          66,
+          90
+        ],
+        "head_reading_pairs": [
+          52,
+          85
+        ],
+        "headwords": [
+          52,
+          85
+        ]
+      },
+      "published": 83,
+      "head_reading_pairs": [
+        85,
+        85
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 33,
+      "comparison_sha256": "cfdb04156b705b6e9c078a0d47460cfd64bac42a360a47a4ab9e175f362e0aa9",
+      "baseline": "data/reviews/genkai-110-baseline.json",
+      "baseline_sha256": "d0696fb8c3a1517bf66606c48fcc8f19ae262ee72ea7f7f63d68efe43f3e8fd8",
+      "clear_headwords": {
+        "matches": 85,
+        "predictions": 87,
+        "references": 85,
+        "precision": 0.9770114942528736,
+        "recall": 1.0,
+        "f1": 0.9883720930232558
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 2,
+        "predictions": 55,
+        "references": 85,
+        "precision": 0.03636363636363636,
+        "recall": 0.023529411764705882,
+        "f1": 0.02857142857142857
+      },
+      "reading_exact": [
+        85,
+        85
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        84,
+        85
+      ],
+      "intervals_exact": [
+        90,
+        90
+      ],
+      "missing": 0,
+      "ungrounded": [
+        2,
+        92
+      ],
+      "all_fields": [
+        89,
+        90
+      ],
+      "held": 6,
+      "usage": {
+        "input_tokens_measured": 94752,
+        "output_tokens_measured": 11589,
+        "successful_requests": 90,
+        "request_seconds": 684.3407362084836,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-111-section": {
+      "run_id": "df3349d9be972ea046e092706f399af8dac4a9f61e2b748cc1342dd48006cf42",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/111",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "aedac5936adb6bdc7ec65df18908d2eeb877c790cca35dd607eb8581debd84f0",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 61569,
+          "output_tokens_measured": 8770,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 457.775115088094,
+          "invocation_wall_seconds_measured": 458.311347583076,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.344352300571962,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "502e3a23c14d6002aac2a85d2f9d0e4e8b9c4397bb94943ccedda5a1d3be41f6",
+          "reused_chunks": 48,
+          "parent_run": "aedac5936adb6bdc7ec65df18908d2eeb877c790cca35dd607eb8581debd84f0",
+          "successful_requests": 29,
+          "failed_attempts": 0,
+          "input_tokens_measured": 23804,
+          "output_tokens_measured": 2804,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 153.6415527900681,
+          "invocation_wall_seconds_measured": 153.96204766607843,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "cf1de41f4a9b17a9e29ff5457ad39c795db56965bb453bec1959cace8125909b",
+          "reused_chunks": 77,
+          "parent_run": "502e3a23c14d6002aac2a85d2f9d0e4e8b9c4397bb94943ccedda5a1d3be41f6",
+          "successful_requests": 8,
+          "failed_attempts": 0,
+          "input_tokens_measured": 7242,
+          "output_tokens_measured": 1408,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 72.7363632931374,
+          "invocation_wall_seconds_measured": 72.84997724997811,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "3379c17b27dbb1bcafe29fd6255dbc6806db6d1741a4b64c730d07d3f2c07a8e",
+          "reused_chunks": 85,
+          "parent_run": "cf1de41f4a9b17a9e29ff5457ad39c795db56965bb453bec1959cace8125909b",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2375,
+          "output_tokens_measured": 356,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 18.591025623958558,
+          "invocation_wall_seconds_measured": 18.674346749903634,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "0a3e61c801f8d31781c1cfcd3f4ebb94874946acb780889d0c001e7fe6795ad9",
+          "reused_chunks": 88,
+          "parent_run": "3379c17b27dbb1bcafe29fd6255dbc6806db6d1741a4b64c730d07d3f2c07a8e",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 456,
+          "output_tokens_measured": 214,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 9.118292749859393,
+          "invocation_wall_seconds_measured": 9.184409542009234,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "df3349d9be972ea046e092706f399af8dac4a9f61e2b748cc1342dd48006cf42",
+          "reused_chunks": 89,
+          "parent_run": "0a3e61c801f8d31781c1cfcd3f4ebb94874946acb780889d0c001e7fe6795ad9",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 685,
+          "output_tokens_measured": 140,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 6.520900416886434,
+          "invocation_wall_seconds_measured": 6.5996492088306695,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "aedac5936adb6bdc7ec65df18908d2eeb877c790cca35dd607eb8581debd84f0",
+        "spurious_readings": 0,
+        "eligible": 46,
+        "intervals_exact": [
+          65,
+          83
+        ],
+        "head_reading_pairs": [
+          47,
+          75
+        ],
+        "headwords": [
+          47,
+          75
+        ]
+      },
+      "published": 72,
+      "head_reading_pairs": [
+        74,
+        75
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 29,
+      "comparison_sha256": "5cb51ea58edcd28323455da69b785ee312220d4bbd53849771f87769a9c8732d",
+      "baseline": "data/reviews/genkai-111-baseline.json",
+      "baseline_sha256": "c774f80ab68b28cfcf42e3cc795c9719ced490f1243f693519dc5a97b4a7973c",
+      "clear_headwords": {
+        "matches": 74,
+        "predictions": 77,
+        "references": 75,
+        "precision": 0.961038961038961,
+        "recall": 0.9866666666666667,
+        "f1": 0.9736842105263158
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 4,
+        "predictions": 38,
+        "references": 75,
+        "precision": 0.10526315789473684,
+        "recall": 0.05333333333333334,
+        "f1": 0.07079646017699115
+      },
+      "reading_exact": [
+        74,
+        75
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        74,
+        75
+      ],
+      "intervals_exact": [
+        82,
+        83
+      ],
+      "missing": 1,
+      "ungrounded": [
+        3,
+        85
+      ],
+      "all_fields": [
+        80,
+        83
+      ],
+      "held": 9,
+      "usage": {
+        "input_tokens_measured": 96131,
+        "output_tokens_measured": 13692,
+        "successful_requests": 90,
+        "request_seconds": 718.3832499620039,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-112-section": {
+      "run_id": "35948de231c907b55a70b4247fb9ea80616c6443289013be5a48b77b0f0ca9ff",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/112",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "7c175fe808f17f8f7ac0034f32238cf00346b39683397417d1ed2a46ad4edb36",
+          "successful_requests": 49,
+          "failed_attempts": 0,
+          "input_tokens_measured": 60250,
+          "output_tokens_measured": 8221,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 453.66498245857656,
+          "invocation_wall_seconds_measured": 454.2041641669348,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.051894836487658,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "e461bd0f457f54177bae4d76a1bcabd801781d85aeedd139d4873fc4ace7f495",
+          "reused_chunks": 49,
+          "parent_run": "7c175fe808f17f8f7ac0034f32238cf00346b39683397417d1ed2a46ad4edb36",
+          "successful_requests": 28,
+          "failed_attempts": 0,
+          "input_tokens_measured": 25075,
+          "output_tokens_measured": 2655,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 404.55227296007797,
+          "invocation_wall_seconds_measured": 404.8518159999512,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "10bf7ef36065501a3760ebc9bbb585c99895848c0a602fe12214e7537e354c8b",
+          "reused_chunks": 77,
+          "parent_run": "e461bd0f457f54177bae4d76a1bcabd801781d85aeedd139d4873fc4ace7f495",
+          "successful_requests": 9,
+          "failed_attempts": 0,
+          "input_tokens_measured": 7634,
+          "output_tokens_measured": 1741,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 170.76389595889486,
+          "invocation_wall_seconds_measured": 170.90647570881993,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "d39f980884893b0ea5c92f2dedfef982de4783c6edcfd4279489341290647894",
+          "reused_chunks": 86,
+          "parent_run": "10bf7ef36065501a3760ebc9bbb585c99895848c0a602fe12214e7537e354c8b",
+          "successful_requests": 8,
+          "failed_attempts": 0,
+          "input_tokens_measured": 7224,
+          "output_tokens_measured": 1091,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 128.49067179113626,
+          "invocation_wall_seconds_measured": 128.64276016689837,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "d81fbf2687a67bf29816c8459c0858598925abcc8193939a9bca4b236e21b342",
+          "reused_chunks": 94,
+          "parent_run": "d39f980884893b0ea5c92f2dedfef982de4783c6edcfd4279489341290647894",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 954,
+          "output_tokens_measured": 332,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 25.274911833927035,
+          "invocation_wall_seconds_measured": 25.360778915928677,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "cb801e47fd673b3b8ab26366c170f75769ef301a1b60f5b994f661bbed8f7cac",
+          "reused_chunks": 96,
+          "parent_run": "d81fbf2687a67bf29816c8459c0858598925abcc8193939a9bca4b236e21b342",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 667,
+          "output_tokens_measured": 99,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 14.303725542034954,
+          "invocation_wall_seconds_measured": 14.371186124859378,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "35948de231c907b55a70b4247fb9ea80616c6443289013be5a48b77b0f0ca9ff",
+          "reused_chunks": 97,
+          "parent_run": "cb801e47fd673b3b8ab26366c170f75769ef301a1b60f5b994f661bbed8f7cac",
+          "successful_requests": 0,
+          "failed_attempts": 0,
+          "input_tokens_measured": 0,
+          "output_tokens_measured": 0,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 0,
+          "invocation_wall_seconds_measured": 0.04911183309741318,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "7c175fe808f17f8f7ac0034f32238cf00346b39683397417d1ed2a46ad4edb36",
+        "spurious_readings": 0,
+        "eligible": 37,
+        "intervals_exact": [
+          58,
+          75
+        ],
+        "head_reading_pairs": [
+          40,
+          65
+        ],
+        "headwords": [
+          40,
+          65
+        ]
+      },
+      "published": 54,
+      "head_reading_pairs": [
+        62,
+        65
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 28,
+      "comparison_sha256": "9026f8c9f55a742e75eaa008ae58a2e39ba5702d276f2dbba87da196f62f468f",
+      "baseline": "data/reviews/genkai-112-baseline.json",
+      "baseline_sha256": "bf10d436e6ace19a4f625d26bd3ffe71dd0d73cfb1deaef471a9b002aeb2fc05",
+      "clear_headwords": {
+        "matches": 62,
+        "predictions": 65,
+        "references": 65,
+        "precision": 0.9538461538461539,
+        "recall": 0.9538461538461539,
+        "f1": 0.9538461538461539
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 3,
+        "predictions": 40,
+        "references": 65,
+        "precision": 0.075,
+        "recall": 0.046153846153846156,
+        "f1": 0.05714285714285714
+      },
+      "reading_exact": [
+        62,
+        65
+      ],
+      "variant_lists_exact": [
+        2,
+        2
+      ],
+      "definition_lists_exact": [
+        60,
+        65
+      ],
+      "intervals_exact": [
+        70,
+        75
+      ],
+      "missing": 5,
+      "ungrounded": [
+        2,
+        75
+      ],
+      "all_fields": [
+        68,
+        75
+      ],
+      "held": 16,
+      "usage": {
+        "input_tokens_measured": 101804,
+        "output_tokens_measured": 14139,
+        "successful_requests": 97,
+        "request_seconds": 1197.0504605446476,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-113-section": {
+      "run_id": "ec59addec425399cffdf521e9453735f6f9ff231f5e69f1b094d391d72648a07",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/113",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "6bbeeeab137bc3981f6c477699314f94468a7213f010a8bbb5282d7cff6decfd",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 61443,
+          "output_tokens_measured": 8628,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 754.4424363316502,
+          "invocation_wall_seconds_measured": 755.0103454159107,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 4.345635818000088,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "c5595ac8684af41dede9534992ff8f53330e78cab6c7d4aa2058546909a62db2",
+          "reused_chunks": 48,
+          "parent_run": "6bbeeeab137bc3981f6c477699314f94468a7213f010a8bbb5282d7cff6decfd",
+          "successful_requests": 18,
+          "failed_attempts": 0,
+          "input_tokens_measured": 14795,
+          "output_tokens_measured": 1672,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 115.92006449890323,
+          "invocation_wall_seconds_measured": 116.12095799995586,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "6cddf9cf1dd021a35521d980e36148d4c76e2febfa82eae5568a7fe711c0ddb9",
+          "reused_chunks": 66,
+          "parent_run": "c5595ac8684af41dede9534992ff8f53330e78cab6c7d4aa2058546909a62db2",
+          "successful_requests": 6,
+          "failed_attempts": 0,
+          "input_tokens_measured": 5567,
+          "output_tokens_measured": 833,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 47.01132525014691,
+          "invocation_wall_seconds_measured": 47.12273816601373,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "fecf5f8ad435b34f5b73b361e93bdc54e63c7ae92dd5e84c0408bee8202f492c",
+          "reused_chunks": 72,
+          "parent_run": "6cddf9cf1dd021a35521d980e36148d4c76e2febfa82eae5568a7fe711c0ddb9",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2699,
+          "output_tokens_measured": 272,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 15.719437874155119,
+          "invocation_wall_seconds_measured": 15.798640083055943,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "ec59addec425399cffdf521e9453735f6f9ff231f5e69f1b094d391d72648a07",
+          "reused_chunks": 75,
+          "parent_run": "fecf5f8ad435b34f5b73b361e93bdc54e63c7ae92dd5e84c0408bee8202f492c",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1081,
+          "output_tokens_measured": 192,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 9.828086126362905,
+          "invocation_wall_seconds_measured": 9.893844875041395,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "6bbeeeab137bc3981f6c477699314f94468a7213f010a8bbb5282d7cff6decfd",
+        "spurious_readings": 0,
+        "eligible": 44,
+        "intervals_exact": [
+          64,
+          77
+        ],
+        "head_reading_pairs": [
+          46,
+          62
+        ],
+        "headwords": [
+          46,
+          62
+        ]
+      },
+      "published": 57,
+      "head_reading_pairs": [
+        62,
+        62
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 18,
+      "comparison_sha256": "234c83dabc7f147b7359266b4f132a012d5f42a5e393c306e27f3523fed78f18",
+      "baseline": "data/reviews/genkai-113-baseline.json",
+      "baseline_sha256": "f678e00e8a012ac3472ec89801905413c19bd9ed73600e054f609e553de278a9",
+      "clear_headwords": {
+        "matches": 62,
+        "predictions": 62,
+        "references": 62,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 4,
+        "predictions": 24,
+        "references": 62,
+        "precision": 0.16666666666666666,
+        "recall": 0.06451612903225806,
+        "f1": 0.09302325581395349
+      },
+      "reading_exact": [
+        62,
+        62
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        59,
+        62
+      ],
+      "intervals_exact": [
+        77,
+        77
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        77
+      ],
+      "all_fields": [
+        72,
+        77
+      ],
+      "held": 18,
+      "usage": {
+        "input_tokens_measured": 85585,
+        "output_tokens_measured": 11597,
+        "successful_requests": 77,
+        "request_seconds": 942.9213500812184,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-114-section": {
+      "run_id": "d2070881291a2fbd365da15c570736145d332f5ec0b28c7ad76fb48e5fdc3ac9",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/114",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "71a69760cc72abe90d277769bfc9507a295e96d4bf0ef9e03fa3d3bbab85a46e",
+          "successful_requests": 36,
+          "failed_attempts": 0,
+          "input_tokens_measured": 47922,
+          "output_tokens_measured": 12366,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": true,
+          "request_seconds": 602.7118253333028,
+          "invocation_wall_seconds_measured": 603.092071791878,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "19ba356f9dec3a8fdcf9976655dd0fa5f11d35c21f219ad26947eb1e845d2eb0",
+          "reused_chunks": 35,
+          "parent_run": "71a69760cc72abe90d277769bfc9507a295e96d4bf0ef9e03fa3d3bbab85a46e",
+          "successful_requests": 16,
+          "failed_attempts": 0,
+          "input_tokens_measured": 23494,
+          "output_tokens_measured": 4047,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 209.59033991745673,
+          "invocation_wall_seconds_measured": 209.80444208392873,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "95fa186940b3f47e33556ef76a9522da0c44d0cdb6efae1bde24c243b6484feb",
+          "reused_chunks": 51,
+          "parent_run": "19ba356f9dec3a8fdcf9976655dd0fa5f11d35c21f219ad26947eb1e845d2eb0",
+          "successful_requests": 32,
+          "failed_attempts": 0,
+          "input_tokens_measured": 25463,
+          "output_tokens_measured": 2662,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 151.68192729190923,
+          "invocation_wall_seconds_measured": 152.03949595801532,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "dd553014297e0a972647b00a4c2be5b1cd4e674c07340fc9287ed50697b08824",
+          "reused_chunks": 83,
+          "parent_run": "95fa186940b3f47e33556ef76a9522da0c44d0cdb6efae1bde24c243b6484feb",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3718,
+          "output_tokens_measured": 811,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 39.632349957479164,
+          "invocation_wall_seconds_measured": 39.72722237510607,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "229051ae858960bd2d63ce114555e3ef093dc143d7c5bceb608e8359535e321f",
+          "reused_chunks": 88,
+          "parent_run": "dd553014297e0a972647b00a4c2be5b1cd4e674c07340fc9287ed50697b08824",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2174,
+          "output_tokens_measured": 388,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 19.257060624891892,
+          "invocation_wall_seconds_measured": 19.35160845797509,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "d2070881291a2fbd365da15c570736145d332f5ec0b28c7ad76fb48e5fdc3ac9",
+          "reused_chunks": 91,
+          "parent_run": "229051ae858960bd2d63ce114555e3ef093dc143d7c5bceb608e8359535e321f",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 464,
+          "output_tokens_measured": 227,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 9.839921124977991,
+          "invocation_wall_seconds_measured": 9.904053749982268,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": null,
+      "published": 64,
+      "head_reading_pairs": [
+        66,
+        68
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 32,
+      "comparison_sha256": "6454402fe0fa9ad0b5969675cdd3502eeb3f90575e4c8a20575e166ddcb12742",
+      "baseline": "data/reviews/genkai-114-baseline.json",
+      "baseline_sha256": "f586d3f667b46ed5ff15163523d1b51d1ec849f9139fdf20b6ef25e0d4e506e7",
+      "clear_headwords": {
+        "matches": 67,
+        "predictions": 69,
+        "references": 68,
+        "precision": 0.9710144927536232,
+        "recall": 0.9852941176470589,
+        "f1": 0.9781021897810219
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 2,
+        "predictions": 32,
+        "references": 68,
+        "precision": 0.0625,
+        "recall": 0.029411764705882353,
+        "f1": 0.04
+      },
+      "reading_exact": [
+        66,
+        68
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        65,
+        68
+      ],
+      "intervals_exact": [
+        81,
+        82
+      ],
+      "missing": 1,
+      "ungrounded": [
+        1,
+        83
+      ],
+      "all_fields": [
+        76,
+        82
+      ],
+      "held": 17,
+      "usage": {
+        "input_tokens_measured": 103235,
+        "output_tokens_measured": 20501,
+        "successful_requests": 93,
+        "request_seconds": 1032.7134242500179,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-115-section": {
+      "run_id": "792686d7b6fc1c404ad9ac02ef2e6522dab2be25e778496268df5c6755637ba5",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/115",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "88a4b147ec54f588540347750dc98f6126665f9ebfe8004d128f42dcdb930be8",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 62441,
+          "output_tokens_measured": 7851,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 416.77251691627316,
+          "invocation_wall_seconds_measured": 417.32630724995397,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.624729006346031,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "5368d257d787b996d42136eb7edc14f32388001297fcdf00a52a23a3c5eab8b9",
+          "reused_chunks": 48,
+          "parent_run": "88a4b147ec54f588540347750dc98f6126665f9ebfe8004d128f42dcdb930be8",
+          "successful_requests": 19,
+          "failed_attempts": 0,
+          "input_tokens_measured": 15231,
+          "output_tokens_measured": 1904,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 103.51067649759352,
+          "invocation_wall_seconds_measured": 103.73421445884742,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "ae0d45843f51c051ffff82a08d97e5743aa198ba38c2a611480c5f56948fcaa5",
+          "reused_chunks": 67,
+          "parent_run": "5368d257d787b996d42136eb7edc14f32388001297fcdf00a52a23a3c5eab8b9",
+          "successful_requests": 4,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3537,
+          "output_tokens_measured": 780,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 38.37352408398874,
+          "invocation_wall_seconds_measured": 38.45235158293508,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "9bd76338dadf4f4dfa347426d1b3ad6a223965e858bf925db2ccbb13eef5288b",
+          "reused_chunks": 71,
+          "parent_run": "ae0d45843f51c051ffff82a08d97e5743aa198ba38c2a611480c5f56948fcaa5",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2666,
+          "output_tokens_measured": 449,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 23.21171866566874,
+          "invocation_wall_seconds_measured": 23.285570834064856,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "14318716b66eda326362fa32996338efac2fed840b23f8ba119ba49aa40140bd",
+          "reused_chunks": 74,
+          "parent_run": "9bd76338dadf4f4dfa347426d1b3ad6a223965e858bf925db2ccbb13eef5288b",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 443,
+          "output_tokens_measured": 186,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 8.508398916106671,
+          "invocation_wall_seconds_measured": 8.568213500082493,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "792686d7b6fc1c404ad9ac02ef2e6522dab2be25e778496268df5c6755637ba5",
+          "reused_chunks": 75,
+          "parent_run": "14318716b66eda326362fa32996338efac2fed840b23f8ba119ba49aa40140bd",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 583,
+          "output_tokens_measured": 346,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 14.263598999939859,
+          "invocation_wall_seconds_measured": 14.336562500102445,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "88a4b147ec54f588540347750dc98f6126665f9ebfe8004d128f42dcdb930be8",
+        "spurious_readings": 0,
+        "eligible": 38,
+        "intervals_exact": [
+          63,
+          78
+        ],
+        "head_reading_pairs": [
+          39,
+          57
+        ],
+        "headwords": [
+          39,
+          57
+        ]
+      },
+      "published": 55,
+      "head_reading_pairs": [
+        57,
+        57
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 19,
+      "comparison_sha256": "91739b862ad408f7f1462d2201fa062d7f92f42e5881b8f3e33995186e0ef723",
+      "baseline": "data/reviews/genkai-115-baseline.json",
+      "baseline_sha256": "4211f6d8b09b79326df3eeb2bfbb099c63228ae68063f74b295722a49321bfdf",
+      "clear_headwords": {
+        "matches": 57,
+        "predictions": 59,
+        "references": 57,
+        "precision": 0.9661016949152542,
+        "recall": 1.0,
+        "f1": 0.9827586206896551
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 25,
+        "references": 57,
+        "precision": 0.04,
+        "recall": 0.017543859649122806,
+        "f1": 0.024390243902439025
+      },
+      "reading_exact": [
+        57,
+        57
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        57,
+        57
+      ],
+      "intervals_exact": [
+        74,
+        78
+      ],
+      "missing": 4,
+      "ungrounded": [
+        0,
+        76
+      ],
+      "all_fields": [
+        73,
+        78
+      ],
+      "held": 21,
+      "usage": {
+        "input_tokens_measured": 84901,
+        "output_tokens_measured": 11516,
+        "successful_requests": 76,
+        "request_seconds": 604.6404340795707,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-116-section": {
+      "run_id": "b99c2b988d66bfab4410a198063d52625acf346752a2c6b8ae868c2bb6fe2809",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/116",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "acaf6dc974e61099bd6ca87fd972e9ce913a097cc430e024e744c0fb444f66e6",
+          "successful_requests": 58,
+          "failed_attempts": 0,
+          "input_tokens_measured": 71896,
+          "output_tokens_measured": 8815,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 474.1732433733996,
+          "invocation_wall_seconds_measured": 474.79039104213007,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.1610547815368575,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "030d2b144615bb4715063338701b9a5ff80d7b81d6e3782d825e2446ccefd803",
+          "reused_chunks": 58,
+          "parent_run": "acaf6dc974e61099bd6ca87fd972e9ce913a097cc430e024e744c0fb444f66e6",
+          "successful_requests": 16,
+          "failed_attempts": 0,
+          "input_tokens_measured": 14268,
+          "output_tokens_measured": 1399,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 80.16287612426095,
+          "invocation_wall_seconds_measured": 80.34896579198539,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "eaca4e05a7d0e0cc8a3d719117da5e2c2cab70aeb7bbf49b6f3d4a007fcb4b4b",
+          "reused_chunks": 74,
+          "parent_run": "030d2b144615bb4715063338701b9a5ff80d7b81d6e3782d825e2446ccefd803",
+          "successful_requests": 4,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2684,
+          "output_tokens_measured": 560,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 28.414248208049685,
+          "invocation_wall_seconds_measured": 28.49827400012873,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "b99c2b988d66bfab4410a198063d52625acf346752a2c6b8ae868c2bb6fe2809",
+          "reused_chunks": 78,
+          "parent_run": "eaca4e05a7d0e0cc8a3d719117da5e2c2cab70aeb7bbf49b6f3d4a007fcb4b4b",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 774,
+          "output_tokens_measured": 143,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 7.530311000067741,
+          "invocation_wall_seconds_measured": 7.582215624861419,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "acaf6dc974e61099bd6ca87fd972e9ce913a097cc430e024e744c0fb444f66e6",
+        "spurious_readings": 0,
+        "eligible": 45,
+        "intervals_exact": [
+          70,
+          73
+        ],
+        "head_reading_pairs": [
+          45,
+          61
+        ],
+        "headwords": [
+          47,
+          61
+        ]
+      },
+      "published": 58,
+      "head_reading_pairs": [
+        61,
+        61
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 16,
+      "comparison_sha256": "949a7862d31dd86227def6608a7771c38a5ceeac27190939376293524523c434",
+      "baseline": "data/reviews/genkai-116-baseline.json",
+      "baseline_sha256": "12190dd6053fd8de9f750e52f51fb8d8e490e40d07605d94e9fae5f990937578",
+      "clear_headwords": {
+        "matches": 61,
+        "predictions": 62,
+        "references": 61,
+        "precision": 0.9838709677419355,
+        "recall": 1.0,
+        "f1": 0.991869918699187
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 2,
+        "predictions": 15,
+        "references": 61,
+        "precision": 0.13333333333333333,
+        "recall": 0.03278688524590164,
+        "f1": 0.05263157894736842
+      },
+      "reading_exact": [
+        61,
+        61
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        60,
+        61
+      ],
+      "intervals_exact": [
+        73,
+        73
+      ],
+      "missing": 0,
+      "ungrounded": [
+        2,
+        74
+      ],
+      "all_fields": [
+        70,
+        73
+      ],
+      "held": 13,
+      "usage": {
+        "input_tokens_measured": 89622,
+        "output_tokens_measured": 10917,
+        "successful_requests": 79,
+        "request_seconds": 590.280678705778,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-117-section": {
+      "run_id": "e7b38fdd6ad8aef5fc948b285c550ada809febc619d54f805cb18ccdc7802ab6",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/117",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "ca7f632eb3a986c85eb51cc2bb766b19f2c59c7dc7db8c98643974ecb4785cbd",
+          "successful_requests": 44,
+          "failed_attempts": 0,
+          "input_tokens_measured": 55735,
+          "output_tokens_measured": 8188,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 436.6554070445709,
+          "invocation_wall_seconds_measured": 437.13638566597365,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.318082193332751,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "93afa4d47b7a4de3a55466b148e52e9b2fa0bbca5b2a0273a84d688ea94ad806",
+          "reused_chunks": 44,
+          "parent_run": "ca7f632eb3a986c85eb51cc2bb766b19f2c59c7dc7db8c98643974ecb4785cbd",
+          "successful_requests": 23,
+          "failed_attempts": 0,
+          "input_tokens_measured": 17634,
+          "output_tokens_measured": 1999,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 113.72802246152423,
+          "invocation_wall_seconds_measured": 113.93895624997094,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "ffac18ce335d7d3ba39fdaa64ef1397f87a734471db4ab29b3f0324093f16985",
+          "reused_chunks": 67,
+          "parent_run": "93afa4d47b7a4de3a55466b148e52e9b2fa0bbca5b2a0273a84d688ea94ad806",
+          "successful_requests": 3,
+          "failed_attempts": 0,
+          "input_tokens_measured": 2465,
+          "output_tokens_measured": 417,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 22.11570170801133,
+          "invocation_wall_seconds_measured": 22.156243375036865,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "0e3c0e617c671dc6a732ffad321aac9893f31cacc0ceed5fc98cd342c4ad7fc3",
+          "reused_chunks": 70,
+          "parent_run": "ffac18ce335d7d3ba39fdaa64ef1397f87a734471db4ab29b3f0324093f16985",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1367,
+          "output_tokens_measured": 236,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 12.746966916136444,
+          "invocation_wall_seconds_measured": 12.787304166005924,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "e7b38fdd6ad8aef5fc948b285c550ada809febc619d54f805cb18ccdc7802ab6",
+          "reused_chunks": 72,
+          "parent_run": "0e3c0e617c671dc6a732ffad321aac9893f31cacc0ceed5fc98cd342c4ad7fc3",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 435,
+          "output_tokens_measured": 170,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 8.099498833995312,
+          "invocation_wall_seconds_measured": 8.129697791999206,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "ca7f632eb3a986c85eb51cc2bb766b19f2c59c7dc7db8c98643974ecb4785cbd",
+        "spurious_readings": 0,
+        "eligible": 31,
+        "intervals_exact": [
+          50,
+          66
+        ],
+        "head_reading_pairs": [
+          32,
+          54
+        ],
+        "headwords": [
+          32,
+          54
+        ]
+      },
+      "published": 52,
+      "head_reading_pairs": [
+        54,
+        54
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 23,
+      "comparison_sha256": "78745da0ee81f722e083b9ef147b336bf61979fdad0f2cc3172299a97f268825",
+      "baseline": "data/reviews/genkai-117-baseline.json",
+      "baseline_sha256": "96c8df2bb79f3209dbb0f8daa37d845811b4c70d78b26ff217a663b4defc4efb",
+      "clear_headwords": {
+        "matches": 54,
+        "predictions": 57,
+        "references": 54,
+        "precision": 0.9473684210526315,
+        "recall": 1.0,
+        "f1": 0.972972972972973
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 2,
+        "predictions": 24,
+        "references": 54,
+        "precision": 0.08333333333333333,
+        "recall": 0.037037037037037035,
+        "f1": 0.05128205128205128
+      },
+      "reading_exact": [
+        54,
+        54
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        53,
+        54
+      ],
+      "intervals_exact": [
+        64,
+        66
+      ],
+      "missing": 2,
+      "ungrounded": [
+        3,
+        67
+      ],
+      "all_fields": [
+        57,
+        66
+      ],
+      "held": 13,
+      "usage": {
+        "input_tokens_measured": 77636,
+        "output_tokens_measured": 11010,
+        "successful_requests": 73,
+        "request_seconds": 593.3455969642382,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-118-section": {
+      "run_id": "82957d1646c66a32aaae14c45acc387094be6aa60c98fe0bc1e87e06abb66aff",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/118",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "98f8f5e4a133f6035d1c047470dff1d7d8bc72ca0c2ec3f16ee85fb64c31cafd",
+          "successful_requests": 43,
+          "failed_attempts": 0,
+          "input_tokens_measured": 55360,
+          "output_tokens_measured": 8576,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 447.46842437330633,
+          "invocation_wall_seconds_measured": 447.99688645801507,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.350497513577274,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "3be7f83b2edcd302571ba961844af7de84bc2ad8945ad730cb2104f5f5984952",
+          "reused_chunks": 43,
+          "parent_run": "98f8f5e4a133f6035d1c047470dff1d7d8bc72ca0c2ec3f16ee85fb64c31cafd",
+          "successful_requests": 25,
+          "failed_attempts": 0,
+          "input_tokens_measured": 20228,
+          "output_tokens_measured": 2273,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 127.98230562498793,
+          "invocation_wall_seconds_measured": 128.23703075014055,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "6e047ae5c78549c5e5ea0564af794bcb2108b9a67619f9f4485178854b4761f0",
+          "reused_chunks": 68,
+          "parent_run": "3be7f83b2edcd302571ba961844af7de84bc2ad8945ad730cb2104f5f5984952",
+          "successful_requests": 4,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3909,
+          "output_tokens_measured": 851,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 83.71540583414026,
+          "invocation_wall_seconds_measured": 83.79815912502818,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "aafffdba98847b49b93a4342828d84e294a3ed9e4019feee4567807411d1c60c",
+          "reused_chunks": 72,
+          "parent_run": "6e047ae5c78549c5e5ea0564af794bcb2108b9a67619f9f4485178854b4761f0",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1138,
+          "output_tokens_measured": 327,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 26.68505841610022,
+          "invocation_wall_seconds_measured": 26.750179499853402,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "628086b25f987a2f5c35649e048be285eb8813a2636eabf5da89b8a44958a121",
+          "reused_chunks": 73,
+          "parent_run": "aafffdba98847b49b93a4342828d84e294a3ed9e4019feee4567807411d1c60c",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 547,
+          "output_tokens_measured": 393,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 28.250057000201195,
+          "invocation_wall_seconds_measured": 28.31523441709578,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "82957d1646c66a32aaae14c45acc387094be6aa60c98fe0bc1e87e06abb66aff",
+          "reused_chunks": 74,
+          "parent_run": "628086b25f987a2f5c35649e048be285eb8813a2636eabf5da89b8a44958a121",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 774,
+          "output_tokens_measured": 398,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 21.05440383288078,
+          "invocation_wall_seconds_measured": 21.134590334026143,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "98f8f5e4a133f6035d1c047470dff1d7d8bc72ca0c2ec3f16ee85fb64c31cafd",
+        "spurious_readings": 0,
+        "eligible": 37,
+        "intervals_exact": [
+          64,
+          74
+        ],
+        "head_reading_pairs": [
+          39,
+          62
+        ],
+        "headwords": [
+          39,
+          62
+        ]
+      },
+      "published": 61,
+      "head_reading_pairs": [
+        62,
+        62
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 25,
+      "comparison_sha256": "6bce1d2055446bc8ffecf8aa69faccceecabdff46a30e2091208bf57b5b68a14",
+      "baseline": "data/reviews/genkai-118-baseline.json",
+      "baseline_sha256": "36bdccfcfa64559db2dbc7aa3ddb38e40c75a0f229a584a4c676abc543611a27",
+      "clear_headwords": {
+        "matches": 62,
+        "predictions": 62,
+        "references": 62,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 6,
+        "predictions": 25,
+        "references": 62,
+        "precision": 0.24,
+        "recall": 0.0967741935483871,
+        "f1": 0.13793103448275862
+      },
+      "reading_exact": [
+        62,
+        62
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        62,
+        62
+      ],
+      "intervals_exact": [
+        74,
+        74
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        74
+      ],
+      "all_fields": [
+        73,
+        74
+      ],
+      "held": 12,
+      "usage": {
+        "input_tokens_measured": 81956,
+        "output_tokens_measured": 12818,
+        "successful_requests": 75,
+        "request_seconds": 735.1556550816167,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-119-section": {
+      "run_id": "20b77ba25aee6709b1753f05361ca5820c6ba90cd0c4bf782793b3041357069a",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/119",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "332fb98e1d9acbeedffd0fa70f5fee11a502c061b4b1d2c86a5b9beb7db0d839",
+          "successful_requests": 42,
+          "failed_attempts": 0,
+          "input_tokens_measured": 54617,
+          "output_tokens_measured": 8163,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 521.690302165458,
+          "invocation_wall_seconds_measured": 522.1477797499392,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 6.3660138545296325,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "d689a6e58662e41d3c2c731642293ce711bdd1e0ab987c23092972ed7cdc89d1",
+          "reused_chunks": 42,
+          "parent_run": "332fb98e1d9acbeedffd0fa70f5fee11a502c061b4b1d2c86a5b9beb7db0d839",
+          "successful_requests": 12,
+          "failed_attempts": 0,
+          "input_tokens_measured": 9942,
+          "output_tokens_measured": 1490,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 80.57590254070237,
+          "invocation_wall_seconds_measured": 80.71094662486576,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "229f99718e86de532972d5eda0159a87a916b5fffbdb24349de62fce801db103",
+          "reused_chunks": 54,
+          "parent_run": "d689a6e58662e41d3c2c731642293ce711bdd1e0ab987c23092972ed7cdc89d1",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 4831,
+          "output_tokens_measured": 984,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 51.38395804166794,
+          "invocation_wall_seconds_measured": 51.45177120785229,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "dee9c0a513daba49a64c6a1b165427604be903ad97352e69e6bed966d4d1d323",
+          "reused_chunks": 59,
+          "parent_run": "229f99718e86de532972d5eda0159a87a916b5fffbdb24349de62fce801db103",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1916,
+          "output_tokens_measured": 439,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 21.411083332961425,
+          "invocation_wall_seconds_measured": 21.44214329100214,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "7a6b35451b817afcf5e72c80a2fd36f595312554d73b77a934c9d478486c9ea4",
+          "reused_chunks": 61,
+          "parent_run": "dee9c0a513daba49a64c6a1b165427604be903ad97352e69e6bed966d4d1d323",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 719,
+          "output_tokens_measured": 345,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 14.6185771250166,
+          "invocation_wall_seconds_measured": 14.68101695808582,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "20b77ba25aee6709b1753f05361ca5820c6ba90cd0c4bf782793b3041357069a",
+          "reused_chunks": 62,
+          "parent_run": "7a6b35451b817afcf5e72c80a2fd36f595312554d73b77a934c9d478486c9ea4",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 655,
+          "output_tokens_measured": 345,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 14.607106375042349,
+          "invocation_wall_seconds_measured": 14.672780374996364,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "332fb98e1d9acbeedffd0fa70f5fee11a502c061b4b1d2c86a5b9beb7db0d839",
+        "spurious_readings": 0,
+        "eligible": 42,
+        "intervals_exact": [
+          59,
+          67
+        ],
+        "head_reading_pairs": [
+          43,
+          54
+        ],
+        "headwords": [
+          44,
+          54
+        ]
+      },
+      "published": 50,
+      "head_reading_pairs": [
+        54,
+        54
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 12,
+      "comparison_sha256": "74ab7469a1d110114da1fcb2252b5a1e431c3a1c2e324de037d4bc2e7bfb4862",
+      "baseline": "data/reviews/genkai-119-baseline.json",
+      "baseline_sha256": "62dcc413bf26c5b71fba653bd25a14e4e684f03fb4bef34d3e6d87f47d1291df",
+      "clear_headwords": {
+        "matches": 54,
+        "predictions": 54,
+        "references": 54,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 1,
+        "predictions": 25,
+        "references": 54,
+        "precision": 0.04,
+        "recall": 0.018518518518518517,
+        "f1": 0.02531645569620253
+      },
+      "reading_exact": [
+        54,
+        54
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        53,
+        54
+      ],
+      "intervals_exact": [
+        67,
+        67
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        67
+      ],
+      "all_fields": [
+        64,
+        67
+      ],
+      "held": 14,
+      "usage": {
+        "input_tokens_measured": 72680,
+        "output_tokens_measured": 11766,
+        "successful_requests": 63,
+        "request_seconds": 704.2869295808487,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-120-section": {
+      "run_id": "ba9e70377f4f67ce7f99effa2c88f870382c641ffacc08e110702a1f78fd9418",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/120",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "f5e149d3dacf4b8df9c2908510896ca4ef83b67ad4445c4078d21c15cc13b79e",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 57819,
+          "output_tokens_measured": 8285,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 440.81160437408835,
+          "invocation_wall_seconds_measured": 441.29863983299583,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.5255160570102655,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "8c47c8327aba80151d523b607e2278b334da3058e6d0146cc4b9ebd297a0a703",
+          "reused_chunks": 48,
+          "parent_run": "f5e149d3dacf4b8df9c2908510896ca4ef83b67ad4445c4078d21c15cc13b79e",
+          "successful_requests": 13,
+          "failed_attempts": 0,
+          "input_tokens_measured": 11023,
+          "output_tokens_measured": 1308,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 77.76320799998939,
+          "invocation_wall_seconds_measured": 77.86796520790085,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "151590ee37f8f9d826ec541c8eddc2722d7a5b420b172963b0a8ca04756eda90",
+          "reused_chunks": 61,
+          "parent_run": "8c47c8327aba80151d523b607e2278b334da3058e6d0146cc4b9ebd297a0a703",
+          "successful_requests": 5,
+          "failed_attempts": 0,
+          "input_tokens_measured": 4776,
+          "output_tokens_measured": 966,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 50.1626730421558,
+          "invocation_wall_seconds_measured": 50.26159583381377,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "ba9e70377f4f67ce7f99effa2c88f870382c641ffacc08e110702a1f78fd9418",
+          "reused_chunks": 66,
+          "parent_run": "151590ee37f8f9d826ec541c8eddc2722d7a5b420b172963b0a8ca04756eda90",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1769,
+          "output_tokens_measured": 257,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 13.503443249035627,
+          "invocation_wall_seconds_measured": 13.572543333983049,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "f5e149d3dacf4b8df9c2908510896ca4ef83b67ad4445c4078d21c15cc13b79e",
+        "spurious_readings": 0,
+        "eligible": 42,
+        "intervals_exact": [
+          64,
+          69
+        ],
+        "head_reading_pairs": [
+          44,
+          55
+        ],
+        "headwords": [
+          44,
+          55
+        ]
+      },
+      "published": 51,
+      "head_reading_pairs": [
+        54,
+        55
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 13,
+      "comparison_sha256": "cf7b53be6f500f0083556c031f0637ccc741cafe9df0095548208111c1d9735a",
+      "baseline": "data/reviews/genkai-120-baseline.json",
+      "baseline_sha256": "7bb7ae0ec7c752c467d2457d3a3939ebd4afce3134e800570e1f683b633edc81",
+      "clear_headwords": {
+        "matches": 54,
+        "predictions": 55,
+        "references": 55,
+        "precision": 0.9818181818181818,
+        "recall": 0.9818181818181818,
+        "f1": 0.9818181818181818
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 5,
+        "predictions": 31,
+        "references": 55,
+        "precision": 0.16129032258064516,
+        "recall": 0.09090909090909091,
+        "f1": 0.11627906976744186
+      },
+      "reading_exact": [
+        54,
+        55
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        53,
+        55
+      ],
+      "intervals_exact": [
+        68,
+        69
+      ],
+      "missing": 1,
+      "ungrounded": [
+        1,
+        69
+      ],
+      "all_fields": [
+        66,
+        69
+      ],
+      "held": 16,
+      "usage": {
+        "input_tokens_measured": 75387,
+        "output_tokens_measured": 10816,
+        "successful_requests": 68,
+        "request_seconds": 582.2409286652692,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-121-section": {
+      "run_id": "16c7c52a783276fe5492b884581a823c0a00673137a0bed6177d8e2e1398940f",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/121",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "5c0cd40c3a225f2b4c06cad3217317a6916670ed9a14215cfa1903d1a07aa28e",
+          "successful_requests": 48,
+          "failed_attempts": 0,
+          "input_tokens_measured": 61759,
+          "output_tokens_measured": 8075,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 477.3630706293043,
+          "invocation_wall_seconds_measured": 477.78839304181747,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 6.4610192398077295,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "db1122c4364abe242835bb76e352a695fd23d6cf90d82fe66dbdb2328fdd5464",
+          "reused_chunks": 48,
+          "parent_run": "5c0cd40c3a225f2b4c06cad3217317a6916670ed9a14215cfa1903d1a07aa28e",
+          "successful_requests": 13,
+          "failed_attempts": 0,
+          "input_tokens_measured": 10316,
+          "output_tokens_measured": 2904,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": true,
+          "request_seconds": 138.0206608758308,
+          "invocation_wall_seconds_measured": 138.11970058293082,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "4ed4ae6415f3990e95227492e422f7aec24e5afc7820830348f39c99db1ff905",
+          "reused_chunks": 60,
+          "parent_run": "db1122c4364abe242835bb76e352a695fd23d6cf90d82fe66dbdb2328fdd5464",
+          "successful_requests": 18,
+          "failed_attempts": 0,
+          "input_tokens_measured": 12859,
+          "output_tokens_measured": 1612,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 88.5350208345335,
+          "invocation_wall_seconds_measured": 88.73203537496738,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "119542b63618598d4f6a29a09fb1c396397f9651ed621f69301637ed962b3529",
+          "reused_chunks": 78,
+          "parent_run": "4ed4ae6415f3990e95227492e422f7aec24e5afc7820830348f39c99db1ff905",
+          "successful_requests": 9,
+          "failed_attempts": 0,
+          "input_tokens_measured": 6573,
+          "output_tokens_measured": 1447,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 74.87612595898099,
+          "invocation_wall_seconds_measured": 74.98715341603383,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "16c7c52a783276fe5492b884581a823c0a00673137a0bed6177d8e2e1398940f",
+          "reused_chunks": 87,
+          "parent_run": "119542b63618598d4f6a29a09fb1c396397f9651ed621f69301637ed962b3529",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1293,
+          "output_tokens_measured": 185,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 15.611496208934113,
+          "invocation_wall_seconds_measured": 15.65374133293517,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "5c0cd40c3a225f2b4c06cad3217317a6916670ed9a14215cfa1903d1a07aa28e",
+        "spurious_readings": 0,
+        "eligible": 38,
+        "intervals_exact": [
+          64,
+          79
+        ],
+        "head_reading_pairs": [
+          38,
+          68
+        ],
+        "headwords": [
+          38,
+          68
+        ]
+      },
+      "published": 65,
+      "head_reading_pairs": [
+        68,
+        68
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 30,
+      "comparison_sha256": "1a5568f611a6b251e0343f67ff86e4dc1e24132f0a89cb367008f07746b75721",
+      "baseline": "data/reviews/genkai-121-baseline.json",
+      "baseline_sha256": "4f4604ef75670a79c096481e9378f0347ecb5d093a55f40974ce1e27fc9e1a31",
+      "clear_headwords": {
+        "matches": 68,
+        "predictions": 68,
+        "references": 68,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 4,
+        "predictions": 30,
+        "references": 68,
+        "precision": 0.13333333333333333,
+        "recall": 0.058823529411764705,
+        "f1": 0.08163265306122448
+      },
+      "reading_exact": [
+        68,
+        68
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        66,
+        68
+      ],
+      "intervals_exact": [
+        79,
+        79
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        79
+      ],
+      "all_fields": [
+        72,
+        79
+      ],
+      "held": 13,
+      "usage": {
+        "input_tokens_measured": 92800,
+        "output_tokens_measured": 14223,
+        "successful_requests": 90,
+        "request_seconds": 794.4063745075837,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-122-section": {
+      "run_id": "53974e69dacbf2b0bdfa63913191929df735f5f192f0e9ee5127a50b8d8b4bc1",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/122",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "958afed765457c1f9a664d1c81a93f53707810d35ba0cead759f67d8a0778120",
+          "successful_requests": 51,
+          "failed_attempts": 0,
+          "input_tokens_measured": 61286,
+          "output_tokens_measured": 8361,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 465.77584312367253,
+          "invocation_wall_seconds_measured": 466.34272604086436,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 6.969123390412251,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "dead2292767025088ef398bb9dd76f1ca5ab4cb3229817560af62876ce4a14c0",
+          "reused_chunks": 51,
+          "parent_run": "958afed765457c1f9a664d1c81a93f53707810d35ba0cead759f67d8a0778120",
+          "successful_requests": 9,
+          "failed_attempts": 0,
+          "input_tokens_measured": 6869,
+          "output_tokens_measured": 739,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 71.28504795813933,
+          "invocation_wall_seconds_measured": 71.40171962510794,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "53974e69dacbf2b0bdfa63913191929df735f5f192f0e9ee5127a50b8d8b4bc1",
+          "reused_chunks": 60,
+          "parent_run": "dead2292767025088ef398bb9dd76f1ca5ab4cb3229817560af62876ce4a14c0",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1878,
+          "output_tokens_measured": 326,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 17.287514458876103,
+          "invocation_wall_seconds_measured": 17.347189708147198,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "958afed765457c1f9a664d1c81a93f53707810d35ba0cead759f67d8a0778120",
+        "spurious_readings": 0,
+        "eligible": 41,
+        "intervals_exact": [
+          58,
+          69
+        ],
+        "head_reading_pairs": [
+          41,
+          50
+        ],
+        "headwords": [
+          41,
+          50
+        ]
+      },
+      "published": 49,
+      "head_reading_pairs": [
+        50,
+        50
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 9,
+      "comparison_sha256": "592d182329355951aca89decaa63e61819fbb5af9ce4aab0e3f6dd2aa612b40e",
+      "baseline": "data/reviews/genkai-122-baseline.json",
+      "baseline_sha256": "b59cd66b2f28fbe56884301406148f53820c87e7fe08fd7f7528dd56eca042f9",
+      "clear_headwords": {
+        "matches": 50,
+        "predictions": 52,
+        "references": 50,
+        "precision": 0.9615384615384616,
+        "recall": 1.0,
+        "f1": 0.9803921568627451
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 2,
+        "predictions": 25,
+        "references": 50,
+        "precision": 0.08,
+        "recall": 0.04,
+        "f1": 0.05333333333333334
+      },
+      "reading_exact": [
+        50,
+        50
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        50,
+        50
+      ],
+      "intervals_exact": [
+        64,
+        69
+      ],
+      "missing": 5,
+      "ungrounded": [
+        0,
+        66
+      ],
+      "all_fields": [
+        62,
+        69
+      ],
+      "held": 19,
+      "usage": {
+        "input_tokens_measured": 70033,
+        "output_tokens_measured": 9426,
+        "successful_requests": 62,
+        "request_seconds": 554.348405540688,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-123-section": {
+      "run_id": "90a92011632ab16516ede3dde3b34452803dd99b668a9a26bbb24557e7f71a58",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/123",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "a05a3bf56b325b4a742405e0e6c0f10ee35510ad89bfef7e75f896d2f6780444",
+          "successful_requests": 47,
+          "failed_attempts": 0,
+          "input_tokens_measured": 59221,
+          "output_tokens_measured": 8375,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 456.84932108363137,
+          "invocation_wall_seconds_measured": 457.3222692080308,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 7.299010401965755,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "d0c2b496dd144ff9db2642139ae0a458a1889eedbf5a2d8bf31f4c96d37407e7",
+          "reused_chunks": 47,
+          "parent_run": "a05a3bf56b325b4a742405e0e6c0f10ee35510ad89bfef7e75f896d2f6780444",
+          "successful_requests": 23,
+          "failed_attempts": 0,
+          "input_tokens_measured": 17515,
+          "output_tokens_measured": 1805,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 334.9542156648822,
+          "invocation_wall_seconds_measured": 335.14043066697195,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "8b00610e1dbf457dddd04f8be5232eef0d5adc940d25d592efca086700045262",
+          "reused_chunks": 70,
+          "parent_run": "d0c2b496dd144ff9db2642139ae0a458a1889eedbf5a2d8bf31f4c96d37407e7",
+          "successful_requests": 4,
+          "failed_attempts": 0,
+          "input_tokens_measured": 3768,
+          "output_tokens_measured": 547,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 66.02805083268322,
+          "invocation_wall_seconds_measured": 66.0957050411962,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "38dc4cdd2b988f812d47e9b86e8e05556ca89255ef3be2d31ab1bd3c4f656c0e",
+          "reused_chunks": 74,
+          "parent_run": "8b00610e1dbf457dddd04f8be5232eef0d5adc940d25d592efca086700045262",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1594,
+          "output_tokens_measured": 187,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 26.20760633284226,
+          "invocation_wall_seconds_measured": 26.265124707948416,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "90a92011632ab16516ede3dde3b34452803dd99b668a9a26bbb24557e7f71a58",
+          "reused_chunks": 76,
+          "parent_run": "38dc4cdd2b988f812d47e9b86e8e05556ca89255ef3be2d31ab1bd3c4f656c0e",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 436,
+          "output_tokens_measured": 175,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 13.954300791956484,
+          "invocation_wall_seconds_measured": 14.014344624942169,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "a05a3bf56b325b4a742405e0e6c0f10ee35510ad89bfef7e75f896d2f6780444",
+        "spurious_readings": 0,
+        "eligible": 30,
+        "intervals_exact": [
+          59,
+          71
+        ],
+        "head_reading_pairs": [
+          31,
+          53
+        ],
+        "headwords": [
+          31,
+          53
+        ]
+      },
+      "published": 50,
+      "head_reading_pairs": [
+        53,
+        53
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 23,
+      "comparison_sha256": "8aca09086b91d636edaec24546e6b058ec9800093b924be4902766d59588f11d",
+      "baseline": "data/reviews/genkai-123-baseline.json",
+      "baseline_sha256": "45268c1e23634f6d0dd1ee927c0a3365c76fcaefd482f4f52bf4a04674066476",
+      "clear_headwords": {
+        "matches": 53,
+        "predictions": 56,
+        "references": 53,
+        "precision": 0.9464285714285714,
+        "recall": 1.0,
+        "f1": 0.9724770642201835
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 0,
+        "predictions": 19,
+        "references": 53,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "reading_exact": [
+        53,
+        53
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        53,
+        53
+      ],
+      "intervals_exact": [
+        67,
+        71
+      ],
+      "missing": 4,
+      "ungrounded": [
+        1,
+        70
+      ],
+      "all_fields": [
+        64,
+        71
+      ],
+      "held": 18,
+      "usage": {
+        "input_tokens_measured": 82534,
+        "output_tokens_measured": 11089,
+        "successful_requests": 77,
+        "request_seconds": 897.9934947059955,
+        "failed_attempts": 0
+      }
+    },
+    "genkai-124-section": {
+      "run_id": "6cb0ad3de748d61524f1c921d440b1b0670a7d58e36eb4e9f750bc2e944621f7",
+      "dictionary": "genkai",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/124",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "run_id": "e26c79c139ed722e7692aad7b66c6d64dd77f21971613bc6df341d11af4ba97f",
+          "successful_requests": 47,
+          "failed_attempts": 0,
+          "input_tokens_measured": 58942,
+          "output_tokens_measured": 7851,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 586.2095672504511,
+          "invocation_wall_seconds_measured": 586.6905266251415,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": 5.24808201303596,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "07d870b7cc8e80f808a49dbfbaf75d1c8cd954ee7e67aed4f0920f0a5993dbc5",
+          "reused_chunks": 47,
+          "parent_run": "e26c79c139ed722e7692aad7b66c6d64dd77f21971613bc6df341d11af4ba97f",
+          "successful_requests": 25,
+          "failed_attempts": 0,
+          "input_tokens_measured": 19698,
+          "output_tokens_measured": 2279,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 125.33587900060229,
+          "invocation_wall_seconds_measured": 125.54300991585478,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "1c4394a7ed35e13ea35c7aaf9470818e42fa2ced5e02b1fe22109f45a1db81bd",
+          "reused_chunks": 72,
+          "parent_run": "07d870b7cc8e80f808a49dbfbaf75d1c8cd954ee7e67aed4f0920f0a5993dbc5",
+          "successful_requests": 6,
+          "failed_attempts": 0,
+          "input_tokens_measured": 5304,
+          "output_tokens_measured": 949,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 52.0433139577508,
+          "invocation_wall_seconds_measured": 52.109590833075345,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "664a84f02ddd13eab28546ecabfedd6dfdc75c6a9702e22590e324c2b59f427b",
+          "reused_chunks": 78,
+          "parent_run": "1c4394a7ed35e13ea35c7aaf9470818e42fa2ced5e02b1fe22109f45a1db81bd",
+          "successful_requests": 2,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1400,
+          "output_tokens_measured": 251,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 13.043789874995127,
+          "invocation_wall_seconds_measured": 13.116160582983866,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "819d80c4a2cc25dfb11908cf086e60c9fed35c45fa5a43a147d3d23c2015b9a5",
+          "reused_chunks": 80,
+          "parent_run": "664a84f02ddd13eab28546ecabfedd6dfdc75c6a9702e22590e324c2b59f427b",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 453,
+          "output_tokens_measured": 204,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 9.308000707998872,
+          "invocation_wall_seconds_measured": 9.37395720812492,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        },
+        {
+          "run_id": "6cb0ad3de748d61524f1c921d440b1b0670a7d58e36eb4e9f750bc2e944621f7",
+          "reused_chunks": 81,
+          "parent_run": "819d80c4a2cc25dfb11908cf086e60c9fed35c45fa5a43a147d3d23c2015b9a5",
+          "successful_requests": 1,
+          "failed_attempts": 0,
+          "input_tokens_measured": 446,
+          "output_tokens_measured": 164,
+          "usage_unavailable_requests": 0,
+          "possible_unrecorded_requests": false,
+          "request_seconds": 9.939561082981527,
+          "invocation_wall_seconds_measured": 10.532520875101909,
+          "unfinished_invocations": 0,
+          "source_characters_per_second": null,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "estimated_usd": null,
+          "pricing_source": "operator_supplied_rates",
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+        }
+      ],
+      "first_pass": {
+        "run_id": "e26c79c139ed722e7692aad7b66c6d64dd77f21971613bc6df341d11af4ba97f",
+        "spurious_readings": 0,
+        "eligible": 39,
+        "intervals_exact": [
+          62,
+          75
+        ],
+        "head_reading_pairs": [
+          41,
+          64
+        ],
+        "headwords": [
+          41,
+          64
+        ]
+      },
+      "published": 63,
+      "head_reading_pairs": [
+        64,
+        64
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 25,
+      "comparison_sha256": "aef81e6fbd4ab465e09ccfc0867b990bc800491096400571444c258af4031b7b",
+      "baseline": "data/reviews/genkai-124-baseline.json",
+      "baseline_sha256": "fe59a9e6c64c55decb23f81fa5cd040cd398ce32ff3657366e99d057cb75c4ed",
+      "clear_headwords": {
+        "matches": 64,
+        "predictions": 64,
+        "references": 64,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 0,
+        "predictions": 32,
+        "references": 64,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "reading_exact": [
+        64,
+        64
+      ],
+      "variant_lists_exact": [
+        1,
+        1
+      ],
+      "definition_lists_exact": [
+        64,
+        64
+      ],
+      "intervals_exact": [
+        75,
+        75
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        75
+      ],
+      "all_fields": [
+        75,
+        75
+      ],
+      "held": 11,
+      "usage": {
+        "input_tokens_measured": 86243,
+        "output_tokens_measured": 11698,
+        "successful_requests": 82,
+        "request_seconds": 795.8801118747797,
+        "failed_attempts": 0
+      }
+    },
+    "jirin-52-section": {
+      "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+      "dictionary": "jirin",
+      "source": "https://dl.ndl.go.jp/pid/863016/1/52",
+      "reference": "AI image transcription, development sample",
+      "stages": [
+        {
+          "estimated_usd": null,
+          "failed_attempts": 0,
+          "input_tokens_measured": 1735,
+          "invocation_wall_seconds_measured": 24.375788250006735,
+          "model_versions": [
+            "dk9b:latest"
+          ],
+          "output_tokens_measured": 573,
+          "possible_unrecorded_requests": false,
+          "pricing_source": "operator_supplied_rates",
+          "request_seconds": 24.332967083202675,
+          "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+          "source_characters_per_second": 8.533057387382849,
+          "successful_requests": 3,
+          "unfinished_invocations": 0,
+          "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+          "usage_unavailable_requests": 0
+        }
+      ],
+      "first_pass": {
+        "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+        "spurious_readings": 0,
+        "eligible": 7,
+        "intervals_exact": [
+          7,
+          7
+        ],
+        "head_reading_pairs": [
+          7,
+          7
+        ],
+        "headwords": [
+          7,
+          7
+        ]
+      },
+      "published": 7,
+      "head_reading_pairs": [
+        7,
+        7
+      ],
+      "spurious_readings": 0,
+      "assisted_intervals": 0,
+      "comparison_sha256": "3d9db406ea341acae57d3dfde89730dd44726966a94008abe0ceb497c19f212b",
+      "baseline": "data/reviews/jirin-parser-baseline-20261212.json",
+      "baseline_sha256": "9ee76163603f0ceef6d796ceb259ba90e4f852d84ba5a2e7ee51af8d864b8ec8",
+      "clear_headwords": {
+        "matches": 7,
+        "predictions": 7,
+        "references": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ocr_parser_anchored_headwords": {
+        "matches": 5,
+        "predictions": 6,
+        "references": 7,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307693
+      },
+      "reading_exact": [
+        7,
+        7
+      ],
+      "variant_lists_exact": [
+        0,
+        0
+      ],
+      "definition_lists_exact": [
+        7,
+        7
+      ],
+      "intervals_exact": [
+        7,
+        7
+      ],
+      "missing": 0,
+      "ungrounded": [
+        0,
+        7
+      ],
+      "all_fields": [
+        7,
+        7
+      ],
+      "held": 0,
+      "usage": {
+        "estimated_usd": null,
+        "failed_attempts": 0,
+        "input_tokens_measured": 1735,
+        "invocation_wall_seconds_measured": 24.375788250006735,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "output_tokens_measured": 573,
+        "possible_unrecorded_requests": false,
+        "pricing_source": "operator_supplied_rates",
+        "request_seconds": 24.332967083202675,
+        "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+        "source_characters_per_second": 8.533057387382849,
+        "successful_requests": 3,
+        "unfinished_invocations": 0,
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+        "usage_unavailable_requests": 0
+      }
+    }
+  }
+}

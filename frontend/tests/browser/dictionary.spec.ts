@@ -1,0 +1,44 @@
+import { test, expect } from "./support";
+
+test("recovered braced headwords are searchable in all five volumes", async ({request,page}) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the acquired NDL dictionary corpus.");
+  const cases=[['愛錢家','1870620',20],['杞憂','1870644',8],['自由行動','1870670',8],['圖案家','1870700',6],['風候','1870727',9]] as const;
+  for(const [q,pid,koma] of cases){
+    const response=await request.post('/api/v1/rpc/lookup_word',{data:{q,max_candidates:20}});
+    expect(response.ok()).toBe(true);
+    const result=await response.json();
+    expect(result.candidates.some((c:any)=>c.headword===q&&c.senses.some((s:any)=>s.citations.some((citation:any)=>citation.source_url===`https://dl.ndl.go.jp/pid/${pid}/1/${koma}`)))).toBe(true);
+  }
+  await page.goto('/sources');
+  await expect(page.locator('.source-card').filter({hasText:/辞書項目 [0-9,]+件 · 現代語説明/})).toHaveCount(23);
+});
+
+test("real dictionary entries expose headword, reading, senses and provenance", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the acquired NDL dictionary corpus.");
+  await page.goto("/");
+  await page.getByLabel("検索対象").selectOption("entries");
+  await page.getByLabel("見出し語・読み・意味").fill("悪意");
+  await page.getByRole("button", { name: "検索", exact: true }).click();
+  await expect(page).toHaveURL(/\/search\?/);
+  await expect(page.locator(".result-list li").first()).toBeVisible();
+  await page.locator(".result-list li a").first().click();
+  await expect(page.getByRole("heading", { name: "原辞書の語義" }).first()).toBeVisible();
+  await expect(page.locator(".dictionary-reading")).not.toBeEmpty();
+  await expect(page.locator(".dictionary-senses")).toContainText("心");
+  await expect(page.getByText("機械抽出・未校正", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /出典のOCR本文/ }).first()).toHaveAttribute("href", /\/ocr-page\/\d+_\d+/);
+  await page.reload();
+  await expect(page.locator(".dictionary-senses")).toContainText("心");
+});
+
+test("real OCR query is highlighted in results and every body occurrence", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the acquired NDL OCR corpus.");
+  await page.goto("/ocr?q=やんごとなき&mode=literal");
+  await expect(page.locator(".ocr-result mark").first()).toHaveText("やんごとなき");
+  await page.locator(".ocr-result a").first().click();
+  await expect(page.locator(".ocr-text mark").first()).toHaveText("やんごとなき");
+  const text = await page.locator(".ocr-text").innerText();
+  await expect(page.locator(".ocr-text mark")).toHaveCount(text.split("やんごとなき").length - 1);
+  await page.reload();
+  await expect(page.locator(".ocr-text mark").first()).toBeVisible();
+});

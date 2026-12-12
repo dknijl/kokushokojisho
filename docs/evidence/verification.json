@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-12-11T23:53:50.091746+00:00",
+  "source_hash": "3c8644720309dc15df70f587363f03ba890577ac9d6b7f464b1c088f87e7a57b",
+  "checks": [
+    {
+      "check": "frontend-dependencies",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "migrations",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "start",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "etl-contracts",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "editorial-evidence",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "modern-lookup",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "krm-transcription",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "genkai-index",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "jisho-goi-transcriptions",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "independent-review-pages",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "independent-review-browser",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "frontend-contracts",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "database-http-publication",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "browser-flows",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "dependency-audit",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "backup",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "check": "restore",
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "completionReady": true,
+  "scope": "software integration; excludes scholarly review, production deployment and performance targets",
+  "live_ocr_acceptance": true
+}

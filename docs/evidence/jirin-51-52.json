@@ -1,0 +1,249 @@
+{
+  "run_id": "81bf6cb5b918290adeb15f26025196483f0ea6b6534910ece1dc2a9fb6b743c5",
+  "profile": "jirin-ocr-v1-tiers-1",
+  "model": "dk9b:latest",
+  "langextract_version": "1.7.2",
+  "source_pages": [
+    {
+      "url": "https://dl.ndl.go.jp/pid/863016/1/51",
+      "ocr_sha256": "4997b60cce9a6202eb49f8555a96e20db6fbb4715893da8e4794ee29adbf3373",
+      "image_sha256": "7313e6884ab6153acbec7917b79dfc4dfbab2fa58b71be008aa52d15ebde384e",
+      "ordered_sha256": "1143722ef6849170e3c28b7858466a8cf6bc090dff6fd5602c3d5ae17a7101c0"
+    },
+    {
+      "url": "https://dl.ndl.go.jp/pid/863016/1/52",
+      "ocr_sha256": "c8fbd7fa1e0e8b8165215b46f68676fb6b84ec538ee078b05d90aa27824bfb95",
+      "image_sha256": "8d00c4feeacb79f912ddd555abd538a191547c8317f283b54e34775351273f51",
+      "ordered_sha256": "8c29da92768c6d7dc48c16d0f03d4c921f0f10654bde07388e8cc6731dffe2de"
+    }
+  ],
+  "validation": {
+    "run_id": "81bf6cb5b918290adeb15f26025196483f0ea6b6534910ece1dc2a9fb6b743c5",
+    "status": "awaiting_image_check",
+    "entries": 124,
+    "errors": 121,
+    "missing_chunks": 0,
+    "uncovered_spans": 47,
+    "report_id": "526de2780aa5792ee276d1e9a70491dd61d2cbfa2f19e0db3ac6c52b3448813c"
+  },
+  "validation_errors": {
+    "entry_touches_chunk_boundary": 32,
+    "attribute_ambiguous:part_of_speech": 9,
+    "attribute_absent:part_of_speech": 15,
+    "attribute_ambiguous:headword": 5,
+    "attribute_absent:definition": 7,
+    "attribute_absent:citations": 3,
+    "entry_span_mismatch": 5,
+    "invalid_attribute_shape:part_of_speech": 4,
+    "invalid_attribute_shape:definition": 2,
+    "attribute_absent:category": 8,
+    "attribute_absent:headword": 2,
+    "attribute_absent:annotations": 7,
+    "conflicting_entry_boundaries": 22
+  },
+  "raw_outputs": [
+    {
+      "chunk_id": "52b67600cdb0c28f47a8439b742958799954e6f564ae7c0fc0a6ee1e4b65969c",
+      "sha256": "8e7b79b6ad81eb0b8446e09ce6560aece75219c0fa2a9db859fbbc7764f1c25b"
+    },
+    {
+      "chunk_id": "50373fec249a281ca1bbf0a14575140cafb7067c57a8c5627a51dde82785d3fe",
+      "sha256": "a5b347ad44078cb07484678a1fda39042c4ff9eee4aded511320981f3edad6d3"
+    },
+    {
+      "chunk_id": "d166fc330e952f53c30666b7baedc5159542d5797dae88e0657e962a4dc30be7",
+      "sha256": "32cb94f5a5af40a97b5887d9e4137c1c0a6cf74ddc2570dc0a04c1514aa31c9b"
+    },
+    {
+      "chunk_id": "dc2a4d4921c88d4eb09cb2e87a55ea2b18d5b2bb633815e76d2db548f1eb73cd",
+      "sha256": "42725af1b618801f5712b09b0a16250ec50ab9fe3d5ca42a26958790e126143b"
+    },
+    {
+      "chunk_id": "da490eea9406f80076f3872147b8622885ad8d0efde0e238db68aa162d020eb6",
+      "sha256": "130ede0951a668e61f6ad711948d65d41d81463f32e0e1cf5dfe799d3c02eeef"
+    },
+    {
+      "chunk_id": "a566d03d3ecfeceb6bb5b74611c268297452ac416de7d822b63463892f7ad30c",
+      "sha256": "0f2be4d79c8bc3ca81a168f125f3b4eb92b2637fb690e88d57810cbdcc00d2b9"
+    },
+    {
+      "chunk_id": "24a6b2515124b2f3506f1ceb6edcc75658d534de9eb44a7904a957707a047560",
+      "sha256": "d8e34a09e8f248531e6d2efffa65c974ec1c402a76cf5007573db2cf28a01642"
+    },
+    {
+      "chunk_id": "fce428b33b15dfc1593b8ed0106a961dfe02ebaa4e2947811bfa7192a5740d9a",
+      "sha256": "ee8bdddb68ec28fbd7e7d296da4babe6e25b530ace600bdafda20db4d34a5d93"
+    },
+    {
+      "chunk_id": "4f046ba90b2913a80f74157fbaf4a80ead6c1a9f8080acb9d19dfd361178b350",
+      "sha256": "164f2f8112be6d648d097ee00af916b179eb5409b81927d6a88152b59dbe787c"
+    },
+    {
+      "chunk_id": "cc6c19c40bd79b7de57e48aab7a413c9e466423aa864e0a599e438abd44eb962",
+      "sha256": "1231aad0ababa2f3b87ad17cf26ac0c4854654802e07838004a978a858c1a5a7"
+    },
+    {
+      "chunk_id": "02e52e4ca3f173217128c63a060437aba717553815227a329b5130b24698a612",
+      "sha256": "8f34493de539ac07d0f972a5236e910e04b010506be7ab6ca35f86ad513a3762"
+    },
+    {
+      "chunk_id": "67ce3a71b84fad08ef15b27a27fdb9a13a797ce2850ad6390286b7f7fbe5d761",
+      "sha256": "39b259220169be4b324e76ae6963af7c283fd756fac1f34754de403f172b0e19"
+    },
+    {
+      "chunk_id": "a8428f387113a7c25125e022f37286ce03eb15a23bcead8f845428a83fca6a73",
+      "sha256": "6d32448b9db159fac2e5bd579e4f195b6158f44dd97fac19fea2ac1aafaf3f93"
+    },
+    {
+      "chunk_id": "9958db59e3b4339c8aee2a19ff0974b50655064ec74bd9ac7c80e4ad6e461d5f",
+      "sha256": "9e10a6123486d49dbaa844405ebebc2f3f46014ddc14115d661d3f5f6b1f94db"
+    },
+    {
+      "chunk_id": "f5f490bd43a695c2807cba1989b51e50646b7b0c350d6df38efcb23a13db1791",
+      "sha256": "bfc3595a9822c61db255cf6368b98c02e8f3087119b3d0f654d515c681a9d0b3"
+    },
+    {
+      "chunk_id": "d974ca183666102e94316f7c4bace155dd6193951fd2bad60d5ba5137790cc5b",
+      "sha256": "f11777810995c2ae564135fcbc482e60f4fd02d5c1c265577fae90a9a8fcf2e9"
+    },
+    {
+      "chunk_id": "b26a4f83e6712b7a23ab86cafe404c065f85780eac8bdc9af1cdb07eaa120205",
+      "sha256": "e7a407870cd4f3396936eadcc40b597b821f45ad73ae7650a0c37538f736f342"
+    },
+    {
+      "chunk_id": "ff7f3d761f9ef9b12a436286889ab6b1322e213fad7ec878a7187fcc72eb66be",
+      "sha256": "2169027a5302b3245d6e0076298f1ece1cb1651899ebda8fa525eb29e38f4ea0"
+    },
+    {
+      "chunk_id": "cf9d018409d56031216d09e40e672b2725de6309dbcddbef0fa0e2412b25bbea",
+      "sha256": "8e593473a53fe9f9aa5373b7de462105d4d39f778a4975d6a992fe0354b2bee2"
+    },
+    {
+      "chunk_id": "748d08c6482cb11c52d7dc27406020e879fa07ecb3e52b20738eb76bbe31636d",
+      "sha256": "8fe062cf1cbcb7167dece806bebc3e0af6367edf23ba51b3c95527830a856e38"
+    },
+    {
+      "chunk_id": "65370886c7232cf8086a4f97ad92e6b106f0cd08445f1fccd5348910326442d6",
+      "sha256": "0a5ada61835f2d54238540a6e52b06490e116fa41f21fd4e382f7f9bcc2e0d72"
+    }
+  ],
+  "image_checks": {
+    "report": "data/processed/jirin-863016/81bf6cb5b918290adeb15f26025196483f0ea6b6534910ece1dc2a9fb6b743c5/index.html",
+    "missing_chunks": 0,
+    "output_candidates": 124,
+    "image_checks": 11,
+    "copied_examples": 0,
+    "eligible": 3,
+    "held": 121,
+    "validation_errors": 121,
+    "uncovered": 47,
+    "human_evaluation": "not_evaluated"
+  },
+  "publication": {
+    "bound_entries": 3,
+    "database_written": true,
+    "entries": 3,
+    "entry_ids": [
+      "49111039634973993",
+      "270253887586109181",
+      "416340498538649487"
+    ],
+    "errors": [],
+    "import_id": "3c658399a344f8f496f97ccd28b5d6a9ef413ebdce007ae3bb5a1af6a8e2f56e",
+    "model_called": false,
+    "new_entries": 0,
+    "review_status": "provisional",
+    "run_id": "81bf6cb5b918290adeb15f26025196483f0ea6b6534910ece1dc2a9fb6b743c5",
+    "status": "published"
+  },
+  "phases": [
+    {
+      "usage": {
+        "run_id": "524a6b69604e2074b2a3cd77f25c53a292bb083d791fa3d9a6b571b9f08c0320",
+        "successful_requests": 6,
+        "failed_attempts": 0,
+        "input_tokens_measured": 8044,
+        "output_tokens_measured": 15080,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 715.7459187093191,
+        "invocation_wall_seconds_measured": 715.8350670000073,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "6fffd5bc51d2c751bc53c11354627e70acb3a59a1485d519582a1bc0b2430543",
+        "reused_chunks": 5,
+        "parent_run": "524a6b69604e2074b2a3cd77f25c53a292bb083d791fa3d9a6b571b9f08c0320",
+        "successful_requests": 4,
+        "failed_attempts": 0,
+        "input_tokens_measured": 4887,
+        "output_tokens_measured": 9446,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 841.5719563751481,
+        "invocation_wall_seconds_measured": 841.6316004579421,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "81bf6cb5b918290adeb15f26025196483f0ea6b6534910ece1dc2a9fb6b743c5",
+        "reused_chunks": 8,
+        "parent_run": "6fffd5bc51d2c751bc53c11354627e70acb3a59a1485d519582a1bc0b2430543",
+        "successful_requests": 13,
+        "failed_attempts": 0,
+        "input_tokens_measured": 14170,
+        "output_tokens_measured": 9441,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 1414.4918845419306,
+        "invocation_wall_seconds_measured": 1414.6671711248346,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": true,
+      "processing_failures": {}
+    }
+  ],
+  "totals": {
+    "failed_attempts": 0,
+    "input_tokens_measured": 27101,
+    "output_tokens_measured": 33967,
+    "request_seconds": 2971.809759626398,
+    "usage_unavailable_requests": 0,
+    "transport_successes": 23,
+    "processing_failures": 2,
+    "estimated_usd": null,
+    "note": "Measured request time includes queueing. Local energy cost unknown. No charge is assumed for reused checkpoints."
+  }
+}

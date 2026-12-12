@@ -1,0 +1,201 @@
+{
+  "method": "wall time inside Docker from client through PostgREST and DB, excludes nginx and LAN; first observation is not a cold disk-cache test",
+  "platform": "Linux-6.8.0-117-generic-aarch64-with-glibc2.41",
+  "cpu_count": 2,
+  "database": "PostgreSQL 18.7 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "counts": {
+    "forms": 185117,
+    "entries": 92558
+  },
+  "cases": [
+    {
+      "name": "word-hit",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 16.09766308683902,
+      "p95_ms": 16.09766308683902,
+      "failures": 0,
+      "max_response_bytes": 935
+    },
+    {
+      "name": "word-hit",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 9.992221486754715,
+      "p95_ms": 10.404995060525835,
+      "failures": 0,
+      "max_response_bytes": 935
+    },
+    {
+      "name": "word-hit",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 22.12600049097091,
+      "p95_ms": 70.87478507310152,
+      "failures": 0,
+      "max_response_bytes": 935
+    },
+    {
+      "name": "word-miss",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 1.2470510555431247,
+      "p95_ms": 1.2470510555431247,
+      "failures": 0,
+      "max_response_bytes": 213
+    },
+    {
+      "name": "word-miss",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 1.1812589946202934,
+      "p95_ms": 1.4422610402107239,
+      "failures": 0,
+      "max_response_bytes": 213
+    },
+    {
+      "name": "word-miss",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 2.3773930151946843,
+      "p95_ms": 4.023239016532898,
+      "failures": 0,
+      "max_response_bytes": 213
+    },
+    {
+      "name": "variant",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 0.7269220659509301,
+      "p95_ms": 0.7269220659509301,
+      "failures": 0,
+      "max_response_bytes": 200
+    },
+    {
+      "name": "variant",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 0.7812140393070877,
+      "p95_ms": 0.8590068900957704,
+      "failures": 0,
+      "max_response_bytes": 200
+    },
+    {
+      "name": "variant",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 1.5715534682385623,
+      "p95_ms": 2.373975934460759,
+      "failures": 0,
+      "max_response_bytes": 200
+    },
+    {
+      "name": "position",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 5.027745966799557,
+      "p95_ms": 5.027745966799557,
+      "failures": 0,
+      "max_response_bytes": 11066
+    },
+    {
+      "name": "position",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 4.670931026339531,
+      "p95_ms": 5.035788053646684,
+      "failures": 0,
+      "max_response_bytes": 11066
+    },
+    {
+      "name": "position",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 9.16333997156471,
+      "p95_ms": 11.859796941280365,
+      "failures": 0,
+      "max_response_bytes": 11066
+    },
+    {
+      "name": "single-kana",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 1.6013450222089887,
+      "p95_ms": 1.6013450222089887,
+      "failures": 0,
+      "max_response_bytes": 9581
+    },
+    {
+      "name": "single-kana",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 1.3657185481861234,
+      "p95_ms": 1.4751360286027193,
+      "failures": 0,
+      "max_response_bytes": 9581
+    },
+    {
+      "name": "single-kana",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 2.8796669794246554,
+      "p95_ms": 4.795745015144348,
+      "failures": 0,
+      "max_response_bytes": 9581
+    },
+    {
+      "name": "text-1024",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 1171.0057959426194,
+      "p95_ms": 1171.0057959426194,
+      "failures": 0,
+      "max_response_bytes": 249229
+    },
+    {
+      "name": "text-1024",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 1030.5779754999094,
+      "p95_ms": 1070.696952054277,
+      "failures": 0,
+      "max_response_bytes": 249229
+    },
+    {
+      "name": "text-1024",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 2005.6434199796058,
+      "p95_ms": 2009.4613189576194,
+      "failures": 12,
+      "max_response_bytes": 100
+    },
+    {
+      "name": "text-miss-1024",
+      "mode": "first",
+      "samples": 1,
+      "p50_ms": 222.3063709679991,
+      "p95_ms": 222.3063709679991,
+      "failures": 0,
+      "max_response_bytes": 1215
+    },
+    {
+      "name": "text-miss-1024",
+      "mode": "warm-serial",
+      "samples": 10,
+      "p50_ms": 189.8452724562958,
+      "p95_ms": 215.79603105783463,
+      "failures": 0,
+      "max_response_bytes": 1215
+    },
+    {
+      "name": "text-miss-1024",
+      "mode": "warm-concurrency-4",
+      "samples": 12,
+      "p50_ms": 397.6546784979291,
+      "p95_ms": 531.1547169694677,
+      "failures": 0,
+      "max_response_bytes": 1215
+    }
+  ]
+}

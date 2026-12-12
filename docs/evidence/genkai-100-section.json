@@ -1,0 +1,479 @@
+{
+  "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+  "metrics": {
+    "aligned": 17,
+    "clear": 12,
+    "definition_matches": 12,
+    "definitions": 12,
+    "eligible": 12,
+    "explicit_readings": 12,
+    "field_matches": 17,
+    "head_matches": 12,
+    "held": 5,
+    "missing": 0,
+    "outputs": 17,
+    "pair_matches": 12,
+    "reading_matches": 12,
+    "slots": 17,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 11309,
+    "invocation_wall_seconds_measured": 112.75622333306819,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 1747,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 112.66522900038399,
+    "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+    "source_characters_per_second": 5.640486894646456,
+    "successful_requests": 11,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/100",
+  "validation": {
+    "entries": 12,
+    "errors": 5,
+    "missing_chunks": 0,
+    "report_id": "54a5ecc5f32cb07a716808be0a31fad0680a6929e2955389ad8703548e692c8b",
+    "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+    "status": "image_check_partial",
+    "uncovered_spans": 4
+  },
+  "publication": {
+    "bound_entries": 12,
+    "database_written": true,
+    "entries": 12,
+    "entry_ids": [
+      "262452879888498562",
+      "62434207465688832",
+      "238192268048775215",
+      "296437156383588795",
+      "450596582515040167",
+      "78318596560477961",
+      "1125141084068048103",
+      "906386236343825351",
+      "301745625139067298",
+      "202366760728836374",
+      "929633529729432511",
+      "622911416885836598"
+    ],
+    "errors": [],
+    "import_id": "91f7852a1afb0d902f5748877071f95c21e2ada037804298db29c33989d1ea00",
+    "model_called": false,
+    "new_entries": 0,
+    "review_status": "provisional",
+    "run_id": "ef15290d99bd262cae62f8b31afe25c48d1e7a112183ad0744f635619d42e160",
+    "status": "published"
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_id": "92fd50de08de",
+  "model_responses": [
+    {
+      "chunk_id": "741bbd204e3ad01631c36271dded654922cacf811ce61c4a7b36cf70ffe008b3",
+      "prompt_sha256": "f68d5a28c7862a133b0707865e7b011d43c2b58c22dc6f90bd273f4e2f00265f",
+      "usage": {
+        "input_tokens": 1057,
+        "model_version": "dk9b:latest",
+        "output_tokens": 148
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いそ-ね(名)【磯根】磯トイフニ同ジ。",
+            "entry_attributes": {
+              "headword": "磯根",
+              "reading": [
+                "いそ-ね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "磯トイフニ同ジ。"
+              ]
+            }
+          },
+          {
+            "entry": "いそ-ね(名)【磯寐】磯邊ニ宿リテ寐ルコト。",
+            "entry_attributes": {
+              "headword": "磯寐",
+              "reading": [
+                "いそ-ね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "磯邊ニ宿リテ寐ルコト。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "f8bdd6c3adfccf774b443e4809e6fd68fca3c840e5a119f0c7e3f644e3fbc2bc",
+      "prompt_sha256": "7df65bc2491c970489aaef1742ebb70b495db93c6faf6df684d3f2fbddd4b155",
+      "usage": {
+        "input_tokens": 1040,
+        "model_version": "dk9b:latest",
+        "output_tokens": 85
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いそ-ひよどり(名)【磯鵯】いそつぐみニ同ジ。",
+            "entry_attributes": {
+              "headword": "磯鵯",
+              "reading": [
+                "いそ-ひよどり"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いそつぐみニ同ジ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "eccb0346a45316a05563d59d387ad634bb6e8d0c8f54e35984125544356f75b3",
+      "prompt_sha256": "70c672a3d929f643c24be708300203b05283676cd8c824de2e7151d7ddf52475",
+      "usage": {
+        "input_tokens": 656,
+        "model_version": "dk9b:latest",
+        "output_tokens": 229
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いそ-まつ(名)【磯松】(一)磯邊ニ生ヒタル松。(二)小キ灌木ノ名、伊豆ノ海邊ニ生ズ、幹ハわさびノ根ノ如ク、細葉、枝ノ上ニ集リ着ク、葉ノ間ヨリ莖ヲ出シテ、細花簇リ開ク、五瓣ニシテ、紅又黃ナリ。イシハナビ。",
+            "entry_attributes": {
+              "headword": "磯松",
+              "reading": [
+                "いそ-まつ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "磯邊ニ生ヒタル松。",
+                "小キ灌木ノ名、伊豆ノ海邊ニ生ズ、幹ハわさびノ根ノ如ク、細葉、枝ノ上ニ集リ着ク、葉ノ間ヨリ莖ヲ出シテ、細花簇リ開ク、五瓣ニシテ、紅又黃ナリ。イシハナビ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "e615fbd2592d82c8201fea1d258440a65aed86c664b7e9329eb592428962ce7e",
+      "prompt_sha256": "660939559d8a15c017cbdaac61fefbbeeddaa8e6c3fa67364cc13d92d683c0fa",
+      "usage": {
+        "input_tokens": 1073,
+        "model_version": "dk9b:latest",
+        "output_tokens": 151
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いそ-やき(名)【磯燒】餅菓子ノ名、うどんのこニ淡キ醬油ヲ和シタルモノヲ、銅版ノ上ニテ薄ク燒キ作リテ、あづきノ餡ヲ包メルモノ。",
+            "entry_attributes": {
+              "headword": "磯燒",
+              "reading": [
+                "いそ-やき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "餅菓子ノ名、うどんのこニ淡キ醬油ヲ和シタルモノヲ、銅版ノ上ニテ薄ク燒キ作リテ、あづきノ餡ヲ包メルモノ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "9a3cc4ec7099f409fa58af33ea91aa724aed2865900a84934e0787a1a3b5d334",
+      "prompt_sha256": "3b1cac050d5759ce097db975b2160e60da3facd274d8064544083c59c4ff65de",
+      "usage": {
+        "input_tokens": 1037,
+        "model_version": "dk9b:latest",
+        "output_tokens": 76
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いた-いたぐさ(名)【痛痛草】いらくさニ同ジ。",
+            "entry_attributes": {
+              "headword": "痛痛草",
+              "reading": [
+                "いた-いたぐさ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いらくさニ同ジ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "1f7e4e64ab9f0293697aba5aa29ca36ec5a842773c9f027793a7d8ca8f458b16",
+      "prompt_sha256": "0c6dbd0a96ebb84e753c48a15fd66f78289246f056a00ffeadd660340efec974",
+      "usage": {
+        "input_tokens": 1039,
+        "model_version": "dk9b:latest",
+        "output_tokens": 82
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いた-きれ(名)【板切】板ヲ挽キテ用ヰタル殘片。",
+            "entry_attributes": {
+              "headword": "板切",
+              "reading": [
+                "いた-きれ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "板ヲ挽キテ用ヰタル殘片。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "b99f917d223cd462ee0651472202ac7d1a28ff066fe7cb296d30cb90de6b791d",
+      "prompt_sha256": "21437ca324c02f0bf9319b953b8d842400f3469f294a8e02cec11a40d6ac6a29",
+      "usage": {
+        "input_tokens": 1044,
+        "model_version": "dk9b:latest",
+        "output_tokens": 90
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いた-ぐら(名)【板倉】板ヲ壁トシテ造レル倉。(土藏ニ對ス)",
+            "entry_attributes": {
+              "headword": "板倉",
+              "reading": [
+                "いた-ぐら"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "板ヲ壁トシテ造レル倉。(土藏ニ對ス)"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "f05c3cf0f1fba4cd0535adb54f19f6b5e7905e6de5feb86a719220127b06e562",
+      "prompt_sha256": "8617c43c48c0109fcff8daa051f43d24948ca25ba0f8d8957be78c5f99c48ebd",
+      "usage": {
+        "input_tokens": 1088,
+        "model_version": "dk9b:latest",
+        "output_tokens": 178
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いた-ごし(名)【板輿】腰輿ニテ、儀式ヲ正ス時ニ用ヰルモノ、前ニ簾ヲ掛ケ、他ノ三面ハ板ニテ張リ、屋ノ四方ニ棟ヲ立ツ。別名、木輿。棟立。四方輿。",
+            "entry_attributes": {
+              "headword": "板輿",
+              "reading": [
+                "いた-ごし"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "腰輿ニテ、儀式ヲ正ス時ニ用ヰルモノ、前ニ簾ヲ掛ケ、他ノ三面ハ板ニテ張リ、屋ノ四方ニ棟ヲ立ツ。別名、木輿。棟立。四方輿。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "25be338dd5fbd177e8f0670dcd801472f0e8524d7a65ebc71e3901968488855a",
+      "prompt_sha256": "17efb532c3ca9d58ac14c69c1ebc6584061d05b35e729c911cb6c99c68ee4923",
+      "usage": {
+        "input_tokens": 1180,
+        "model_version": "dk9b:latest",
+        "output_tokens": 483
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いだし-うちぎ(名)【出袿】うちぎノ條ヲ見ヨ。",
+            "entry_attributes": {
+              "headword": "出袿",
+              "reading": [
+                "いだし-うちぎ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うちぎノ條ヲ見ヨ。"
+              ]
+            }
+          },
+          {
+            "entry": "いたし-かゆし(句)【痛癢】搔ケバ痛シ、搔カネバ癢シ。(利ト害ト兩樣ニ亙リテ如何ハセムノ意)",
+            "entry_attributes": {
+              "headword": "痛癢",
+              "reading": [
+                "いたし-かゆし"
+              ],
+              "part_of_speech": [
+                "句"
+              ],
+              "definition": [
+                "搔ケバ痛シ、搔カネバ癢シ。(利ト害ト兩樣ニ亙リテ如何ハセムノ意)"
+              ]
+            }
+          },
+          {
+            "entry": "いた-じき(名)【板敷】床ノ、疊無クシテ、板ノミ敷キタル處。地板",
+            "entry_attributes": {
+              "headword": "板敷",
+              "reading": [
+                "いた-じき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "床ノ、疊無クシテ、板ノミ敷キタル處。地板"
+              ]
+            }
+          },
+          {
+            "entry": "いた-じとみ(名)【板蔀】板ニテ造レル蔀。",
+            "entry_attributes": {
+              "headword": "板蔀",
+              "reading": [
+                "いた-じとみ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "板ニテ造レル蔀。"
+              ]
+            }
+          },
+          {
+            "entry": "いた-じめ(名)【板締】染模樣ノ一法、模樣ノ部ニ、板ヲ〓テ締メ置キテ、地ヲ色ニ染メ、模樣ヲ白ク出スモノ。",
+            "entry_attributes": {
+              "headword": "板締",
+              "reading": [
+                "いた-じめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "染模樣ノ一法、模樣ノ部ニ、板ヲ〓テ締メ置キテ、地ヲ色ニ染メ、模樣ヲ白ク出スモノ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "a953c6a57d9b07ff8c765e126189b04325ce3b228087784006376e4390858134",
+      "prompt_sha256": "3436c8c4b729c582e70b4e0e02552f4610d55e079bc05928118475828b69ac73",
+      "usage": {
+        "input_tokens": 1038,
+        "model_version": "dk9b:latest",
+        "output_tokens": 79
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いた-だたみ(名)【板疊】板ヲ心トシテ作レル疊",
+            "entry_attributes": {
+              "headword": "板疊",
+              "reading": [
+                "いた-だたみ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "板ヲ心トシテ作レル疊"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "d92e794388e9f9ca6b97f5d1a104bba769c26471d07dfd3565a60fe671bb0f80",
+      "prompt_sha256": "05f14c99dcb4644d199b2d9666d3200f6337e04a44ca756a6209478c8d28ce16",
+      "usage": {
+        "input_tokens": 1057,
+        "model_version": "dk9b:latest",
+        "output_tokens": 146
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いたづら-ごと(名)【徒言】無益ノ言。",
+            "entry_attributes": {
+              "headword": "徒言",
+              "reading": [
+                "いたづら-ごと"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "無益ノ言。"
+              ]
+            }
+          },
+          {
+            "entry": "いたづら-ぢに(名)【徒死】無益ニ死ヌルコト。",
+            "entry_attributes": {
+              "headword": "徒死",
+              "reading": [
+                "いたづら-ぢに"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "無益ニ死ヌルコト。"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

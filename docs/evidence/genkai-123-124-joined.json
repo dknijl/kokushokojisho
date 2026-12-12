@@ -1,0 +1,595 @@
+{
+  "run_id": "e7d54cf74fcb9e294a47c3d21204b05c16998324f3b1ba606ff5f3bcdfa73547",
+  "joined": {
+    "index_id": "GENKAI:003987",
+    "following_id": "GENKAI:003988",
+    "status": "provisional",
+    "headword": "う-つ",
+    "parts": [
+      {
+        "page": 123,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+        "image_sha256": "42b26fdc1ad13e81f9597e562fdc965bc9fb3e4732146fef09c1755921297969",
+        "ocr_sha256": "11d1c53d89a68b04a116b01d1fc3d29b08a6b6b961292985018b9597cf92ace7",
+        "xyxy": [
+          742,
+          2100,
+          868,
+          2926
+        ],
+        "ocr_ranges": [
+          {
+            "box": 385,
+            "char_start": 3346,
+            "char_end": 3359
+          },
+          {
+            "box": 386,
+            "char_start": 3359,
+            "char_end": 3368
+          },
+          {
+            "box": 387,
+            "char_start": 3368,
+            "char_end": 3369
+          },
+          {
+            "box": 388,
+            "char_start": 3369,
+            "char_end": 3396
+          }
+        ],
+        "ocr": "うつツツツツ·テ·テ·テヨ(自動)(規.二)は壓サル。負ケテヨワル。」〓黑毛、勝ル池月二會ヒタレバム",
+        "text": "う-つ(自動・規・二)〔打タルノ轉カ〕壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ム",
+        "start": 0,
+        "end": 47
+      },
+      {
+        "page": 124,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+        "image_sha256": "464c7c015f32258e6b6d802ed7aa256723e74911a5b63deb04677bb64b681861",
+        "ocr_sha256": "ebe0887977d088a093125ff481c1a0bf0415932e4f41d5603c461ba18395b29b",
+        "xyxy": [
+          4205,
+          414,
+          4322,
+          1198
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 28
+          },
+          {
+            "box": 1,
+            "char_start": 28,
+            "char_end": 32
+          },
+          {
+            "box": 2,
+            "char_start": 32,
+            "char_end": 34
+          }
+        ],
+        "ocr": "ケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+        "text": "ケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+        "start": 47,
+        "end": 81
+      }
+    ],
+    "note": "123コマ左頁下段末「ム」に続く124コマ冒頭二列。右端のケに明瞭な濁点がないのでケニのまま転記した。所壓の左隣は別の接頭語「うつ」。",
+    "reading_sha256": "d9cb7e51c97b0eabeb6c1f94e7dd648d43b8a43aac51f18b120a9eeaf9e99372"
+  },
+  "audit": {
+    "index_id": "GENKAI:003987",
+    "following_id": "GENKAI:003988",
+    "previous_id": "221060141202011360",
+    "previous_sha256": "8070d822db267140ca5e324c357fde246ee9321a41c85d7293df7f4dbda47720",
+    "record_sha256": "de591ccf805d77e9d1dd0460b30e741e8da374410923b4b3a32840db0506627d",
+    "boxes": [
+      [
+        385,
+        386,
+        387,
+        388
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "margin": [],
+    "following_boxes": [],
+    "redirect_unindexed": true,
+    "opening_ruby": [
+      {
+        "box": 387,
+        "main_box": 388,
+        "xyxy": [
+          788.0,
+          2129.0,
+          817.0,
+          2185.0
+        ],
+        "quote": "は",
+        "note": "「壓」の右の小字。旧OCR本文の引用からは外れていた。"
+      }
+    ],
+    "missing_tail": {
+      "page": 124,
+      "sha256": "b9f1b4d84c0b0fb86608dbdaf843e72f00592d80b709fa42d38390da981c0f96"
+    },
+    "note": "123コマ末「ム」で切れた自動詞「うつ」の用例に124コマの冒頭「ケニ」から「所壓」までを連結。直後は別の接頭語。"
+  },
+  "extraction": {
+    "source_entry_key": "lx:0c8ef66c9ec3e9dd1b71d8816aa877a43b4d935367d27a64d7cd11cbdef30710",
+    "raw_text": "う-つ(自動・規・二)〔打タルノ轉カ〕壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ムケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+    "source_segments": [
+      {
+        "char_end": 47,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+        "image_region": [
+          742,
+          2100,
+          126,
+          826
+        ],
+        "ocr_ranges": [
+          {
+            "box": 385,
+            "char_start": 3346,
+            "char_end": 3359
+          },
+          {
+            "box": 386,
+            "char_start": 3359,
+            "char_end": 3368
+          },
+          {
+            "box": 387,
+            "char_start": 3368,
+            "char_end": 3369
+          },
+          {
+            "box": 388,
+            "char_start": 3369,
+            "char_end": 3396
+          }
+        ],
+        "page": 123,
+        "page_id": "992954_123_fragment_9d3cefe6f6bc999956a3133b56a8e439411c4a80d712984d85b125e2ebcded6b",
+        "raw_text": "う-つ(自動・規・二)〔打タルノ轉カ〕壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ム",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 34,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+        "image_region": [
+          4205,
+          414,
+          117,
+          784
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 28
+          },
+          {
+            "box": 1,
+            "char_start": 28,
+            "char_end": 32
+          },
+          {
+            "box": 2,
+            "char_start": 32,
+            "char_end": 34
+          }
+        ],
+        "page": 124,
+        "page_id": "992954_124_fragment_2870eb19331d9415f4dfa9a104bea61d372c5effc71a04848c414022956257e3",
+        "raw_text": "ケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "annotations": [
+        {
+          "text": "〔打タルノ轉カ〕",
+          "source_segments": [
+            {
+              "char_end": 19,
+              "char_start": 11,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+              "image_region": [
+                742,
+                2100,
+                126,
+                826
+              ],
+              "page": 123,
+              "page_id": "992954_123_fragment_9d3cefe6f6bc999956a3133b56a8e439411c4a80d712984d85b125e2ebcded6b",
+              "raw_text": "〔打タルノ轉カ〕",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "definition": [
+        {
+          "text": "壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ムケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+          "source_segments": [
+            {
+              "char_end": 47,
+              "char_start": 19,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+              "image_region": [
+                742,
+                2100,
+                126,
+                826
+              ],
+              "page": 123,
+              "page_id": "992954_123_fragment_9d3cefe6f6bc999956a3133b56a8e439411c4a80d712984d85b125e2ebcded6b",
+              "raw_text": "壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ム",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 34,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+              "image_region": [
+                4205,
+                414,
+                117,
+                784
+              ],
+              "page": 124,
+              "page_id": "992954_124_fragment_2870eb19331d9415f4dfa9a104bea61d372c5effc71a04848c414022956257e3",
+              "raw_text": "ケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "う-つ",
+          "source_segments": [
+            {
+              "char_end": 3,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+              "image_region": [
+                742,
+                2100,
+                126,
+                826
+              ],
+              "page": 123,
+              "page_id": "992954_123_fragment_9d3cefe6f6bc999956a3133b56a8e439411c4a80d712984d85b125e2ebcded6b",
+              "raw_text": "う-つ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "自動・規・二",
+          "source_segments": [
+            {
+              "char_end": 10,
+              "char_start": 4,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+              "image_region": [
+                742,
+                2100,
+                126,
+                826
+              ],
+              "page": 123,
+              "page_id": "992954_123_fragment_9d3cefe6f6bc999956a3133b56a8e439411c4a80d712984d85b125e2ebcded6b",
+              "raw_text": "自動・規・二",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "う-つ",
+          "source_segments": [
+            {
+              "char_end": 3,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+              "image_region": [
+                742,
+                2100,
+                126,
+                826
+              ],
+              "page": 123,
+              "page_id": "992954_123_fragment_9d3cefe6f6bc999956a3133b56a8e439411c4a80d712984d85b125e2ebcded6b",
+              "raw_text": "う-つ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 123,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/123",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/123",
+          "image_sha256": "42b26fdc1ad13e81f9597e562fdc965bc9fb3e4732146fef09c1755921297969",
+          "ocr_sha256": "11d1c53d89a68b04a116b01d1fc3d29b08a6b6b961292985018b9597cf92ace7",
+          "xyxy": [
+            742,
+            2100,
+            868,
+            2926
+          ],
+          "ocr_ranges": [
+            {
+              "box": 385,
+              "char_start": 3346,
+              "char_end": 3359
+            },
+            {
+              "box": 386,
+              "char_start": 3359,
+              "char_end": 3368
+            },
+            {
+              "box": 387,
+              "char_start": 3368,
+              "char_end": 3369
+            },
+            {
+              "box": 388,
+              "char_start": 3369,
+              "char_end": 3396
+            }
+          ],
+          "ocr": "うつツツツツ·テ·テ·テヨ(自動)(規.二)は壓サル。負ケテヨワル。」〓黑毛、勝ル池月二會ヒタレバム",
+          "text": "う-つ(自動・規・二)〔打タルノ轉カ〕壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ム",
+          "start": 0,
+          "end": 47
+        },
+        {
+          "page": 124,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/124",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/124",
+          "image_sha256": "464c7c015f32258e6b6d802ed7aa256723e74911a5b63deb04677bb64b681861",
+          "ocr_sha256": "ebe0887977d088a093125ff481c1a0bf0415932e4f41d5603c461ba18395b29b",
+          "xyxy": [
+            4205,
+            414,
+            4322,
+            1198
+          ],
+          "ocr_ranges": [
+            {
+              "box": 0,
+              "char_start": 0,
+              "char_end": 28
+            },
+            {
+              "box": 1,
+              "char_start": 28,
+              "char_end": 32
+            },
+            {
+              "box": 2,
+              "char_start": 32,
+              "char_end": 34
+            }
+          ],
+          "ocr": "ケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+          "text": "ケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+          "start": 47,
+          "end": 81
+        }
+      ],
+      "index_id": "GENKAI:003987",
+      "transcription_sha256": "d9cb7e51c97b0eabeb6c1f94e7dd648d43b8a43aac51f18b120a9eeaf9e99372",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "de591ccf805d77e9d1dd0460b30e741e8da374410923b4b3a32840db0506627d"
+  },
+  "usage": {
+    "run_id": "e7d54cf74fcb9e294a47c3d21204b05c16998324f3b1ba606ff5f3bcdfa73547",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 516,
+    "output_tokens_measured": 253,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 23.370280791074038,
+    "invocation_wall_seconds_measured": 23.384612875059247,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 3.4638161611984684,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "864591853792632981"
+    ],
+    "errors": [],
+    "import_id": "e20a3d73fa5babad94daab8ce332e420e8405d6aff321ddb1fde08d63495ca29",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "4afe5816d210f780a6cf3e731853bc30d8b45567a5236cb41d80a12d4f8685fc",
+    "redirects": {
+      "221060141202011360": "864591853792632981"
+    },
+    "review_status": "provisional",
+    "run_id": "e7d54cf74fcb9e294a47c3d21204b05c16998324f3b1ba606ff5f3bcdfa73547",
+    "status": "published"
+  },
+  "rejected_attempts": [
+    {
+      "run_id": "46fae05c35642a93c7a9eba630dee88e92683870a208bc6495873e930529566d",
+      "reason": "語源注を見出しと誤認",
+      "validation_sha256": "5f2ecd545b7039fe050649296372a85534f6dd74beafb850d33ceedfc9640b93",
+      "errors": [
+        {
+          "candidate": {
+            "alignment_status": "match_exact",
+            "attributes": {
+              "definition": [
+                "壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ムケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓"
+              ],
+              "headword": "打タルノ轉カ",
+              "part_of_speech": [
+                "自動・規・二"
+              ],
+              "reading": [
+                "う-つ"
+              ]
+            },
+            "char_interval": {
+              "end_pos": 81,
+              "start_pos": 0
+            },
+            "description": null,
+            "extraction_class": "entry",
+            "extraction_index": 1,
+            "extraction_text": "う-つ(自動・規・二)〔打タルノ轉カ〕壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ムケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+            "group_index": 0
+          },
+          "chunk_id": "6642b0a1a6746d2db9d8cf6bbb046059dd22ca02a0150dc2f576830c23f9cd88",
+          "reason": "continuation_mismatch"
+        }
+      ],
+      "usage": {
+        "run_id": "46fae05c35642a93c7a9eba630dee88e92683870a208bc6495873e930529566d",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 1426,
+        "output_tokens_measured": 190,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 47.30921300011687,
+        "invocation_wall_seconds_measured": 47.33700487506576,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      }
+    },
+    {
+      "run_id": "396d1fd7c0e39dc0fce910b9ffd109bbce2da955f0b9c17724dfab402b3f3ebd",
+      "reason": "用例を別の語義として分割",
+      "validation_sha256": "6629570d2b5f0dd70262fd5297d66bf5685760a60b08a029efb143defc39dde4",
+      "errors": [
+        {
+          "candidate": {
+            "alignment_status": "match_exact",
+            "attributes": {
+              "annotations": [
+                "〔打タルノ轉カ〕"
+              ],
+              "definition": [
+                "壓サル。負ケテヨワル。",
+                "「磨墨毛、勝ル池月ニ會ヒタレバ、ムケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓"
+              ],
+              "headword": "う-つ",
+              "part_of_speech": [
+                "自動・規・二"
+              ],
+              "reading": [
+                "う-つ"
+              ]
+            },
+            "char_interval": {
+              "end_pos": 81,
+              "start_pos": 0
+            },
+            "description": null,
+            "extraction_class": "entry",
+            "extraction_index": 1,
+            "extraction_text": "う-つ(自動・規・二)〔打タルノ轉カ〕壓サル。負ケテヨワル。「磨墨毛、勝ル池月ニ會ヒタレバ、ムケニ、ウテテゾ、見エタリケル」菊ノ花、霜ニモウテヌ色ゾカナシキ」所壓",
+            "group_index": 0
+          },
+          "chunk_id": "6642b0a1a6746d2db9d8cf6bbb046059dd22ca02a0150dc2f576830c23f9cd88",
+          "reason": "continuation_mismatch"
+        }
+      ],
+      "usage": {
+        "run_id": "396d1fd7c0e39dc0fce910b9ffd109bbce2da955f0b9c17724dfab402b3f3ebd",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 503,
+        "output_tokens_measured": 258,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 29.86555108288303,
+        "invocation_wall_seconds_measured": 29.886739125009626,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      }
+    }
+  ],
+  "cumulative_usage": {
+    "successful_requests": 3,
+    "request_seconds": 100.54504487407394,
+    "input_tokens_measured": 2445,
+    "output_tokens_measured": 701
+  }
+}

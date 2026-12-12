@@ -1,0 +1,9 @@
+{
+  "base_version":"iroha-image-14",
+  "image_sha256":"77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked":[],
+  "profile":{
+    "version":"iroha-image-15",
+    "prompt":"Extract one entry per line from this Japanese dictionary. Quote the FULL line exactly including spaces. Split the attributes at spaces. The first token is headword. Put ALL katakana tokens in reading as separate strings in order, including the final kun reading. No katakana means omit reading. Classify each Chinese token separately. A token ending in 也 is a definition. A token starting with 又作 or 同 goes ONLY in annotations. NEVER put 又作 in definition. When both a definition and an annotation occur, output two separate keys definition and annotations with a single string each in its own array. Copy 〓 unchanged. No inference or expansion of 同."
+  }
+}

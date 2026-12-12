@@ -1,0 +1,2186 @@
+{
+  "run_id": "01996bc1a3e514056d379af1a479978bc26843999d664857a5f45fa4493225c3",
+  "metrics": {
+    "aligned": 72,
+    "clear": 52,
+    "definition_matches": 51,
+    "definitions": 52,
+    "eligible": 51,
+    "explicit_readings": 52,
+    "field_matches": 68,
+    "head_matches": 52,
+    "held": 27,
+    "missing": 6,
+    "outputs": 76,
+    "pair_matches": 52,
+    "reading_matches": 52,
+    "slots": 78,
+    "spurious_readings": 0,
+    "ungrounded": 2
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/104",
+  "summary": {
+    "assisted_intervals": 16,
+    "index_rows": 78,
+    "publication_holds": 3,
+    "published": 48,
+    "held": 30,
+    "published_senses": 51
+  },
+  "validation": {
+    "entries": 51,
+    "errors": 46,
+    "missing_chunks": 0,
+    "report_id": "a732941dec39e8208a7eaeb89c6c8beead50282587d284143af3098dccab9681",
+    "run_id": "01996bc1a3e514056d379af1a479978bc26843999d664857a5f45fa4493225c3",
+    "status": "image_check_partial",
+    "uncovered_spans": 16
+  },
+  "publication": {
+    "bound_entries": 48,
+    "database_written": true,
+    "entries": 48,
+    "entry_ids": [
+      "730086094059159007",
+      "274262735730569729",
+      "906239504461673425",
+      "777910897365179139",
+      "301274422465424955",
+      "1132746990840750046",
+      "735134622585602428",
+      "433979224098573601",
+      "816975081871705156",
+      "59629060380611197",
+      "59016969340605447",
+      "1024780856638443191",
+      "380718328768707290",
+      "1001179574936600051",
+      "48656163861160692",
+      "943980958876578713",
+      "743562269793652062",
+      "173282618460740245",
+      "1009320201514507558",
+      "685986096733312239",
+      "994162644848833559",
+      "750872968434402380",
+      "300555229321576296",
+      "793968164853900440",
+      "255804829914401374",
+      "423237497783293643",
+      "995438068489915772",
+      "1117328266057428707",
+      "724890255756505756",
+      "157535437947718117",
+      "175983361430530828",
+      "55908843292438900",
+      "447274680372141588",
+      "616329190326726106",
+      "645912930751580809",
+      "246753853506324869",
+      "703754265999104833",
+      "77568100397844686",
+      "571591971359878684",
+      "633473248771648248",
+      "804811226893549343",
+      "632632825897788184",
+      "692882705539681171",
+      "326133979710632361",
+      "1143643050810057501",
+      "416482636725232253",
+      "240229725755369672",
+      "935334673316988047"
+    ],
+    "errors": [
+      {
+        "existing_ids": [],
+        "reason": "index_match_not_unique",
+        "source_entry_key": "lx:1963e163a22d9236ded20631f74143ede828f82451b07a562de311c449f569bb"
+      },
+      {
+        "existing_ids": [],
+        "reason": "image_transcription_incomplete",
+        "source_entry_key": "lx:429302c1459cde3b1141410ec7f8f16f0bc9e65f7cd346e69d157d533ec176a5"
+      },
+      {
+        "existing_ids": [
+          "21683615426116336"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:f2960c3d2c02fb9c482f3c563bd0b8530630fce253203836d576f4861b344277"
+      }
+    ],
+    "import_id": "b0f7e9f60ca9311402af656bd6e433fe607742ee375a0edad98a6fe83fabd4b0",
+    "model_called": false,
+    "new_entries": 0,
+    "redirects": {
+      "10285069623447205": "380718328768707290",
+      "1061592822830849890": "48656163861160692",
+      "1115635301927189336": "724890255756505756",
+      "1140927977158916553": "274262735730569729",
+      "15903931675178389": "301274422465424955",
+      "229803380530163910": "447274680372141588",
+      "240310254192372831": "943980958876578713",
+      "284613877653314815": "77568100397844686",
+      "304222813999609688": "703754265999104833",
+      "307792330896727545": "173282618460740245",
+      "379612095133579916": "300555229321576296",
+      "40741669882792097": "616329190326726106",
+      "436979122684375569": "994162644848833559",
+      "599189877682448571": "906239504461673425",
+      "659556227719504073": "175983361430530828",
+      "666611017192021568": "692882705539681171",
+      "712334124462308019": "1009320201514507558",
+      "821608212597833726": "632632825897788184",
+      "96250742725882228": "1001179574936600051",
+      "980905604791301718": "55908843292438900"
+    },
+    "review_status": "provisional",
+    "run_id": "01996bc1a3e514056d379af1a479978bc26843999d664857a5f45fa4493225c3",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "01996bc1a3e514056d379af1a479978bc26843999d664857a5f45fa4493225c3",
+    "reused_chunks": 71,
+    "parent_run": "4a57bcfcb16083bba6ef2b68447986e9abff344aae124a2114d0b2ebca4c3592",
+    "successful_requests": 3,
+    "failed_attempts": 0,
+    "input_tokens_measured": 2509,
+    "output_tokens_measured": 304,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 15.701433957088739,
+    "invocation_wall_seconds_measured": 15.775701832957566,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": null,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [
+    {
+      "run_id": "37235e2cad620c8c86b57e414f15f4769005b8e21ddbe1f932363801336e0b80",
+      "usage": {
+        "run_id": "37235e2cad620c8c86b57e414f15f4769005b8e21ddbe1f932363801336e0b80",
+        "successful_requests": 50,
+        "failed_attempts": 0,
+        "input_tokens_measured": 64404,
+        "output_tokens_measured": 7865,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 415.1603153687902,
+        "invocation_wall_seconds_measured": 415.7344845000189,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": 7.543276097895742,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 62,
+        "clear": 52,
+        "definition_matches": 41,
+        "definitions": 52,
+        "eligible": 36,
+        "explicit_readings": 52,
+        "field_matches": 53,
+        "head_matches": 37,
+        "held": 42,
+        "missing": 16,
+        "outputs": 73,
+        "pair_matches": 37,
+        "reading_matches": 42,
+        "slots": 78,
+        "spurious_readings": 0,
+        "ungrounded": 3
+      }
+    },
+    {
+      "run_id": "9e757b447683be1b97f97db94f22324c0d690a98a65b536925fc2b6471cac019",
+      "usage": {
+        "run_id": "9e757b447683be1b97f97db94f22324c0d690a98a65b536925fc2b6471cac019",
+        "reused_chunks": 50,
+        "parent_run": "37235e2cad620c8c86b57e414f15f4769005b8e21ddbe1f932363801336e0b80",
+        "successful_requests": 16,
+        "failed_attempts": 0,
+        "input_tokens_measured": 13115,
+        "output_tokens_measured": 1253,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 75.10600275080651,
+        "invocation_wall_seconds_measured": 75.3010414999444,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 72,
+        "clear": 52,
+        "definition_matches": 51,
+        "definitions": 52,
+        "eligible": 47,
+        "explicit_readings": 52,
+        "field_matches": 64,
+        "head_matches": 48,
+        "held": 31,
+        "missing": 6,
+        "outputs": 76,
+        "pair_matches": 48,
+        "reading_matches": 52,
+        "slots": 78,
+        "spurious_readings": 0,
+        "ungrounded": 2
+      }
+    },
+    {
+      "run_id": "4a57bcfcb16083bba6ef2b68447986e9abff344aae124a2114d0b2ebca4c3592",
+      "usage": {
+        "run_id": "4a57bcfcb16083bba6ef2b68447986e9abff344aae124a2114d0b2ebca4c3592",
+        "reused_chunks": 66,
+        "parent_run": "9e757b447683be1b97f97db94f22324c0d690a98a65b536925fc2b6471cac019",
+        "successful_requests": 5,
+        "failed_attempts": 0,
+        "input_tokens_measured": 4651,
+        "output_tokens_measured": 723,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 37.30690237483941,
+        "invocation_wall_seconds_measured": 37.37952325004153,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 72,
+        "clear": 52,
+        "definition_matches": 49,
+        "definitions": 52,
+        "eligible": 49,
+        "explicit_readings": 52,
+        "field_matches": 66,
+        "head_matches": 52,
+        "held": 29,
+        "missing": 6,
+        "outputs": 76,
+        "pair_matches": 52,
+        "reading_matches": 52,
+        "slots": 78,
+        "spurious_readings": 0,
+        "ungrounded": 2
+      }
+    }
+  ],
+  "cumulative_usage": {
+    "input_tokens_measured": 84679,
+    "output_tokens_measured": 10145,
+    "successful_requests": 74,
+    "request_seconds": 543.2746544515248,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "1eb8bb4a0b54775f501c714682d56f93b5f019e7f13aee403c4b3baf82bd57ef",
+  "rows": [
+    {
+      "index_id": "GENKAI:002478",
+      "location": "右頁上段",
+      "index_reading": "いつかく",
+      "index_spellings": [
+        "一角"
+      ],
+      "transcription": "いつ-かく(名)【一角】歐羅巴ノ北氷海ニ產スル海獸ノ名、鯨ノ屬、形、をなめりニ似テ背暗黑クシテ斑アリ、腹白シ、頭ノ上ニ、二ツノ噴孔アリ、齒無クシテ、唯、上腭ニ一ツノ牙アリテ、直ニ出ヅ、一ツハ短ク、一ツハ甚ダ太ク長ク、螺旋條アリテ、質白ク緻密ニシテ、象牙ニ勝ル、長キハ丈餘ニ至リ、身ノ長サニ半バス、解毒ノ藥トス。洋名、ウニコオル。角魚",
+      "start": 0,
+      "end": 166,
+      "boxes": [
+        15,
+        16,
+        17,
+        21,
+        24,
+        34,
+        40,
+        48,
+        49,
+        55,
+        60,
+        61
+      ],
+      "status": "held",
+      "reasons": [
+        "鯨の次の小字と上腭の字体を再確認",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002479",
+      "location": "右頁上段",
+      "index_reading": "いつかけ",
+      "index_spellings": [
+        "沃懸"
+      ],
+      "transcription": "いつ-かけ(名)【沃懸】(一)〔いかけノ音便〕いかけ、又、いかけぢニ同ジ。(二)器ノ緣ノミニ、銀、錫ナドヲ被セタルコト。釦",
+      "start": 168,
+      "end": 229,
+      "boxes": [
+        70,
+        71,
+        72,
+        82,
+        84,
+        85,
+        92,
+        93
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義の末尾と音便注の範囲が不確実"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002480",
+      "location": "右頁上段",
+      "index_reading": "いつかけぢ",
+      "index_spellings": [
+        "沃懸地"
+      ],
+      "transcription": "いつかけ-ぢ(名)【沃懸地】いかけぢノ音便。",
+      "start": 231,
+      "end": 253,
+      "boxes": [
+        98,
+        99,
+        100,
+        101
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fb3e148f85dbd3ddac9dac5b03a80891dc30ead0bfea631187acf76abc107c86",
+      "entry_id": "730086094059159007",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002481",
+      "location": "右頁上段",
+      "index_reading": "いつかし",
+      "index_spellings": [
+        "いつかし"
+      ],
+      "transcription": "いつか-し(形・二)嚴シク貴シ。",
+      "start": 253,
+      "end": 269,
+      "boxes": [
+        107,
+        110,
+        111
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "86cc1adb6d82fe896cbae527d4951cca2911ca5b107bcd2c62e48e15f7601182",
+      "entry_id": "274262735730569729",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002482",
+      "location": "右頁上段",
+      "index_reading": "いづかた",
+      "index_spellings": [
+        "何方"
+      ],
+      "transcription": "いづ-かた(代)【何方】不定ノ方角ニ用ヰル代名詞。何レノ方。ドチラ。",
+      "start": 269,
+      "end": 303,
+      "boxes": [
+        118,
+        126
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "48692ef870b8efeec930ad724d88993c37a5b4179a9f5ac51424a71310c4b5c3",
+      "entry_id": "906239504461673425",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002483",
+      "location": "右頁上段",
+      "index_reading": "いつかど",
+      "index_spellings": [
+        "一廉"
+      ],
+      "transcription": "いつ-かど(副)【一廉】〔一ツノ圭角アリテ勝レタル意〕格段ニ勝レテ。別段ニ。「ー骨折ル」ーノ人物」",
+      "start": 305,
+      "end": 354,
+      "boxes": [
+        131,
+        132,
+        133,
+        134,
+        140
+      ],
+      "status": "held",
+      "reasons": [
+        "圭角の第一字と読点を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002484",
+      "location": "右頁上段",
+      "index_reading": "いつかんばり",
+      "index_spellings": [
+        "一閑張"
+      ],
+      "transcription": "いつかん-ばり(名)【一閑張】〔或ハ、一貫ナド記ス、京都ノ市人、笹屋飛來一閑、創ム〕紙ニテ張拔キタル上ヲ、漆塗リニスル細工ノ名、机、茶入筒ナド諸器ヲ作ル。",
+      "start": 356,
+      "end": 433,
+      "boxes": [
+        148,
+        149,
+        150,
+        151,
+        157,
+        158,
+        159,
+        167,
+        174
+      ],
+      "status": "held",
+      "reasons": [
+        "人名と器名の字体に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002485",
+      "location": "右頁上段",
+      "index_reading": "いつき",
+      "index_spellings": [
+        "いつき"
+      ],
+      "transcription": "いつき(名)樹ノ名、葉ハ山茱萸ニ似タリ、夏、枝ノ頭ニ花ヲ開ク、四瓣ニシテ白ク、萼ノ形、乳頭ノ如シ、實ハ桑ニ似テ圓シ。ヤマグハ。カラグハ。羊婆奶",
+      "start": 435,
+      "end": 506,
+      "boxes": [
+        180,
+        181,
+        188,
+        187,
+        194,
+        195
+      ],
+      "status": "held",
+      "reasons": [
+        "樹名と割註の濁点を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002486",
+      "location": "右頁上段",
+      "index_reading": "いつき",
+      "index_spellings": [
+        "いつき"
+      ],
+      "transcription": "いつき(名)(一)齋クコト。(二)齋王ノ略。",
+      "start": 508,
+      "end": 530,
+      "boxes": [
+        202,
+        203,
+        204,
+        205,
+        206
+      ],
+      "status": "held",
+      "reasons": [
+        "index_match_not_unique"
+      ],
+      "record_sha256": "8175c91ec212b7799946ac86f0ee7f29146031a007b2478193502980b50c7802",
+      "publication_hold": {
+        "existing_ids": [],
+        "reason": "index_match_not_unique",
+        "source_entry_key": "lx:1963e163a22d9236ded20631f74143ede828f82451b07a562de311c449f569bb"
+      }
+    },
+    {
+      "index_id": "GENKAI:002487",
+      "location": "右頁中段",
+      "index_reading": "いつき",
+      "index_spellings": [
+        "一揆"
+      ],
+      "transcription": "いつ-き(名)【一揆】(一)中世ニ、一黨ノ軍兵ノ稱。(二)後ニ、土民ノ徒黨シテ、一群トナリテ蜂起スルモノ。「百姓ー」土寇",
+      "start": 532,
+      "end": 592,
+      "boxes": [
+        5,
+        10,
+        18,
+        19
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義末尾の小字を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002488",
+      "location": "右頁中段",
+      "index_reading": "いつきうち",
+      "index_spellings": [
+        "一騎打"
+      ],
+      "transcription": "いつ-き-うち(名)【一騎打】〔打ツハ乘ルナリ〕一騎ヅツ、前後連リテ乘リ行クコト。(列バズニ)",
+      "start": 594,
+      "end": 641,
+      "boxes": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        213,
+        35
+      ],
+      "status": "held",
+      "reasons": [
+        "ヅツの濁点を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002489",
+      "location": "右頁中段",
+      "index_reading": "いつきたうせん",
+      "index_spellings": [
+        "一騎當千"
+      ],
+      "transcription": "いつ-き-たう-せん(句)【一騎當千】一騎ノ士ノ勇ニテ、千人ニ當ルベシ。一人當千。",
+      "start": 643,
+      "end": 684,
+      "boxes": [
+        41,
+        42,
+        43,
+        44,
+        50
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "1dfe15afe4fe7d7f4fc040e13b32fae8dbdc53080400e37b9e48930bcd030351",
+      "entry_id": "777910897365179139",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002490",
+      "location": "右頁中段",
+      "index_reading": "いつきに",
+      "index_spellings": [
+        "いつきに"
+      ],
+      "transcription": "いつき-に(副)タダチニ。ヂキニ。イマノマニ。",
+      "start": 684,
+      "end": 707,
+      "boxes": [
+        56,
+        57,
+        58
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "27a1b0ce132beeaaf57d376d96d63e8066d6c6d032b64557ca54db69b40f702b",
+      "entry_id": "301274422465424955",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002491",
+      "location": "右頁中段",
+      "index_reading": "いつきのみこ",
+      "index_spellings": [
+        "齋王"
+      ],
+      "transcription": "いつき-の-みこ(名)【齋王】齋宮ノ條ヲ見ヨ。",
+      "start": 707,
+      "end": 730,
+      "boxes": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8d8fb8bfc7bbe263994a77aad97c04740d823c004ec1e35e4ddfd69b5a15e961",
+      "entry_id": "1132746990840750046",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002492",
+      "location": "右頁中段",
+      "index_reading": "いつきのみや",
+      "index_spellings": [
+        "齋宮"
+      ],
+      "transcription": "いつき-の-みや(名)【齋宮】(一)伊勢ノ太神宮。(二)伊勢、加茂ノ齋王ノ居所。(三)齋王。(齋宮ノ條ヲ見ヨ)",
+      "start": 732,
+      "end": 787,
+      "boxes": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        86,
+        87,
+        88,
+        94
+      ],
+      "status": "held",
+      "reasons": [
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002493",
+      "location": "右頁中段",
+      "index_reading": "いつきのみやのつかさ",
+      "index_spellings": [
+        "いつきのみやのつかさ"
+      ],
+      "transcription": "いつきのみや-の-つかさ(名)齋宮寮ニ同ジ。",
+      "start": 789,
+      "end": 811,
+      "boxes": [
+        102,
+        103,
+        104
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "02a71627fd60d0b8430bdf5ca3dcd0efe31154fc55f8766c0d8635799548ccd7",
+      "entry_id": "735134622585602428",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002494",
+      "location": "右頁中段",
+      "index_reading": "いつきのゐん",
+      "index_spellings": [
+        "齋院"
+      ],
+      "transcription": "いつき-の-ゐん(名)【齋院】齋院ニ同ジ。(齋宮ノ條ヲ見ヨ)",
+      "start": 811,
+      "end": 841,
+      "boxes": [
+        108,
+        109,
+        112,
+        113,
+        114,
+        115,
+        119
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4e720b01744b1e18e9d133085e721c0de17127440f5a942bb5a8bff1d385a834",
+      "entry_id": "433979224098573601",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002495",
+      "location": "右頁中段",
+      "index_reading": "いつきのゐんのつかさ",
+      "index_spellings": [
+        "いつきのゐんのつかさ"
+      ],
+      "transcription": "いつきのゐん-の-つかさ(名)齋院司ヲ見ヨ。",
+      "start": 841,
+      "end": 863,
+      "boxes": [
+        125,
+        127,
+        128,
+        129
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d5d116e46f9fd171f111a253024abe6a320305f7331ce1d8fd8de3a0d3636f19",
+      "entry_id": "816975081871705156",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002496",
+      "location": "右頁中段",
+      "index_reading": "いつきめ",
+      "index_spellings": [
+        "齋女"
+      ],
+      "transcription": "いつき-め(名)【齋女】神ニ事フル女。",
+      "start": 865,
+      "end": 884,
+      "boxes": [
+        135,
+        136,
+        137,
+        138
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "126a97d12239b09a830d67fadd87bb3f0edf8ea7c8e23ade0090c96487cb918f",
+      "entry_id": "59629060380611197",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002497",
+      "location": "右頁中段",
+      "index_reading": "いつきよ",
+      "index_spellings": [
+        "一舉"
+      ],
+      "transcription": "いつ-きよ(名)【一舉】ヒトタビスルコト。",
+      "start": 884,
+      "end": 905,
+      "boxes": [
+        141,
+        142,
+        143,
+        144
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e163bfd84fe601bc6b4a1d7bb40ba7ba091e1b281a6ce2113df015184044e897",
+      "entry_id": "59016969340605447",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002498",
+      "location": "右頁中段",
+      "index_reading": "いつきよう",
+      "index_spellings": [
+        "一興"
+      ],
+      "transcription": "いつ-きよう(名)【一興】一ツノ面白キ事。「當座ノー」時ノー」",
+      "start": 905,
+      "end": 936,
+      "boxes": [
+        152,
+        153,
+        154,
+        155,
+        160
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b3ea9251b6667aa311eb93b6ab8b68d6c0852955cf032fc17087aa51880cb71b",
+      "entry_id": "1024780856638443191",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002499",
+      "location": "右頁中段",
+      "index_reading": "いつく",
+      "index_spellings": [
+        "齋"
+      ],
+      "transcription": "いつ-く(自他・規・一)【齋】〔齋ミ付ク意カ〕汚穢無キヤウニシテ謹ミ仕フ。(神ナドニ)",
+      "start": 938,
+      "end": 981,
+      "boxes": [
+        168,
+        169,
+        170,
+        175
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3d0726275d99b65f2bc6e23e274dfb44d0e5aee3d11eb8f648c799be03e250ba",
+      "entry_id": "380718328768707290",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002500",
+      "location": "右頁中段",
+      "index_reading": "いつく",
+      "index_spellings": [
+        "いつく"
+      ],
+      "transcription": "いつ-く(他動・規・一)〔齋クノ轉〕大切ニナス。大事ニス。(人ニ)護",
+      "start": 983,
+      "end": 1017,
+      "boxes": [
+        179,
+        182,
+        183,
+        184,
+        185,
+        189
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の漢字と句点に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002501",
+      "location": "右頁中段",
+      "index_reading": "いつく",
+      "index_spellings": [
+        "射付"
+      ],
+      "transcription": "い-つく(他動・規・二)【射付】射テ中ツ。射中",
+      "start": 1019,
+      "end": 1042,
+      "boxes": [
+        196,
+        197,
+        198,
+        216,
+        207,
+        208
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "630ef41837e3ac5ae09e57dd63efd19f5088dba21cecfb47defb7e83b93afaae",
+      "entry_id": "1001179574936600051",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002502",
+      "location": "右頁下段",
+      "index_reading": "いづく",
+      "index_spellings": [
+        "何處"
+      ],
+      "transcription": "いづ-く(代)【何處】いづこニ同ジ。",
+      "start": 1044,
+      "end": 1062,
+      "boxes": [
+        6,
+        7,
+        8
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7c600e3a74aed5666bbc4c9b4a8fa3778101292feaf8f680d100f00ab3adaef5",
+      "entry_id": "48656163861160692",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002503",
+      "location": "右頁下段",
+      "index_reading": "いつくし",
+      "index_spellings": [
+        "嚴"
+      ],
+      "transcription": "いつく-し(形・二)【嚴】イカメシ。オゴソカナリ。嚴重ナリ。",
+      "start": 1062,
+      "end": 1092,
+      "boxes": [
+        11,
+        12,
+        13,
+        14,
+        20
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2c2c59200b2d891b617dd8128573bd8fec96fdd441438dbc7136913c3cec0130",
+      "entry_id": "943980958876578713",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002504",
+      "location": "右頁下段",
+      "index_reading": "いつくし",
+      "index_spellings": [
+        "いつくし"
+      ],
+      "transcription": "いつく-し(形・二)(一)〔嚴シノ轉〕美シ。ウルハシ。美(二)愛ヅベシ。カハユラシ。可愛",
+      "start": 1094,
+      "end": 1138,
+      "boxes": [
+        22,
+        23,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38,
+        39
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義の送りと注の範囲に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002505",
+      "location": "右頁下段",
+      "index_reading": "いつくしび",
+      "index_spellings": [
+        "いつくしび"
+      ],
+      "transcription": "いつくしび(名)いつくしみニ同ジ。",
+      "start": 1140,
+      "end": 1157,
+      "boxes": [
+        45,
+        46,
+        47
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "6de6ffbe8c4ca80d01a874796b37229bcf07a84e1cc1eb9140043d5f5efa4bc6",
+      "entry_id": "743562269793652062",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002506",
+      "location": "右頁下段",
+      "index_reading": "いつくしぶ",
+      "index_spellings": [
+        "慈愛"
+      ],
+      "transcription": "いつくし-ぶ(他動・規・一)【慈愛】いつくしむニ同ジ。",
+      "start": 1157,
+      "end": 1184,
+      "boxes": [
+        51,
+        52,
+        53,
+        214,
+        54,
+        215,
+        59
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4f80bfde57699290ac6b4f4c398d72921b97b0186be7a5f1a7b33897669155d4",
+      "entry_id": "173282618460740245",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002507",
+      "location": "右頁下段",
+      "index_reading": "いつくしみ",
+      "index_spellings": [
+        "慈愛"
+      ],
+      "transcription": "いつくしみ(名)【慈愛】イツクシムコト。",
+      "start": 1184,
+      "end": 1204,
+      "boxes": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c9d5a9a3030e901e8c10c62b1a23643221f78f9835eeab89a273d5722e83d6a8",
+      "entry_id": "1009320201514507558",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002508",
+      "location": "右頁下段",
+      "index_reading": "いつくしむ",
+      "index_spellings": [
+        "慈愛"
+      ],
+      "transcription": "いつくし-む(他動・規・一)【慈愛】(一)愛ヅ。カハユガル。愛ス。(二)思フ。アハレム。(三)大切ニナス。大事ニ思フ。",
+      "start": 1206,
+      "end": 1265,
+      "boxes": [
+        78,
+        79,
+        80,
+        81,
+        83,
+        89,
+        90,
+        91,
+        95
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義の最初の漢字と送りの濁点に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002509",
+      "location": "右頁下段",
+      "index_reading": "いづくんか",
+      "index_spellings": [
+        "安"
+      ],
+      "transcription": "いづく-ん-か(副)【安】〔何處ニ歟、ノ音便〕何トシテ。(下ニ推量ノ語ヲ置ク、漢籍讀ニ用ヰル)「ー在ラム」",
+      "start": 1267,
+      "end": 1320,
+      "boxes": [
+        96,
+        97,
+        105,
+        106,
+        116
+      ],
+      "status": "held",
+      "reasons": [
+        "安の枠と原文中の引用符が重なる",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002510",
+      "location": "右頁下段",
+      "index_reading": "いづくんぞ",
+      "index_spellings": [
+        "焉"
+      ],
+      "transcription": "いづく-ん-ぞ(副)【焉】〔何處ニゾノ音便〕何レノ處ニカ。イカデカ。(下ニ推量ノ語ヲ置ク、漢籍讀ニ)「ー然ラム」",
+      "start": 1320,
+      "end": 1376,
+      "boxes": [
+        122,
+        117,
+        120,
+        121,
+        123,
+        124,
+        130,
+        139
+      ],
+      "status": "held",
+      "reasons": [
+        "焉の字体と返り点を再確認",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002511",
+      "location": "右頁下段",
+      "index_reading": "いつくわ",
+      "index_spellings": [
+        "いつくわ"
+      ],
+      "transcription": "いつ-くわ(副)〔一花ノ音ト云〕暫シノ間。「ー凌グ」",
+      "start": 1378,
+      "end": 1404,
+      "boxes": [
+        145,
+        146,
+        147,
+        156
+      ],
+      "status": "held",
+      "reasons": [
+        "image_transcription_incomplete"
+      ],
+      "record_sha256": "f712f4262e20216f558bd91603df661bd257dddaec90d466c85680a7f02c7efe",
+      "publication_hold": {
+        "existing_ids": [],
+        "reason": "image_transcription_incomplete",
+        "source_entry_key": "lx:429302c1459cde3b1141410ec7f8f16f0bc9e65f7cd346e69d157d533ec176a5"
+      }
+    },
+    {
+      "index_id": "GENKAI:002512",
+      "location": "右頁下段",
+      "index_reading": "いつけ",
+      "index_spellings": [
+        "一家"
+      ],
+      "transcription": "いつ-け(名)【一家】同ジ家系ノ族。同族",
+      "start": 1404,
+      "end": 1424,
+      "boxes": [
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8aeb981eceb2598968abf2ec94a05b030daf9858ef7b0ebe48bace9fd261ecb8",
+      "entry_id": "685986096733312239",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002513",
+      "location": "右頁下段",
+      "index_reading": "いつけつ",
+      "index_spellings": [
+        "一决"
+      ],
+      "transcription": "いつ-けつ(名)【一决】ヒトツニ極ルコト。「評議ーノ上」",
+      "start": 1426,
+      "end": 1454,
+      "boxes": [
+        166,
+        171,
+        172,
+        173
+      ],
+      "status": "held",
+      "reasons": [
+        "决と決の字体が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002514",
+      "location": "右頁下段",
+      "index_reading": "いつけん",
+      "index_spellings": [
+        "一見"
+      ],
+      "transcription": "いつ-けん(名)【一見】ヒトワタリ見ルコト。一覽。「ーノ上」ーシテ知ル」",
+      "start": 1456,
+      "end": 1492,
+      "boxes": [
+        176,
+        177,
+        178,
+        186
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "88a8daa4693467c775e2fac4d7d1693fad7ef60e7b7131c2da66a619cf81e97d",
+      "entry_id": "994162644848833559",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002515",
+      "location": "右頁下段",
+      "index_reading": "いつけん",
+      "index_spellings": [
+        "一件"
+      ],
+      "transcription": "いつ-けん(名)【一件】ヒトクダリノ事。事柄。",
+      "start": 1492,
+      "end": 1515,
+      "boxes": [
+        190,
+        191,
+        192,
+        193
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "dad40fc81bbf32cdca75f643060746e1cb84afd28887091f2ea2df09609d23ec",
+      "entry_id": "750872968434402380",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002516",
+      "location": "右頁下段",
+      "index_reading": "いつけんや",
+      "index_spellings": [
+        "一軒屋"
+      ],
+      "transcription": "いつけん-や(名)【一軒屋】ヒトツヤ。隣ナキ家。孤家",
+      "start": 1515,
+      "end": 1541,
+      "boxes": [
+        199,
+        200,
+        201,
+        217
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "a01c45b06f7d9582884b225093503fa4674a16933810921abda3d604394996cd",
+      "entry_id": "300555229321576296",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002517",
+      "location": "右頁下段",
+      "index_reading": "いつこ",
+      "index_spellings": [
+        "一己"
+      ],
+      "transcription": "いつ-こ(名)【一己】オノレヒトリ。「ーノ所存」",
+      "start": 1543,
+      "end": 1567,
+      "boxes": [
+        209,
+        210,
+        211,
+        212
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "650b30e8ba7ce9ca2f9473419871c00be44873ad1925d8cca6d75c5f52160ea2",
+      "entry_id": "793968164853900440",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002518",
+      "location": "左頁上段",
+      "index_reading": "いづこ",
+      "index_spellings": [
+        "何處"
+      ],
+      "transcription": "いづこ(代)【何處】不定ノ地位ニ用ヰル代名詞。何レノ處。イヅク。ドコ。",
+      "start": 1569,
+      "end": 1604,
+      "boxes": [
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "62112a13c7946d7808c0c53b316de80e9fbb5d3213e81dc0a330c1fd7beef8ef",
+      "entry_id": "255804829914401374",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002519",
+      "location": "左頁上段",
+      "index_reading": "いつこうかう",
+      "index_spellings": [
+        "一口餻"
+      ],
+      "transcription": "いつ-こう-かう(名)【一口餻】菓子ノ名、うどんこヲ捏ネテ、くろざたうヲ包ミ、其一面ヲ焦シタルモノ。蟹殼餅",
+      "start": 1606,
+      "end": 1659,
+      "boxes": [
+        224,
+        225,
+        226,
+        227
+      ],
+      "status": "held",
+      "reasons": [
+        "菓子名の字形と捏の異体に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002520",
+      "location": "左頁上段",
+      "index_reading": "いつこく",
+      "index_spellings": [
+        "いつこく"
+      ],
+      "transcription": "いつ-こく(名)いつこくものヲ見ヨ。",
+      "start": 1661,
+      "end": 1679,
+      "boxes": [
+        228,
+        229,
+        230
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "9b02167832f92b69774c192ef9517c349d61efbd2ea96acc38de89ba03f35fc6",
+      "entry_id": "423237497783293643",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002521",
+      "location": "左頁上段",
+      "index_reading": "いつこくせんきん",
+      "index_spellings": [
+        "一刻千金"
+      ],
+      "transcription": "いつ-こく-せん-きん(句)【一刻千金】一刻ノ時ニ、千金ノ價アリ。「春宵一刻價千金」",
+      "start": 1679,
+      "end": 1721,
+      "boxes": [
+        231,
+        232,
+        233,
+        410,
+        234
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "741a0b991f0bcf531dd409d2d7b901ef8cd5714a85ac94dc4ab3840636c978a7",
+      "entry_id": "995438068489915772",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002522",
+      "location": "左頁上段",
+      "index_reading": "いつこくもの",
+      "index_spellings": [
+        "いつこくもの"
+      ],
+      "transcription": "いつ-こく-もの(名)〔一國一城ヲ鎖ザシテ他ト交ラヌ意ニ起ル〕頑ニシテ他ノ說ヲ容レヌ人。",
+      "start": 1723,
+      "end": 1767,
+      "boxes": [
+        235,
+        236,
+        237
+      ],
+      "status": "held",
+      "reasons": [
+        "注の鎖の送りと濁点に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002523",
+      "location": "左頁上段",
+      "index_reading": "いつこんぞめ",
+      "index_spellings": [
+        "一斤染"
+      ],
+      "transcription": "いつ-こん-ぞめ(名)【一斤染】紅染ノ色薄キモノ、紅花大一斤ニテ、一匹ノ絹ヲ染ムレバイフ。「ーノ絹」",
+      "start": 1767,
+      "end": 1817,
+      "boxes": [
+        238,
+        239,
+        240,
+        241
+      ],
+      "status": "held",
+      "reasons": [
+        "大一斤と染ムレバの判読に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002524",
+      "location": "左頁上段",
+      "index_reading": "いつさい",
+      "index_spellings": [
+        "一切"
+      ],
+      "transcription": "いつ-さい(副)【一切】〔切ハ盡際之語〕コトゴトク。ミナ。スベテ。",
+      "start": 1819,
+      "end": 1852,
+      "boxes": [
+        242,
+        243,
+        244,
+        245
+      ],
+      "status": "held",
+      "reasons": [
+        "角括弧内の漢文を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002525",
+      "location": "左頁上段",
+      "index_reading": "いつさいきやう",
+      "index_spellings": [
+        "一切經"
+      ],
+      "transcription": "いつさい-きやう(名)【一切經】佛敎ニ係ル書ノ總稱、經、論、律ノ三藏ヲ併セテイフ。",
+      "start": 1854,
+      "end": 1895,
+      "boxes": [
+        246,
+        247,
+        248,
+        249
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "01daddbb713d98e7daac28c454337adb71db7e32dcd775b85c6ca7e1a3edb95a",
+      "entry_id": "1117328266057428707",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002526",
+      "location": "左頁上段",
+      "index_reading": "いつさいしゆじやう",
+      "index_spellings": [
+        "一切衆生"
+      ],
+      "transcription": "いつさい-しゆじやう(名)【一切衆生】佛經ノ語、世ニアルホドノ一切ノ衆生。",
+      "start": 1895,
+      "end": 1932,
+      "boxes": [
+        250,
+        251,
+        252,
+        253
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b2cd566f916d8a2fd4cda4b1f9f8111cd7c09b349877905facf889227406a9f5",
+      "entry_id": "724890255756505756",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002527",
+      "location": "左頁上段",
+      "index_reading": "いつさき",
+      "index_spellings": [
+        "いつさき"
+      ],
+      "transcription": "いつ-さき(名)樹ノ名、いさきノ音便。",
+      "start": 1934,
+      "end": 1953,
+      "boxes": [
+        254,
+        255,
+        256
+      ],
+      "status": "held",
+      "reasons": [
+        "いさきの末字の判読に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002528",
+      "location": "左頁上段",
+      "index_reading": "いつさく",
+      "index_spellings": [
+        "一昨"
+      ],
+      "transcription": "いつ-さく(名)【一昨】年、月、日等ニ、中ニヒトツ隔テテ、過ギ去リタルコト。○ー年。ヲトトシ。○ー日。ヲトトヒ。○ー夜。ヲトトヒノ夜。○ー朝。ヲトトヒノ朝。",
+      "start": 1953,
+      "end": 2031,
+      "boxes": [
+        257,
+        258,
+        259,
+        260,
+        262,
+        261,
+        263,
+        264,
+        265,
+        266,
+        267,
+        413,
+        268,
+        269,
+        270,
+        271
+      ],
+      "status": "held",
+      "reasons": [
+        "枝項目の読順と年の傍訓に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002529",
+      "location": "左頁上段",
+      "index_reading": "いつさつ",
+      "index_spellings": [
+        "一札"
+      ],
+      "transcription": "いつ-さつ(名)【一札】カキモノ一枚。一通。(多ク證文等ニイフ)",
+      "start": 2033,
+      "end": 2065,
+      "boxes": [
+        272,
+        273,
+        274
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "30284463c82c75893d82c59293b90975eb5a6ebdd83b8ad034b634020fee9242",
+      "publication_hold": {
+        "existing_ids": [
+          "21683615426116336"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:f2960c3d2c02fb9c482f3c563bd0b8530630fce253203836d576f4861b344277"
+      }
+    },
+    {
+      "index_id": "GENKAI:002530",
+      "location": "左頁上段",
+      "index_reading": "いつさんに",
+      "index_spellings": [
+        "逸散"
+      ],
+      "transcription": "いつ-さん-に(副)【逸散】ヒトスヂニ急ギテ。「ーニ走ル」",
+      "start": 2067,
+      "end": 2096,
+      "boxes": [
+        275,
+        276,
+        277,
+        278,
+        414
+      ],
+      "status": "held",
+      "reasons": [
+        "急の送りの濁点を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002531",
+      "location": "左頁中段",
+      "index_reading": "いつサンマイ",
+      "index_spellings": [
+        "一三昧"
+      ],
+      "transcription": "いつ-サンマイ(名)【一三昧】佛經ノ語、專一ナル三昧。其事ニノミ心力ヲ入ルルコト。一心不亂。(三昧ノ條ヲ見合ハスベシ)",
+      "start": 2098,
+      "end": 2157,
+      "boxes": [
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "status": "held",
+      "reasons": [
+        "見出しの昧の字体を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002532",
+      "location": "左頁中段",
+      "index_reading": "いつし",
+      "index_spellings": [
+        "一子"
+      ],
+      "transcription": "いつ-し(名)【一子】ヒトリゴ。",
+      "start": 2159,
+      "end": 2175,
+      "boxes": [
+        285,
+        286,
+        287,
+        288
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7cf4ef06e81c97128c5fa9f1d53a45ca317286fb74798d72189b3ca45fefb961",
+      "entry_id": "157535437947718117",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002533",
+      "location": "左頁中段",
+      "index_reading": "いつし",
+      "index_spellings": [
+        "一紙"
+      ],
+      "transcription": "いつ-し(名)【一紙】(一)紙一枚。一枚ノ文書。一札。(二)同ジ紙。「ーニ認ム」",
+      "start": 2177,
+      "end": 2217,
+      "boxes": [
+        289,
+        290,
+        291
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "6a13fe2455aa8b9ef7086e1bd6eabe4bdee0314a58e2771fc61f2cc70fa2d8ed",
+      "entry_id": "175983361430530828",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002534",
+      "location": "左頁中段",
+      "index_reading": "いつしう",
+      "index_spellings": [
+        "一周"
+      ],
+      "transcription": "いつ-しう(名)【一周】(一)ヒトメグリ。(二)全一年。",
+      "start": 2219,
+      "end": 2247,
+      "boxes": [
+        292,
+        293,
+        294,
+        295,
+        296
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "82aa8bec00ef6bac806bc835ec5d07badf138bd29a8e2154c03a551d733fd772",
+      "entry_id": "55908843292438900",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002535",
+      "location": "左頁中段",
+      "index_reading": "いつしうき",
+      "index_spellings": [
+        "一周忌"
+      ],
+      "transcription": "いつ-しう-き(名)【一周忌】回忌ノ條ヲ見ルベシ。小祥祭",
+      "start": 2249,
+      "end": 2277,
+      "boxes": [
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "22b60c23a349c0351fac5123cd240fd388252c639917951fb6bd5baee137058c",
+      "entry_id": "447274680372141588",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002536",
+      "location": "左頁中段",
+      "index_reading": "いつしか",
+      "index_spellings": [
+        "いつしか"
+      ],
+      "transcription": "いつし-か(副)(一)〔何時シ歟ノ意、之ハ第二類ノ天爾波〕知ラヌ程ニ。イツノマニヤラ。「思フヨリー濡ルル袂カナ」(二)何時カ早ク。(待ツ意)「ーモ此夜ノ明ケムト」ート開ケテ見タレバ」",
+      "start": 2279,
+      "end": 2370,
+      "boxes": [
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "status": "held",
+      "reasons": [
+        "天爾波の表記と引用の読順を再確認",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002537",
+      "location": "左頁中段",
+      "index_reading": "いつしき",
+      "index_spellings": [
+        "一式"
+      ],
+      "transcription": "いつ-しき(副)【一式】(一)一切。ノコラズ。オシクルメテ。「道具ー」(二)ヒトイロニテ他ヲ交ヘズ。「書物ーノ商ヒ」",
+      "start": 2372,
+      "end": 2430,
+      "boxes": [
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "36ac0f14e3c971ed6b4491b9aa9de9d8702fa9fd03c29ef8dac25f3e7e09bc1c",
+      "entry_id": "616329190326726106",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002538",
+      "location": "左頁中段",
+      "index_reading": "いつしさうでん",
+      "index_spellings": [
+        "一子相傳"
+      ],
+      "transcription": "いつ-し-さう-でん(句)【一子相傳】一子ニノミ相傳ス。唯一人ノ子ニノミ傳フ。(秘傳、秘術ナドニ)",
+      "start": 2432,
+      "end": 2481,
+      "boxes": [
+        316,
+        317,
+        318,
+        319
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2cd3217f06042820e4574a62b39448378cdd6043cb6e0e59df6572a2e29d9b0a",
+      "entry_id": "645912930751580809",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002539",
+      "location": "左頁中段",
+      "index_reading": "いつしつ",
+      "index_spellings": [
+        "一室"
+      ],
+      "transcription": "いつ-しつ(名)【一室】一間。同ジ部屋。「ーニ籠ル」",
+      "start": 2481,
+      "end": 2507,
+      "boxes": [
+        320,
+        321,
+        322,
+        323
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7ce81b99cede0ddc79a6b6d308b4a6c1242867f347632abfea1325f43fb1222a",
+      "entry_id": "246753853506324869",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002540",
+      "location": "左頁中段",
+      "index_reading": "いつしはんせん",
+      "index_spellings": [
+        "一紙半錢"
+      ],
+      "transcription": "いつ-し-はん-せん(名)【一紙半錢】紙一枚ト錢半文ト。(僅ナル意、施物ナドニイフ)",
+      "start": 2507,
+      "end": 2549,
+      "boxes": [
+        324,
+        325,
+        326,
+        327
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "bfae85916230552d481d192e996bb7b48737c3159f81ed4dd66353d1ccdde14e",
+      "entry_id": "703754265999104833",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002541",
+      "location": "左頁中段",
+      "index_reading": "いつしん",
+      "index_spellings": [
+        "一身"
+      ],
+      "transcription": "いつ-しん(名)【一身】己レノ身ヒトツ。「ーノ無事ヲ計ル」",
+      "start": 2551,
+      "end": 2580,
+      "boxes": [
+        328,
+        329,
+        330
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ce97386e2aeb0fc1012bfb32b0c8d895525b2e36961c66c77912008f0b1de68f",
+      "entry_id": "77568100397844686",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002542",
+      "location": "左頁中段",
+      "index_reading": "いつしん",
+      "index_spellings": [
+        "一心"
+      ],
+      "transcription": "いつ-しん(名)【一心】心ノヒトスヂナルコト。一念。「ーヲ込メテ」ーニ思フ」",
+      "start": 2580,
+      "end": 2618,
+      "boxes": [
+        331,
+        332,
+        333,
+        334,
+        335
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "9493486f7509c2ee948cc71d1cbb394eec5ca61d65c8339fd7ea455942de9a1a",
+      "entry_id": "571591971359878684",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002543",
+      "location": "左頁中段",
+      "index_reading": "いつしん",
+      "index_spellings": [
+        "一新"
+      ],
+      "transcription": "いつ-しん(名)【一新】舊キヲ革メテ萬事ヲ新ニスルコト。",
+      "start": 2618,
+      "end": 2646,
+      "boxes": [
+        336,
+        337,
+        338,
+        339,
+        340,
+        342
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2a02959768ed9ab1b47f0c69c29ed3b022389675e087e78f7ecf6d39b4fb124b",
+      "entry_id": "633473248771648248",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002544",
+      "location": "左頁下段",
+      "index_reading": "いつしんふらん",
+      "index_spellings": [
+        "一心不亂"
+      ],
+      "transcription": "いつしん-ふ-らん(句)【一心不亂】心ヲ一方ニ向ケテ亂レズ。他念ナク、其事ニノミ心ヲ用ヰル。",
+      "start": 2648,
+      "end": 2694,
+      "boxes": [
+        343,
+        344,
+        345,
+        346,
+        347
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "929fa76f87a5a57c38cd5220a69564941701982a5da0d4431bcdfe05b9d65e68",
+      "entry_id": "804811226893549343",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002545",
+      "location": "左頁下段",
+      "index_reading": "いつしやう",
+      "index_spellings": [
+        "一生"
+      ],
+      "transcription": "いつ-しやう(名)【一生】人ノ生レテ死ヌルマデノ間。生涯。",
+      "start": 2694,
+      "end": 2723,
+      "boxes": [
+        348,
+        349,
+        350,
+        351
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "77e8321354ce11668b6f8775ac5001c4501556dd15003509799d59545f420983",
+      "entry_id": "632632825897788184",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002546",
+      "location": "左頁下段",
+      "index_reading": "いつしやうがい",
+      "index_spellings": [
+        "一生涯"
+      ],
+      "transcription": "いつ-しやう-がい(名)【一生涯】生涯、又、一生、ニ同ジ。畢世",
+      "start": 2723,
+      "end": 2754,
+      "boxes": [
+        352,
+        353,
+        354,
+        409,
+        355,
+        356
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "735aae27ae7bb8e975236caa248ee55e2de962713beaad95b3054a5a764c8322",
+      "entry_id": "692882705539681171",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002547",
+      "location": "左頁下段",
+      "index_reading": "いつしやうけんめい",
+      "index_spellings": [
+        "一生懸命"
+      ],
+      "transcription": "いつしやう-けん-めい(名)【一生懸命】〔一所懸命ノ訛〕命ニカケテスルコト。必死トナルコト。死物狂ヒ。",
+      "start": 2756,
+      "end": 2807,
+      "boxes": [
+        357,
+        358,
+        359,
+        360,
+        361,
+        362
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "5ca58280b30d39e7bce2eaeb7ec41aa7ef2947665dfb105123e40e51997b7014",
+      "entry_id": "326133979710632361",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002548",
+      "location": "左頁下段",
+      "index_reading": "いつしゆ",
+      "index_spellings": [
+        "一種"
+      ],
+      "transcription": "いつ-しゆ(名)【一種】(一)ヒトクサ。同類ノ中ニテ別ニ異ナルモノ。(二)肴ノ稱。(一種物ニ起ル)",
+      "start": 2809,
+      "end": 2858,
+      "boxes": [
+        363,
+        364,
+        365,
+        366,
+        367,
+        368
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義冒頭の小字を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002549",
+      "location": "左頁下段",
+      "index_reading": "いつしよ",
+      "index_spellings": [
+        "一書"
+      ],
+      "transcription": "いつ-しよ(名)【一書】或ル書物。「ーニ曰ク」",
+      "start": 2860,
+      "end": 2883,
+      "boxes": [
+        369,
+        370,
+        371,
+        372
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "428e11430a62ee29067d06d9b0617f16d4ca14ef565aa9234564df522caea81c",
+      "entry_id": "1143643050810057501",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002550",
+      "location": "左頁下段",
+      "index_reading": "いつしよ",
+      "index_spellings": [
+        "一緒"
+      ],
+      "transcription": "いつ-しよ(名)【一緒】ヒトツニナルコト。ヒトマトメ。合一",
+      "start": 2883,
+      "end": 2912,
+      "boxes": [
+        373,
+        374,
+        375,
+        376,
+        377
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "24bca88addb3262334310914a05c629c931805bf1c3394fd29a038d3b627ed08",
+      "entry_id": "416482636725232253",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002551",
+      "location": "左頁下段",
+      "index_reading": "いつしようます",
+      "index_spellings": [
+        "一升枡"
+      ],
+      "transcription": "いつ-しよう-ます(名)【一升枡】枡目ニテ、一升程容ルル枡ノ名、斗梁アリテ、內、方四寸九分、深サ二寸七分一厘。水枡ハ、斗梁ナクシテ、深サ、一厘ヲ減ズ。",
+      "start": 2914,
+      "end": 2989,
+      "boxes": [
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385
+      ],
+      "status": "held",
+      "reasons": [
+        "寸法と斗梁の字形を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002552",
+      "location": "左頁下段",
+      "index_reading": "いつしよけんめい",
+      "index_spellings": [
+        "一所懸命"
+      ],
+      "transcription": "いつ-しよ-けん-めい(句)【一所懸命】一所賜ハリタル知行ノ地ヲ命ニカケテ、賴ミトス。",
+      "start": 2991,
+      "end": 3034,
+      "boxes": [
+        386,
+        387,
+        388,
+        389,
+        411,
+        390
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d9ece44e94b0b8091937aa010ae0ee91f5b7502c1889a1a6ec2c918d0f9ec7af",
+      "entry_id": "240229725755369672",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002553",
+      "location": "左頁下段",
+      "index_reading": "いつしよふぢゆう",
+      "index_spellings": [
+        "一所不住"
+      ],
+      "transcription": "いつ-しよ-ふ-ぢゆう(句)【一所不住】ヒトツトコロニ住マズ。居所定マラズ。",
+      "start": 3034,
+      "end": 3072,
+      "boxes": [
+        391,
+        393,
+        394,
+        395,
+        412,
+        392,
+        396
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "271d3b3a8c6e9cd2e932dbce9ca57a7d3542c6422772d5bacbde0f15fff25331",
+      "entry_id": "935334673316988047",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002554",
+      "location": "左頁下段",
+      "index_reading": "いつすんぼふし",
+      "index_spellings": [
+        "一寸法師"
+      ],
+      "transcription": "いつ-すん-ぼふし(名)【一寸法師】脊ノ低キ人ヲ嘲リイフ稱。侏儒",
+      "start": 3074,
+      "end": 3106,
+      "boxes": [
+        397,
+        398,
+        399,
+        400,
+        401
+      ],
+      "status": "held",
+      "reasons": [
+        "脊と背の字体、末尾の漢語を再確認",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002555",
+      "location": "左頁下段",
+      "index_reading": "いつすもの",
+      "index_spellings": [
+        "一種物"
+      ],
+      "transcription": "いつすもの(名)【一種物】肴ヲ一種ヅツ持寄リテ興ヲ催スコト。",
+      "start": 3106,
+      "end": 3136,
+      "boxes": [
+        402,
+        403,
+        404,
+        405,
+        406,
+        407
+      ],
+      "status": "held",
+      "reasons": [
+        "見出しのすの濁点と第一字が不鮮明",
+        "境界不一致・未抽出"
+      ]
+    }
+  ],
+  "continuation": {
+    "index_id": "GENKAI:002477",
+    "following_id": "GENKAI:002478",
+    "status": "held",
+    "headword": "一向宗",
+    "parts": [
+      {
+        "page": 103,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/103",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/103",
+        "image_sha256": "fa7fa82fafc76532dd6bdeedbcd90b01c52bdbce16791726dd83984754c8a287",
+        "ocr_sha256": "0cde4beb3073b4467bd0481218004b61bdf4e0860a7f91ad56146e64f89cb6f8",
+        "xyxy": [
+          703,
+          2110,
+          770,
+          2894
+        ],
+        "ocr_ranges": [
+          {
+            "box": 379,
+            "char_start": 3162,
+            "char_end": 3170
+          },
+          {
+            "box": 380,
+            "char_start": 3170,
+            "char_end": 3171
+          },
+          {
+            "box": 381,
+            "char_start": 3171,
+            "char_end": 3184
+          }
+        ],
+        "ocr": "いつかう-ちゆう名一一向宗一佛〓、淨土宗ノ一",
+        "text": "いつかう-しゆう(名)【一向宗】佛敎、淨土宗ノ一",
+        "start": 0,
+        "end": 24
+      },
+      {
+        "page": 104,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/104",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/104",
+        "image_sha256": "1763749ecd42a37baa740e2270fe5cf9938345be0d2d7c0e41c6dd88b915b326",
+        "ocr_sha256": "a3fd52b6774898b634f722b65bd7fa648d54f966988b8c26a7244b67aa93e977",
+        "xyxy": [
+          4107,
+          469,
+          4250,
+          1232
+        ],
+        "ocr_ranges": [
+          {
+            "box": 3,
+            "char_end": 9,
+            "char_start": 8
+          },
+          {
+            "box": 4,
+            "char_end": 34,
+            "char_start": 9
+          },
+          {
+            "box": 9,
+            "char_end": 87,
+            "char_start": 72
+          }
+        ],
+        "ocr": "ヲ派、僧、親監、創ム。(凾山帝弘長一一年寂ス)別稱、淨土新宗。眞宗。俗ニ、門徒宗。",
+        "text": "派、僧、親鸞、創ム。(〓山帝弘長二年寂ス)別稱、淨土新宗。眞宗。俗ニ、門徒宗。",
+        "start": 24,
+        "end": 63
+      }
+    ],
+    "note": "右頁上段冒頭の二列は103コマの一向宗の続き。帝号の第一字等が不鮮明なため保留。次は一角。",
+    "reading_sha256": "ff381cf3e2bab82847f6e7df38b5cb1f71ab1e84c06da46886fb5aef853d7e75"
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "repository": "https://github.com/kokubunken/kokusho-itaiji-search",
+  "commit": "0fe0da905053588627146e7f037457a64285a93c",
+  "sha256": "f8158a4809735915abc751cfd29d2c7ddd237e54266ceb4f7b0b38b4a3c7aa3e",
+  "license": "MIT",
+  "retrieved_on": "2026-12-11",
+  "upstream_rows": 1719,
+  "accepted_rows": 1651,
+  "excluded": [
+    {
+      "target": "ぁ",
+      "values": [
+        "あ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ぃ",
+      "values": [
+        "い"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ぅ",
+      "values": [
+        "う"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ぇ",
+      "values": [
+        "え"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ぉ",
+      "values": [
+        "お"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "っ",
+      "values": [
+        "つ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ゃ",
+      "values": [
+        "や"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ゅ",
+      "values": [
+        "ゆ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ょ",
+      "values": [
+        "よ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ゐ",
+      "values": [
+        "い"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ゑ",
+      "values": [
+        "え"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "を",
+      "values": [
+        "お"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ァ",
+      "values": [
+        "あ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ア",
+      "values": [
+        "あ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ィ",
+      "values": [
+        "い"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "イ",
+      "values": [
+        "い"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ゥ",
+      "values": [
+        "う"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ウ",
+      "values": [
+        "う"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ェ",
+      "values": [
+        "え"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "エ",
+      "values": [
+        "え"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ォ",
+      "values": [
+        "お"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "オ",
+      "values": [
+        "お"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "カ",
+      "values": [
+        "か"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "キ",
+      "values": [
+        "き"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ク",
+      "values": [
+        "く"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ケ",
+      "values": [
+        "け"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "コ",
+      "values": [
+        "こ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "サ",
+      "values": [
+        "さ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "シ",
+      "values": [
+        "し"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ス",
+      "values": [
+        "す"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "セ",
+      "values": [
+        "せ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ソ",
+      "values": [
+        "そ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "タ",
+      "values": [
+        "た"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "チ",
+      "values": [
+        "ち"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ッ",
+      "values": [
+        "つ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ツ",
+      "values": [
+        "つ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "テ",
+      "values": [
+        "て"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ト",
+      "values": [
+        "と"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ナ",
+      "values": [
+        "な"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ニ",
+      "values": [
+        "に"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヌ",
+      "values": [
+        "ぬ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ネ",
+      "values": [
+        "ね"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ノ",
+      "values": [
+        "の"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ハ",
+      "values": [
+        "は"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヒ",
+      "values": [
+        "ひ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "フ",
+      "values": [
+        "ふ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヘ",
+      "values": [
+        "へ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ホ",
+      "values": [
+        "ほ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "マ",
+      "values": [
+        "ま"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ミ",
+      "values": [
+        "み"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ム",
+      "values": [
+        "む"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "メ",
+      "values": [
+        "め"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "モ",
+      "values": [
+        "も"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ャ",
+      "values": [
+        "や"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヤ",
+      "values": [
+        "や"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ュ",
+      "values": [
+        "ゆ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ユ",
+      "values": [
+        "ゆ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ョ",
+      "values": [
+        "よ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヨ",
+      "values": [
+        "よ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ワ",
+      "values": [
+        "わ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヰ",
+      "values": [
+        "い"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヱ",
+      "values": [
+        "え"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヲ",
+      "values": [
+        "お"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ン",
+      "values": [
+        "ん"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "ヶ",
+      "values": [
+        "ケ"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "麻呂",
+      "values": [
+        "麿"
+      ],
+      "reason": "not a Han character variant; keep kana distinct"
+    },
+    {
+      "target": "齊",
+      "values": [
+        "斉",
+        "斎"
+      ],
+      "reason": "conflicting upstream mappings"
+    }
+  ]
+}

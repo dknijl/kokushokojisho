@@ -1,0 +1,32 @@
+{
+  "profile":{
+    "dictionary":"genkai","source_id":"992954","volume":"1-4","page":98,
+    "input_kind":"image_transcription","version":"genkai-image-section-1",
+    "image_sha256":"e41f9e375ec7c46d4f45689768337275187f5bfda52c16bb081f30e8c51d49c5",
+    "ocr_sha256":"b1358b96cf3ee439cdbdd82a70c83bbb2b1c0c9938720f98ae6979c954c8be1f",
+    "example_image_sha256":"c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields":["headword","reading","part_of_speech","definition","examples","annotations"],
+    "prompt":"『言海』の縦書き本文を原文順に抽出する。各行は独立した辞書項目。entryには行を全文そのまま写す。罫線で囲まれた漢字は翻刻で【】内に置いた。その中の語だけがheadword。先頭のかなをreading、続く丸括弧内をpart_of_speechとする。枠の後の語釈はdefinition。語釈中の同義語を削らない。「」内の用例はexamples。各値はその行から一字も変更せず引用し、括弧自体を値には入れない。入力外の例示の再出力は禁止。未記載の情報は省略する。",
+    "examples":[
+      {"page":97,"source_url":"https://dl.ndl.go.jp/pid/992954/1/97","xywh":[3815,1225,68,480],
+       "text":"い-ご(名)【以後】コレヨリ後。","extractions":[{"extraction_class":"entry","extraction_text":"い-ご(名)【以後】コレヨリ後。","attributes":{"headword":"以後","reading":["い-ご"],"part_of_speech":["名"],"definition":["コレヨリ後。"]}}]},
+      {"page":97,"source_url":"https://dl.ndl.go.jp/pid/992954/1/97","xywh":[2222,1200,68,740],
+       "text":"いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。","extractions":[{"extraction_class":"entry","extraction_text":"いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。","attributes":{"headword":"勇魚","reading":["いさ-な"],"part_of_speech":["名"],"definition":["鯨ヲ美メテイヘル古言。"]}}]}
+    ]
+  },
+  "status":"右頁上段の短い4項目だけを再翻刻。コマ全体の件数ではない。AI判読・未校正。見出しの囲みを【】、品詞の括弧を()、語の切れ目を-で表す。振り仮名は本文に展開していない。中間の長い項目「美」はこの部分照合に含めない。",
+  "groups":[
+    [
+      {"quote":"い-し(名)【醫師】醫ヲ業トスル人。クスシ。醫者。","xyxy":[4115,365,4185,1130],"range":[24,46],
+       "fields":{"headword":["醫師"],"reading":["い-し"],"part_of_speech":["名"],"definition":["醫ヲ業トスル人。クスシ。醫者。"]}},
+      {"quote":"い-し(名)【倚子】椅子ニ同ジ。","xyxy":[4048,365,4117,910],"range":[46,62],
+       "fields":{"headword":["倚子"],"reading":["い-し"],"part_of_speech":["名"],"definition":["椅子ニ同ジ。"]}}
+    ],
+    [
+      {"quote":"い-じ(名)【異事】常ニ異ナリタル事柄。「一無之」","xyxy":[3723,365,3792,1170],"range":[156,179],
+       "fields":{"headword":["異事"],"reading":["い-じ"],"part_of_speech":["名"],"definition":["常ニ異ナリタル事柄。"],"examples":["一無之"]},"hold":"濁点と用例の先頭の記号の判別保留。"},
+      {"quote":"いし-あやめ(名)【石菖蒲】せきしやうヲ見ヨ。","xyxy":[3659,365,3725,1100],"range":[179,199],
+       "fields":{"headword":["石菖蒲"],"reading":["いし-あやめ"],"part_of_speech":["名"],"definition":["せきしやうヲ見ヨ。"]}}
+    ]
+  ]
+}

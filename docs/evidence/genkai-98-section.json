@@ -1,0 +1,157 @@
+{
+  "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+  "metrics": {
+    "aligned": 4,
+    "clear": 3,
+    "definition_matches": 3,
+    "definitions": 3,
+    "eligible": 3,
+    "explicit_readings": 3,
+    "field_matches": 3,
+    "head_matches": 3,
+    "held": 1,
+    "missing": 0,
+    "outputs": 4,
+    "pair_matches": 3,
+    "reading_matches": 3,
+    "slots": 4,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 1164,
+    "invocation_wall_seconds_measured": 277.2516296659596,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 300,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 277.22055399999954,
+    "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+    "source_characters_per_second": 0.33543535925126555,
+    "successful_requests": 2,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/98",
+  "validation": {
+    "entries": 3,
+    "errors": 1,
+    "missing_chunks": 0,
+    "report_id": "26c4a27ce01d51c445e9e3ad911a8b144c70ae6e0c469cc49a0e47faee43e396",
+    "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+    "status": "image_check_partial",
+    "uncovered_spans": 1
+  },
+  "publication": {
+    "bound_entries": 3,
+    "database_written": true,
+    "entries": 3,
+    "entry_ids": [
+      "1070609071278474806",
+      "448916013914250181",
+      "697664889089243818"
+    ],
+    "errors": [],
+    "import_id": "b475804bc68fac6f5d1806841ca89017f8e2bf84e29931905f468f9a659daea5",
+    "model_called": false,
+    "new_entries": 0,
+    "review_status": "provisional",
+    "run_id": "2cb10d17305103c7e7646ad5dd1219cc490bc7c97a54af47b12c88002c895e7c",
+    "status": "published"
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_id": "92fd50de08de",
+  "model_responses": [
+    {
+      "chunk_id": "216fa127b9f470860be5c3623101a401af5eb218118bcd66b3dc829eac9dd8cf",
+      "prompt_sha256": "0299962155fc652507571543c683e6c29e43b20c33bddc20a5f151cbf71e7e04",
+      "usage": {
+        "input_tokens": 578,
+        "model_version": "dk9b:latest",
+        "output_tokens": 142
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "い-し(名)【醫師】醫ヲ業トスル人。クスシ。醫者。",
+            "entry_attributes": {
+              "headword": "醫師",
+              "reading": [
+                "い-し"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "醫ヲ業トスル人。クスシ。醫者。"
+              ]
+            }
+          },
+          {
+            "entry": "い-し(名)【倚子】椅子ニ同ジ。",
+            "entry_attributes": {
+              "headword": "倚子",
+              "reading": [
+                "い-し"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "椅子ニ同ジ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "26e5997e26a787c702c424c81912607a7bdcb02333aaad8cfecc7f2a78398964",
+      "prompt_sha256": "6fcbbe5f47ac3b11b08f3188f0696673775c221f8bf22baa1b88961c78f3bb2c",
+      "usage": {
+        "input_tokens": 586,
+        "model_version": "dk9b:latest",
+        "output_tokens": 158
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "い-じ(名)【異事】常ニ異ナリタル事柄。「一無之」",
+            "entry_attributes": {
+              "headword": "異事",
+              "reading": [
+                "い-じ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "常ニ異ナリタル事柄。「一無之」"
+              ]
+            }
+          },
+          {
+            "entry": "いし-あやめ(名)【石菖蒲】せきしやうヲ見ヨ。",
+            "entry_attributes": {
+              "headword": "石菖蒲",
+              "reading": [
+                "いし-あやめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "せきしやうヲ見ヨ。"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

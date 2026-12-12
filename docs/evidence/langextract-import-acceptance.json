@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "input": "retained NDL OCR 863016/50",
+  "model": "explicit test fixture; no real model call",
+  "scope": "isolated PostgreSQL database, installed ETL package and CLI",
+  "canonical_entries": 4,
+  "individual_original_definitions": 5,
+  "checks": [
+    "exact attribute and citation spans",
+    "CLI import replay",
+    "stable identity across model changes",
+    "conflicting re-extraction quarantine",
+    "atomic rollback and recovery",
+    "incomplete run rejection",
+    "source alteration rejection",
+    "no fixture publication"
+  ],
+  "real_model_quality": "not_evaluated",
+  "real_model_cost": "not_measured"
+}

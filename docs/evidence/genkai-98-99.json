@@ -1,0 +1,748 @@
+{
+  "run_id": "e34a70707c8fcc8d37bf18a3b72de055e389631871444f547b2540dea355ac1c",
+  "profile": "genkai-ocr-v1-tiers-1",
+  "model": "dk9b:latest",
+  "langextract_version": "1.7.2",
+  "source_pages": [
+    {
+      "url": "https://dl.ndl.go.jp/pid/992954/1/98",
+      "ocr_sha256": "b1358b96cf3ee439cdbdd82a70c83bbb2b1c0c9938720f98ae6979c954c8be1f",
+      "image_sha256": "e41f9e375ec7c46d4f45689768337275187f5bfda52c16bb081f30e8c51d49c5",
+      "ordered_sha256": "31d812e193afac8b09e7a4ffecc98ca7547aa4780958f64e240ad785a5da7143"
+    },
+    {
+      "url": "https://dl.ndl.go.jp/pid/992954/1/99",
+      "ocr_sha256": "8770906ffa0aecbc91da7bcc29785fb07e9d3b965f8bacb0b22fea783d60e358",
+      "image_sha256": "d2c81601aed9077b5a6741ff1f1f4e2d84d4a316f4755f9afa9bde0121d133af",
+      "ordered_sha256": "03d97eb3ef1ef5376b2187c16b3cbc3a71c2938cfb977591eec2ccadb674fed3"
+    }
+  ],
+  "validation": {
+    "run_id": "e34a70707c8fcc8d37bf18a3b72de055e389631871444f547b2540dea355ac1c",
+    "status": "awaiting_image_check",
+    "entries": 15,
+    "errors": 101,
+    "missing_chunks": 0,
+    "uncovered_spans": 11,
+    "report_id": "9236d0f025490c8f840266d4299c9a4daa6f02b1a97f16178eccc381cc3a3e85"
+  },
+  "validation_errors": {
+    "entry_touches_chunk_boundary": 26,
+    "attribute_ambiguous:part_of_speech": 2,
+    "few_shot_quote_outside_input": 6,
+    "entry_span_mismatch": 12,
+    "invalid_attribute_shape:annotations": 11,
+    "attribute_absent:annotations": 27,
+    "attribute_ambiguous:headword": 1,
+    "attribute_absent:part_of_speech": 3,
+    "attribute_absent:definition": 5,
+    "model_returned_no_entries": 8
+  },
+  "raw_outputs": [
+    {
+      "chunk_id": "1c92d7e819074ab2760de35ee5dd894264687c7516ab0e19e26148599f3f50c2",
+      "sha256": "15fe1a519dddff522586b6afd7d71380793625eed2c1e7c51272a9d5848effd5"
+    },
+    {
+      "chunk_id": "e7675b82b837317e4dc7698529c8be57179aabfa84226ea787a37e7e993d58de",
+      "sha256": "e808e57231b47111a64fd0dd35b3d3fc6f7c9e307bf4e42f13969d2805844ad3"
+    },
+    {
+      "chunk_id": "15a50c6c1e29f02c6b19e472139b27bdae7bb3d16bdceb8c68c6d87552674228",
+      "sha256": "49b69c93dc465eb736dc9fdadd4821e18df0375c3427924be50029fee5c6728b"
+    },
+    {
+      "chunk_id": "a1cf54b336e10afb966060114cf7bc1a5d377c8553bc2c83a004cf869838772e",
+      "sha256": "d583ca3e2d1e66e5eb89571873154dddc0dc7595257de7d970c985b4aa4421a4"
+    },
+    {
+      "chunk_id": "5a32367e16fc55784532d5e3c1739a63af1c343cf0ff73ea9ddcb24a1ff29390",
+      "sha256": "cff23e3df6b076346d4ccaffda809992555c048cc0a761319d2c9627215672ae"
+    },
+    {
+      "chunk_id": "30e5a0ef8dc8c4f5861a47f025aa528f5bf89ece7009f546d3ec4942dad925cd",
+      "sha256": "1094d26bb852756cd03c29e4fe471f353b2033411edd991480e404bfe7203944"
+    },
+    {
+      "chunk_id": "8f0aaba62374c96d3dcba623bdd2e5cd966c3fc6daf8efdaf3021754d0197e43",
+      "sha256": "994c7e32caea8d9a8246338b00e8366f66a00a47724312c85e86071c4e336b8a"
+    },
+    {
+      "chunk_id": "cc4e07c11158c7ed6f3f3d42d877a35031a0bbf898c5f74b9f02141f65b263df",
+      "sha256": "60bfb8e04b98197049758b6ef5969c1506c18c2201ba705abc9d365f804a43b0"
+    },
+    {
+      "chunk_id": "c938514c86c34630c5f5ea3ecb18c364b1ea13d0a0f1df17364982e9f4982535",
+      "sha256": "d7651e55e21af63a0317031d9631dbbc05225a750376296e5568fbfbf8d21e8f"
+    },
+    {
+      "chunk_id": "68bbb24c65bf9bb69d3eb7655a6e79a27ead7af627f5924654e22560d23c8203",
+      "sha256": "f97762eb2ca2a18d236326cb5852f6b784d6abd5ed590dd202a0c6a5b3ec086b"
+    },
+    {
+      "chunk_id": "82fb244823a6060248d74a78b08442d1aff52e922a973a69717c185f6cf7c718",
+      "sha256": "4de83548a2eeb24c6f19742a093555a9ef1a6b1e0032cf94f9a1b9f5ef114597"
+    },
+    {
+      "chunk_id": "f7ef96631ec5eb4958261751b548032f905465796317611327f930dfc45dcf8a",
+      "sha256": "05c43bceb3f9af9873c273c783a10640f105734884c9c9051605a8eab237f625"
+    },
+    {
+      "chunk_id": "1b20968755fe1d53190bf9222468734035aab75df1ea2e5b69f4861404564592",
+      "sha256": "aedff0b16877a8dd0cc0bc1b40cf307348ab063ab5360a66618e3a3d87467e8b"
+    },
+    {
+      "chunk_id": "97c5f684078ebc6742142cbf02c85298d0d48677edaa434b327d5fdffd14ba87",
+      "sha256": "75b8ce78cb120aa64e5ebff9dfd3b5710fb8f8180f7a0762a2328be3d8ced7fd"
+    },
+    {
+      "chunk_id": "41bdcde448f6a0ed32fc7b455deb74d10c1e6cc3bda8a5b0751b6ce368e10a64",
+      "sha256": "a42d3dff2f5f12dccbdb60f2752718eb7703155a28753302f93ea690dffc8e11"
+    },
+    {
+      "chunk_id": "4fffd91d0b26aa1f70fd148d572f902d51c6a780d4e43950137ace0e1c721ba9",
+      "sha256": "7d6478b007ea8250a2e1e5cc8087a2413b3895eaf3afc6e5eb9c3eade7093b03"
+    },
+    {
+      "chunk_id": "e023ada4c13d93d0bbe6bc52b809fce03e13b3eef3959cae1e928fc84cca0442",
+      "sha256": "dcfb35fa134e7b72333d50d0edc67ac0c1b32bd478eb8a2a80e3d5503990dc36"
+    },
+    {
+      "chunk_id": "78beeb7f06b9cf299639d88562d4b5382249bae47d48abb869b8aab5ad9092f9",
+      "sha256": "2e8adfffe258cbdd2149910dd57c4ab22c7041f20e985300b2fd4bb48ea34131"
+    },
+    {
+      "chunk_id": "ac1d1ddc823a7aa6e17b93514a7feb78c2a22d91cd243d719c8cf80ce3374450",
+      "sha256": "310e3499e86955a77e4455809257b82870bad67c290317a743e8e1d56f690975"
+    },
+    {
+      "chunk_id": "4da8ae9d414aec428754f80d4eab8460058c7adcb3e6d4e90176fafa45d7d198",
+      "sha256": "036280d6b3eb107de15d61c82600c98fe53bb85ba5678da03245c730ea5f4994"
+    },
+    {
+      "chunk_id": "d95d40523e2feeb818507a74990547405ad173b35d17eb61089995b64f4f0bcf",
+      "sha256": "8e8a34b2a770f9f2091520b1f2e3cc1e8fdf665ef2392a2201c247ef5c29b9ac"
+    },
+    {
+      "chunk_id": "c9b77477ae69e8718a6dc8993c4ab35c6a61cb0843a6169e1e602a2613d84dfa",
+      "sha256": "cea9d9db8147a44e3cdc4c0840d133ed2c0a15ed3b84ee11441df73fcefe0b62"
+    },
+    {
+      "chunk_id": "7c91c24b22406fb56ec12f76db08546bfc64009b8b5b97ec5729574cbefdd996",
+      "sha256": "b5478fe39384321b66551a898122c8e55a1cd670a29ac681b16980de521a538c"
+    },
+    {
+      "chunk_id": "9f3277480c87e982d2e83aebdb4d1491224a10ef1bd12efeef51f75f346ffb6c",
+      "sha256": "32f011283357efcfaf28e1e546c13ac7019840d388ad99ebb4cfb927bc418693"
+    },
+    {
+      "chunk_id": "54c2204c917047e7178be6adb773d26412b395c0f97d4111478ccc270774daf9",
+      "sha256": "c6ac69f8ecc079d7523d855d2abce9603eeac9fcc58c4922a4a907dac3f7c1f5"
+    },
+    {
+      "chunk_id": "52a975ae51d5d11abd6658cddbc9443af0c9d147b00c5d542a1d2856f11155a8",
+      "sha256": "8eaaeaeab4c316eec8fd7a5af3795b7dab71eb3d76a15bfd4c7888a2b2fddcdd"
+    },
+    {
+      "chunk_id": "d0e7412b2627e1a1c0c9ed8c683dd0ef3f0fd3f3781b117e40c45b592b2d0100",
+      "sha256": "db0396eb1e407175e1f087494fc8efab0e1f15f5a94b1f6b1d6f210934f11d7f"
+    },
+    {
+      "chunk_id": "b6aa2fa31b6847255faec9c7af9b111272fe4708e66804ca3766d9389f544503",
+      "sha256": "8743f01e054a2d77bab3ba1854eacb1687032405661398cafc356bf372f16aa4"
+    },
+    {
+      "chunk_id": "3c9b024d6af08a0c3e84c02f8aa93ec8d2d9b2b100d57aa14197e9b29037536b",
+      "sha256": "2696897b1d1335e1051280e43c7abfd3be23049ad057eef0471040b56e0bc02d"
+    },
+    {
+      "chunk_id": "76916993e88cd150d6a1d7c69e18388c06cd119f4a6739bc08f0baea30661d4c",
+      "sha256": "668094bc65b875ed5e9eb10f58aacaf4d8147277ec55e5ff5224e8538b6ad6cf"
+    },
+    {
+      "chunk_id": "90b84b1122369b4f868ece14e4b605ccaabad8d4c258965d00294a60c9826a26",
+      "sha256": "07fd0f4b2e6b4b7fa0f2ac220a2cf0e19ba67cb053c82ddd6cb63dd27c7ca486"
+    },
+    {
+      "chunk_id": "40d01482358fbd5d00ec58025f96683664a5780150933a4df46a22a3a6df3908",
+      "sha256": "ec9d1a4068b91847ebed562b76ce6ee3f43ba48fa192d851039b45525fbecd6d"
+    }
+  ],
+  "image_checks": {
+    "report": "data/processed/genkai-992954/e34a70707c8fcc8d37bf18a3b72de055e389631871444f547b2540dea355ac1c/index.html",
+    "missing_chunks": 0,
+    "output_candidates": 15,
+    "image_checks": 6,
+    "copied_examples": 6,
+    "eligible": 0,
+    "held": 15,
+    "validation_errors": 101,
+    "uncovered": 11,
+    "human_evaluation": "not_evaluated",
+    "index_coverage": {
+      "index_version": "202510",
+      "index_sha256": "098b364e463e747ee18cfe7e6f98ab53188741591e957fc2b4f72c76e2c21baa",
+      "index_entries": 138,
+      "grounded_candidates": 15,
+      "unique_head": 6,
+      "unique_head_reading": 0,
+      "unique_head_reading_pos": 0,
+      "matched_keys": [],
+      "unmatched_keys": [
+        "GENKAI:002045",
+        "GENKAI:002046",
+        "GENKAI:002047",
+        "GENKAI:002048",
+        "GENKAI:002049",
+        "GENKAI:002050",
+        "GENKAI:002051",
+        "GENKAI:002052",
+        "GENKAI:002053",
+        "GENKAI:002054",
+        "GENKAI:002055",
+        "GENKAI:002056",
+        "GENKAI:002057",
+        "GENKAI:002058",
+        "GENKAI:002059",
+        "GENKAI:002060",
+        "GENKAI:002061",
+        "GENKAI:002062",
+        "GENKAI:002063",
+        "GENKAI:002064",
+        "GENKAI:002065",
+        "GENKAI:002066",
+        "GENKAI:002067",
+        "GENKAI:002068",
+        "GENKAI:002069",
+        "GENKAI:002070",
+        "GENKAI:002071",
+        "GENKAI:002072",
+        "GENKAI:002073",
+        "GENKAI:002074",
+        "GENKAI:002075",
+        "GENKAI:002076",
+        "GENKAI:002077",
+        "GENKAI:002078",
+        "GENKAI:002079",
+        "GENKAI:002080",
+        "GENKAI:002081",
+        "GENKAI:002082",
+        "GENKAI:002083",
+        "GENKAI:002084",
+        "GENKAI:002085",
+        "GENKAI:002086",
+        "GENKAI:002087",
+        "GENKAI:002088",
+        "GENKAI:002089",
+        "GENKAI:002090",
+        "GENKAI:002091",
+        "GENKAI:002092",
+        "GENKAI:002093",
+        "GENKAI:002094",
+        "GENKAI:002095",
+        "GENKAI:002096",
+        "GENKAI:002097",
+        "GENKAI:002098",
+        "GENKAI:002099",
+        "GENKAI:002100",
+        "GENKAI:002101",
+        "GENKAI:002102",
+        "GENKAI:002103",
+        "GENKAI:002104",
+        "GENKAI:002105",
+        "GENKAI:002106",
+        "GENKAI:002107",
+        "GENKAI:002108",
+        "GENKAI:002109",
+        "GENKAI:002110",
+        "GENKAI:002111",
+        "GENKAI:002112",
+        "GENKAI:002113",
+        "GENKAI:002114",
+        "GENKAI:002115",
+        "GENKAI:002116",
+        "GENKAI:002117",
+        "GENKAI:002118",
+        "GENKAI:002119",
+        "GENKAI:002120",
+        "GENKAI:002121",
+        "GENKAI:002122",
+        "GENKAI:002123",
+        "GENKAI:002124",
+        "GENKAI:002125",
+        "GENKAI:002126",
+        "GENKAI:002127",
+        "GENKAI:002128",
+        "GENKAI:002129",
+        "GENKAI:002130",
+        "GENKAI:002131",
+        "GENKAI:002132",
+        "GENKAI:002133",
+        "GENKAI:002134",
+        "GENKAI:002135",
+        "GENKAI:002136",
+        "GENKAI:002137",
+        "GENKAI:002138",
+        "GENKAI:002139",
+        "GENKAI:002140",
+        "GENKAI:002141",
+        "GENKAI:002142",
+        "GENKAI:002143",
+        "GENKAI:002144",
+        "GENKAI:002145",
+        "GENKAI:002146",
+        "GENKAI:002147",
+        "GENKAI:002148",
+        "GENKAI:002149",
+        "GENKAI:002150",
+        "GENKAI:002151",
+        "GENKAI:002152",
+        "GENKAI:002153",
+        "GENKAI:002154",
+        "GENKAI:002155",
+        "GENKAI:002156",
+        "GENKAI:002157",
+        "GENKAI:002158",
+        "GENKAI:002159",
+        "GENKAI:002160",
+        "GENKAI:002161",
+        "GENKAI:002162",
+        "GENKAI:002163",
+        "GENKAI:002164",
+        "GENKAI:002165",
+        "GENKAI:002166",
+        "GENKAI:002167",
+        "GENKAI:002168",
+        "GENKAI:002169",
+        "GENKAI:002170",
+        "GENKAI:002171",
+        "GENKAI:002172",
+        "GENKAI:002173",
+        "GENKAI:002174",
+        "GENKAI:002175",
+        "GENKAI:002176",
+        "GENKAI:002177",
+        "GENKAI:002178",
+        "GENKAI:002179",
+        "GENKAI:002180",
+        "GENKAI:002181",
+        "GENKAI:002182"
+      ]
+    }
+  },
+  "publication": null,
+  "phases": [
+    {
+      "usage": {
+        "run_id": "9eae28e694fc001190c9a120d07ab7672d3ac8b0e6460ca0e8ec6e73d5c26905",
+        "successful_requests": 2,
+        "failed_attempts": 0,
+        "input_tokens_measured": 2912,
+        "output_tokens_measured": 6812,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 389.3090307910461,
+        "invocation_wall_seconds_measured": 389.335940167075,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "e34a9083aacfdafc3f65ebcaab70552898034cad599596bc60424b599bf2601f",
+        "reused_chunks": 1,
+        "parent_run": "9eae28e694fc001190c9a120d07ab7672d3ac8b0e6460ca0e8ec6e73d5c26905",
+        "successful_requests": 5,
+        "failed_attempts": 0,
+        "input_tokens_measured": 6735,
+        "output_tokens_measured": 16814,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 1217.832576584071,
+        "invocation_wall_seconds_measured": 1217.891846582992,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 2
+      }
+    },
+    {
+      "usage": {
+        "run_id": "04934c96c91349477f7e90785946c22ec2fdd4de0cc073bd6264ec7fa7dda18e",
+        "reused_chunks": 4,
+        "parent_run": "e34a9083aacfdafc3f65ebcaab70552898034cad599596bc60424b599bf2601f",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 1190,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 125.28450024989434,
+        "invocation_wall_seconds_measured": 125.29867783281952,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "8a9d0ea1642019da52b6f6d486329dcfb82a08604e1c734a720e430e4d6d3e59",
+        "reused_chunks": 4,
+        "parent_run": "04934c96c91349477f7e90785946c22ec2fdd4de0cc073bd6264ec7fa7dda18e",
+        "successful_requests": 14,
+        "failed_attempts": 0,
+        "input_tokens_measured": 16424,
+        "output_tokens_measured": 11316,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 826.2039969181642,
+        "invocation_wall_seconds_measured": 826.3204051658977,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "2bd28d799ed44c0c34a2700e3c88b5ad5172d4bafb923e3590bca704eaeb53ef",
+        "reused_chunks": 17,
+        "parent_run": "8a9d0ea1642019da52b6f6d486329dcfb82a08604e1c734a720e430e4d6d3e59",
+        "successful_requests": 1,
+        "failed_attempts": 2,
+        "input_tokens_measured": 1071,
+        "output_tokens_measured": 799,
+        "usage_unavailable_requests": 2,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 94.82384004234336,
+        "invocation_wall_seconds_measured": 95.84236399992369,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ModelCallError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "99c37dda1926936bc412fbf6d0bcf483ce6e8df36b7669d3bcb5b5b8a0d1ad23",
+        "reused_chunks": 18,
+        "parent_run": "2bd28d799ed44c0c34a2700e3c88b5ad5172d4bafb923e3590bca704eaeb53ef",
+        "successful_requests": 3,
+        "failed_attempts": 0,
+        "input_tokens_measured": 3161,
+        "output_tokens_measured": 3109,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 144.81574979098514,
+        "invocation_wall_seconds_measured": 144.84007774991915,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "c1dd2e544e10a811f811fbc524a02e543de5c72120c7d8f52542566bfac32e73",
+        "reused_chunks": 20,
+        "parent_run": "99c37dda1926936bc412fbf6d0bcf483ce6e8df36b7669d3bcb5b5b8a0d1ad23",
+        "successful_requests": 2,
+        "failed_attempts": 0,
+        "input_tokens_measured": 2117,
+        "output_tokens_measured": 2384,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 101.8401248739101,
+        "invocation_wall_seconds_measured": 101.8614662499167,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "ab26a81f69d17a73d630928f90a3f2e1826ef6f2ba7c31a75d82b3c8c532e77c",
+        "reused_chunks": 21,
+        "parent_run": "c1dd2e544e10a811f811fbc524a02e543de5c72120c7d8f52542566bfac32e73",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 996,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 84.68423666711897,
+        "invocation_wall_seconds_measured": 84.69219979201443,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "494aa0cb60313f84d88e4bccc12333841ce6459898d3dbb81f52309a57e27b1b",
+        "reused_chunks": 21,
+        "parent_run": "ab26a81f69d17a73d630928f90a3f2e1826ef6f2ba7c31a75d82b3c8c532e77c",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 963,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 84.32658141711727,
+        "invocation_wall_seconds_measured": 84.34136074990965,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "ee234911878a5a30b93c824c8c804cd12f49b395314b92fa8de223c141ed4530",
+        "reused_chunks": 21,
+        "parent_run": "494aa0cb60313f84d88e4bccc12333841ce6459898d3dbb81f52309a57e27b1b",
+        "successful_requests": 3,
+        "failed_attempts": 0,
+        "input_tokens_measured": 2859,
+        "output_tokens_measured": 2379,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 104.79932879121043,
+        "invocation_wall_seconds_measured": 104.8299825838767,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "f5265101d48572a3cb43077b5a7f22bc693b994a9e7b5656501fb93de2741cc0",
+        "reused_chunks": 23,
+        "parent_run": "ee234911878a5a30b93c824c8c804cd12f49b395314b92fa8de223c141ed4530",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 947,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 90.7655176250264,
+        "invocation_wall_seconds_measured": 90.77359608421102,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "a77605cb10aff6b7a9929177271769b057670e8c844117e009e9451c28f7e2e4",
+        "reused_chunks": 23,
+        "parent_run": "f5265101d48572a3cb43077b5a7f22bc693b994a9e7b5656501fb93de2741cc0",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 938,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 91.71166854095645,
+        "invocation_wall_seconds_measured": 91.71938033401966,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "2757b00794ca0cc6ba220b2c3769a045f8d4dfe4cd19304d87281f93e4748fb3",
+        "reused_chunks": 23,
+        "parent_run": "a77605cb10aff6b7a9929177271769b057670e8c844117e009e9451c28f7e2e4",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 934,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 99.81841045804322,
+        "invocation_wall_seconds_measured": 99.82244704081677,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "018be506f72cf4e7d8e91f077dd964e0f777a201e39fd7b50eb3d9eb480f13e8",
+        "reused_chunks": 23,
+        "parent_run": "2757b00794ca0cc6ba220b2c3769a045f8d4dfe4cd19304d87281f93e4748fb3",
+        "successful_requests": 1,
+        "failed_attempts": 0,
+        "input_tokens_measured": 932,
+        "output_tokens_measured": 2048,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": true,
+        "request_seconds": 97.20238441717811,
+        "invocation_wall_seconds_measured": 97.20601758291014,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": false,
+      "processing_failures": {
+        "ResolverParsingError": 1
+      }
+    },
+    {
+      "usage": {
+        "run_id": "e34a70707c8fcc8d37bf18a3b72de055e389631871444f547b2540dea355ac1c",
+        "reused_chunks": 23,
+        "parent_run": "018be506f72cf4e7d8e91f077dd964e0f777a201e39fd7b50eb3d9eb480f13e8",
+        "successful_requests": 9,
+        "failed_attempts": 0,
+        "input_tokens_measured": 7135,
+        "output_tokens_measured": 221,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 18.90927487332374,
+        "invocation_wall_seconds_measured": 23.641391791868955,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "completed": true,
+      "processing_failures": {}
+    }
+  ],
+  "totals": {
+    "failed_attempts": 2,
+    "input_tokens_measured": 49314,
+    "output_tokens_measured": 58170,
+    "request_seconds": 3572.3272220403887,
+    "usage_unavailable_requests": 2,
+    "transport_successes": 46,
+    "processing_failures": 15,
+    "estimated_usd": null,
+    "note": "Measured request time includes queueing. Local energy cost unknown. No charge is assumed for reused checkpoints."
+  }
+}

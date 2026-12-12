@@ -1,0 +1,13 @@
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Function Scan on search_entries  (cost=0.25..10.25 rows=1000 width=176) (actual time=25.242..25.244 rows=51.00 loops=1)
+   Buffers: shared hit=924
+ Planning Time: 0.022 ms
+ Execution Time: 25.258 ms
+(4 rows)
+
+ pg_size_pretty 
+----------------
+ 0 bytes
+(1 row)
+

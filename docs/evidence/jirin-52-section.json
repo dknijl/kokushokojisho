@@ -1,0 +1,220 @@
+{
+  "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+  "metrics": {
+    "aligned": 7,
+    "clear": 7,
+    "definition_matches": 7,
+    "definitions": 7,
+    "eligible": 7,
+    "explicit_readings": 7,
+    "field_matches": 7,
+    "head_matches": 7,
+    "held": 0,
+    "missing": 0,
+    "outputs": 7,
+    "pair_matches": 7,
+    "reading_matches": 7,
+    "slots": 7,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 1735,
+    "invocation_wall_seconds_measured": 24.375788250006735,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 573,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 24.332967083202675,
+    "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+    "source_characters_per_second": 8.533057387382849,
+    "successful_requests": 3,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/863016/1/52",
+  "validation": {
+    "entries": 7,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "d3d6f399b96b06d38a0dea876c9823a1836403de2da91c39ee79861decc1ca8b",
+    "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 6,
+    "database_written": true,
+    "entries": 7,
+    "entry_ids": [
+      "809235731180036044",
+      "552359662683156298",
+      "93056988389270847",
+      "524471097667863768",
+      "282419990646803660",
+      "58237322267468662",
+      "66632674554172352"
+    ],
+    "errors": [],
+    "import_id": "9120b1c029858b7630a3febb9de4e9b1b438af427cf1c9a84b9cdff41cd58496",
+    "model_called": false,
+    "new_entries": 1,
+    "review_status": "provisional",
+    "run_id": "6910a6fa870cf422159d5dc0f04eeff7c6bcce76d23d81cf5ca190530bbf5a36",
+    "status": "published"
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_id": "92fd50de08de",
+  "model_responses": [
+    {
+      "chunk_id": "942db5c24ec5b80782d2215acd19b6cfd1f54f20c367cf88006cb2512e1d8aad",
+      "prompt_sha256": "e1c7408fbfb092bd6b155d259d868924a6ab024987d3f7cebacc964b1ff2b60a",
+      "usage": {
+        "input_tokens": 595,
+        "model_version": "dk9b:latest",
+        "output_tokens": 209
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いは-びと[家人](名)いへびと。",
+            "entry_attributes": {
+              "headword": "家人",
+              "reading": [
+                "いは-びと"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いへびと。"
+              ]
+            }
+          },
+          {
+            "entry": "いはひ-どの[齋殿](名)神をまつる殿閣。",
+            "entry_attributes": {
+              "headword": "齋殿",
+              "reading": [
+                "いはひ-どの"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "神をまつる殿閣。"
+              ]
+            }
+          },
+          {
+            "entry": "いはひ-の-いと[祝絲](名)よろひのたくぼくもどしの絲。",
+            "entry_attributes": {
+              "headword": "祝絲",
+              "reading": [
+                "いはひ-の-いと"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "よろひのたくぼくもどしの絲。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "bc2ee97b3ecfe61930f0aecb8b3f8de643edbb8d26d8735310322c5efa55128a",
+      "prompt_sha256": "1e75335b5b0db3f25fe779dea3e2c899eed9be4bd9c7ef3fc31d0a641a33b29e",
+      "usage": {
+        "input_tokens": 522,
+        "model_version": "dk9b:latest",
+        "output_tokens": 109
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いはひ-の-かがみ[齋鏡](名)(一)いはひうやまふ鏡。神鏡。(二)三種神器の一、八咫鏡。",
+            "entry_attributes": {
+              "headword": "齋鏡",
+              "reading": [
+                "いはひ-の-かがみ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いはひうやまふ鏡。神鏡。",
+                "三種神器の一、八咫鏡。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "870e1e7c4f4807fd339d9acabe274026aa29f5441dcc254c5fa17f241895f940",
+      "prompt_sha256": "00d27cc486e25dd5ba7216f7eb2ba01d2d04fd594281b0949f6ecdb63450f5a0",
+      "usage": {
+        "input_tokens": 618,
+        "model_version": "dk9b:latest",
+        "output_tokens": 255
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "いはひ-の-つゑ[祝杖](名)「うづゑ」に同じ。",
+            "entry_attributes": {
+              "headword": "祝杖",
+              "reading": [
+                "いはひ-の-つゑ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "「うづゑ」に同じ。"
+              ]
+            }
+          },
+          {
+            "entry": "いはひ-の-ぬし[齋主](名)神につかふる人。かんぬし。",
+            "entry_attributes": {
+              "headword": "齋主",
+              "reading": [
+                "いはひ-の-ぬし"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "神につかふる人。かんぬし。"
+              ]
+            }
+          },
+          {
+            "entry": "いはひ-の-みや[齋宮](名)かしづきいはひまつる宮。いはひみや。いつきのみや。",
+            "entry_attributes": {
+              "headword": "齋宮",
+              "reading": [
+                "いはひ-の-みや"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "かしづきいはひまつる宮。いはひみや。いつきのみや。"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+  "metrics": {
+    "aligned": 3,
+    "clear": 2,
+    "definition_matches": 2,
+    "definitions": 2,
+    "eligible": 2,
+    "explicit_readings": 2,
+    "field_matches": 2,
+    "head_matches": 2,
+    "held": 1,
+    "missing": 0,
+    "outputs": 3,
+    "pair_matches": 2,
+    "reading_matches": 2,
+    "slots": 3,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 1164,
+    "invocation_wall_seconds_measured": 141.71925075002946,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 272,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 141.7019132920541,
+    "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+    "source_characters_per_second": 0.6773956219210399,
+    "successful_requests": 2,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/99",
+  "validation": {
+    "entries": 2,
+    "errors": 1,
+    "missing_chunks": 0,
+    "report_id": "d8b201ba9272e8955012c3175b52413899cd0f81145978da37b1912947b80f84",
+    "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+    "status": "image_check_partial",
+    "uncovered_spans": 1
+  },
+  "publication": {
+    "bound_entries": 2,
+    "database_written": true,
+    "entries": 2,
+    "entry_ids": [
+      "396468861520743529",
+      "392685627903592036"
+    ],
+    "errors": [],
+    "import_id": "8bf998683f8c5836c7a65064177358409a0991fe36c2ad323fc45e2fe11f8d95",
+    "model_called": false,
+    "new_entries": 0,
+    "review_status": "provisional",
+    "run_id": "8da4f4551379c77e26c0749373b1a7a27d4c8d19881eba50d3904cf23f4afacf",
+    "status": "published"
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_id": "92fd50de08de",
+  "model_responses": [
+    {
+      "chunk_id": "6715be2cfdd3ef9aad47c7ea37376ee71f4a70c87e2e0164eca7d0cc9fac33cd",
+      "prompt_sha256": "22a5d2af126ac3366e789b8aed464baccbcbaf2df96ec44cb0d6705e803996e7",
+      "usage": {
+        "input_tokens": 586,
+        "model_version": "dk9b:latest",
+        "output_tokens": 158
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "い-せつ(名)【異說】他ニ異ナル說。「一ヲ立ツ」",
+            "entry_attributes": {
+              "headword": "異說",
+              "reading": [
+                "い-せつ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "他ニ異ナル說。「一ヲ立ツ」"
+              ]
+            }
+          },
+          {
+            "entry": "いせ-ばうふう(名)【伊勢防風】はまばうふうニ同ジ。",
+            "entry_attributes": {
+              "headword": "伊勢防風",
+              "reading": [
+                "いせ-ばうふう"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "はまばうふうニ同ジ。"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "e17a58677fca6fcb7fdf8cb2c859ff1e36b332f8f1417f345d9c04bb4ba90729",
+      "prompt_sha256": "3244857c2d6a365ce6e8d1dccd80eec5da9910f1aed0657490fa2afd28a54f2e",
+      "usage": {
+        "input_tokens": 578,
+        "model_version": "dk9b:latest",
+        "output_tokens": 114
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "い-ぜん-げん(名)【已然言】語學ノ語、篇首ノ語法指南、動詞ノ條ノ語尾變化ノ表ヲ見ヨ。",
+            "entry_attributes": {
+              "headword": "已然言",
+              "reading": [
+                "い-ぜん-げん"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "語學ノ語、篇首ノ語法指南、動詞ノ條ノ語尾變化ノ表ヲ見ヨ。"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

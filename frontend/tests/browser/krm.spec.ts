@@ -1,0 +1,41 @@
+import {test,expect} from './support';
+
+test('KRM F00001 is searchable and links to NDL koma 6 with attribution',async({page,request})=>{
+ test.skip(process.env.LIVE_OCR!=='1','Requires acquired KRM v1.2.7');
+ const response=await request.post('/api/v1/rpc/lookup_word',{data:{q:'F00001',max_candidates:10}});
+ expect(response.ok()).toBe(true);
+ const found=await response.json();expect(found.candidates).toHaveLength(1);
+ const first=found.candidates[0];expect(first.headword).toBe('人');
+ expect(first.senses[0].citations[0].source_url).toBe('https://dl.ndl.go.jp/pid/2586891/1/6');
+ const byHeadword=await request.post('/api/v1/rpc/lookup_word',{data:{q:'人',max_candidates:20}});
+ expect((await byHeadword.json()).candidates.some((c:any)=>c.entry_id===first.entry_id)).toBe(true);
+ await page.goto('/search?q=F00001&mode=literal');
+ await page.locator('.result-list li a').first().click();
+ await expect(page.getByRole('heading',{name:'人',exact:true})).toBeVisible();
+ await expect(page.getByLabel('KRM翻刻データ')).toContainText('F00001');
+ await expect(page.getByLabel('KRM翻刻データ')).toContainText('まぼる');
+ await expect(page.getByLabel('KRM翻刻データ')).toContainText('マホル');
+ const original=page.getByRole('link',{name:'原本画像を開く ↗'});
+ await expect(original).toHaveAttribute('href','https://dl.ndl.go.jp/pid/2586891/1/6');
+ // Verify navigation without retrieving the original image (permission remains separate).
+ await page.context().route('https://dl.ndl.go.jp/**',route=>route.fulfill({status:200,contentType:'text/plain',body:'Navigation destination only'}));
+ const newTab=page.waitForEvent('popup');await original.click();const tab=await newTab;
+ await tab.waitForURL('https://dl.ndl.go.jp/pid/2586891/1/6');await tab.close();
+ await expect(page.getByLabel('KRM翻刻データ').getByRole('link',{name:'CC BY-SA 4.0 ↗'})).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
+ await expect(page.locator('.entry-page')).not.toContainText('未校正OCR');
+ await expect(page.locator('.entry-page')).not.toContainText('source_entry_id');
+ await expect(page.locator('.entry-page')).toContainText('項目ID');
+ await page.getByRole('heading',{name:'人',exact:true}).click();
+ await page.screenshot({path:'test-results/krm-f00001.png',fullPage:true});
+ await page.goto('/read');
+ const input=page.getByLabel('翻刻テキスト（文章抽出は1,024文字まで）');
+ await input.fill('F00001');await input.evaluate((node:HTMLTextAreaElement)=>node.setSelectionRange(0,6));
+ await page.getByRole('button',{name:'選択語・カーソル位置を引く',exact:true}).click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.getByLabel('KRM翻刻データ')).toContainText('まぼる');
+ await expect(dialog).not.toContainText('未校正・未審査');
+ await page.keyboard.press('Escape');
+ await page.goto('/sources');
+ const table=page.getByRole('region',{name:'資料別ライセンス一覧'});
+ await expect(table).toContainText('KRM v1.2.7');await expect(table).toContainText('CC BY-SA 4.0');
+});

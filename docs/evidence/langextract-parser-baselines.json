@@ -1,0 +1,75 @@
+{
+  "model_called": false,
+  "human_gold_available": false,
+  "quality": "not_evaluated",
+  "results": [
+    {
+      "dictionary": "genkai",
+      "path": "data/reviews/genkai-parser-baseline-20261212.json",
+      "sha256": "cd1427badc8c5d81e0a5a400eae6577810e923f4350891991eeafa43d934a01d",
+      "selected_pages": [
+        98,
+        99
+      ],
+      "predictions": 69,
+      "unresolved": 63,
+      "audit": {
+        "predictions": 69,
+        "field_values": 294,
+        "unlocated_fields": 112,
+        "unlocated_headwords": 12
+      },
+      "parser_sha256": "052da695db5d2134b5b98c417e8fc96a16d84d2d9a442634a6aec35b1c4eb22e",
+      "adapter_sha256": "7dac0c17aa2d5b62a317d58a4d4376e3f2ac8906dec41bcaa2a41ba13dc0fbec",
+      "usage": {
+        "api_cost_usd": 0,
+        "model_called": false,
+        "pages": 644,
+        "scope": "existing parser over entire retained volume; not sample-only latency",
+        "seconds": 0.9978360829409212
+      },
+      "existing_output_preserved": true
+    },
+    {
+      "dictionary": "jirin",
+      "path": "data/reviews/jirin-parser-baseline-20261212.json",
+      "sha256": "9ee76163603f0ceef6d796ceb259ba90e4f852d84ba5a2e7ee51af8d864b8ec8",
+      "selected_pages": [
+        51,
+        52
+      ],
+      "predictions": 137,
+      "unresolved": 14,
+      "audit": {
+        "predictions": 137,
+        "field_values": 548,
+        "unlocated_fields": 189,
+        "unlocated_headwords": 16
+      },
+      "parser_sha256": "052da695db5d2134b5b98c417e8fc96a16d84d2d9a442634a6aec35b1c4eb22e",
+      "adapter_sha256": "7dac0c17aa2d5b62a317d58a4d4376e3f2ac8906dec41bcaa2a41ba13dc0fbec",
+      "usage": {
+        "api_cost_usd": 0,
+        "model_called": false,
+        "pages": 877,
+        "scope": "existing parser over entire retained volume; not sample-only latency",
+        "seconds": 1.7974886249285191
+      },
+      "existing_output_preserved": true
+    }
+  ],
+  "fewshot_page_rejected": true,
+  "packaged_cli": {
+    "output": "data/reviews/genkai-parser-baseline-container-20261212.json",
+    "sha256": "23b714dfc3958d4e70ebd1696341f8925ec2c4bc33d86363d69a6ea5bb910ad0",
+    "predictions_equal_host": true,
+    "source_and_code_hashes_equal": true,
+    "model_called": false
+  },
+  "model_configuration_presence": {
+    "LX_MODEL": false,
+    "LX_API_KEY": false,
+    "GEMINI_API_KEY": false,
+    "OPENAI_API_KEY": false
+  }
+}

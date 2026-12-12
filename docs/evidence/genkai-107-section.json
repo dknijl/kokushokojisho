@@ -1,0 +1,1972 @@
+{
+  "run_id": "4ac00a5172c854fab84449fdd5d1ec3b2cea3793d8030485c186b02a5829f24b",
+  "metrics": {
+    "aligned": 66,
+    "clear": 48,
+    "definition_matches": 48,
+    "definitions": 48,
+    "eligible": 48,
+    "explicit_readings": 48,
+    "field_matches": 63,
+    "head_matches": 48,
+    "held": 19,
+    "missing": 1,
+    "outputs": 67,
+    "pair_matches": 48,
+    "reading_matches": 48,
+    "slots": 67,
+    "spurious_readings": 0,
+    "ungrounded": 1
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/107",
+  "summary": {
+    "assisted_intervals": 20,
+    "index_rows": 67,
+    "publication_holds": 3,
+    "published": 45,
+    "held": 22,
+    "published_senses": 59
+  },
+  "validation": {
+    "entries": 48,
+    "errors": 43,
+    "missing_chunks": 0,
+    "report_id": "203bca42a04f5fc1bf5ff68627d985ea5c96e4c9c1a9f22866c55091df6b0c6b",
+    "run_id": "4ac00a5172c854fab84449fdd5d1ec3b2cea3793d8030485c186b02a5829f24b",
+    "status": "image_check_partial",
+    "uncovered_spans": 13
+  },
+  "publication": {
+    "bound_entries": 45,
+    "database_written": true,
+    "entries": 45,
+    "entry_ids": [
+      "107006007208057954",
+      "133078400783129858",
+      "334850379480905371",
+      "152286392875565649",
+      "129995906901921918",
+      "818464118980644861",
+      "257771212304514251",
+      "331004410040743214",
+      "400979922691015792",
+      "79960112808556806",
+      "1059532673941856511",
+      "453176072250196078",
+      "390385319883914263",
+      "599365450806626955",
+      "1107812667988370248",
+      "932725103246737770",
+      "1123384176262073436",
+      "412863878709252747",
+      "1087086247303536045",
+      "454689375650161634",
+      "993996069493509106",
+      "671071487699196451",
+      "238369692285358132",
+      "73769494361410655",
+      "671042456545992274",
+      "1134264495262194730",
+      "73134027784045670",
+      "856283071007411514",
+      "417093051450715771",
+      "372986038540070458",
+      "544499305939939555",
+      "223246434640463398",
+      "741001066264698222",
+      "472693498309358663",
+      "348667121721722140",
+      "297201942990054808",
+      "409810571111431905",
+      "244834788761281006",
+      "877484833078715312",
+      "327483790548928682",
+      "99799729933847497",
+      "1024178868649194126",
+      "44459417659779153",
+      "413595394962738202",
+      "889785270354021076"
+    ],
+    "errors": [
+      {
+        "existing_ids": [
+          "189146047019821213"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:df31d26317a64a2ccb6abc1c9834d2c0baa1ba7eeeb16efd004d595e5c7ff504"
+      },
+      {
+        "existing_ids": [
+          "189146047019821213"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:ddf59d2181b1011d373f3d6e594fc3afece3618fb686792c78035ef327db40a2"
+      },
+      {
+        "existing_ids": [
+          "457510625611758832"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:6a5f82ff033ef1b521f2e5ad279f2d57aad42c224050d2ed8247d39643a409b4"
+      }
+    ],
+    "import_id": "89f493da80fc070ea779c1bc1b61e05015022f7d781454821fbec3655e7bed5e",
+    "model_called": false,
+    "new_entries": 0,
+    "redirects": {
+      "1011245186180191331": "818464118980644861",
+      "1084565344146147622": "544499305939939555",
+      "144002106649539532": "932725103246737770",
+      "19061646318165230": "889785270354021076",
+      "217632887118780963": "99799729933847497",
+      "290320231170345244": "993996069493509106",
+      "403888675965644346": "599365450806626955",
+      "422287249086727215": "133078400783129858",
+      "432474332935299523": "73769494361410655",
+      "459190516954106979": "741001066264698222",
+      "464292740368823361": "348667121721722140",
+      "575717519486294591": "400979922691015792",
+      "633997256589727910": "372986038540070458",
+      "677528620011338809": "223246434640463398",
+      "701300879116450750": "257771212304514251",
+      "813030072781156078": "1024178868649194126",
+      "832667879054556150": "107006007208057954",
+      "875122042252614411": "1087086247303536045",
+      "973482168704251724": "472693498309358663",
+      "974469511005862255": "1059532673941856511"
+    },
+    "review_status": "provisional",
+    "run_id": "4ac00a5172c854fab84449fdd5d1ec3b2cea3793d8030485c186b02a5829f24b",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "4ac00a5172c854fab84449fdd5d1ec3b2cea3793d8030485c186b02a5829f24b",
+    "reused_chunks": 76,
+    "parent_run": "6cab61e7ea70282378df13518bcb83b8afaaf6f97b51bae3239e06942562da63",
+    "successful_requests": 2,
+    "failed_attempts": 0,
+    "input_tokens_measured": 1291,
+    "output_tokens_measured": 181,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 8.889935292070732,
+    "invocation_wall_seconds_measured": 8.955564083065838,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": null,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [
+    {
+      "run_id": "a947a4960a224e01e7c1c63f341b1f9e2f0a7773ee61f06ec00dd61dd6aeb8cd",
+      "usage": {
+        "run_id": "a947a4960a224e01e7c1c63f341b1f9e2f0a7773ee61f06ec00dd61dd6aeb8cd",
+        "successful_requests": 50,
+        "failed_attempts": 0,
+        "input_tokens_measured": 64084,
+        "output_tokens_measured": 7905,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 552.2989042068366,
+        "invocation_wall_seconds_measured": 552.5146102500148,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": 5.8713379516463435,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 59,
+        "clear": 48,
+        "definition_matches": 38,
+        "definitions": 48,
+        "eligible": 28,
+        "explicit_readings": 48,
+        "field_matches": 43,
+        "head_matches": 29,
+        "held": 39,
+        "missing": 8,
+        "outputs": 63,
+        "pair_matches": 28,
+        "reading_matches": 39,
+        "slots": 67,
+        "spurious_readings": 0,
+        "ungrounded": 4
+      }
+    },
+    {
+      "run_id": "2ee346ab2c913ad3ed472fc21e5d9f926e9d9a22934dedaad9fb49d2e73a8667",
+      "usage": {
+        "run_id": "2ee346ab2c913ad3ed472fc21e5d9f926e9d9a22934dedaad9fb49d2e73a8667",
+        "reused_chunks": 50,
+        "parent_run": "a947a4960a224e01e7c1c63f341b1f9e2f0a7773ee61f06ec00dd61dd6aeb8cd",
+        "successful_requests": 20,
+        "failed_attempts": 0,
+        "input_tokens_measured": 16212,
+        "output_tokens_measured": 1629,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 86.4086399578955,
+        "invocation_wall_seconds_measured": 86.62553095794283,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 66,
+        "clear": 48,
+        "definition_matches": 46,
+        "definitions": 48,
+        "eligible": 42,
+        "explicit_readings": 48,
+        "field_matches": 57,
+        "head_matches": 43,
+        "held": 25,
+        "missing": 1,
+        "outputs": 67,
+        "pair_matches": 43,
+        "reading_matches": 48,
+        "slots": 67,
+        "spurious_readings": 0,
+        "ungrounded": 6
+      }
+    },
+    {
+      "run_id": "6cab61e7ea70282378df13518bcb83b8afaaf6f97b51bae3239e06942562da63",
+      "usage": {
+        "run_id": "6cab61e7ea70282378df13518bcb83b8afaaf6f97b51bae3239e06942562da63",
+        "reused_chunks": 70,
+        "parent_run": "2ee346ab2c913ad3ed472fc21e5d9f926e9d9a22934dedaad9fb49d2e73a8667",
+        "successful_requests": 6,
+        "failed_attempts": 0,
+        "input_tokens_measured": 4497,
+        "output_tokens_measured": 930,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 44.18257850012742,
+        "invocation_wall_seconds_measured": 44.28573437500745,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 66,
+        "clear": 48,
+        "definition_matches": 46,
+        "definitions": 48,
+        "eligible": 46,
+        "explicit_readings": 48,
+        "field_matches": 61,
+        "head_matches": 48,
+        "held": 21,
+        "missing": 1,
+        "outputs": 67,
+        "pair_matches": 48,
+        "reading_matches": 48,
+        "slots": 67,
+        "spurious_readings": 0,
+        "ungrounded": 1
+      }
+    }
+  ],
+  "cumulative_usage": {
+    "input_tokens_measured": 86084,
+    "output_tokens_measured": 10645,
+    "successful_requests": 78,
+    "request_seconds": 691.7800579569302,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "fbe59b3c5f827be37dd28f4cf8add3435aff133bde58c7478b9c456d6d2175e5",
+  "rows": [
+    {
+      "index_id": "GENKAI:002724",
+      "location": "右頁上段",
+      "index_reading": "いとほしむ",
+      "index_spellings": [
+        "いとほしむ"
+      ],
+      "transcription": "いとほし-む(他動・規・一)イトホシク思フ。不便ニ思フ。愛憐",
+      "start": 0,
+      "end": 30,
+      "boxes": [
+        4,
+        7,
+        5,
+        6
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4c03180762f5c91d2984bdd23651fafc68006df9f487aab24601d9f279a5d73e",
+      "entry_id": "107006007208057954",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002725",
+      "location": "右頁上段",
+      "index_reading": "いとま",
+      "index_spellings": [
+        "暇"
+      ],
+      "transcription": "いとま(名)【暇】(一)事ナキ時。ヒマ。(二)仕フル人ノ、時ヲ定メ暇ヲ賜ハルコト。賜暇(三)喪中ニ、暇ヲ賜ハリテ、引籠リ居ルコト。(四)長ク暇ヲ乞フ意ヨリシテ、仕ヘヲ辭シテ去ルコト。致仕(五)罷リ去ルコト。別レヲ告グルコト。「ー申ス」辭去",
+      "start": 32,
+      "end": 151,
+      "boxes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4c664ff792da298c1548e70e9042a4a96e4d03f14f8982f286cda1215fc4cf14",
+      "entry_id": "133078400783129858",
+      "senses": 5
+    },
+    {
+      "index_id": "GENKAI:002726",
+      "location": "右頁上段",
+      "index_reading": "いとまあき",
+      "index_spellings": [
+        "暇明"
+      ],
+      "transcription": "いとま-あき(名)【暇明】暇ノ明クコト。ヒマ。遑",
+      "start": 153,
+      "end": 177,
+      "boxes": [
+        22,
+        27,
+        23,
+        24,
+        25,
+        26
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f8eee4369d845d74e9f11da6419c055a0979d97cb8c32ff43ddb57b20ea799b0",
+      "entry_id": "334850379480905371",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002727",
+      "location": "右頁上段",
+      "index_reading": "いとまき",
+      "index_spellings": [
+        "絲卷"
+      ],
+      "transcription": "いと-まき(名)【絲卷】(一)絲ヲ卷キ置クニ用ヰル具、小ク方ナル板ナド用ヰル。(二)三味線ノ轉手。",
+      "start": 179,
+      "end": 228,
+      "boxes": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ac16e0a780dd36976315097a5e2106d9b4d8e0a2bbce4335c5d00dce1b0ed8d0",
+      "entry_id": "152286392875565649",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002728",
+      "location": "右頁上段",
+      "index_reading": "いとまきひとで",
+      "index_spellings": [
+        "いとまきひとで"
+      ],
+      "transcription": "いとまき-ひとで(名)介ノ名、ひとでノ條ヲ見ヨ。",
+      "start": 230,
+      "end": 254,
+      "boxes": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c9de21dd97503bb434ce69450f860ebf02d2ebaa19f14be8a28af468bdaf42e3",
+      "entry_id": "129995906901921918",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002729",
+      "location": "右頁上段",
+      "index_reading": "いとまごひ",
+      "index_spellings": [
+        "暇乞"
+      ],
+      "transcription": "いとま-ごひ(名)【暇乞】別レヲ告グルコト。告別",
+      "start": 254,
+      "end": 278,
+      "boxes": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "08478edeb6ed63a83ad265190e9365d00fded4914c99ed18b422d5a153d3b879",
+      "entry_id": "818464118980644861",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002730",
+      "location": "右頁上段",
+      "index_reading": "いどまし",
+      "index_spellings": [
+        "いどまし"
+      ],
+      "transcription": "いどま-し(形・二)競ヒ爭フ狀ナリ。",
+      "start": 278,
+      "end": 296,
+      "boxes": [
+        44,
+        45,
+        46
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "57603d2ae1fe2b24eaabdd45d83a6ad3f51332a1bfa36c8673f4c07bb9460605",
+      "entry_id": "257771212304514251",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002731",
+      "location": "右頁上段",
+      "index_reading": "いとまぶみ",
+      "index_spellings": [
+        "暇文"
+      ],
+      "transcription": "いとま-ぶみ(名)【暇文】病中ナドニ、出仕ノ暇賜ハラムコトヲ願フ文書。",
+      "start": 298,
+      "end": 333,
+      "boxes": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "bec55f1b9ed6b61d2e026c0c4a8cd40813c6091af821bf86c5b5e95b44933f0c",
+      "entry_id": "331004410040743214",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002732",
+      "location": "右頁上段",
+      "index_reading": "いどむ",
+      "index_spellings": [
+        "いどむ"
+      ],
+      "transcription": "いど-む(他動・規・一)(一)競ヒ爭フ。張合フ。爭(二)戀慕ヲシカクル。挑",
+      "start": 335,
+      "end": 372,
+      "boxes": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "298a5c38bfd8af5dd9e42879f82a7b3f64e9a4e376b497c9d437c251fe6d740b",
+      "entry_id": "400979922691015792",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002733",
+      "location": "右頁上段",
+      "index_reading": "いとめ",
+      "index_spellings": [
+        "絲目"
+      ],
+      "transcription": "いと-め(名)【絲目】(一)イトスヂ。(二)紙鳶ノ面ニ着クル數條ノ絲。",
+      "start": 374,
+      "end": 409,
+      "boxes": [
+        57,
+        58,
+        59,
+        60,
+        204,
+        61
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ad77bc4abe5b10ed69ead72c7f24a77450a7884cb5fbd2000d7aebfc301b689a",
+      "entry_id": "79960112808556806",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002734",
+      "location": "右頁上段",
+      "index_reading": "いとやなぎ",
+      "index_spellings": [
+        "絲柳"
+      ],
+      "transcription": "いと-やなぎ(名)【絲柳】しだりやなぎニ同ジ。やなぎノ條ヲ見ヨ。",
+      "start": 411,
+      "end": 443,
+      "boxes": [
+        63,
+        62,
+        64,
+        65
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "197839b0546f68402ecea9bceb0a675dd79cbdf72616ef237ecbebb8b28c9dc9",
+      "entry_id": "1059532673941856511",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002735",
+      "location": "右頁上段",
+      "index_reading": "いとゆふ",
+      "index_spellings": [
+        "いとゆふ"
+      ],
+      "transcription": "いと-ゆふ(名)〔絲結ノ義カ、或ハ漢語、遊絲ヲ倒ニ湯桶讀シテ訛セルカ〕かげろふニ同ジ。遊絲",
+      "start": 443,
+      "end": 488,
+      "boxes": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e31695854c3472f11e030ea84e0700343908cc14ea90b752aa070ea46cd09767",
+      "entry_id": "453176072250196078",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002736",
+      "location": "右頁上段",
+      "index_reading": "いとより",
+      "index_spellings": [
+        "いとより"
+      ],
+      "transcription": "いと-より(名)いとよりだひニ同ジ。",
+      "start": 488,
+      "end": 506,
+      "boxes": [
+        72,
+        73,
+        74
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "736cd0aa1a5d122be71f81e4c879b769a1335039d9ef7ffcb615cd31af51ea90",
+      "entry_id": "390385319883914263",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002737",
+      "location": "右頁中段",
+      "index_reading": "いとよりぐるま",
+      "index_spellings": [
+        "絲搓車"
+      ],
+      "transcription": "いと-より-ぐるま(名)【絲搓車】いとぐるまヲ見ヨ。",
+      "start": 508,
+      "end": 534,
+      "boxes": [
+        76,
+        77,
+        78,
+        79
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ba27d45d704cfbe813f99a8ec89dc3cc3b73ee8750924ccee7d35f06a0000f45",
+      "entry_id": "599365450806626955",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002738",
+      "location": "右頁中段",
+      "index_reading": "いとよりだひ",
+      "index_spellings": [
+        "絲搓鯛"
+      ],
+      "transcription": "いと-より-だひ(名)【絲搓鯛】形、全クあまだひニ似テ、薄赤ク、黃ト靑トノ數條、頭ヨリ尾ニ至ル、尾ノ上ニ、一條ノ黃線ヲツク、長サ身ニ齊シク、泳グトキハ、金絲ヲ搓ルガ如シ。味、眞鯛ヨリ淡シ。略シテ、イトヨリ。又、イトウヲ。イトクリウヲ。金線魚",
+      "start": 536,
+      "end": 656,
+      "boxes": [
+        80,
+        81,
+        82,
+        84,
+        83,
+        85,
+        86,
+        87
+      ],
+      "status": "held",
+      "reasons": [
+        "黄線の後の動詞が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002739",
+      "location": "右頁中段",
+      "index_reading": "いとる",
+      "index_spellings": [
+        "射取"
+      ],
+      "transcription": "い-と-る(他動・規・一)【射取】(一)射殺シテ獲物ヲ取ル。(二)的ニ射中テテ賭物ヲ取ル。",
+      "start": 658,
+      "end": 703,
+      "boxes": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7ca8a583443f32de3ea40091ceb18854d4be97930bdde5a716ed37e7f466e2e7",
+      "entry_id": "1107812667988370248",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002740",
+      "location": "右頁中段",
+      "index_reading": "いとわく",
+      "index_spellings": [
+        "絲篗"
+      ],
+      "transcription": "いと-わく(名)【絲篗】絲ヲ繰リ絡フ具、軸アリテ轉ズ。イトクリ。筟",
+      "start": 705,
+      "end": 738,
+      "boxes": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        101
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の漢字を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002741",
+      "location": "右頁中段",
+      "index_reading": "いな",
+      "index_spellings": [
+        "稻"
+      ],
+      "transcription": "いな(名)【稻】稻ノ轉、熟語ニノミ用ヰル。「ー蟲」ー穗」",
+      "start": 740,
+      "end": 768,
+      "boxes": [
+        102,
+        100,
+        103,
+        104
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8877446172a35662b33de029add376918eb92bfd0208cd2b04b72865a6cbfeb8",
+      "entry_id": "932725103246737770",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002742",
+      "location": "右頁中段",
+      "index_reading": "いな",
+      "index_spellings": [
+        "鯔"
+      ],
+      "transcription": "いな(名)【鯔】魚ノ名、ぼらノ條ヲ見ヨ。クチメ。ナヨシ。ミヤウキチ。",
+      "start": 768,
+      "end": 802,
+      "boxes": [
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "bde7d8b1d4a3559229dfc30263430c57d57c7068a592a65b59e2a5902573b1ae",
+      "entry_id": "1123384176262073436",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002743",
+      "location": "右頁中段",
+      "index_reading": "いな",
+      "index_spellings": [
+        "否"
+      ],
+      "transcription": "いな(副)【否】他ノ言ヲ肯ハズシテ打消ス語。イヤ。",
+      "start": 802,
+      "end": 827,
+      "boxes": [
+        110
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "832359f86a9ea30dfee306b754fd1b98a54198212da84c03498f33ac96489bcc",
+      "publication_hold": {
+        "existing_ids": [
+          "189146047019821213"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:df31d26317a64a2ccb6abc1c9834d2c0baa1ba7eeeb16efd004d595e5c7ff504"
+      }
+    },
+    {
+      "index_id": "GENKAI:002744",
+      "location": "右頁中段",
+      "index_reading": "イナオ",
+      "index_spellings": [
+        "イナオ"
+      ],
+      "transcription": "イナオ(名)蝦夷語、木ヲ削リテ作レル幣、其形、けづりかけノ如シ。",
+      "start": 829,
+      "end": 861,
+      "boxes": [
+        111,
+        112,
+        113
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "def716e98aea603f16eb2e9d537ad5c27d909793be53d39c716aef86c16eb7b3",
+      "publication_hold": {
+        "existing_ids": [
+          "189146047019821213"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:ddf59d2181b1011d373f3d6e594fc3afece3618fb686792c78035ef327db40a2"
+      }
+    },
+    {
+      "index_id": "GENKAI:002745",
+      "location": "右頁中段",
+      "index_reading": "いなおほせどり",
+      "index_spellings": [
+        "稻負鳥"
+      ],
+      "transcription": "いな-おほせ-どり(名)【稻負鳥】古歌ニイヘル鳥ノ名。鶺鴒ナリトシ、鵺ナリトシ、或ハ、雀、山鳥、雁、水鷄ナドトシテ、諸説定マラズ。或云、馬ナリト。",
+      "start": 863,
+      "end": 936,
+      "boxes": [
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "status": "held",
+      "reasons": [
+        "列挙した鳥名の二つ目の字形を要確認",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002746",
+      "location": "右頁中段",
+      "index_reading": "いなぎ",
+      "index_spellings": [
+        "稻置"
+      ],
+      "transcription": "いな-ぎ(名)【稻置】(一)古クハ邑長ノ號。(二)後ニ、姓ノ名、第八等ニ居ル。",
+      "start": 938,
+      "end": 977,
+      "boxes": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        205,
+        127,
+        128
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4c28d1d6fe1d0ff01c51492ae75dceaf46ad77ab218041dd3059e0a3b38598ab",
+      "entry_id": "412863878709252747",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002747",
+      "location": "右頁中段",
+      "index_reading": "いなぎ",
+      "index_spellings": [
+        "稻城"
+      ],
+      "transcription": "いな-ぎ(名)【稻城】刈リタル稻ヲ掛ケテ乾ス具、竹木ヲ立テテ作ル。稻杆",
+      "start": 979,
+      "end": 1014,
+      "boxes": [
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の漢名を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002748",
+      "location": "右頁中段",
+      "index_reading": "いなく",
+      "index_spellings": [
+        "いなく"
+      ],
+      "transcription": "い-な-く(自動・規・一)〔いハ馬聲ナリ〕馬、喘グ。嘶",
+      "start": 1016,
+      "end": 1043,
+      "boxes": [
+        136,
+        135,
+        138,
+        206,
+        137,
+        140,
+        139
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3ad682aab7867a8ad5fbb3b33308f4e15efa894e10a6bde6433886af826c6662",
+      "entry_id": "1087086247303536045",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002749",
+      "location": "右頁下段",
+      "index_reading": "いなご",
+      "index_spellings": [
+        "稻子"
+      ],
+      "transcription": "いな-ご(名)【稻子】蟲ノ名、狀、螽斯ニ似テ、首圓ク、眼大ナリ、長サ七八分、翅アリ、色ハ綠ト褐トアリ、鳴クニ、股ヲ相擊チテ聲ヲナス、稻ノ葉ヲ食フ。此蟲ヲ、山民ハ、乾シ炒リテ食トス、都人ハ、鳥ノ餌ナドトス、皇螽一種又、おほーハ、形、大クシテ、長サ一寸餘アリ。京都ニ、オイタチ。東京ニ、トノサマバツタ。皇螽",
+      "start": 1045,
+      "end": 1196,
+      "boxes": [
+        143,
+        144,
+        145,
+        146,
+        147,
+        149,
+        150,
+        148,
+        151,
+        152,
+        153,
+        154
+      ],
+      "status": "held",
+      "reasons": [
+        "二つの漢名と区切りを要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002750",
+      "location": "右頁下段",
+      "index_reading": "いなこき",
+      "index_spellings": [
+        "稻扱"
+      ],
+      "transcription": "いな-こき(名)【稻扱】又、いねこき。稻ノ穗ノ子ヲ引キカケテ扱キ取ル具、形、大ナル櫛ノ如ク、鐵ニテ齒ヲ作ル。センバコキ。カナコキ。ヤモメダフシ。ゴケタフシ。(やもめだふしノ條、見合ハスベシ)耙把",
+      "start": 1198,
+      "end": 1295,
+      "boxes": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162
+      ],
+      "status": "held",
+      "reasons": [
+        "別名と末尾の漢字を要確認",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002751",
+      "location": "右頁下段",
+      "index_reading": "いなごまろ",
+      "index_spellings": [
+        "稻子麿"
+      ],
+      "transcription": "いな-ご-まろ(名)【稻子麿】蟲ノ名、螽斯ニ似テ、脊尖リ、兩角列ブ、雄ハ長サ一寸、雌ハ三四寸ニ及ブ、色ニ綠色ナルト褐色ナルトアリ、背後、尾ニ至リテ色赤シ、飛ブ時ハ、內羽、黃ニシテ美シ。シヤウリヤウバツタ。蚱蜢",
+      "start": 1297,
+      "end": 1401,
+      "boxes": [
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の漢名が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002752",
+      "location": "右頁下段",
+      "index_reading": "いなさ",
+      "index_spellings": [
+        "東南風"
+      ],
+      "transcription": "いなさ(名)【東南風】東南ノ間ヨリ吹キ來ル風ノ稱。",
+      "start": 1403,
+      "end": 1428,
+      "boxes": [
+        171,
+        172,
+        173,
+        174
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7f366ad23df58a4f756ac085e1598be4a139da8807a8395570de042df698b7e0",
+      "entry_id": "454689375650161634",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002753",
+      "location": "右頁下段",
+      "index_reading": "いなす",
+      "index_spellings": [
+        "往"
+      ],
+      "transcription": "いな-す(他動・規・一)【往】〔規・二ノ變化ナルベキヲ訛レリ〕往ナシム。去ラス。逐フ。遣",
+      "start": 1428,
+      "end": 1472,
+      "boxes": [
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3eea8379ed80b3a0c0788582a7705ee4aab5fd21a9fca51b6fe0a8eccae57f6a",
+      "entry_id": "993996069493509106",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002754",
+      "location": "右頁下段",
+      "index_reading": "いなせ",
+      "index_spellings": [
+        "いなせ"
+      ],
+      "transcription": "いなせ(名)いさみはだニ同ジ。(東京俗語)",
+      "start": 1472,
+      "end": 1493,
+      "boxes": [
+        181,
+        182,
+        183
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "86a858db1c17c71733b2481079c205e937e023f5fa5bc7e733d6867f37d15b95",
+      "entry_id": "671071487699196451",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002755",
+      "location": "右頁下段",
+      "index_reading": "いなだ",
+      "index_spellings": [
+        "いなだ"
+      ],
+      "transcription": "いなだ(名)魚ノ名、ぶりノ條ヲ見ヨ。",
+      "start": 1495,
+      "end": 1513,
+      "boxes": [
+        184,
+        185,
+        186
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ae4c2fafe6a89360ff5c7fe46a8309b9335934cf3a0d8db9cfa2898b121fef4c",
+      "entry_id": "238369692285358132",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002756",
+      "location": "右頁下段",
+      "index_reading": "いなだき",
+      "index_spellings": [
+        "頂"
+      ],
+      "transcription": "いなだき(名)【頂】いただきニ同ジ。",
+      "start": 1513,
+      "end": 1531,
+      "boxes": [
+        187,
+        188,
+        189,
+        190
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "517115488718b5034b0dd3a08afeb3593c9fad4def79edf0f95367a7261bec95",
+      "entry_id": "73769494361410655",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002757",
+      "location": "右頁下段",
+      "index_reading": "いなたま",
+      "index_spellings": [
+        "稻魂"
+      ],
+      "transcription": "いな-たま(名)【稻魂】いなづまニ同ジ。",
+      "start": 1531,
+      "end": 1551,
+      "boxes": [
+        191,
+        192,
+        193,
+        194
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d220f9d36ed3e1f2cf65996915246b5a69a2a6acd329b5833f560b60eeaa17dd",
+      "entry_id": "671042456545992274",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002758",
+      "location": "右頁下段",
+      "index_reading": "いなづま",
+      "index_spellings": [
+        "稻妻"
+      ],
+      "transcription": "いな-づま(名)【稻妻】夏、秋、稻ノ熟スル頃ノ夜、空中ニテ時時閃ク光。或ハ、雷ノ發スル時ニモ起ル。イナタマ。イナビカリ。イナツルビ。電",
+      "start": 1553,
+      "end": 1620,
+      "boxes": [
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8c0682961cf98548c16272785694e90d336f217816bcc4208aea01594eef2e25",
+      "entry_id": "1134264495262194730",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002759",
+      "location": "左頁上段",
+      "index_reading": "いなつるび",
+      "index_spellings": [
+        "稻交"
+      ],
+      "transcription": "いな-つるび(名)【稻交】いなづまニ同ジ。",
+      "start": 1622,
+      "end": 1643,
+      "boxes": [
+        207,
+        208,
+        210
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "499ed5d87642853fd800b3a4c4d24f3f00d653ea69d57563f6b97f12f76b49ba",
+      "entry_id": "73134027784045670",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002760",
+      "location": "左頁上段",
+      "index_reading": "いななく",
+      "index_spellings": [
+        "嘶"
+      ],
+      "transcription": "い-なな-く(自動・規・一)【嘶】〔馬、聲、長鳴之、或ハ之鳴之ノ義〕馬、聲高ク鳴ク。イバユ。",
+      "start": 1645,
+      "end": 1691,
+      "boxes": [
+        216,
+        209,
+        217
+      ],
+      "status": "held",
+      "reasons": [
+        "語源注の漢字と読みを要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002761",
+      "location": "左頁上段",
+      "index_reading": "いなのめの",
+      "index_spellings": [
+        "いなのめの"
+      ],
+      "transcription": "いな-の-め-の(枕)〔寢張ノ目ノ意〕明ク、トイフ語ノ枕詞。轉ジテ、直ニ、天明。",
+      "start": 1691,
+      "end": 1731,
+      "boxes": [
+        222,
+        219,
+        220,
+        221,
+        227
+      ],
+      "status": "held",
+      "reasons": [
+        "語源注の第二字が不鮮明",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002762",
+      "location": "左頁上段",
+      "index_reading": "いなはきむしろ",
+      "index_spellings": [
+        "稻拂席"
+      ],
+      "transcription": "いな-はき-むしろ(名)【稻拂席】稻穀ヲ扱フニ用ヰル席。",
+      "start": 1733,
+      "end": 1761,
+      "boxes": [
+        232,
+        233,
+        234,
+        235,
+        238
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4f827045b26293b6ad6e121e782000993f0f181cd5fcf85ecf59b047542966c4",
+      "entry_id": "856283071007411514",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002763",
+      "location": "左頁上段",
+      "index_reading": "いなひ",
+      "index_spellings": [
+        "いなひ"
+      ],
+      "transcription": "いなひ(名)〔稻雲雀ノ略ナラム〕たひばりニ同ジ。",
+      "start": 1761,
+      "end": 1785,
+      "boxes": [
+        240,
+        241,
+        242
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "aa3179380b8fd2a370d9da4b66fa1133f356e868e21d65f49293e44b8d2817c9",
+      "entry_id": "417093051450715771",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002764",
+      "location": "左頁上段",
+      "index_reading": "いなびかり",
+      "index_spellings": [
+        "稻光"
+      ],
+      "transcription": "いな-びかり(名)【稻光】いなづまニ同ジ。",
+      "start": 1785,
+      "end": 1806,
+      "boxes": [
+        247,
+        248,
+        249
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8dae2b6fd2b935093f559dd853454bd6adb41721a8a2e3422635c91c829a7101",
+      "entry_id": "372986038540070458",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002765",
+      "location": "左頁上段",
+      "index_reading": "いなぶ",
+      "index_spellings": [
+        "いなぶ"
+      ],
+      "transcription": "いな-ぶ(他動・規・一)いなむニ同ジ。",
+      "start": 1808,
+      "end": 1827,
+      "boxes": [
+        254,
+        255
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0f5648976517d067e2e3adc7b9d0ab2c7e286b8754220296f6333fdf891a260a",
+      "entry_id": "544499305939939555",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002766",
+      "location": "左頁上段",
+      "index_reading": "いなぶ",
+      "index_spellings": [
+        "いなぶ"
+      ],
+      "transcription": "いな-ぶ(他動・規・三)いなむニ同ジ。",
+      "start": 1827,
+      "end": 1846,
+      "boxes": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0e296a5410bf02993b6acf5370d23ec09b5b1cb165aaa600e9d214894d9777e1",
+      "entry_id": "223246434640463398",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002767",
+      "location": "左頁上段",
+      "index_reading": "いなぼ",
+      "index_spellings": [
+        "稻穗"
+      ],
+      "transcription": "いな-ぼ(名)【稻穗】稻ノ穗。",
+      "start": 1846,
+      "end": 1861,
+      "boxes": [
+        265,
+        261,
+        262
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "da8e59438abe716cd69555adfefe67f9da5820e6dc6a1971b15c95e528619f94",
+      "entry_id": "741001066264698222",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002768",
+      "location": "左頁上段",
+      "index_reading": "いなむ",
+      "index_spellings": [
+        "いなむ"
+      ],
+      "transcription": "いな-む(他動・規・一)(一)〔否ヲハタラカス〕否ト云フ。承知セズ。不肯(二)辭退ス。辭",
+      "start": 1863,
+      "end": 1907,
+      "boxes": [
+        270,
+        267,
+        268,
+        269,
+        271,
+        273,
+        274,
+        276,
+        277,
+        278
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3c90b50b51f1547bff5ae267c9079a9ba0635c4ee25b1fe913f1def682ca7ef2",
+      "entry_id": "472693498309358663",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002769",
+      "location": "左頁上段",
+      "index_reading": "いなむ",
+      "index_spellings": [
+        "いなむ"
+      ],
+      "transcription": "いな-む(他動・規・三)前條ノ語ニ同ジ。",
+      "start": 1909,
+      "end": 1929,
+      "boxes": [
+        279,
+        280,
+        281,
+        282,
+        285
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8f7c533243c47d01acb50ab55fb0c9b1ab93d99c2952d6ed1808de630eda78d8",
+      "entry_id": "348667121721722140",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002770",
+      "location": "左頁上段",
+      "index_reading": "いなむし",
+      "index_spellings": [
+        "稻蟲"
+      ],
+      "transcription": "いな-むし(名)【稻蟲】(一)稻ヲ害スル蟲ノ名、種類多シ。蝗(二)イナゴマロ。",
+      "start": 1931,
+      "end": 1970,
+      "boxes": [
+        289,
+        290,
+        292
+      ],
+      "status": "held",
+      "reasons": [
+        "第一義末尾の別表記を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002771",
+      "location": "左頁上段",
+      "index_reading": "いなむら",
+      "index_spellings": [
+        "稻村"
+      ],
+      "transcription": "いな-むら(名)【稻村】(一)〔稻叢ノ義〕稻ヲ稈ナガラ積ミ貯フルモノ。(二)稻ヲ刈リタルママニテ、竿ニ掛ケテ曝スモノ。",
+      "start": 1972,
+      "end": 2031,
+      "boxes": [
+        297,
+        298,
+        299,
+        300,
+        301,
+        304,
+        305,
+        307
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3c2baa809ab092e9951f14531c77a8c344b93bedc1b0515e9d960d2397748f76",
+      "entry_id": "297201942990054808",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002772",
+      "location": "左頁上段",
+      "index_reading": "いなや",
+      "index_spellings": [
+        "否"
+      ],
+      "transcription": "いな-や(接)【否】〔否ニ耶ノ感動詞ヲ添ヘタルナリ〕直ニ。即チ。(否ヤトモ言ハズ直ニ、ノ意カ)「見ルヤー讀ム」行クヤー歸ル」卽",
+      "start": 2033,
+      "end": 2096,
+      "boxes": [
+        313,
+        311,
+        312,
+        315,
+        319,
+        321,
+        322
+      ],
+      "status": "held",
+      "reasons": [
+        "注記の句読点が不明瞭"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002773",
+      "location": "左頁上段",
+      "index_reading": "いなり",
+      "index_spellings": [
+        "稻荷"
+      ],
+      "transcription": "いなり(名)【稻荷】〔稻生ノ義〕山城ノ藤ノ森ナル神ノ名。宇賀魂。",
+      "start": 2098,
+      "end": 2130,
+      "boxes": [
+        324,
+        325,
+        326,
+        327,
+        334
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "780b5f2f933965df50c1c8c2c91c73af04926759eaa5d55e975a9b97d4a5f1c0",
+      "entry_id": "409810571111431905",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002774",
+      "location": "左頁中段",
+      "index_reading": "いなりずし",
+      "index_spellings": [
+        "稻荷鮨"
+      ],
+      "transcription": "いなり-ずし(名)【稻荷鮨】〔狐ヲ稻荷ノ神ノ使トシテ、あぶらげヲ供スルコトアルヨリイフ〕あぶらげヲ煑テ內ニ酢飯ヲ込メタルモノ。",
+      "start": 2132,
+      "end": 2195,
+      "boxes": [
+        211,
+        213,
+        214,
+        212,
+        215,
+        218
+      ],
+      "status": "held",
+      "reasons": [
+        "飯の前の字を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002775",
+      "location": "左頁中段",
+      "index_reading": "いなりまうで",
+      "index_spellings": [
+        "稻荷詣"
+      ],
+      "transcription": "いなり-まうで(名)【稻荷詣】山城ノ稻荷ノ社ノ二月初午ノ祭ニ詣ヅルコト。",
+      "start": 2197,
+      "end": 2233,
+      "boxes": [
+        223,
+        224,
+        225,
+        226,
+        228
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "4c2929c6eb543831c93da4be87f05d1e881dbef0de62bac02c42c915f19860e2",
+      "publication_hold": {
+        "existing_ids": [
+          "457510625611758832"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:6a5f82ff033ef1b521f2e5ad279f2d57aad42c224050d2ed8247d39643a409b4"
+      }
+    },
+    {
+      "index_id": "GENKAI:002776",
+      "location": "左頁中段",
+      "index_reading": "いなりまち",
+      "index_spellings": [
+        "稻荷待"
+      ],
+      "transcription": "いなり-まち(名)【稻荷待】〔つきまちノ條ヲ見ヨ〕いなりまつりニ同ジ。(關東)",
+      "start": 2233,
+      "end": 2272,
+      "boxes": [
+        236,
+        237,
+        229,
+        230,
+        231,
+        239
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "55baed4d28f76a299f201af0277a21bb6b3502f48ca72f43866e879a904edc49",
+      "entry_id": "244834788761281006",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002777",
+      "location": "左頁中段",
+      "index_reading": "いなりまつり",
+      "index_spellings": [
+        "稻荷祭"
+      ],
+      "transcription": "いなり-まつり(名)【稻荷祭】稻荷ノ神ノ祭、二月、午ノ日ナリ。",
+      "start": 2272,
+      "end": 2303,
+      "boxes": [
+        243,
+        244,
+        245,
+        246,
+        250
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8bc3b45a7538117961167e25eee425bdc203128c5f6f2e5c1ea2c84094d2ed2e",
+      "entry_id": "877484833078715312",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002778",
+      "location": "左頁中段",
+      "index_reading": "いにしへ",
+      "index_spellings": [
+        "古"
+      ],
+      "transcription": "いに-し-へ(名)【古】〔往ニシ方、ノ義〕遠ク過ギ去リシ時。ムカシ。",
+      "start": 2305,
+      "end": 2339,
+      "boxes": [
+        251,
+        252,
+        386,
+        253,
+        387,
+        260
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c517abdf6f4458c75b0d406ee019e50acde3e16b9d15cf7020fc0811aabe3298",
+      "entry_id": "327483790548928682",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002779",
+      "location": "左頁中段",
+      "index_reading": "いぬ",
+      "index_spellings": [
+        "犬",
+        "狗"
+      ],
+      "transcription": "いぬ(名)【犬狗】(一)家ニ畜フ獸ノ名、人ノ善ク知ル所ナリ、最モ人ニ馴レ易ク、怜悧ニシテ愛情アリ、走ルコト速ク、狩ニ用ヰ、夜ヲ守ラスルナド、用少カラズ、種類多ク、近年、舶來ノ種アリテ、愈、一ナラズ。(二)草木ノ類ノ似テ正ナラザルモノノ稱。「ー櫻」ー稗」(三)徒ナルコト。益ナキコト。「ー死」ーカハユガリ」",
+      "start": 2341,
+      "end": 2493,
+      "boxes": [
+        266,
+        263,
+        264,
+        272,
+        275,
+        283,
+        284,
+        286,
+        288,
+        287,
+        291
+      ],
+      "status": "held",
+      "reasons": [
+        "枠内の犬と狗は並列表記。末尾の用例を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002780",
+      "location": "左頁中段",
+      "index_reading": "いぬ",
+      "index_spellings": [
+        "戌"
+      ],
+      "transcription": "いぬ(名)【戌】(一)〔犬ノ義〕支干ノ名。(其條ヲ見ヨ)(二)方角ノ名。(えとノ條ヲ見ヨ)(三)時ノ名。(其條ヲ見ヨ)",
+      "start": 2495,
+      "end": 2554,
+      "boxes": [
+        293,
+        294,
+        295,
+        296,
+        302,
+        303,
+        306
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "bb263c64f82b931ce214abf675cd2684f6debe5e5a0292f738649144896b739d",
+      "entry_id": "99799729933847497",
+      "senses": 3
+    },
+    {
+      "index_id": "GENKAI:002781",
+      "location": "左頁中段",
+      "index_reading": "いぬ",
+      "index_spellings": [
+        "寢",
+        "寐"
+      ],
+      "transcription": "い-ぬ(自動・規・二)【寢寐】〔寢寐ノ義〕臥床ニ就キテ眠ル。寐",
+      "start": 2556,
+      "end": 2587,
+      "boxes": [
+        308,
+        309,
+        310,
+        314
+      ],
+      "status": "held",
+      "reasons": [
+        "枠内の寢と寐の区切りを要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002782",
+      "location": "左頁中段",
+      "index_reading": "いぬ",
+      "index_spellings": [
+        "往"
+      ],
+      "transcription": "い-ぬ(自動・不規・三)【往】(一)行ク。去ル。(二)過グ。歷。(歲月ニ)",
+      "start": 2589,
+      "end": 2626,
+      "boxes": [
+        320,
+        316,
+        317,
+        389,
+        318,
+        390,
+        323
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "429091bae78015a4cfa45a224216fed485ff2a9597dfc487e6cbb1db43fccbe5",
+      "entry_id": "1024178868649194126",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002783",
+      "location": "左頁中段",
+      "index_reading": "いぬあららぎ",
+      "index_spellings": [
+        "いぬあららぎ"
+      ],
+      "transcription": "いぬ-あららぎ(名)いぬえニ同ジ。",
+      "start": 2628,
+      "end": 2645,
+      "boxes": [
+        328,
+        330,
+        331
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "1f9fde90068c277688503b9acf546ebccf45d5ac3eebf37eff06247d8ec55284",
+      "entry_id": "44459417659779153",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002784",
+      "location": "左頁中段",
+      "index_reading": "いぬいたどり",
+      "index_spellings": [
+        "犬虎杖"
+      ],
+      "transcription": "いぬ-いたどり(名)【犬虎杖】いたどりノ一種、小キモノ、山ニ生ズ、高サ一尺餘ナリ。コイタドリ。蛇菌草",
+      "start": 2647,
+      "end": 2697,
+      "boxes": [
+        335,
+        329,
+        332,
+        333,
+        340,
+        343,
+        385
+      ],
+      "status": "held",
+      "reasons": [
+        "段をまたいだ別名の第二字が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002785",
+      "location": "左頁下段",
+      "index_reading": "いぬうど",
+      "index_spellings": [
+        "いぬうど"
+      ],
+      "transcription": "いぬ-うど(名)ししうどニ同ジ。",
+      "start": 2699,
+      "end": 2715,
+      "boxes": [
+        339,
+        341,
+        342
+      ],
+      "status": "held",
+      "reasons": [
+        "参照語冒頭の二字が不明瞭",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002786",
+      "location": "左頁下段",
+      "index_reading": "いぬえ",
+      "index_spellings": [
+        "犬荏"
+      ],
+      "transcription": "いぬ-え(名)【犬荏】一年草ノ名、春生ジ、夏長ス、大種ナルハ、高キハ、三四尺ニ至リ、葉大ク、荏ノ如ク、小種ナルハ、葉小ク長シ、莖、方ニシテ、枝葉對生シテ、葉莖皆毛アリ、秋ノ末、枝ノ梢毎ニ、寸餘ノ穗ヲ生ジ、小紫花ヲ綴リ開ク、一邊ニ連リテ、少シ反リテ薙刀ノ如シ、故ニ、類名ニ對シテ、なぎなたかうじゆノ名アリ、大種ナルハ花色淡ク、小種ナルハ濃シ、共ニ實ヲ結ブ、苗葉枯レテ、香多シ、藥トス。イヌアララギ。香薷",
+      "start": 2717,
+      "end": 2917,
+      "boxes": [
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354
+      ],
+      "status": "held",
+      "reasons": [
+        "「類名」の語句と別名の仮名を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002787",
+      "location": "左頁下段",
+      "index_reading": "いぬおふもの",
+      "index_spellings": [
+        "犬追物"
+      ],
+      "transcription": "いぬ-おふ-もの(名)【犬追物】騎射ノ式ノ名、一町許ナル方形ノ馬塲ヲ作リ、竹垣ヲ回ラシ、騎馬、直垂、素袍ナドニテ、蟇目ノ矢ニテ、犬ヲ逐ヒ射テ、勝負ヲ別ツ、一手ハ十二騎ナルヲ正式トス、二手、三手アリ。",
+      "start": 2919,
+      "end": 3018,
+      "boxes": [
+        355,
+        356,
+        358,
+        357,
+        359,
+        360,
+        361
+      ],
+      "status": "held",
+      "reasons": [
+        "第三列冒頭の装束名を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002788",
+      "location": "左頁下段",
+      "index_reading": "いぬかうじゆ",
+      "index_spellings": [
+        "犬香薷"
+      ],
+      "transcription": "いぬ-かうじゆ(名)【犬香薷】草ノ名、原野ニ生ズ、莖、方ニシテ、高サ一二尺、枝葉對生ス、葉ハ香薷ニ似テ、短クシテ毛少シ、夏、莖梢ノ葉ノ間ニ、長サ三四寸ノ花穗ヲ出ス、花ハ紫蘇ニ似テ淡紫ナリ、種類多シ。爵床",
+      "start": 3020,
+      "end": 3121,
+      "boxes": [
+        365,
+        362,
+        363,
+        364,
+        366,
+        369,
+        367,
+        368,
+        370,
+        371,
+        372,
+        373
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e575bb108e8930d6929468d852e6f979e74ff1dfd8f9a8116042499975d25a80",
+      "entry_id": "413595394962738202",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002789",
+      "location": "左頁下段",
+      "index_reading": "いぬかうたけ",
+      "index_spellings": [
+        "犬革茸"
+      ],
+      "transcription": "いぬ-かうたけ(名)【犬革茸】かうたけニ似テ、蓋ノ薄キモノ、秋、生ズ、毒アリ。",
+      "start": 3123,
+      "end": 3162,
+      "boxes": [
+        376,
+        377,
+        374,
+        375,
+        388,
+        378
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b6b5f7561f33ee092b2a66ec1bf117b06959805ba7c60cbc0f16705e19493463",
+      "entry_id": "889785270354021076",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002790",
+      "location": "左頁下段",
+      "index_reading": "いぬがし",
+      "index_spellings": [
+        "犬樫"
+      ],
+      "transcription": "いぬ-がし(名)【犬樫】やぶにくけいノ類ニシテ、大樹ト爲ル、葉ハ桂ニ似テ、タテスヂアリ、春、莖ヲメグリテ、紅花、多ク開ク、形、くろもじノ花ニ似テ、美シ。マツラニ",
+      "start": 3164,
+      "end": 3244,
+      "boxes": [
+        379,
+        380,
+        381,
+        383,
+        382
+      ],
+      "status": "held",
+      "reasons": [
+        "次コマに続き語義が未完"
+      ]
+    }
+  ],
+  "continuation": {
+    "index_id": "GENKAI:002723",
+    "following_id": "GENKAI:002724",
+    "status": "held",
+    "headword": "いとほ-し",
+    "parts": [
+      {
+        "page": 106,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/106",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/106",
+        "image_sha256": "5547786f9667da2fe4427a4de84037bdffd5fa100b44147198bfbde9d4a70374",
+        "ocr_sha256": "12c2df146e2f4efa78f54f9035d5866c6b6e580585d821771864d66cc6898816",
+        "xyxy": [
+          716,
+          2107,
+          794,
+          2894
+        ],
+        "ocr_ranges": [
+          {
+            "box": 453,
+            "char_start": 3262,
+            "char_end": 3263
+          },
+          {
+            "box": 454,
+            "char_start": 3263,
+            "char_end": 3298
+          }
+        ],
+        "ocr": "1いとほ·し·シキ·シケレ·シク·シク(形.二)[心、痛ハシノ轉](一)",
+        "text": "いとほ-し(形・二)〔心、痛ハシノ轉〕(一)",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "page": 107,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/107",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/107",
+        "image_sha256": "8e8a0316f1b22ad64ceaa943d19b39a708e7872c8e67549ec692e43b4d2ea7e3",
+        "ocr_sha256": "a80e852352e4a18b9ed7614dbe4cfa1cc0261be7ed1a32e7a84efa7265231cf6",
+        "xyxy": [
+          4165,
+          459,
+          4298,
+          1214
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_end": 11,
+            "char_start": 0
+          },
+          {
+            "box": 1,
+            "char_end": 13,
+            "char_start": 11
+          },
+          {
+            "box": 2,
+            "char_end": 25,
+            "char_start": 13
+          },
+          {
+            "box": 3,
+            "char_end": 27,
+            "char_start": 25
+          }
+        ],
+        "ocr": "哀レナリ。不便ニ思フ。愍然(二)イトシ。カハユシ。可憐",
+        "text": "哀レナリ。不便ニ思フ。愍然(二)イトシ。カハユシ。可憐",
+        "start": 22,
+        "end": 49
+      }
+    ],
+    "note": "106コマ左頁下段は語源注と第一義の番号まで。107コマ右頁上段で一列目の愍然までが第一義、二列目の可憐までが第二義。",
+    "reading_sha256": "88f6383003f4d33e73488c26165168c884e228e3e3d63343bd6d7d809234844c"
+  }
+}

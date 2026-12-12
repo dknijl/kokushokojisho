@@ -1,0 +1,140 @@
+"""Account for every NINJAL row, including validation and publication holds."""
+import argparse
+import json
+from pathlib import Path
+
+from kokusho_etl.langextract.runtime import ROOT,read_run,statistics
+from kokusho_etl.langextract.image_page import verify_responses
+from kokusho_etl.langextract.recovery import interrupted_windows
+from kokusho_etl.langextract.genkai_binding import load_catalog,record_match_key
+from kokusho_etl.storage import digest,canonical
+from genkai_continuation import continuation
+
+
+def repeated_reading(slot,record):
+    """Keep raw evaluation strict when grounding collapsed one reading at a single span."""
+    expected=slot['expected_fields']
+    predictions=slot['predictions']
+    fields={k:[s['text'] for s in spans] for k,spans in record['fields'].items() if spans}
+    if (slot['hold'] or fields!=expected or len(fields.get('reading',[]))!=1
+            or not predictions or slot['text']!=record['raw_text']):
+        return False
+    for result in predictions:
+        attrs={k:v if isinstance(v,list) else [v] for k,v in result['attributes'].items() if v}
+        readings=attrs.get('reading',[])
+        if (not result['grounded'] or len(readings)<2 or readings!=fields['reading']*len(readings)
+                or {**attrs,'reading':readings[:1]}!=expected):
+            return False
+    return True
+
+
+def make_report(run):
+    plan=read_run(run)['plan']
+    page,=plan['pages']
+    profile=plan['profile']
+    catalog=load_catalog(profile)
+    keys=[e for e in catalog['entries'] if e['page']==page['page']]
+    index_count=len(keys)
+    from kokusho_etl.langextract.publication import reading_key
+    for i,slot in enumerate(page['lineage']['slots']):
+        if slot.get('supplement'):
+            fields=slot['expected_fields']
+            keys.insert(i,dict(key=slot['index_id'],page=page['page'],
+                reading=reading_key(fields['reading'][0],'genkai'),
+                headwords=[reading_key(fields['headword'][0],'genkai')],
+                part_of_speech=fields['part_of_speech'][0]))
+    root=ROOT/run
+    verify_responses(plan,root)
+    reports=[json.loads(p.read_bytes()) for p in (root/'publication').glob('*.json')]
+    pub,=[r for r in reports if r['status']=='published' and not r.get('replayed')]
+    held={r['source_entry_key']:r for r in pub['errors']}
+    by_interval={}
+    for line in (root/'entries.jsonl').read_bytes().splitlines():
+        record=json.loads(line)
+        assert record['record_sha256']==digest(canonical({k:v for k,v in record.items() if k!='record_sha256'}))
+        span,=record['source_segments']
+        by_interval[span['char_start'],span['char_end']]=record
+    folder=Path('data/processed/genkai-992954')/run
+    result=json.loads(max(folder.glob('comparison-*.json'),key=lambda f:f.stat().st_mtime).read_bytes())
+    assert result['run_id']==run and result['lineage']==page['lineage']
+    rows=[]
+    ids=iter(pub['entry_ids'])
+    for slot,index in zip(result['rows'],keys,strict=True):
+        assert slot['index_id']==index['key']
+        row=dict(index_id=index['key'],location=slot['category'],index_reading=index['reading'],
+                 index_spellings=index['headwords'],transcription=slot['text'],start=slot['start'],end=slot['end'],
+                 boxes=slot['ocr_boxes'],status='held',reasons=slot['reasons'])
+        if slot.get('supplement'):
+            row.update(supplement=True)
+        record=by_interval.get((slot['start'],slot['end']))
+        if record:
+            assert slot['accepted']
+            if not slot['fields_match']:
+                if not repeated_reading(slot,record):
+                    raise ValueError('Published fields differ from the image reading')
+                row.update(reasons=[],normalization='同じ原文位置の読みの重複を除去。推論結果の完全一致には数えない。')
+            assert not row['reasons']
+            row.update(record_sha256=record['record_sha256'])
+            if record['source_entry_key'] in held:
+                row['publication_hold']=held[record['source_entry_key']]
+                row['reasons']=[row['publication_hold']['reason']]
+            else:
+                assert record_match_key(record) in [
+                    (index['page'],index['reading'],head,index['part_of_speech']) for head in index['headwords']]
+                row.update(status='provisional',entry_id=next(ids),senses=len(record['fields']['definition']))
+        assert row['status']=='provisional' or row['reasons']
+        rows.append(row)
+    assert next(ids,None) is None
+    stats=statistics(run)
+    parents=[]
+    for step in plan.get('recovery',[]):
+        parent=step['parent']
+        original=read_run(parent)['plan']
+        if not (ROOT/parent/'complete.json').is_file():
+            unfinished=interrupted_windows(original,ROOT/parent)
+            retry_key='retry_slots' if original.get('recovery') else 'image_retry'
+            if unfinished!=set(step.get(retry_key,[])):
+                raise ValueError('Incomplete parent needs a retry for every unfinished window')
+            kept=[w for w in original['windows'] if w['id'] not in unfinished]
+            verify_responses({**original,'windows':kept},ROOT/parent)
+            failures=[]
+            for key in sorted(unfinished):
+                folder_path=ROOT/parent/'chunks'/key
+                for path in sorted((folder_path/'failures').glob('*.json')):
+                    event=json.loads(path.read_bytes())
+                    if event['chunk_id']!=key or digest(canonical(event))!=path.stem:
+                        raise ValueError('Invalid interrupted window evidence')
+                    failures.append(dict(**event,sha256=path.stem,
+                        response_hashes={f.name:digest(f.read_bytes())
+                                         for f in sorted((folder_path/'requests').glob('*.json'))}))
+            parents.append(dict(run_id=parent,usage=statistics(parent),metrics=None,
+                                interrupted=True,unfinished=len(unfinished),failures=failures,
+                                reused=len(kept)))
+            continue
+        verify_responses(original,ROOT/parent)
+        prev=folder.parent/parent
+        older=json.loads(max(prev.glob('comparison-*.json'),key=lambda f:f.stat().st_mtime).read_bytes())
+        parents.append(dict(run_id=parent,usage=statistics(parent),metrics=older['metrics']))
+    cumulative={k:sum(u[k] for u in [stats]+[r['usage'] for r in parents]) for k in
+        ('input_tokens_measured','output_tokens_measured','successful_requests','request_seconds','failed_attempts')}
+    summary=dict(assisted_intervals=len(result.get('assisted_intervals', [])),
+                 index_rows=index_count,publication_holds=len(held),published=pub['entries'],
+                 held=len(rows)-pub['entries'],published_senses=sum(r.get('senses',0) for r in rows))
+    if len(rows)>index_count:
+        summary['supplemental_rows']=len(rows)-index_count
+    data=dict(run_id=run,metrics=result['metrics'],source_url=page['source_url'],summary=summary,
+              validation=result['validation'],publication=pub,usage=stats,parents=parents,
+              cumulative_usage=cumulative,reference='AI image reading, no independent human review',
+              sheet_sha256=digest(Path(f"config/extraction/transcriptions/992954-{page['page']}.txt").read_bytes()),
+              rows=rows)
+    joined=continuation(page)
+    if joined:
+        data['continuation']=joined
+    Path(f"docs/evidence/genkai-{page['page']}-section.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    print(summary,cumulative)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('run')
+    make_report(parser.parse_args().run)

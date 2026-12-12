@@ -1,0 +1,2304 @@
+{
+  "run_id": "88e9f937062ae44ca49de7bca1d32e4e5f654f60cecf68541d1cfcf0df3ef7e5",
+  "metrics": {
+    "aligned": 82,
+    "clear": 66,
+    "definition_matches": 65,
+    "definitions": 66,
+    "eligible": 65,
+    "explicit_readings": 66,
+    "field_matches": 80,
+    "head_matches": 65,
+    "held": 21,
+    "missing": 4,
+    "outputs": 86,
+    "pair_matches": 65,
+    "reading_matches": 65,
+    "slots": 86,
+    "spurious_readings": 0,
+    "ungrounded": 1
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/105",
+  "summary": {
+    "assisted_intervals": 29,
+    "index_rows": 86,
+    "publication_holds": 4,
+    "published": 61,
+    "held": 25,
+    "published_senses": 71
+  },
+  "validation": {
+    "entries": 65,
+    "errors": 59,
+    "missing_chunks": 0,
+    "report_id": "e882a58beddeb0119fb6d331b1f48538d89b56539db1b28d8a4981ea5e8a38db",
+    "run_id": "88e9f937062ae44ca49de7bca1d32e4e5f654f60cecf68541d1cfcf0df3ef7e5",
+    "status": "image_check_partial",
+    "uncovered_spans": 19
+  },
+  "publication": {
+    "bound_entries": 61,
+    "database_written": true,
+    "entries": 61,
+    "entry_ids": [
+      "23443960513318728",
+      "791992610944903388",
+      "316055120008374648",
+      "339197259810226487",
+      "903284391635504946",
+      "896781740969371505",
+      "804833044914777360",
+      "457298990233317737",
+      "25240888857049803",
+      "971313160413358955",
+      "331327686101996703",
+      "252220657834462238",
+      "1111835663586799222",
+      "136073726808129669",
+      "418750401971555747",
+      "843840722051552273",
+      "634040891019897403",
+      "278912233632875542",
+      "688571515659209979",
+      "547447490063279956",
+      "107939777829116739",
+      "11693903073198539",
+      "638584980852430133",
+      "787497893964225323",
+      "929699056890409882",
+      "1072155248448865001",
+      "899231185212391620",
+      "339917071429865894",
+      "679981967886821246",
+      "229372139953925282",
+      "601602921082341624",
+      "656244948623071254",
+      "48429609087762581",
+      "1059108775253365913",
+      "203739318402014994",
+      "1140894879032544892",
+      "206890231779458229",
+      "604228124823563789",
+      "996609794668030407",
+      "274657962238293966",
+      "770119129922645300",
+      "787185501882713061",
+      "619713605991913164",
+      "801147372707525624",
+      "237603318070530637",
+      "884484345216993038",
+      "517090695151379759",
+      "778964395788269873",
+      "595099845299309791",
+      "366060645124713724",
+      "567871410057090508",
+      "513837635428527581",
+      "878424270174543335",
+      "1117534977657869951",
+      "223740457378086231",
+      "389286248447227814",
+      "409837985387513752",
+      "549398629680853759",
+      "137727273700066886",
+      "758615075828095135",
+      "1064187627069902118"
+    ],
+    "errors": [
+      {
+        "existing_ids": [
+          "352877070944170865"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:cf03ed23e06a61b83221c1a1125cafe9eb8274da7445ad0e6fcc5b49bdd85952"
+      },
+      {
+        "existing_ids": [
+          "985309915923002839"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:d79abb698638b1b426b0e3b0eb1a6fc6f9c8a65cf8f6c7d20aad1433278d8cd9"
+      },
+      {
+        "existing_ids": [
+          "393554458645783144"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:605973f7236234c2626281ed2063024a5048eac93d82be08fad26e929a6e901c"
+      },
+      {
+        "existing_ids": [
+          "329263966145830183"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:85d65bc037c304426e0866746a8bb78acf7973461a100f6f7958efdd8a3e430f"
+      }
+    ],
+    "import_id": "cbcf602cfec3ed0a68fa024a179855c4bcbdf149b1ea4a5493cb25fca27ccd82",
+    "model_called": false,
+    "new_entries": 0,
+    "redirects": {
+      "1003806537441155733": "619713605991913164",
+      "1029228569379590319": "274657962238293966",
+      "1069742632159078359": "770119129922645300",
+      "1127026654712229240": "366060645124713724",
+      "1134479265831745936": "787185501882713061",
+      "1141711437981086115": "601602921082341624",
+      "248416460463701836": "409837985387513752",
+      "262851593284386420": "339197259810226487",
+      "27868044306908924": "316055120008374648",
+      "36503868649906764": "1072155248448865001",
+      "386979198504376720": "517090695151379759",
+      "426647665939457802": "801147372707525624",
+      "451308720817272153": "252220657834462238",
+      "51640011057984588": "778964395788269873",
+      "517378911724498012": "331327686101996703",
+      "542034525265234795": "203739318402014994",
+      "58223215766729639": "418750401971555747",
+      "685767927265627133": "595099845299309791",
+      "716538185134860597": "339917071429865894",
+      "721276413603788973": "634040891019897403",
+      "77086199073970309": "23443960513318728",
+      "784023276977263678": "567871410057090508",
+      "842735332415315283": "638584980852430133",
+      "854039899124766341": "1111835663586799222",
+      "860890394600652405": "223740457378086231",
+      "867375117825639491": "791992610944903388",
+      "887428209622097212": "758615075828095135",
+      "913180458535003971": "549398629680853759",
+      "979662858293149139": "11693903073198539",
+      "980622375229578216": "679981967886821246"
+    },
+    "review_status": "provisional",
+    "run_id": "88e9f937062ae44ca49de7bca1d32e4e5f654f60cecf68541d1cfcf0df3ef7e5",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "88e9f937062ae44ca49de7bca1d32e4e5f654f60cecf68541d1cfcf0df3ef7e5",
+    "reused_chunks": 102,
+    "parent_run": "f996c016f40516fdbd6d173cb05beedbbece426c6f8d9e9a43c1109e3c5a7880",
+    "successful_requests": 4,
+    "failed_attempts": 0,
+    "input_tokens_measured": 3509,
+    "output_tokens_measured": 481,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 25.766266416059807,
+    "invocation_wall_seconds_measured": 25.829213000135496,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": null,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [
+    {
+      "run_id": "d7c6118f3985b82bfb4593a57a5438bd234380c46110ab87ba32d40db71b7771",
+      "usage": {
+        "run_id": "d7c6118f3985b82bfb4593a57a5438bd234380c46110ab87ba32d40db71b7771",
+        "successful_requests": 60,
+        "failed_attempts": 0,
+        "input_tokens_measured": 75813,
+        "output_tokens_measured": 8111,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 451.7991826282814,
+        "invocation_wall_seconds_measured": 452.4894244170282,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": 7.160388343162505,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 57,
+        "clear": 66,
+        "definition_matches": 38,
+        "definitions": 66,
+        "eligible": 37,
+        "explicit_readings": 66,
+        "field_matches": 52,
+        "head_matches": 39,
+        "held": 49,
+        "missing": 29,
+        "outputs": 78,
+        "pair_matches": 39,
+        "reading_matches": 40,
+        "slots": 86,
+        "spurious_readings": 0,
+        "ungrounded": 5
+      }
+    },
+    {
+      "run_id": "9d7aca462ae1e68bd47c2ed8dfe15f7d27fa2c7463b573dfc32cf8443d6f2a1d",
+      "usage": {
+        "run_id": "9d7aca462ae1e68bd47c2ed8dfe15f7d27fa2c7463b573dfc32cf8443d6f2a1d",
+        "reused_chunks": 60,
+        "parent_run": "d7c6118f3985b82bfb4593a57a5438bd234380c46110ab87ba32d40db71b7771",
+        "successful_requests": 29,
+        "failed_attempts": 0,
+        "input_tokens_measured": 23565,
+        "output_tokens_measured": 2408,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 135.50771091436036,
+        "invocation_wall_seconds_measured": 135.80005366611294,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 81,
+        "clear": 66,
+        "definition_matches": 57,
+        "definitions": 66,
+        "eligible": 53,
+        "explicit_readings": 66,
+        "field_matches": 68,
+        "head_matches": 56,
+        "held": 33,
+        "missing": 5,
+        "outputs": 86,
+        "pair_matches": 56,
+        "reading_matches": 64,
+        "slots": 86,
+        "spurious_readings": 0,
+        "ungrounded": 4
+      }
+    },
+    {
+      "run_id": "f996c016f40516fdbd6d173cb05beedbbece426c6f8d9e9a43c1109e3c5a7880",
+      "usage": {
+        "run_id": "f996c016f40516fdbd6d173cb05beedbbece426c6f8d9e9a43c1109e3c5a7880",
+        "reused_chunks": 89,
+        "parent_run": "9d7aca462ae1e68bd47c2ed8dfe15f7d27fa2c7463b573dfc32cf8443d6f2a1d",
+        "successful_requests": 13,
+        "failed_attempts": 0,
+        "input_tokens_measured": 11740,
+        "output_tokens_measured": 1930,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 102.93486378900707,
+        "invocation_wall_seconds_measured": 103.10659895907156,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": null,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 82,
+        "clear": 66,
+        "definition_matches": 62,
+        "definitions": 66,
+        "eligible": 62,
+        "explicit_readings": 66,
+        "field_matches": 77,
+        "head_matches": 65,
+        "held": 24,
+        "missing": 4,
+        "outputs": 86,
+        "pair_matches": 65,
+        "reading_matches": 65,
+        "slots": 86,
+        "spurious_readings": 0,
+        "ungrounded": 1
+      }
+    }
+  ],
+  "cumulative_usage": {
+    "input_tokens_measured": 114627,
+    "output_tokens_measured": 12930,
+    "successful_requests": 106,
+    "request_seconds": 716.0080237477086,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "731ee7b0614240ecd032318eb2da4c3abb2e4071ce531003daf04c0b0734a964",
+  "rows": [
+    {
+      "index_id": "GENKAI:002556",
+      "location": "右頁上段",
+      "index_reading": "いつすゐ",
+      "index_spellings": [
+        "一水"
+      ],
+      "transcription": "いつ-すゐ(名)【一水】ヒトタラシ。「酒ハーモ飮メズ」ーノ水モナシ」一滴",
+      "start": 0,
+      "end": 36,
+      "boxes": [
+        2,
+        3,
+        4,
+        7,
+        6
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の別表記の右側が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002557",
+      "location": "右頁上段",
+      "index_reading": "いつすゐき",
+      "index_spellings": [
+        "一遂忌"
+      ],
+      "transcription": "いつ-すゐ-き(名)【一遂忌】一周忌ノ訛。",
+      "start": 38,
+      "end": 59,
+      "boxes": [
+        8,
+        12,
+        13,
+        14,
+        15
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "9d5769befde44f4929de9f33e63975c3ca783ddcfbacedeff3df0de2da7799db",
+      "publication_hold": {
+        "existing_ids": [
+          "352877070944170865"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:cf03ed23e06a61b83221c1a1125cafe9eb8274da7445ad0e6fcc5b49bdd85952"
+      }
+    },
+    {
+      "index_id": "GENKAI:002558",
+      "location": "右頁上段",
+      "index_reading": "いつせ",
+      "index_spellings": [
+        "一世"
+      ],
+      "transcription": "いつ-せ(名)【一世】(一)一代。一生。(二)父子、唯、一代移レルヲイフ語。(孫ノ二世、曾孫ノ三世ニ對ス)「ーノ皇子」ーノ親王」",
+      "start": 61,
+      "end": 125,
+      "boxes": [
+        18,
+        19,
+        20,
+        25,
+        28
+      ],
+      "status": "held",
+      "reasons": [
+        "世数の注にある曾孫の字形を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002559",
+      "location": "右頁上段",
+      "index_reading": "いつせい",
+      "index_spellings": [
+        "一世"
+      ],
+      "transcription": "いつ-せい(名)【一世】其頃ノ世ノ中。「名ヲーニ轟カス」ーノ英雄」",
+      "start": 127,
+      "end": 160,
+      "boxes": [
+        33,
+        34,
+        35,
+        36,
+        41
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ea3d3e88871c26f94751f88b6c02724f6377f58b36ab801c46733d9e60bf630b",
+      "entry_id": "23443960513318728",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002560",
+      "location": "右頁上段",
+      "index_reading": "いつせいちだい",
+      "index_spellings": [
+        "一世一代"
+      ],
+      "transcription": "いつ-せい-ちだい(名)【一世一代】〔一世一度ノ訛カ〕生涯ノ中ニテ此度ヲ限リトスルコト。一生ニ一度ナルコト。「ーノ興行」ーノ擧レ」",
+      "start": 162,
+      "end": 227,
+      "boxes": [
+        43,
+        44,
+        45,
+        50,
+        52
+      ],
+      "status": "held",
+      "reasons": [
+        "引用末尾の送りを確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002561",
+      "location": "右頁上段",
+      "index_reading": "いつせう",
+      "index_spellings": [
+        "一笑"
+      ],
+      "transcription": "いつ-せう(名)【一笑】ヒトタビ笑フコト。ワラヒグサ。「ーニ付ス」",
+      "start": 229,
+      "end": 262,
+      "boxes": [
+        53,
+        54,
+        58,
+        59,
+        60,
+        62
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c32f7fbc43b573f9b4aa94f256829db2e63eef3081f91d011b19d6b090a5d885",
+      "entry_id": "791992610944903388",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002562",
+      "location": "右頁上段",
+      "index_reading": "いつせき",
+      "index_spellings": [
+        "一夕"
+      ],
+      "transcription": "いつ-せき(名)【一夕】(一)一夜。(二)終夜。(三)或ル夜。",
+      "start": 264,
+      "end": 295,
+      "boxes": [
+        64,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e45235de955915ca11a73c9c20724d0cca6a66e954283554aa2b40c7eee26ea4",
+      "entry_id": "316055120008374648",
+      "senses": 3
+    },
+    {
+      "index_id": "GENKAI:002563",
+      "location": "右頁上段",
+      "index_reading": "いつせつ",
+      "index_spellings": [
+        "一説"
+      ],
+      "transcription": "いつ-せつ(名)【一説】(一)ヒトツノ説。(二)或ル説。",
+      "start": 297,
+      "end": 325,
+      "boxes": [
+        76,
+        77,
+        78,
+        79
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f1c41d3c3b43e5be7d02d7d7688fb32677ade27ddab5a783172c3ea4f85f5e45",
+      "entry_id": "339197259810226487",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002564",
+      "location": "右頁上段",
+      "index_reading": "いつせつ",
+      "index_spellings": [
+        "一切"
+      ],
+      "transcription": "いつ-せつ(副)【一切】いつさいノ誤。",
+      "start": 327,
+      "end": 346,
+      "boxes": [
+        84,
+        85,
+        86,
+        87
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "38e49fdf17700176081b6164c998f1ce5869e255fa4eb02b700ef90e2ddc6977",
+      "entry_id": "903284391635504946",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002565",
+      "location": "右頁上段",
+      "index_reading": "いつせつたしやう",
+      "index_spellings": [
+        "一殺多生"
+      ],
+      "transcription": "いつ-せつ-た-しやう(句)【一殺多生】佛經ノ語、一人ヲ殺シテ、多クヲ生カス。(衆ヲ救フ意)",
+      "start": 346,
+      "end": 392,
+      "boxes": [
+        89,
+        90,
+        91,
+        95
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4a9c7060875df80d3962e23725d10175594827754d38636131a2f69de7a58a92",
+      "entry_id": "896781740969371505",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002566",
+      "location": "右頁上段",
+      "index_reading": "いつせのげんじ",
+      "index_spellings": [
+        "一世源氏"
+      ],
+      "transcription": "いつ-せ-の-げん-じ(名)【一世源氏】皇子ニテ、臣下ニ降リ、源ノ氏ヲ賜ハリタルモノ。(皇孫、皇曾孫ノ二世三世ナルニ對ス)",
+      "start": 394,
+      "end": 455,
+      "boxes": [
+        97,
+        98,
+        99,
+        100,
+        105,
+        108
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "eae00ec9f72e39ace703380e6c43a22a7f2fc8f41cc20e68be8ef139731a0cb3",
+      "entry_id": "804833044914777360",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002567",
+      "location": "右頁上段",
+      "index_reading": "いつせん",
+      "index_spellings": [
+        "一戰"
+      ],
+      "transcription": "いつ-せん(名)【一戰】ヒトイクサ。一度ノ戰ヒ。「ーノ下ニ敗ル」",
+      "start": 455,
+      "end": 487,
+      "boxes": [
+        113,
+        114,
+        118
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "6dc9f5ec70aa2ba4d3c632978bb7c827842e740adcc2d730c9d58ffbe02e5530",
+      "entry_id": "457298990233317737",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002568",
+      "location": "右頁上段",
+      "index_reading": "いつせんぎり",
+      "index_spellings": [
+        "一錢切"
+      ],
+      "transcription": "いつ-せん-ぎり(名)【一錢切】罰ノ名、所持ノ錢ノアル限リヲ取上ゲルコト。(一錢ヲ盜メル者ヲモ斬ルコトトスルハ、イカガ)",
+      "start": 489,
+      "end": 549,
+      "boxes": [
+        125,
+        126,
+        127,
+        131,
+        5
+      ],
+      "status": "held",
+      "reasons": [
+        "取上ゲルの清濁と注の末尾を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002569",
+      "location": "右頁中段",
+      "index_reading": "いつせんどばらひ",
+      "index_spellings": [
+        "一千度祓"
+      ],
+      "transcription": "いつ-せん-ど-ばらひ(名)【一千度祓】祓ノ詞ヲ千度ホド讀ミテ、罪ヲ祓ヒ淨ムルコト。",
+      "start": 551,
+      "end": 593,
+      "boxes": [
+        9,
+        10,
+        11,
+        16,
+        17
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "2f45f0d6e3766fc35c218140e5fbb8c308674b7af660f8849843b67b063d9bb3",
+      "publication_hold": {
+        "existing_ids": [
+          "985309915923002839"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:d79abb698638b1b426b0e3b0eb1a6fc6f9c8a65cf8f6c7d20aad1433278d8cd9"
+      }
+    },
+    {
+      "index_id": "GENKAI:002570",
+      "location": "右頁中段",
+      "index_reading": "いづせんりやう",
+      "index_spellings": [
+        "伊豆千兩"
+      ],
+      "transcription": "いづ-せんりやう(名)【伊豆千兩】〔伊豆ニ產シテ、せんりやうニ似タリ〕灌木ノ名、うばがねもちニ同ジ。",
+      "start": 593,
+      "end": 643,
+      "boxes": [
+        21,
+        22,
+        23,
+        24,
+        26,
+        27
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f29c4032282440a7d688624e7c98214d7a7397f463cbf3b357f68753a05bcc63",
+      "entry_id": "25240888857049803",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002571",
+      "location": "右頁中段",
+      "index_reading": "いつそ",
+      "index_spellings": [
+        "いつそ"
+      ],
+      "transcription": "いつそ(副)〔一層ノ音カ〕ムシロ、トカウイハズニ。寧",
+      "start": 643,
+      "end": 669,
+      "boxes": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fc26b077f8c465835fdaa878f839871de24bfd2f1684201f5a397565f7eb9078",
+      "entry_id": "971313160413358955",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002572",
+      "location": "右頁中段",
+      "index_reading": "いつそう",
+      "index_spellings": [
+        "一層"
+      ],
+      "transcription": "いつ-そう(名)【一層】ヒトカサネ。ヒトキハ。「ーノ面白ミ」",
+      "start": 671,
+      "end": 701,
+      "boxes": [
+        37,
+        38,
+        39,
+        40,
+        42
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "74dab5611bf7c6fd39512249a8fad4dd4bacecd09cab39307c51d1fc21f87027",
+      "entry_id": "331327686101996703",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002573",
+      "location": "右頁中段",
+      "index_reading": "いつぞや",
+      "index_spellings": [
+        "日外"
+      ],
+      "transcription": "いつ-ぞ-や(副)【日外】〔何時ゾヤ、ノ意〕サキツコロ。過ギシ頃。",
+      "start": 703,
+      "end": 736,
+      "boxes": [
+        46,
+        47,
+        48,
+        202,
+        49,
+        203,
+        51
+      ],
+      "status": "held",
+      "reasons": [
+        "小字のゾと過ギシの濁点を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002574",
+      "location": "右頁中段",
+      "index_reading": "いつたい",
+      "index_spellings": [
+        "一體"
+      ],
+      "transcription": "いつ-たい(副)【一體】(一)オシナベテ。一統。「世間ー」一般(二)モトヲイヘバ。モトモト。ゼンタイ。「ー事ノ起リハ」元來",
+      "start": 738,
+      "end": 799,
+      "boxes": [
+        55,
+        56,
+        57,
+        61,
+        63
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "de448a1d56ab57bfc33e5b1163ad64d93d2fac04ca378b1fdfde6de5b54c42b9",
+      "entry_id": "252220657834462238",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002575",
+      "location": "右頁中段",
+      "index_reading": "いつたう",
+      "index_spellings": [
+        "一刀"
+      ],
+      "transcription": "いつ-たう(名)【一刀】(一)刀ヒトツ。「ーヲタバサム」(二)ヒトタチ。ヒトキリ。「ーニ切伏セテ」",
+      "start": 801,
+      "end": 850,
+      "boxes": [
+        65,
+        71,
+        72,
+        73,
+        75
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0b1198b80e456f224b329479d93fa1a8a24aed691b0446e91271092956c3b244",
+      "entry_id": "1111835663586799222",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002576",
+      "location": "右頁中段",
+      "index_reading": "いつたうりう",
+      "index_spellings": [
+        "一刀流"
+      ],
+      "transcription": "いつ-たう-りう(名)【一刀流】劍術ノ一派、小野一刀齋ニ起ル。(德川氏ノ初)",
+      "start": 852,
+      "end": 890,
+      "boxes": [
+        80,
+        81,
+        82,
+        83,
+        88
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fb6b1ac1c1dff463f6ea73927d8ce0f56687662451aca2149ddf8f7d689c26c5",
+      "entry_id": "136073726808129669",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002577",
+      "location": "右頁中段",
+      "index_reading": "いつたん",
+      "index_spellings": [
+        "一端"
+      ],
+      "transcription": "いつ-たん(名)【一端】ヒトハシ。カタハシ。「其ーヲ知ルベシ」",
+      "start": 890,
+      "end": 921,
+      "boxes": [
+        92,
+        93,
+        94,
+        96
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "39206ecb9667e4a4192ffff9dd9e98167d80c35bcf336682ec2e05dd82332574",
+      "entry_id": "418750401971555747",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002578",
+      "location": "右頁中段",
+      "index_reading": "いつたん",
+      "index_spellings": [
+        "一旦"
+      ],
+      "transcription": "いつ-たん(副)【一旦】〔一朝ノ意カ〕一時。イチド。「ー思ヒ立チタルコト」",
+      "start": 921,
+      "end": 958,
+      "boxes": [
+        101,
+        102,
+        103,
+        104,
+        204,
+        106,
+        107
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "497963a2764ad37d500fcecc8c43124e2dd3668e8451be576b4a4ff5768b73a7",
+      "entry_id": "843840722051552273",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002579",
+      "location": "右頁中段",
+      "index_reading": "いつち",
+      "index_spellings": [
+        "一致"
+      ],
+      "transcription": "いつ-ち(名)【一致】ヒトツニナルコト。心ヲ同ジクスルコト。",
+      "start": 960,
+      "end": 990,
+      "boxes": [
+        109,
+        110,
+        111
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e20fc887c63956b68eb8c743d9a327583cf655e9a517e697b1b1cda7835a07bb",
+      "entry_id": "634040891019897403",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002580",
+      "location": "右頁中段",
+      "index_reading": "いつち",
+      "index_spellings": [
+        "いつち"
+      ],
+      "transcription": "いつち(副)〔一ノ音便〕第一ニ。最モ。「ー好イ」",
+      "start": 990,
+      "end": 1014,
+      "boxes": [
+        112,
+        115,
+        116,
+        117
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "bcf4d290d90e91c75711c75225af637bc8391aecca1c9f7b98a377bfc8233d7c",
+      "entry_id": "278912233632875542",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002581",
+      "location": "右頁中段",
+      "index_reading": "いづち",
+      "index_spellings": [
+        "何處"
+      ],
+      "transcription": "いづち(代)【何處】いづち、又、いづかたニ同ジ。",
+      "start": 1016,
+      "end": 1040,
+      "boxes": [
+        119,
+        120,
+        121,
+        122
+      ],
+      "status": "held",
+      "reasons": [
+        "語釈の冒頭のかなは「いづよ」の可能性",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002582",
+      "location": "右頁中段",
+      "index_reading": "いつちやうら",
+      "index_spellings": [
+        "いつちやうら"
+      ],
+      "transcription": "いつ-ちやう-ら(名)〔一張ノ綺羅ノ意〕唯、一襲、所持スル晴着ノ服。",
+      "start": 1040,
+      "end": 1074,
+      "boxes": [
+        123,
+        124,
+        128,
+        129,
+        130,
+        132
+      ],
+      "status": "held",
+      "reasons": [
+        "襲の字と区切り符号を確認",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002583",
+      "location": "右頁下段",
+      "index_reading": "いつちゆうぶし",
+      "index_spellings": [
+        "一中節"
+      ],
+      "transcription": "いつ-ちゆう-ぶし(名)【一中節】淨瑠璃節ノ一派、京都ノ人、都一中トイフ者ニ創ル。(一向宗ノ僧ニテ、延寶ノ頃)",
+      "start": 1076,
+      "end": 1131,
+      "boxes": [
+        135,
+        137,
+        136,
+        138
+      ],
+      "status": "held",
+      "reasons": [
+        "人名直後の送りと注に不鮮明な箇所あり"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002584",
+      "location": "右頁下段",
+      "index_reading": "いつつ",
+      "index_spellings": [
+        "五"
+      ],
+      "transcription": "いつつ(名)【五】時ノ名、ときノ條ヲ見ヨ。",
+      "start": 1133,
+      "end": 1154,
+      "boxes": [
+        139,
+        140,
+        141
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4e90a01a43cd5e0c20655bfdcb42853575137a3d87cae1c79bcbfa1295b1e0b7",
+      "entry_id": "688571515659209979",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002585",
+      "location": "右頁下段",
+      "index_reading": "いつつ",
+      "index_spellings": [
+        "五箇"
+      ],
+      "transcription": "いつつ(數)【五箇】二ト三ト合ハセタル數。五。",
+      "start": 1154,
+      "end": 1177,
+      "boxes": [
+        142,
+        143,
+        144
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "20bf21a4a09672f025c79622cb5c09cfac451deaab4b064a4318f53e39762e0b",
+      "entry_id": "547447490063279956",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002586",
+      "location": "右頁下段",
+      "index_reading": "いつて",
+      "index_spellings": [
+        "一手"
+      ],
+      "transcription": "いつ-て(名)【一手】ひとてニ同ジ。",
+      "start": 1177,
+      "end": 1195,
+      "boxes": [
+        145,
+        146,
+        147,
+        148,
+        149
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0d2a6315379d5211de14ee570909a3b827a3f34f861af9e6b05b29f83c8dd237",
+      "entry_id": "107939777829116739",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002587",
+      "location": "右頁下段",
+      "index_reading": "いつてう",
+      "index_spellings": [
+        "一朝"
+      ],
+      "transcription": "いつ-てう(名)【一朝】期セザル時。一旦。「ー事起ラバ」",
+      "start": 1197,
+      "end": 1225,
+      "boxes": [
+        150,
+        151,
+        152
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "59b0d3f3635d330962539b009faaed80046b77d9256e7900d4be93df1a16012b",
+      "entry_id": "11693903073198539",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002588",
+      "location": "右頁下段",
+      "index_reading": "いつてういつせき",
+      "index_spellings": [
+        "一朝一夕"
+      ],
+      "transcription": "いつ-てう-いつ-せき(名)【一朝一夕】假初ナル意ニイフ語。(下ニ反説ノ語ヲ置ク)「ーノ故ニアラズ」ーニハ行ハズ」",
+      "start": 1225,
+      "end": 1282,
+      "boxes": [
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "45538531d7e1d36eff573efe2ea2e3a47152e55a94f1a8956d4027e6bf0a104e",
+      "entry_id": "638584980852430133",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002589",
+      "location": "右頁下段",
+      "index_reading": "いつてつ",
+      "index_spellings": [
+        "一轍"
+      ],
+      "transcription": "いつ-てつ(名)【一轍】同ジアト。同ジスヂ。「古今ー」",
+      "start": 1282,
+      "end": 1309,
+      "boxes": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0ac93c486d851184a55d13085088ee0ab19340ac8fedf0499a334ba15513b5f0",
+      "entry_id": "787497893964225323",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002590",
+      "location": "右頁下段",
+      "index_reading": "いつてつもの",
+      "index_spellings": [
+        "一徹者"
+      ],
+      "transcription": "いつ-てつ-もの(名)【一徹者】〔或ハ稻葉伊豫守貞道入道一鐵ノ名ニ起ルトモイフ〕ヒトスヂニ思ヒ込ミテ動カヌ人。",
+      "start": 1311,
+      "end": 1366,
+      "boxes": [
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ],
+      "status": "held",
+      "reasons": [
+        "名の貞道と結びの否定の字が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002591",
+      "location": "右頁下段",
+      "index_reading": "いつてん",
+      "index_spellings": [
+        "一天"
+      ],
+      "transcription": "いつ-てん(名)【一天】天、コトゴトク。「ー俄ニ搔曇リ」",
+      "start": 1368,
+      "end": 1396,
+      "boxes": [
+        170,
+        171,
+        172,
+        173
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fc952741a648461570abb22f0a7699250a3e1382cf736c2920c4b198c2b59d6c",
+      "entry_id": "929699056890409882",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002592",
+      "location": "右頁下段",
+      "index_reading": "いつてん",
+      "index_spellings": [
+        "一點"
+      ],
+      "transcription": "いつ-てん(名)【一點】(一)ヒトツノ點。イササカナルコト。「空ニーノ雲モナシ」(二)漏刻ノ語。(其條ヲ見ヨ)「寅ノー」",
+      "start": 1398,
+      "end": 1458,
+      "boxes": [
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義用例の寅を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002593",
+      "location": "右頁下段",
+      "index_reading": "いつてんか",
+      "index_spellings": [
+        "一天下"
+      ],
+      "transcription": "いつ-てんか(名)【一天下】天下舉リテナルコト。",
+      "start": 1460,
+      "end": 1484,
+      "boxes": [
+        181,
+        182,
+        183,
+        184,
+        185
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0a457a3f03d108f78b0af55d3db3c4c5e410619432d82b31e40b0e6c811dc5b3",
+      "entry_id": "1072155248448865001",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002594",
+      "location": "右頁下段",
+      "index_reading": "いつてんしかい",
+      "index_spellings": [
+        "一天四海"
+      ],
+      "transcription": "いつ-てん-しかい(名)【一天四海】一天下、并ニ四方。アメノシタ。世界。",
+      "start": 1484,
+      "end": 1520,
+      "boxes": [
+        186,
+        187,
+        188,
+        189,
+        190
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "37b92a164248deeeea55dcea3c7f79436669034dbff53eda86c6b0be7d3eb2e5",
+      "entry_id": "899231185212391620",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002595",
+      "location": "右頁下段",
+      "index_reading": "いつてんのきみ",
+      "index_spellings": [
+        "一天君"
+      ],
+      "transcription": "いつ-てん-の-きみ(名)【一天君】一天下ノ君。天子。",
+      "start": 1520,
+      "end": 1547,
+      "boxes": [
+        191,
+        192,
+        193
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3990316a0b398044e49777215099a7695ab120f7090f37bb09c5d9a50dc4887b",
+      "entry_id": "339917071429865894",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002596",
+      "location": "右頁下段",
+      "index_reading": "いつてんばんじよう",
+      "index_spellings": [
+        "一天萬乘"
+      ],
+      "transcription": "いつ-てん-ばん-じよう(名)【一天萬乘】一天下ヲ知シ召ス萬乘ノ位。(萬乘ノ條ヲ見合スベシ)「ーノ君」",
+      "start": 1549,
+      "end": 1600,
+      "boxes": [
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "status": "held",
+      "reasons": [
+        "見出しの濁点と知シ召スの区切りを要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002597",
+      "location": "右頁下段",
+      "index_reading": "いつてんばり",
+      "index_spellings": [
+        "一點張"
+      ],
+      "transcription": "いつ-てん-ばり(名)【一點張】〔博奕ノ語ニ出ヅ〕唯、此一事ト見込ミテ、他ヲ顧ミザルコト。",
+      "start": 1602,
+      "end": 1647,
+      "boxes": [
+        199,
+        200,
+        201,
+        205
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "94829d765e0b2fec792aa5141ab17c9fa71864465677a890893ef65b1db2d325",
+      "entry_id": "679981967886821246",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002598",
+      "location": "左頁上段",
+      "index_reading": "いつとう",
+      "index_spellings": [
+        "一統"
+      ],
+      "transcription": "いつ-とう(名)【一統】ヒトツニスブルコト。「天下ー」",
+      "start": 1649,
+      "end": 1676,
+      "boxes": [
+        206,
+        207,
+        208,
+        209
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "6a27398df64a2ac305a7ffd9735145df7b9e72c6d9404eec818495e2007ee553",
+      "entry_id": "229372139953925282",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002599",
+      "location": "左頁上段",
+      "index_reading": "いつとう",
+      "index_spellings": [
+        "一統"
+      ],
+      "transcription": "いつ-とう(副)【一統】一同。皆皆。「此旨、ー心得ベシ」ー無事ナリ」衆皆",
+      "start": 1676,
+      "end": 1712,
+      "boxes": [
+        210,
+        211,
+        212,
+        213,
+        214
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fbee2fefa00d2aabb7b18e695be6c574d5e1a070efbfd2ad88a11860f5e59703",
+      "entry_id": "601602921082341624",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002600",
+      "location": "左頁上段",
+      "index_reading": "いつとく",
+      "index_spellings": [
+        "一徳"
+      ],
+      "transcription": "いつ-とく(名)【一徳】別ニヒトツノ利。一利",
+      "start": 1714,
+      "end": 1736,
+      "boxes": [
+        215,
+        216,
+        217
+      ],
+      "status": "held",
+      "reasons": [
+        "見出しは德の可能性"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002601",
+      "location": "左頁上段",
+      "index_reading": "いつとくいつしつ",
+      "index_spellings": [
+        "一得一失"
+      ],
+      "transcription": "いつ-とく-いつ-しつ(句)【一得一失】一ツヲ得テ、一ツヲ失フ。一事ニ利アリテ、一事ニ害アリ。",
+      "start": 1738,
+      "end": 1785,
+      "boxes": [
+        218,
+        219,
+        220,
+        221
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "74f9495ff16b675c7aaddc0a4bd10410b3e6bf19869aefb9161249fb910dfb04",
+      "publication_hold": {
+        "existing_ids": [
+          "393554458645783144"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:605973f7236234c2626281ed2063024a5048eac93d82be08fad26e929a6e901c"
+      }
+    },
+    {
+      "index_id": "GENKAI:002602",
+      "location": "左頁上段",
+      "index_reading": "いつとます",
+      "index_spellings": [
+        "一斗枡"
+      ],
+      "transcription": "いつ-と-ます(名)【一斗枡】物一斗ヲ容ルル枡ノ名、斗梁アリ、內方一尺零五分、深サ五寸九分一厘。一名、斗枡。",
+      "start": 1787,
+      "end": 1841,
+      "boxes": [
+        222,
+        223,
+        224,
+        225
+      ],
+      "status": "held",
+      "reasons": [
+        "別称の小字と斗梁の字形を要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002603",
+      "location": "左頁上段",
+      "index_reading": "いづなつかひ",
+      "index_spellings": [
+        "飯綱使"
+      ],
+      "transcription": "いづな-つかひ(名)【飯綱使】〔信州、戶隱山ノ飯綱ノ神ニ起ル〕狐ヲツカフ妖術ナリト云。",
+      "start": 1843,
+      "end": 1886,
+      "boxes": [
+        226,
+        227,
+        228,
+        229,
+        230,
+        231
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ad1fb399de0a71eeb5a705e1de02968214f1b7c1e95326e90226343b88aac892",
+      "entry_id": "656244948623071254",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002604",
+      "location": "左頁上段",
+      "index_reading": "いつに",
+      "index_spellings": [
+        "一"
+      ],
+      "transcription": "いつ-に(副)【一】(一)ヒトツニハ。或ハ。「ー何ト名ヅク」(漢籍讀ニ用ヰル、下、同ジ)(二)ヒトヘニ。「ーコレニ從フ」",
+      "start": 1888,
+      "end": 1948,
+      "boxes": [
+        232,
+        233,
+        234,
+        235,
+        236,
+        237
+      ],
+      "status": "held",
+      "reasons": [
+        "品詞の括弧と又の字の区別を要確認",
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002605",
+      "location": "左頁上段",
+      "index_reading": "いつぱ",
+      "index_spellings": [
+        "一派"
+      ],
+      "transcription": "いつ-ぱ(名)【一派】流儀、宗旨等ヨリ出デタル一ツノ派。",
+      "start": 1950,
+      "end": 1978,
+      "boxes": [
+        238,
+        239,
+        240,
+        241,
+        242
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4a64c20efda625576f580cc38487988c181824bca0bf54cbd607485ea6ed43ab",
+      "entry_id": "48429609087762581",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002606",
+      "location": "左頁上段",
+      "index_reading": "いつぱい",
+      "index_spellings": [
+        "一杯"
+      ],
+      "transcription": "いつ-ぱい(名)【一杯】酒ナドノ、器ニ十分ニ滿チタルコト。滿酌",
+      "start": 1980,
+      "end": 2011,
+      "boxes": [
+        243,
+        244,
+        245,
+        246,
+        247
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の別称に不鮮明な箇所あり"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002607",
+      "location": "左頁上段",
+      "index_reading": "いつぱい",
+      "index_spellings": [
+        "一杯"
+      ],
+      "transcription": "いつ-ぱい(副)【一杯】十分ニ滿チテ。「ーアリ」",
+      "start": 2013,
+      "end": 2037,
+      "boxes": [
+        248,
+        249,
+        250,
+        251
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ad8199a73dd089c476dda94636df27b7747592bc80e48da7a699b77596ced55b",
+      "entry_id": "1059108775253365913",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002608",
+      "location": "左頁上段",
+      "index_reading": "いつぱいさぎ",
+      "index_spellings": [
+        "一杯鷺"
+      ],
+      "transcription": "いつ-ぱい-さぎ(名)【一杯鷺】〔肉少クシテ、僅ニ一杯ニ盈ツル意〕鷺ノ一種、形極メテ小キモノ。",
+      "start": 2037,
+      "end": 2084,
+      "boxes": [
+        252,
+        253,
+        254,
+        255,
+        256
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3f9d697e7c98883b547035088f94b4d1bf25f407567a71a53902a14083dc3608",
+      "entry_id": "203739318402014994",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002609",
+      "location": "左頁上段",
+      "index_reading": "いつぱう",
+      "index_spellings": [
+        "一方"
+      ],
+      "transcription": "いつ-ぱう(名)【一方】(一)ヒトツノ方。或ル方。(二)一途。專一。「學問ー」",
+      "start": 2086,
+      "end": 2125,
+      "boxes": [
+        258,
+        260,
+        262,
+        257,
+        259,
+        261,
+        263,
+        417,
+        264
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "526bf19936d822ca13e09cedc3de836f75355241457660f9577f6b4aa6634c41",
+      "entry_id": "1140894879032544892",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002610",
+      "location": "左頁上段",
+      "index_reading": "いつばかり",
+      "index_spellings": [
+        "何時許"
+      ],
+      "transcription": "いつ-ばかり(副)【何時許】何時ノ頃ニ。",
+      "start": 2127,
+      "end": 2147,
+      "boxes": [
+        265,
+        266,
+        267,
+        268
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7d8f0d3e7808f8e074b8381987491f95a9991f21474358af83a6a392424e4c2c",
+      "entry_id": "206890231779458229",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002611",
+      "location": "左頁上段",
+      "index_reading": "いつはのまつ",
+      "index_spellings": [
+        "いつはのまつ"
+      ],
+      "transcription": "いつ-は-の-まつ(名)五葉松ニ同ジ。",
+      "start": 2147,
+      "end": 2166,
+      "boxes": [
+        269,
+        270,
+        271
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "20f91d0aaee61149ee1c240581a3e3f64ff1cc0b9256fdbf97e8b94e56bfc459",
+      "entry_id": "604228124823563789",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002612",
+      "location": "左頁上段",
+      "index_reading": "いつぱん",
+      "index_spellings": [
+        "一般"
+      ],
+      "transcription": "いつ-ぱん(名)【一般】一同。總體。「世間ー」",
+      "start": 2166,
+      "end": 2189,
+      "boxes": [
+        272,
+        273,
+        274,
+        275
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f2ec3f03ba365e7f9a9243b9b52b198d2a627ed5c27adbb690a2f0d52cb91355",
+      "entry_id": "996609794668030407",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002613",
+      "location": "左頁中段",
+      "index_reading": "いつはり",
+      "index_spellings": [
+        "僞"
+      ],
+      "transcription": "いつはり(名)【僞】イツハルコト。ウソ。ダマシ。",
+      "start": 2191,
+      "end": 2215,
+      "boxes": [
+        277,
+        278,
+        279
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "659bc36da6b38def5f97db8ede5fd92fb693f95d0357f99bcb8fab0ebb3fff14",
+      "publication_hold": {
+        "existing_ids": [
+          "329263966145830183"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:85d65bc037c304426e0866746a8bb78acf7973461a100f6f7958efdd8a3e430f"
+      }
+    },
+    {
+      "index_id": "GENKAI:002614",
+      "location": "左頁中段",
+      "index_reading": "いつはる",
+      "index_spellings": [
+        "僞"
+      ],
+      "transcription": "いつは-る(自動・規・一)【僞】〔空張ルノ轉カ〕然ラヌヲ然リトイフ。謊ヲイフ。",
+      "start": 2217,
+      "end": 2256,
+      "boxes": [
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286
+      ],
+      "status": "held",
+      "reasons": [
+        "語義末尾のウソの字を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002615",
+      "location": "左頁中段",
+      "index_reading": "いつはる",
+      "index_spellings": [
+        "僞"
+      ],
+      "transcription": "いつは-る(他動・規・一)【僞】アザムク。ダマス。",
+      "start": 2258,
+      "end": 2283,
+      "boxes": [
+        287,
+        288
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d2fdb64b44af73e03dfbc02ac0368f68f47f99d5887e10f0d7fc371ada31dffd",
+      "entry_id": "274657962238293966",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002616",
+      "location": "左頁中段",
+      "index_reading": "いつぴつ",
+      "index_spellings": [
+        "一筆"
+      ],
+      "transcription": "いつ-ぴつ(名)【一筆】(一)ヒトフデ。同ジク書キ入ルルコト。「ーニ書ク」(二)筆執リテ書クコト。「ー啓上仕候」",
+      "start": 2285,
+      "end": 2341,
+      "boxes": [
+        289,
+        290,
+        291,
+        292,
+        293,
+        294
+      ],
+      "status": "held",
+      "reasons": [
+        "境界不一致・未抽出"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002617",
+      "location": "左頁中段",
+      "index_reading": "いつぴん",
+      "index_spellings": [
+        "一品"
+      ],
+      "transcription": "いつ-ぴん(名)【一品】(一)ヒトツノ品。(二)特リ勝レタル品。「世間ニー」絕品",
+      "start": 2343,
+      "end": 2383,
+      "boxes": [
+        295,
+        296,
+        297,
+        298,
+        415,
+        300,
+        301,
+        299
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "6cf7f85bfa4ad188b5e2e0cc5454c84861d3512912cdfa596eb3df02fa0043ab",
+      "entry_id": "770119129922645300",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002618",
+      "location": "左頁中段",
+      "index_reading": "いつぷうりう",
+      "index_spellings": [
+        "一風流"
+      ],
+      "transcription": "いつ-ぷう-りう(名)【一風流】一風、常ニ變ハリタル流儀。尋常ニヒトフシ異ナル氣象。崎",
+      "start": 2385,
+      "end": 2428,
+      "boxes": [
+        302,
+        303,
+        304,
+        305,
+        306,
+        307
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の二重線の字を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002619",
+      "location": "左頁中段",
+      "index_reading": "いつぷく",
+      "index_spellings": [
+        "一腹"
+      ],
+      "transcription": "いつ-ぷく(名)【一腹】同ジ腹。同ジ母ニ生レタルコト。同母",
+      "start": 2430,
+      "end": 2459,
+      "boxes": [
+        308,
+        309,
+        310
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8dfe074f2ccabc734f4408ba2b3fa8182ca12db9d37d8b8f14bc8b962d7840cd",
+      "entry_id": "787185501882713061",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002620",
+      "location": "左頁中段",
+      "index_reading": "いつぷくいつしやう",
+      "index_spellings": [
+        "一腹一生"
+      ],
+      "transcription": "いつ-ぷく-いつ-しやう(名)【一腹一生】同ジ母ニ生レタル兄弟姊妹。同生",
+      "start": 2459,
+      "end": 2495,
+      "boxes": [
+        311,
+        312,
+        313,
+        314
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "88ae5431b1d94d1239368e2eb2892391f4422ea9e1fe7fca15233c9a9b9ae381",
+      "entry_id": "619713605991913164",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002621",
+      "location": "左頁中段",
+      "index_reading": "いつぷくいつせん",
+      "index_spellings": [
+        "一服一錢"
+      ],
+      "transcription": "いつ-ぷく-いつ-せん(名)【一服一錢】路傍ナドニテ、一服ノ煎茶ヲ、價一文ニテ賣レルコト。",
+      "start": 2495,
+      "end": 2540,
+      "boxes": [
+        315,
+        316,
+        317,
+        416,
+        318
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "59e13858500fe2c8f965e97c280ac4fb0b2587eb885bd82477f21b7886509c2d",
+      "entry_id": "801147372707525624",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002622",
+      "location": "左頁中段",
+      "index_reading": "いつぶす",
+      "index_spellings": [
+        "鑄潰"
+      ],
+      "transcription": "いつぶ-す(他動・規・一)【鑄潰】鎔カシテ地金トス。(金類ノ器ナドヲ)鑄敗",
+      "start": 2542,
+      "end": 2579,
+      "boxes": [
+        319,
+        320,
+        321,
+        322,
+        323,
+        324
+      ],
+      "status": "held",
+      "reasons": [
+        "別称末尾の字形を確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002623",
+      "location": "左頁中段",
+      "index_reading": "いつへ",
+      "index_spellings": [
+        "五重"
+      ],
+      "transcription": "いつ-へ(名)【五重】五ツ重ルコト。",
+      "start": 2581,
+      "end": 2599,
+      "boxes": [
+        325,
+        326,
+        327,
+        328
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "67a3df70c113380af2fb2202d0b1df2c75b7feccb609b5a5ff539a727d562f7b",
+      "entry_id": "237603318070530637",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002624",
+      "location": "左頁中段",
+      "index_reading": "いつべ",
+      "index_spellings": [
+        "嚴瓮"
+      ],
+      "transcription": "いつ-べ(名)【嚴瓮】祭事ニ用ヰル陶器。",
+      "start": 2599,
+      "end": 2619,
+      "boxes": [
+        329,
+        330,
+        331,
+        332
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "99084935f930a5eb3c16e09f8e6e48e16c94a439da73d41b09ceb0e7b8c18111",
+      "entry_id": "884484345216993038",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002625",
+      "location": "左頁中段",
+      "index_reading": "いつぺん",
+      "index_spellings": [
+        "一片"
+      ],
+      "transcription": "いつ-ぺん(名)【一片】(一)ヒトヒラ。(二)片方。",
+      "start": 2621,
+      "end": 2647,
+      "boxes": [
+        333,
+        334,
+        335,
+        336
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "07274c851079a5ea210d5c5aaee1b868469e94a9b878c0513429f18850c1da39",
+      "entry_id": "517090695151379759",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002626",
+      "location": "左頁中段",
+      "index_reading": "いつぽん",
+      "index_spellings": [
+        "一本"
+      ],
+      "transcription": "いつ-ぽん(名)【一本】或ル書物。一書。「ーニ曰ク」",
+      "start": 2649,
+      "end": 2675,
+      "boxes": [
+        337,
+        338,
+        339
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "1d9a0fe1440e9786907085ae3597fe2a09123d74fcbe19bc97910ecf448135c1",
+      "entry_id": "778964395788269873",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002627",
+      "location": "左頁中段",
+      "index_reading": "いつぽんだち",
+      "index_spellings": [
+        "一本立"
+      ],
+      "transcription": "いつ-ぽん-だち(名)【一本立】(一)他ノ力ヲ賴マズ、己レ一人ニテ事ヲ爲スコト。獨立(二)一人ニテ伴ナキコト。孤立",
+      "start": 2677,
+      "end": 2734,
+      "boxes": [
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "30e83c1423a6ecdccdc6aa85fa8f8fd9add8d5e8647381af80d1287dee7c00c7",
+      "entry_id": "595099845299309791",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002628",
+      "location": "左頁下段",
+      "index_reading": "いつぽんばし",
+      "index_spellings": [
+        "一本橋"
+      ],
+      "transcription": "いつ-ぽん-ばし(名)【一本橋】まるきばしニ同ジ。獨木橋",
+      "start": 2736,
+      "end": 2764,
+      "boxes": [
+        349,
+        350
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ea6233425df2739790d1079e801dd1cc33fabfdc2c8856c12603e3cb6db84dc3",
+      "entry_id": "366060645124713724",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002629",
+      "location": "左頁下段",
+      "index_reading": "いつまでぐさ",
+      "index_spellings": [
+        "いつまでぐさ"
+      ],
+      "transcription": "いつ-まで-ぐさ(名)(一)〔何時迄草ノ義ニテ、生フル所、最儚キ意〕壁ナドニ生ズル草ノ泛稱。(二)常春藤ノ一名。(三)佛甲草ノ一名。",
+      "start": 2766,
+      "end": 2832,
+      "boxes": [
+        351,
+        352,
+        353,
+        355,
+        356,
+        354,
+        357,
+        358,
+        359
+      ],
+      "status": "held",
+      "reasons": [
+        "儚の旁と草の名を確認",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002630",
+      "location": "左頁下段",
+      "index_reading": "いづみ",
+      "index_spellings": [
+        "泉"
+      ],
+      "transcription": "いづ-み(名)【泉】〔出水ノ轉、出湯ニ對ス〕地ヨリ涌キ出ヅル水。",
+      "start": 2834,
+      "end": 2866,
+      "boxes": [
+        361,
+        360,
+        362,
+        363
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "5a6aacf9cf56ce84de5c064d3c0968cd7dc2796e7ae0780f0027a4281b15a987",
+      "entry_id": "567871410057090508",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002631",
+      "location": "左頁下段",
+      "index_reading": "いつも",
+      "index_spellings": [
+        "いつも"
+      ],
+      "transcription": "いつ-も(副)何時ニテモ。常ニ。例トシテ。例",
+      "start": 2866,
+      "end": 2888,
+      "boxes": [
+        364,
+        365,
+        366,
+        367,
+        368
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f62dfbe0e17d2d32df8560f54bc44d2a3ef89590d0b6de2f32e4b0e9f599ac7d",
+      "entry_id": "513837635428527581",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002632",
+      "location": "左頁下段",
+      "index_reading": "いづもがな",
+      "index_spellings": [
+        "出雲假名"
+      ],
+      "transcription": "いづも-がな(名)【出雲假名】ひらがなニ同ジ。",
+      "start": 2888,
+      "end": 2911,
+      "boxes": [
+        369,
+        372,
+        370,
+        371
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ecbe61489b04cabdf3a063adac380b88719e3762d289b380cfc6193d0165a18a",
+      "entry_id": "878424270174543335",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002633",
+      "location": "左頁下段",
+      "index_reading": "いづら",
+      "index_spellings": [
+        "何"
+      ],
+      "transcription": "いづら(代)【何】いづれ、又ハいづよニ同ジ。",
+      "start": 2913,
+      "end": 2935,
+      "boxes": [
+        375,
+        376,
+        373,
+        374
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "dbd5112d01741f575f6c46e3c0553f49adb07ef29a5358ee6ed928ace033d689",
+      "entry_id": "1117534977657869951",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002634",
+      "location": "左頁下段",
+      "index_reading": "いづれ",
+      "index_spellings": [
+        "何"
+      ],
+      "transcription": "いづれ(代)【何】不定ノ物事ニ用ヰル代名詞。イヅラ。ドレ。",
+      "start": 2935,
+      "end": 2964,
+      "boxes": [
+        377,
+        378,
+        379,
+        380,
+        381
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "add0b986291cbdd306f932aa3af5b2e3d3069004d072fc8a966ead7efa4b8138",
+      "entry_id": "223740457378086231",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002635",
+      "location": "左頁下段",
+      "index_reading": "いづれか",
+      "index_spellings": [
+        "いづれか"
+      ],
+      "transcription": "いづれ-か(副)〔何レ歟ノ意〕何ノ物カ。ドチラカ。孰",
+      "start": 2964,
+      "end": 2990,
+      "boxes": [
+        382,
+        383,
+        384,
+        385
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "32fdb74f7d690016d0d80afedaaf3d87deacdcb46afbab843c7f5bd1f621a75c",
+      "entry_id": "389286248447227814",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002636",
+      "location": "左頁下段",
+      "index_reading": "いて",
+      "index_spellings": [
+        "射手"
+      ],
+      "transcription": "い-て(名)【射手】弓射ル人。弓手",
+      "start": 2992,
+      "end": 3009,
+      "boxes": [
+        386,
+        387,
+        388,
+        389
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fc50d3804f6b95380b559fd59ec3447f313be2e4d5c5cf46261d39e854b242ba",
+      "entry_id": "409837985387513752",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002637",
+      "location": "左頁下段",
+      "index_reading": "いで",
+      "index_spellings": [
+        "いで"
+      ],
+      "transcription": "いで(感)(一)誘ヒ立ツルトキ、又ハ思ヒ立ツトキニイフ聲。常ニ、言語ノ首ニ用ヰル。「ー、宣ハセヨ」ー、ソノ琴ノコト、彈キタマヘ」ー、行カム」ー、物見セム」(二)イヤモウ。「ー、マコトニ、嬉シキ事ノ、昨夜侍リシヲ」ー、イカデ、サハアルベキ事ゾ」",
+      "start": 3011,
+      "end": 3132,
+      "boxes": [
+        390,
+        391,
+        392,
+        394,
+        393,
+        395,
+        396,
+        397,
+        398
+      ],
+      "status": "held",
+      "reasons": [
+        "引用の「宣ハセヨ」の送りと濁点を再確認",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002638",
+      "location": "左頁下段",
+      "index_reading": "いであふ",
+      "index_spellings": [
+        "出合"
+      ],
+      "transcription": "いで-あ-ふ(自動・規・一)【出合】人ト相遇フ。遇",
+      "start": 3134,
+      "end": 3159,
+      "boxes": [
+        399,
+        400,
+        401,
+        402
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "98f805f84bfd4ffb2b7d069bd03e1902ce3836d556ba6e2b10edcc5bec11b19d",
+      "entry_id": "549398629680853759",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002639",
+      "location": "左頁下段",
+      "index_reading": "いてい",
+      "index_spellings": [
+        "異體"
+      ],
+      "transcription": "い-てい(名)【異體】尋常ニ異ナル體。異風。",
+      "start": 3159,
+      "end": 3181,
+      "boxes": [
+        403,
+        405,
+        406
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "49de07c66aaa12501e6fdc782ca1a01e06e468609af8190a3bdff70c4361e3ea",
+      "entry_id": "137727273700066886",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002640",
+      "location": "左頁下段",
+      "index_reading": "いてう",
+      "index_spellings": [
+        "異朝"
+      ],
+      "transcription": "い-てう(名)【異朝】(一)異國ノ朝廷。(本朝ニ對ス)(二)異國。外國。",
+      "start": 3183,
+      "end": 3219,
+      "boxes": [
+        404,
+        407,
+        408,
+        409,
+        410
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "53f0b05c509490d8bf50af507f58cee3acc644483673adf93e391f1cbec4165c",
+      "entry_id": "758615075828095135",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002641",
+      "location": "左頁下段",
+      "index_reading": "いてき",
+      "index_spellings": [
+        "夷狄"
+      ],
+      "transcription": "い-てき(名)【夷狄】エミシ。エビス。",
+      "start": 3221,
+      "end": 3240,
+      "boxes": [
+        411,
+        412,
+        413
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "84c092665a77a56cc473f553c7b9577332eff41eba71d4d1eea401ce744dc3d2",
+      "entry_id": "1064187627069902118",
+      "senses": 1
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import unittest
+
+from scripts.compare_image_samples import first_pass, summarize, variant_agreement
+
+
+class ImageSummaryTests(unittest.TestCase):
+    def test_reference_trials_share_ocr_transcription_and_field_assessments(self):
+        from scripts.iroha_revision_report import same_transcription
+        page=dict(raw_text='飛泉 同',lineage=dict(ocr='飛泉',image_sha256='image',
+                  slots=[dict(headword='飛泉',reading=[],annotations='同')],status='before'))
+        other=deepcopy(page)
+        other['lineage'].update(status='after',isolate_references=True)
+        self.assertTrue(same_transcription(page,other))
+        for changed in [dict(ocr='泉'),dict(image_sha256='other'),dict(slots=[])]:
+            self.assertFalse(same_transcription(page,dict(other,lineage={**other['lineage'],**changed})))
+        self.assertFalse(same_transcription(page,dict(other,raw_text='飛泉')))
+
+    def test_reference_trial_counts_attempts_once_and_scores_the_same_page_once(self):
+        path=Path('docs/evidence/image-sample-comparison.json')
+        sample=json.loads(path.read_bytes())['samples']['iroha-middle-3-v21']
+        row=summarize([sample])['iroha']
+        self.assertEqual((row['samples'],row['runs'],row['published']),(1,2,20))
+        self.assertEqual(row['usage']['successful_requests'],21)
+        self.assertEqual((row['first_pass']['spurious_readings'],row['spurious_readings']),(2,0))
+        self.assertEqual(row['first_pass']['eligible'],18)
+        earlier=json.loads(Path('docs/evidence/iroha-middle-3-v20.json').read_bytes())
+        self.assertEqual(sample['first_pass']['run_id'],earlier['run_id'])
+        self.assertEqual(sample['stages'][0],earlier['usage'])
+
+    def setUp(self):
+        path=Path('docs/evidence/image-sample-comparison.json')
+        data=json.loads(path.read_bytes())['samples']
+        self.pages=[data['genkai-101-section'],data['genkai-102-section']]
+
+    def test_ordered_variants_count_missing_or_conflicting_predictions_as_errors(self):
+        fields=dict(headword='言',variants=['云','曰'])
+        row=dict(headword='言',expected_fields=fields,predictions=[])
+        self.assertEqual(variant_agreement([row,{}]),[0,1])
+        row['predictions'].append(dict(attributes=fields))
+        self.assertEqual(variant_agreement([row]),[1,1])
+        row['predictions'].append(dict(attributes=dict(headword='言',variants=['曰','云'])))
+        self.assertEqual(variant_agreement([row]),[0,1])
+        row['predictions'].pop(0)
+        self.assertEqual(variant_agreement([row]),[0,1])
+
+    def test_micro_average_and_lineage(self):
+        a,b=self.pages
+        totals=summarize(self.pages)['genkai']
+        self.assertEqual(totals['clear_headwords']['recall'],(42+49)/(44+50))
+        self.assertEqual(totals['usage']['successful_requests'],
+                         a['usage']['successful_requests']+b['usage']['successful_requests'])
+        self.assertIsNone(totals['usage']['estimated_usd'])
+        b['stages'].append(deepcopy(a['stages'][0]))
+        self.assertEqual(summarize(self.pages)['genkai'],totals)
+        b['stages'][-1]['successful_requests']+=1
+        with self.assertRaises(ValueError):
+            summarize(self.pages)
+
+    def test_missing_first_run_does_not_borrow_assisted_results(self):
+        a,b=self.pages
+        self.assertEqual(a['first_pass']['run_id'],a['stages'][0]['run_id'])
+        self.assertNotEqual(a['first_pass']['run_id'],a['run_id'])
+        b['first_pass']=first_pass(dict(parents=[dict(metrics=None)],metrics={'aligned':1}))
+        first=summarize(self.pages)['genkai']['first_pass']
+        self.assertEqual((first['samples'],first['unavailable']),(1,1))
+        self.assertEqual(first['intervals_exact'],[67,74])
+
+    def test_duplicate_page_or_unknown_usage(self):
+        a,b=self.pages
+        with self.assertRaises(ValueError):
+            summarize([a,a])
+        for r in self.pages:
+            for stage in r['stages']:
+                stage['estimated_usd']=1
+        self.assertIsNotNone(summarize(self.pages)['genkai']['usage']['estimated_usd'])
+        b['stages'][0]['usage_unavailable_requests']=1
+        self.assertIsNone(summarize(self.pages)['genkai']['usage']['estimated_usd'])

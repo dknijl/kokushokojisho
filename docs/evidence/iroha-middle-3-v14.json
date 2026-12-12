@@ -1,0 +1,378 @@
+{
+  "run_id": "3e174d04c812a522619bd41bba478fa952fbe1ed27f14c92c5ea806fcd2c730f",
+  "metrics": {
+    "aligned": 28,
+    "clear": 17,
+    "definition_matches": 0,
+    "definitions": 2,
+    "eligible": 13,
+    "explicit_readings": 12,
+    "field_matches": 23,
+    "head_matches": 17,
+    "held": 15,
+    "missing": 0,
+    "outputs": 28,
+    "pair_matches": 9,
+    "reading_matches": 9,
+    "slots": 28,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/3438234/1/3",
+  "validation": {
+    "entries": 13,
+    "errors": 15,
+    "missing_chunks": 0,
+    "report_id": "5e374e1dfe85cc899f0fb825a5e146d64078b904ca1441445fe63d4f65619f95",
+    "run_id": "3e174d04c812a522619bd41bba478fa952fbe1ed27f14c92c5ea806fcd2c730f",
+    "status": "image_check_partial",
+    "uncovered_spans": 7
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 4503,
+    "invocation_wall_seconds_measured": 49.14370045810938,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 1076,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 49.07509433431551,
+    "run_id": "3e174d04c812a522619bd41bba478fa952fbe1ed27f14c92c5ea806fcd2c730f",
+    "source_characters_per_second": 5.046425028807057,
+    "successful_requests": 5,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_responses": [
+    {
+      "chunk_id": "755257183f6a2f0ca4afd2fa03d8c330bbbe7c598bc8c9a8d0502cc1f87a509d",
+      "prompt_sha256": "ed5f4203ffb975e467a9b1828bb821811f55845d07dfe07d88ccc90ff10c009b",
+      "usage": {
+        "input_tokens": 890,
+        "model_version": "dk9b:latest",
+        "output_tokens": 157
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "織女 シヨク ニヨ タナハタツメ",
+            "entry_attributes": {
+              "headword": "織女",
+              "reading": [
+                "シヨク",
+                "ニヨ",
+                "タナハタツメ"
+              ]
+            }
+          },
+          {
+            "entry": "穗 タルヒ",
+            "entry_attributes": {
+              "headword": "穗",
+              "reading": [
+                "タルヒ"
+              ]
+            }
+          },
+          {
+            "entry": "〓 タナヒク",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "タナヒク"
+              ]
+            }
+          },
+          {
+            "entry": "炁〓〓 已上同",
+            "entry_attributes": {
+              "headword": "炁〓〓",
+              "annotations": "已上同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "68d908a5ef74cf3c644edd31e43869cd7fbb6c44942ba17dfffaee5ceb895f49",
+      "prompt_sha256": "846edf9183a26336379d18c52fa85b08999bfffc82a881ff43a13f0e9e3b2cb9",
+      "usage": {
+        "input_tokens": 896,
+        "model_version": "dk9b:latest",
+        "output_tokens": 218
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "嵩 タケ 山大曰一山高也 又作崧",
+            "entry_attributes": {
+              "headword": "嵩",
+              "reading": [
+                "タケ"
+              ],
+              "definition": [
+                "山大曰一山高也",
+                "又作崧"
+              ]
+            }
+          },
+          {
+            "entry": "嶽 同",
+            "entry_attributes": {
+              "headword": "嶽",
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "谷 コク タニ",
+            "entry_attributes": {
+              "headword": "谷",
+              "reading": [
+                "コク",
+                "タニ"
+              ]
+            }
+          },
+          {
+            "entry": "〓 カク 同",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "カク"
+              ],
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "坑 カウ 同",
+            "entry_attributes": {
+              "headword": "坑",
+              "reading": [
+                "カウ"
+              ],
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "豁 同",
+            "entry_attributes": {
+              "headword": "豁",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "276d56a7724c3b8a9570d19c5f39d7efdf9583b3f58327d091a67674dc51da55",
+      "prompt_sha256": "5fa4bcaccf766f641e9e29ca5fe6998b2dea66c117b5c5f39be43adb99ec23a5",
+      "usage": {
+        "input_tokens": 915,
+        "model_version": "dk9b:latest",
+        "output_tokens": 252
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "谿 ケイ 同又作溪",
+            "entry_attributes": {
+              "headword": "谿",
+              "reading": [
+                "ケイ"
+              ],
+              "annotations": "同又作溪"
+            }
+          },
+          {
+            "entry": "澗 カン 同又作〓〓",
+            "entry_attributes": {
+              "headword": "澗",
+              "reading": [
+                "カン"
+              ],
+              "annotations": "同又作〓〓"
+            }
+          },
+          {
+            "entry": "干 同",
+            "entry_attributes": {
+              "headword": "干",
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "瀧 ラウ タキ",
+            "entry_attributes": {
+              "headword": "瀧",
+              "reading": [
+                "ラウ",
+                "タキ"
+              ]
+            }
+          },
+          {
+            "entry": "飛泉 同〓懸河〓下〓又作〓",
+            "entry_attributes": {
+              "headword": "飛泉",
+              "annotations": "同〓懸河〓下〓又作〓"
+            }
+          },
+          {
+            "entry": "〓 〓 タマリミツ",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "〓",
+                "タマリミツ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "059e1e64b799d821e0876e019a0019666e5ecf5fb7d3a13127fbb4199e62d28d",
+      "prompt_sha256": "26704626f82dea14ee5bde5d8b82155adccf68e2477660170bb2c9bd7b7fd3b7",
+      "usage": {
+        "input_tokens": 894,
+        "model_version": "dk9b:latest",
+        "output_tokens": 203
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "潤 同",
+            "entry_attributes": {
+              "headword": "潤",
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "〓 同",
+            "entry_attributes": {
+              "headword": "〓",
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "渟 同",
+            "entry_attributes": {
+              "headword": "渟",
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "田 テン タ",
+            "entry_attributes": {
+              "headword": "田",
+              "reading": [
+                "テン",
+                "タ"
+              ]
+            }
+          },
+          {
+            "entry": "〓 同荒田〓",
+            "entry_attributes": {
+              "headword": "〓",
+              "annotations": "同荒田〓"
+            }
+          },
+          {
+            "entry": "畎 ケン タミソ 田中溝也",
+            "entry_attributes": {
+              "headword": "畎",
+              "reading": [
+                "ケン"
+              ],
+              "definition": [
+                "タミソ 田中溝也"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "9bae63b5835eac0c5b7196bd29b6d03a1a9cc73b3e435c546a3df8137a302b6e",
+      "prompt_sha256": "edf47b278ad49ceb8e29990414efa082ae2b28000dddcd28920ad8ae1bbb8533",
+      "usage": {
+        "input_tokens": 908,
+        "model_version": "dk9b:latest",
+        "output_tokens": 246
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "住路 タ〓チ",
+            "entry_attributes": {
+              "headword": "住路",
+              "reading": [
+                "タ〓チ"
+              ]
+            }
+          },
+          {
+            "entry": "阡 タ〓ノミチ 行南北曰一",
+            "entry_attributes": {
+              "headword": "阡",
+              "reading": [
+                "タ〓ノミチ"
+              ],
+              "definition": [
+                "行南北曰一"
+              ]
+            }
+          },
+          {
+            "entry": "廊廟 ラウ ヘウ タカミクラ",
+            "entry_attributes": {
+              "headword": "廊廟",
+              "reading": [
+                "ラウ",
+                "ヘウ"
+              ],
+              "definition": [
+                "タカミクラ"
+              ]
+            }
+          },
+          {
+            "entry": "樓閣 ロウ カク タカトノ",
+            "entry_attributes": {
+              "headword": "樓閣",
+              "reading": [
+                "ロウ",
+                "カク"
+              ],
+              "definition": [
+                "タカトノ"
+              ]
+            }
+          },
+          {
+            "entry": "臺 タイ",
+            "entry_attributes": {
+              "headword": "臺",
+              "reading": [
+                "タイ"
+              ]
+            }
+          },
+          {
+            "entry": "對 同用〓北一",
+            "entry_attributes": {
+              "headword": "對",
+              "annotations": "同用〓北一"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

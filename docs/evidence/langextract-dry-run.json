@@ -1,0 +1,32 @@
+{
+  "host_and_container_match": true,
+  "model_calls": 0,
+  "plan": {
+    "run_id": "54b5fd3f3865484ce5078818ee0424b05dcfd741b3f714ba2c021a09b508cad8",
+    "dictionary": "jirin",
+    "volume": "1907",
+    "pages": [
+      50,
+      51
+    ],
+    "chunks": 2,
+    "source_characters": 7603,
+    "settings": {
+      "provider": "openai",
+      "model": "dry-run-only",
+      "base_url": null,
+      "workers": 2,
+      "passes": 1,
+      "max_char_buffer": 6000,
+      "overlap": 1000,
+      "requests_per_minute": 30,
+      "retries": 3,
+      "timeout": 120,
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    "status": "planned_only",
+    "model_called": false,
+    "output": "data/processed/langextract/54b5fd3f3865484ce5078818ee0424b05dcfd741b3f714ba2c021a09b508cad8"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "base_version":"iroha-image-11",
+  "image_sha256":"77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked":[],
+  "profile":{
+    "version":"iroha-image-12",
+    "prompt":"Extract each line as one dictionary entry. Copy the entire line exactly into entry, including all spaces. The first token (large characters) is headword. Every following Katakana token is a reading, even the last long Japanese kun gloss. ALWAYS put ALL Katakana tokens in reading as separate strings in order. When three Katakana tokens follow the headword, reading MUST contain three elements. Never use definition or annotations for Katakana. Omit reading if there is no Katakana. A standalone classical Chinese definition ending with 也 goes in definition. A cross-reference or variant note (同, 已上同, 又作) goes in annotations verbatim, never in reading. Keep 〓 unchanged, no inferred text."
+  }
+}

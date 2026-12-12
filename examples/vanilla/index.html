@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>外部サイトからの辞書引き</title>
+<style>body{font:18px/2 system-ui;margin:2rem;max-width:60rem}#vertical{writing-mode:vertical-rl;height:14rem}textarea{font:inherit;max-width:100%;width:30rem}</style>
+<h1>翻刻と辞書（独立したHTMLの連携例）</h1>
+<p>表示例の文です。語義はAPIに収録された資料から取得します。</p>
+<div id="vertical" tabindex="0">いとをかしきものなり。<br>げにあはれ。</div>
+<kokusho-dictionary target="#vertical" api-base="http://192.168.0.200:9090/api/v1" mode="selection click"></kokusho-dictionary>
+<label for="editor">編集用の翻刻テキスト</label><br><textarea id="editor">いとをかしきものなり</textarea>
+<kokusho-dictionary target="#editor" api-base="http://192.168.0.200:9090/api/v1"></kokusho-dictionary>
+<script type="module" src="http://192.168.0.200:9090/sdk/v1/kokusho-dictionary.js"></script>
+</html>

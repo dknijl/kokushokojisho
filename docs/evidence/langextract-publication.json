@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "real NDL OCR, explicit fixture responses, isolated DB/API only; no production fixture publication",
+  "entries": 4,
+  "original_senses": 5,
+  "bound_existing_entry": 1,
+  "checks": [
+    "exact field spans",
+    "publication replay",
+    "preserved modern explanation and conjugation",
+    "empty-definition lookup",
+    "individual definition highlights",
+    "example search",
+    "publication rollback",
+    "rejected identical facts blocked across runs",
+    "withdrawn canonical lexeme blocked",
+    "all-held publication preserves existing data"
+  ],
+  "model_called": false,
+  "real_model_quality": "not_evaluated"
+}

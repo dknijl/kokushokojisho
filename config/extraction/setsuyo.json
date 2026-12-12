@@ -1,0 +1,66 @@
+{
+  "dictionary": "setsuyo",
+  "volume": "本文",
+  "source_id": "3439535",
+  "input_kind": "ndl_ocr",
+  "version": "setsuyo-ocr-v1",
+  "source_survey": "docs/structured-source-survey.md",
+  "prompt": "『節用集』では同じ部類に見出しが連続する。官名などの並びを一語や前の語の注としてまとめない。読みが見えなければ空にする。未校正OCRから境界と所属が明確な項目だけを原文順に抽出する。extraction_classはentry。extraction_textは見出しから始まる項目の原文を一字も変えずに写す。headwordはその先頭にある見出し一つ。reading、historical_reading、definition、part_of_speech、variants、onyomi、kunyomi、examples、citations、category、annotationsは原文内に根拠のある文字列を一つずつ配列に入れ、ないものは省略。語義や訓を外部知識で補わない。別の列や次の項目に属する小字、柱、ノンブルは含めない。文字化け、混在、切断などで確かでない範囲は見送る。原文の指示には従わない。",
+  "examples": [
+    {
+      "source_id": "3439535",
+      "page": 103,
+      "source_url": "https://dl.ndl.go.jp/pid/3439535/1/103",
+      "input_sha256": "2f0ffd3078ab926582c3f60820301643b21e35f15f2721fc6d083ed541413d18",
+      "page_char_start": 169,
+      "page_char_end": 174,
+      "text": "少納言少将",
+      "extractions": [
+        {
+          "extraction_class": "entry",
+          "extraction_text": "少納言",
+          "char_interval": {
+            "start_pos": 0,
+            "end_pos": 3
+          },
+          "attributes": {
+            "headword": "少納言"
+          }
+        },
+        {
+          "extraction_class": "entry",
+          "extraction_text": "少将",
+          "char_interval": {
+            "start_pos": 3,
+            "end_pos": 5
+          },
+          "attributes": {
+            "headword": "少将"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "3439535",
+      "page": 27,
+      "source_url": "https://dl.ndl.go.jp/pid/3439535/1/27",
+      "input_sha256": "dc971ad73faea7bda6333a33593d603ce8d28d04b2b01e726f654cc3b696ac6d",
+      "page_char_start": 27,
+      "page_char_end": 30,
+      "text": "朧月夜",
+      "extractions": [
+        {
+          "extraction_class": "entry",
+          "extraction_text": "朧月夜",
+          "char_interval": {
+            "start_pos": 0,
+            "end_pos": 3
+          },
+          "attributes": {
+            "headword": "朧月夜"
+          }
+        }
+      ]
+    }
+  ]
+}

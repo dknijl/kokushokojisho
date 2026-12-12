@@ -1,0 +1,401 @@
+{
+  "run_id": "123d63e521b34c9d206c68948a1f5c3c7df2d41ec564a299963c70480ef4fb8c",
+  "joined": {
+    "index_id": "GENKAI:003419",
+    "following_id": "GENKAI:003420",
+    "status": "provisional",
+    "headword": "入齒",
+    "parts": [
+      {
+        "page": 115,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+        "image_sha256": "a626c2666409e3621064416f66e66081b03838d934f6e314df750da899cc002a",
+        "ocr_sha256": "87cfbdcf93347bf6bea4b584b60d2500e90a3a9734be41b25fe9eccd52a75f23",
+        "xyxy": [
+          706,
+          2112,
+          770,
+          2939
+        ],
+        "ocr_ranges": [
+          {
+            "box": 338,
+            "char_start": 2708,
+            "char_end": 2714
+          },
+          {
+            "box": 339,
+            "char_start": 2714,
+            "char_end": 2716
+          },
+          {
+            "box": 340,
+            "char_start": 2716,
+            "char_end": 2730
+          }
+        ],
+        "ocr": "いれば(名)入齒天然ノ齒ノ落チ缺ケタルヲ人造",
+        "text": "いれ-ば(名)【入齒】天然ノ齒ノ落チ缺ケタルヲ、人造",
+        "start": 0,
+        "end": 26
+      },
+      {
+        "page": 116,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/116",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/116",
+        "image_sha256": "6a650a0953ad2ec31abb245f3c6b4513d9e74cc56df8e2888c3728ea36f03393",
+        "ocr_sha256": "094bcbdfdc2262cb3862288b627a33c1fae398ec01b61bde118742ba7d794788",
+        "xyxy": [
+          4209,
+          396,
+          4276,
+          783
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 13
+          },
+          {
+            "box": 2,
+            "char_start": 13,
+            "char_end": 15
+          }
+        ],
+        "ocr": "ノ齒ニテ都ヘルモノ。假齒",
+        "text": "ノ齒ニテ補ヘルモノ。假齒",
+        "start": 26,
+        "end": 38
+      }
+    ],
+    "note": "115コマ左頁下段の入齒の末尾「人造」に続く。116コマ右頁上段の第一列。隣の列は「いれひも」。",
+    "reading_sha256": "da2fa318c89e5cef20e4eddb2f77f8ae13d0cb374fc7d8fb0236cd1c5585c396"
+  },
+  "audit": {
+    "index_id": "GENKAI:003419",
+    "following_id": "GENKAI:003420",
+    "previous_id": "1036683070217404107",
+    "previous_sha256": "b5181c50bac23a55fd8d8bc9ab0415eb717e2320ab26159224b00f327ef8f53c",
+    "record_sha256": "0142bc4b8f64dec585d3b401099e7d7279e1c103a3557941953331a63c2146d9",
+    "boxes": [
+      [
+        338,
+        339,
+        340
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "margin": [
+      342
+    ],
+    "following_boxes": [
+      3,
+      4
+    ],
+    "note": "入齒の旧引用には115コマ左頁下段の柱（熊と誤認）と、116コマの入紐の冒頭二列が混入している。假齒で終わる。"
+  },
+  "extraction": {
+    "source_entry_key": "lx:b9ca6e5de10e5bbcbcc5aa4b085cd2df747bb450abc88ffb2fa0102c25b392f0",
+    "raw_text": "いれ-ば(名)【入齒】天然ノ齒ノ落チ缺ケタルヲ、人造ノ齒ニテ補ヘルモノ。假齒",
+    "source_segments": [
+      {
+        "char_end": 26,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+        "image_region": [
+          706,
+          2112,
+          64,
+          827
+        ],
+        "ocr_ranges": [
+          {
+            "box": 338,
+            "char_start": 2708,
+            "char_end": 2714
+          },
+          {
+            "box": 339,
+            "char_start": 2714,
+            "char_end": 2716
+          },
+          {
+            "box": 340,
+            "char_start": 2716,
+            "char_end": 2730
+          }
+        ],
+        "page": 115,
+        "page_id": "992954_115_fragment_9dd10db8a5f2386b23b510629a66c9ae112d9bebf48b98563d6be320c054b1d1",
+        "raw_text": "いれ-ば(名)【入齒】天然ノ齒ノ落チ缺ケタルヲ、人造",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 12,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/116",
+        "image_region": [
+          4209,
+          396,
+          67,
+          387
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 13
+          },
+          {
+            "box": 2,
+            "char_start": 13,
+            "char_end": 15
+          }
+        ],
+        "page": 116,
+        "page_id": "992954_116_fragment_0c94358348dded849875c2a75d39fe27fe1d01662a2978c21b138cb803fc9821",
+        "raw_text": "ノ齒ニテ補ヘルモノ。假齒",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/116",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "天然ノ齒ノ落チ缺ケタルヲ、人造ノ齒ニテ補ヘルモノ。假齒",
+          "source_segments": [
+            {
+              "char_end": 26,
+              "char_start": 11,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+              "image_region": [
+                706,
+                2112,
+                64,
+                827
+              ],
+              "page": 115,
+              "page_id": "992954_115_fragment_9dd10db8a5f2386b23b510629a66c9ae112d9bebf48b98563d6be320c054b1d1",
+              "raw_text": "天然ノ齒ノ落チ缺ケタルヲ、人造",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 12,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/116",
+              "image_region": [
+                4209,
+                396,
+                67,
+                387
+              ],
+              "page": 116,
+              "page_id": "992954_116_fragment_0c94358348dded849875c2a75d39fe27fe1d01662a2978c21b138cb803fc9821",
+              "raw_text": "ノ齒ニテ補ヘルモノ。假齒",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/116",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "入齒",
+          "source_segments": [
+            {
+              "char_end": 10,
+              "char_start": 8,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+              "image_region": [
+                706,
+                2112,
+                64,
+                827
+              ],
+              "page": 115,
+              "page_id": "992954_115_fragment_9dd10db8a5f2386b23b510629a66c9ae112d9bebf48b98563d6be320c054b1d1",
+              "raw_text": "入齒",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "名",
+          "source_segments": [
+            {
+              "char_end": 6,
+              "char_start": 5,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+              "image_region": [
+                706,
+                2112,
+                64,
+                827
+              ],
+              "page": 115,
+              "page_id": "992954_115_fragment_9dd10db8a5f2386b23b510629a66c9ae112d9bebf48b98563d6be320c054b1d1",
+              "raw_text": "名",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "いれ-ば",
+          "source_segments": [
+            {
+              "char_end": 4,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+              "image_region": [
+                706,
+                2112,
+                64,
+                827
+              ],
+              "page": 115,
+              "page_id": "992954_115_fragment_9dd10db8a5f2386b23b510629a66c9ae112d9bebf48b98563d6be320c054b1d1",
+              "raw_text": "いれ-ば",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 115,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/115",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/115",
+          "image_sha256": "a626c2666409e3621064416f66e66081b03838d934f6e314df750da899cc002a",
+          "ocr_sha256": "87cfbdcf93347bf6bea4b584b60d2500e90a3a9734be41b25fe9eccd52a75f23",
+          "xyxy": [
+            706,
+            2112,
+            770,
+            2939
+          ],
+          "ocr_ranges": [
+            {
+              "box": 338,
+              "char_start": 2708,
+              "char_end": 2714
+            },
+            {
+              "box": 339,
+              "char_start": 2714,
+              "char_end": 2716
+            },
+            {
+              "box": 340,
+              "char_start": 2716,
+              "char_end": 2730
+            }
+          ],
+          "ocr": "いれば(名)入齒天然ノ齒ノ落チ缺ケタルヲ人造",
+          "text": "いれ-ば(名)【入齒】天然ノ齒ノ落チ缺ケタルヲ、人造",
+          "start": 0,
+          "end": 26
+        },
+        {
+          "page": 116,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/116",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/116",
+          "image_sha256": "6a650a0953ad2ec31abb245f3c6b4513d9e74cc56df8e2888c3728ea36f03393",
+          "ocr_sha256": "094bcbdfdc2262cb3862288b627a33c1fae398ec01b61bde118742ba7d794788",
+          "xyxy": [
+            4209,
+            396,
+            4276,
+            783
+          ],
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_start": 3,
+              "char_end": 13
+            },
+            {
+              "box": 2,
+              "char_start": 13,
+              "char_end": 15
+            }
+          ],
+          "ocr": "ノ齒ニテ都ヘルモノ。假齒",
+          "text": "ノ齒ニテ補ヘルモノ。假齒",
+          "start": 26,
+          "end": 38
+        }
+      ],
+      "index_id": "GENKAI:003419",
+      "transcription_sha256": "da2fa318c89e5cef20e4eddb2f77f8ae13d0cb374fc7d8fb0236cd1c5585c396",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "0142bc4b8f64dec585d3b401099e7d7279e1c103a3557941953331a63c2146d9"
+  },
+  "usage": {
+    "run_id": "123d63e521b34c9d206c68948a1f5c3c7df2d41ec564a299963c70480ef4fb8c",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 1383,
+    "output_tokens_measured": 102,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 14.466112666996196,
+    "invocation_wall_seconds_measured": 14.485288749914616,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 2.623351225927339,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "1036683070217404107"
+    ],
+    "errors": [],
+    "import_id": "073f8e5dfd3712abe49deb52c4e39c64c7f5e01bad1ad7f6039e15ede7cb7233",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "6884d45e6233d8b414616444667424578276c4b1a1323da9899a4d7a1c4a14fe",
+    "review_status": "provisional",
+    "run_id": "123d63e521b34c9d206c68948a1f5c3c7df2d41ec564a299963c70480ef4fb8c",
+    "status": "published"
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "profile": {
+    "dictionary": "jirin",
+    "volume": "1907",
+    "source_id": "863016",
+    "page": 52,
+    "input_kind": "image_transcription",
+    "version": "jirin-continuous-3",
+    "image_sha256": "8d00c4feeacb79f912ddd555abd538a191547c8317f283b54e34775351273f51",
+    "ocr_sha256": "c8fbd7fa1e0e8b8165215b46f68676fb6b84ec538ee078b05d90aa27824bfb95",
+    "example_image_sha256": "49418f8ef7973d85b3b3ce9602b28d02c707084b42d6a6847cdbc64a49198299",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『辞林』の連続した縦組本文からすべての項目を抽出する。各entryは冒頭のひらがなから次の項目直前まで改変せずに写す。先頭のかなは区切りも含めてreading、角括弧内の漢字はheadword、丸括弧内がpart_of_speech。続く本文はdefinition。番号(一)(二)がある時だけ番号を除いて語義を別々の配列要素にする。末尾の同義語と句読点はそのまま語義に残す。補完せず、各値を入力から一字も変えずに引用する。",
+    "examples": [
+      {
+        "page": 50,
+        "source_url": "https://dl.ndl.go.jp/pid/863016/1/50",
+        "xywh": [
+          1984,
+          435,
+          143,
+          679
+        ],
+        "text": "いと[最](副)甚しく。きはめて。もつとも。いと-いり[絲入](名)もめんいとの中に、きぬいとをまじへて織りたるもの。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いと[最](副)甚しく。きはめて。もつとも。",
+            "attributes": {
+              "headword": "最",
+              "reading": [
+                "いと"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "甚しく。きはめて。もつとも。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いと-いり[絲入](名)もめんいとの中に、きぬいとをまじへて織りたるもの。",
+            "attributes": {
+              "headword": "絲入",
+              "reading": [
+                "いと-いり"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "もめんいとの中に、きぬいとをまじへて織りたるもの。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "numbered_senses": {
+      "prompt": "『辞林』の連続した縦組本文からすべての項目を抽出する。各entryは冒頭のひらがなから次の項目直前まで改変せずに写す。先頭のかなは区切りも含めてreading、角括弧内の漢字はheadword、丸括弧内がpart_of_speech。続く本文はdefinition。番号(一)(二)がある時だけ番号を除いて語義を別々の配列要素にする。末尾の同義語と句読点はそのまま語義に残す。補完せず、各値を入力から一字も変えずに引用する。 一つの見出しに複数の語義が付いている場合もentryは一件。entryに番号を残しdefinition配列に分ける。見出しを再出力しない。",
+      "examples": [
+        {
+          "page": 50,
+          "source_url": "https://dl.ndl.go.jp/pid/863016/1/50",
+          "xywh": [
+            2365,
+            431,
+            148,
+            695
+          ],
+          "text": "い-せん[移轉](名)(一)うつりかはること。うつりかはり。(二)物事の所在をうつすこと。自己の住所をかふること。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-せん[移轉](名)(一)うつりかはること。うつりかはり。(二)物事の所在をうつすこと。自己の住所をかふること。",
+              "attributes": {
+                "headword": "移轉",
+                "reading": [
+                  "い-せん"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "うつりかはること。うつりかはり。",
+                  "物事の所在をうつすこと。自己の住所をかふること。"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "location": "左頁下段",
+  "status": "左頁下段の3区間をAIで再判読。未校正。見出しの仮名を歴史的仮名遣いで転記し、小字の発音注は混ぜない。丸数字は(一)(二)で示す。",
+  "passages": [
+    "いは-びと[家人](名)いへびと。いはひ-どの[齋殿](名)神をまつる殿閣。いはひ-の-いと[祝絲](名)よろひのたくぼくもどしの絲。",
+    "いはひ-の-かがみ[齋鏡](名)(一)いはひうやまふ鏡。神鏡。(二)三種神器の一、八咫鏡。",
+    "いはひ-の-つゑ[祝杖](名)「うづゑ」に同じ。いはひ-の-ぬし[齋主](名)神につかふる人。かんぬし。いはひ-の-みや[齋宮](名)かしづきいはひまつる宮。いはひみや。いつきのみや。"
+  ],
+  "groups": [
+    [
+      {
+        "quote": "いは-びと[家人](名)いへびと。",
+        "range": [
+          3426,
+          3445
+        ],
+        "xyxy": [
+          1018,
+          1880,
+          1077,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "家人"
+          ],
+          "reading": [
+            "いは-びと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いへびと。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いはひ-どの[齋殿](名)神をまつる殿閣。",
+        "range": [
+          3445,
+          3468
+        ],
+        "xyxy": [
+          979,
+          1880,
+          1035,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "齋殿"
+          ],
+          "reading": [
+            "いはひ-どの"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神をまつる殿閣。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いはひ-の-いと[祝絲](名)よろひのたくぼくもどしの絲。",
+        "range": [
+          3468,
+          3496
+        ],
+        "xyxy": [
+          901,
+          1880,
+          993,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "祝絲"
+          ],
+          "reading": [
+            "いはひ-の-いと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "よろひのたくぼくもどしの絲。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いはひ-の-かがみ[齋鏡](名)(一)いはひうやまふ鏡。神鏡。(二)三種神器の一、八咫鏡。",
+        "range": [
+          3496,
+          3537
+        ],
+        "xyxy": [
+          813,
+          1880,
+          923,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "齋鏡"
+          ],
+          "reading": [
+            "いはひ-の-かがみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いはひうやまふ鏡。神鏡。",
+            "三種神器の一、八咫鏡。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "いはひ-の-つゑ[祝杖](名)「うづゑ」に同じ。",
+        "range": [
+          3537,
+          3562
+        ],
+        "xyxy": [
+          773,
+          1880,
+          848,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "祝杖"
+          ],
+          "reading": [
+            "いはひ-の-つゑ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "「うづゑ」に同じ。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いはひ-の-ぬし[齋主](名)神につかふる人。かんぬし。",
+        "range": [
+          3562,
+          3592
+        ],
+        "xyxy": [
+          691,
+          1880,
+          807,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "齋主"
+          ],
+          "reading": [
+            "いはひ-の-ぬし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神につかふる人。かんぬし。"
+          ]
+        },
+        "hold": ""
+      },
+      {
+        "quote": "いはひ-の-みや[齋宮](名)かしづきいはひまつる宮。いはひみや。いつきのみや。",
+        "range": [
+          3592,
+          3632
+        ],
+        "xyxy": [
+          607,
+          1880,
+          724,
+          2588
+        ],
+        "fields": {
+          "headword": [
+            "齋宮"
+          ],
+          "reading": [
+            "いはひ-の-みや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "かしづきいはひまつる宮。いはひみや。いつきのみや。"
+          ]
+        },
+        "hold": ""
+      }
+    ]
+  ],
+  "prior_profiles": {
+    "jirin-continuous-1": {
+      "dictionary": "jirin",
+      "volume": "1907",
+      "source_id": "863016",
+      "page": 52,
+      "input_kind": "image_transcription",
+      "version": "jirin-continuous-1",
+      "image_sha256": "8d00c4feeacb79f912ddd555abd538a191547c8317f283b54e34775351273f51",
+      "ocr_sha256": "c8fbd7fa1e0e8b8165215b46f68676fb6b84ec538ee078b05d90aa27824bfb95",
+      "example_image_sha256": "49418f8ef7973d85b3b3ce9602b28d02c707084b42d6a6847cdbc64a49198299",
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ],
+      "prompt": "『辞林』の連続した縦組本文からすべての項目を抽出する。各entryは冒頭のひらがなから次の項目直前まで改変せずに写す。先頭のかなは区切りも含めてreading、角括弧内の漢字はheadword、丸括弧内がpart_of_speech。続く本文はdefinition。番号(一)(二)がある時だけ番号を除いて語義を別々の配列要素にする。末尾の同義語と句読点はそのまま語義に残す。補完せず、各値を入力から一字も変えずに引用する。",
+      "examples": [
+        {
+          "page": 50,
+          "source_url": "https://dl.ndl.go.jp/pid/863016/1/50",
+          "xywh": [
+            1984,
+            435,
+            143,
+            679
+          ],
+          "text": "いと[最](副)甚しく。きはめて。もつとも。いと-いり[絲入](名)もめんいとの中に、きぬいとをまじへて織りたるもの。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いと[最](副)甚しく。きはめて。もつとも。",
+              "attributes": {
+                "headword": "最",
+                "reading": [
+                  "いと"
+                ],
+                "part_of_speech": [
+                  "副"
+                ],
+                "definition": [
+                  "甚しく。きはめて。もつとも。"
+                ]
+              }
+            },
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いと-いり[絲入](名)もめんいとの中に、きぬいとをまじへて織りたるもの。",
+              "attributes": {
+                "headword": "絲入",
+                "reading": [
+                  "いと-いり"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "もめんいとの中に、きぬいとをまじへて織りたるもの。"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "prior_sections": {
+    "jirin-continuous-2": {
+      "profile": {
+        "dictionary": "jirin",
+        "volume": "1907",
+        "source_id": "863016",
+        "page": 52,
+        "input_kind": "image_transcription",
+        "version": "jirin-continuous-2",
+        "image_sha256": "8d00c4feeacb79f912ddd555abd538a191547c8317f283b54e34775351273f51",
+        "ocr_sha256": "c8fbd7fa1e0e8b8165215b46f68676fb6b84ec538ee078b05d90aa27824bfb95",
+        "example_image_sha256": "49418f8ef7973d85b3b3ce9602b28d02c707084b42d6a6847cdbc64a49198299",
+        "schema_fields": [
+          "headword",
+          "reading",
+          "part_of_speech",
+          "definition"
+        ],
+        "prompt": "『辞林』の連続した縦組本文からすべての項目を抽出する。各entryは冒頭のひらがなから次の項目直前まで改変せずに写す。先頭のかなは区切りも含めてreading、角括弧内の漢字はheadword、丸括弧内がpart_of_speech。続く本文はdefinition。番号(一)(二)がある時だけ番号を除いて語義を別々の配列要素にする。末尾の同義語と句読点はそのまま語義に残す。補完せず、各値を入力から一字も変えずに引用する。",
+        "examples": [
+          {
+            "page": 50,
+            "source_url": "https://dl.ndl.go.jp/pid/863016/1/50",
+            "xywh": [
+              1984,
+              435,
+              143,
+              679
+            ],
+            "text": "いと[最](副)甚しく。きはめて。もつとも。いと-いり[絲入](名)もめんいとの中に、きぬいとをまじへて織りたるもの。",
+            "extractions": [
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いと[最](副)甚しく。きはめて。もつとも。",
+                "attributes": {
+                  "headword": "最",
+                  "reading": [
+                    "いと"
+                  ],
+                  "part_of_speech": [
+                    "副"
+                  ],
+                  "definition": [
+                    "甚しく。きはめて。もつとも。"
+                  ]
+                }
+              },
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いと-いり[絲入](名)もめんいとの中に、きぬいとをまじへて織りたるもの。",
+                "attributes": {
+                  "headword": "絲入",
+                  "reading": [
+                    "いと-いり"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "もめんいとの中に、きぬいとをまじへて織りたるもの。"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "numbered_senses": {
+          "prompt": "『辞林』の連続した縦組本文からすべての項目を抽出する。各entryは冒頭のひらがなから次の項目直前まで改変せずに写す。先頭のかなは区切りも含めてreading、角括弧内の漢字はheadword、丸括弧内がpart_of_speech。続く本文はdefinition。番号(一)(二)がある時だけ番号を除いて語義を別々の配列要素にする。末尾の同義語と句読点はそのまま語義に残す。補完せず、各値を入力から一字も変えずに引用する。 一つの見出しに複数の語義が付いている場合もentryは一件。entryに番号を残しdefinition配列に分ける。見出しを再出力しない。",
+          "examples": [
+            {
+              "page": 50,
+              "source_url": "https://dl.ndl.go.jp/pid/863016/1/50",
+              "xywh": [
+                2365,
+                431,
+                148,
+                695
+              ],
+              "text": "い-せん[移轉](名)(一)うつりかはること。うつりかはり。(二)物事の所在をうつすこと。自己の住所をかふること。",
+              "extractions": [
+                {
+                  "extraction_class": "entry",
+                  "extraction_text": "い-せん[移轉](名)(一)うつりかはること。うつりかはり。(二)物事の所在をうつすこと。自己の住所をかふること。",
+                  "attributes": {
+                    "headword": "移轉",
+                    "reading": [
+                      "い-せん"
+                    ],
+                    "part_of_speech": [
+                      "名"
+                    ],
+                    "definition": [
+                      "うつりかはること。うつりかはり。",
+                      "物事の所在をうつすこと。自己の住所をかふること。"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "passages": [
+        "いは-びと[家人](名)いへびと。いはひ-どの[齋殿](名)神をまつる殿閣。",
+        "いはひ-の-かがみ[齋鏡](名)(一)いはひうやまふ鏡。神鏡。(二)三種神器の一、八咫鏡。",
+        "いはひ-の-つゑ[祝杖](名)「うづゑ」に同じ。いはひ-の-ぬし[齋主](名)神につかふる人。かんぬし。いはひ-の-みや[齋宮](名)かしづきいはひまつる宮。いはひみや。いつきのみや。"
+      ],
+      "groups": [
+        [
+          {
+            "quote": "いは-びと[家人](名)いへびと。",
+            "range": [
+              3426,
+              3445
+            ],
+            "xyxy": [
+              1018,
+              1880,
+              1077,
+              2588
+            ],
+            "fields": {
+              "headword": [
+                "家人"
+              ],
+              "reading": [
+                "いは-びと"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いへびと。"
+              ]
+            },
+            "hold": ""
+          },
+          {
+            "quote": "いはひ-どの[齋殿](名)神をまつる殿閣。",
+            "range": [
+              3445,
+              3468
+            ],
+            "xyxy": [
+              979,
+              1880,
+              1035,
+              2588
+            ],
+            "fields": {
+              "headword": [
+                "齋殿"
+              ],
+              "reading": [
+                "いはひ-どの"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "神をまつる殿閣。"
+              ]
+            },
+            "hold": ""
+          }
+        ],
+        [
+          {
+            "quote": "いはひ-の-かがみ[齋鏡](名)(一)いはひうやまふ鏡。神鏡。(二)三種神器の一、八咫鏡。",
+            "range": [
+              3496,
+              3537
+            ],
+            "xyxy": [
+              813,
+              1880,
+              923,
+              2588
+            ],
+            "fields": {
+              "headword": [
+                "齋鏡"
+              ],
+              "reading": [
+                "いはひ-の-かがみ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いはひうやまふ鏡。神鏡。",
+                "三種神器の一、八咫鏡。"
+              ]
+            },
+            "hold": ""
+          }
+        ],
+        [
+          {
+            "quote": "いはひ-の-つゑ[祝杖](名)「うづゑ」に同じ。",
+            "range": [
+              3537,
+              3562
+            ],
+            "xyxy": [
+              773,
+              1880,
+              848,
+              2588
+            ],
+            "fields": {
+              "headword": [
+                "祝杖"
+              ],
+              "reading": [
+                "いはひ-の-つゑ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "「うづゑ」に同じ。"
+              ]
+            },
+            "hold": ""
+          },
+          {
+            "quote": "いはひ-の-ぬし[齋主](名)神につかふる人。かんぬし。",
+            "range": [
+              3562,
+              3592
+            ],
+            "xyxy": [
+              691,
+              1880,
+              807,
+              2588
+            ],
+            "fields": {
+              "headword": [
+                "齋主"
+              ],
+              "reading": [
+                "いはひ-の-ぬし"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "神につかふる人。かんぬし。"
+              ]
+            },
+            "hold": ""
+          },
+          {
+            "quote": "いはひ-の-みや[齋宮](名)かしづきいはひまつる宮。いはひみや。いつきのみや。",
+            "range": [
+              3592,
+              3632
+            ],
+            "xyxy": [
+              607,
+              1880,
+              724,
+              2588
+            ],
+            "fields": {
+              "headword": [
+                "齋宮"
+              ],
+              "reading": [
+                "いはひ-の-みや"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "かしづきいはひまつる宮。いはひみや。いつきのみや。"
+              ]
+            },
+            "hold": ""
+          }
+        ]
+      ],
+      "status": "左頁下段の3区間をAIで再判読。未校正。祝絲は対象外。見出しの仮名を歴史的仮名遣いで転記し、小字の発音注は混ぜない。丸数字は(一)(二)で示す。"
+    }
+  },
+  "profile_sections": {
+    "jirin-continuous-1": "jirin-continuous-2"
+  }
+}

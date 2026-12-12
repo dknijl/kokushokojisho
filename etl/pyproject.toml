@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kokusho-etl"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]==3.2.12", "PyYAML==6.0.3", "defusedxml==0.7.1", "jsonschema==4.25.1"]
+
+[project.scripts]
+kokusho-etl = "kokusho_etl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kokusho_etl*"]
+
+[tool.setuptools.package-data]
+kokusho_etl = ["*.json"]

@@ -1,0 +1,9 @@
+{
+  "base_version":"iroha-image-15",
+  "image_sha256":"77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked":[],
+  "profile":{
+    "version":"iroha-image-16",
+    "prompt":"古辞書から一行につき一つのentryを抽出。行全体をそのまま転記し、空白で分けた全ての語を一つも省略せずに分類せよ。最初の漢字語はheadword。片仮名は全て、最後の和訓も含めてreading配列に一語ずつ。片仮名がないときはreadingを省略。『同』『又作』『已上同』から始まる語は必ずannotations（単一の文字列、配列不可）。也で終わる語はdefinition配列。見出し・片仮名・漢文・異体字注の四語がある行は必ず四属性を出力。第4語をannotations、第3語をdefinitionに引用。字を直さず、〓や同もそのまま残す。"
+  }
+}

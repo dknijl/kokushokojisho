@@ -1,0 +1,1816 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kokusho Dictionary API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://192.168.0.200:9090/api/v1",
+      "description": "LAN deployment; no public HTTPS domain configured"
+    }
+  ],
+  "paths": {
+    "/rpc/lookup_word": {
+      "post": {
+        "operationId": "lookup_word",
+        "description": "Offsets use Unicode code points in the original text. Overlapping spans are retained. Response may be truncated to 250000 bytes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "max_candidates": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 10
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lookup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/lookup_at": {
+      "post": {
+        "operationId": "lookup_at",
+        "description": "Offsets use Unicode code points in the original text. Overlapping spans are retained. Response may be truncated to 250000 bytes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "max_candidates": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 10
+                  },
+                  "position": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lookup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/lookup_text": {
+      "post": {
+        "operationId": "lookup_text",
+        "description": "Offsets use Unicode code points in the original text. Overlapping spans are retained. Response may be truncated to 250000 bytes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "max_candidates": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "default": 3
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextLookup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/lookup_batch": {
+      "post": {
+        "operationId": "lookup_batch",
+        "description": "Unique keys. Total text length <=2048 code points. Without position each q <=64. Input order preserved; invalid input rejects entire batch.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "q": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "q"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "max_candidates": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 5
+                  }
+                },
+                "required": [
+                  "items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchLookup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/search_entries": {
+      "post": {
+        "operationId": "search_entries",
+        "description": "PGroonga query/literal search. Returns at most page_size+1 rows.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "query_mode": {
+                    "enum": [
+                      "literal",
+                      "query"
+                    ],
+                    "default": "query"
+                  },
+                  "page_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 50
+                  },
+                  "source_ids": {
+                    "description": "Match any cited ID from get_sources before pagination. Omit for all dictionaries.",
+                    "type": "array",
+                    "items": {"type": "string", "pattern": "^[0-9]{1,19}$"},
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "page_offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5000,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SearchRow"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/search_examples": {
+      "post": {
+        "operationId": "search_examples",
+        "description": "Source examples, public corpus only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "query_mode": {
+                    "enum": [
+                      "literal",
+                      "query"
+                    ],
+                    "default": "query"
+                  },
+                  "page_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 50
+                  },
+                  "page_offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5000,
+                    "default": 0
+                  },
+                  "entry_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/get_entry": {
+      "post": {
+        "operationId": "get_entry",
+        "description": "Stable numeric string ID, optional source highlighting; not found returns null.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "entry_id": {
+                    "type": "string"
+                  },
+                  "q": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "query_mode": {
+                    "enum": [
+                      "literal",
+                      "query"
+                    ],
+                    "default": "literal"
+                  }
+                },
+                "required": [
+                  "entry_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Entry"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/get_sources": {
+      "post": {
+        "operationId": "get_sources",
+        "description": "Public attribution or release information.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/get_release_info": {
+      "post": {
+        "operationId": "get_release_info",
+        "description": "Public attribution or release information.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/get_ocr_sources": {
+      "post": {
+        "operationId": "get_ocr_sources",
+        "description": "Public attribution or release information.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/search_ocr": {
+      "post": {
+        "operationId": "search_ocr",
+        "description": "Page OCR with Unicode highlight positions; uncorrected.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "query_mode": {
+                    "enum": [
+                      "literal",
+                      "query"
+                    ],
+                    "default": "query"
+                  },
+                  "page_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 50
+                  },
+                  "page_offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5000,
+                    "default": 0
+                  },
+                  "filter_source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/get_ocr_page": {
+      "post": {
+        "operationId": "get_ocr_page",
+        "description": "Complete page OCR and provenance; optional highlights.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page_id": {
+                    "type": "string"
+                  },
+                  "q": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "query_mode": {
+                    "enum": [
+                      "literal",
+                      "query"
+                    ],
+                    "default": "literal"
+                  }
+                },
+                "required": [
+                  "page_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Citation": {
+        "type": "object",
+        "properties": {
+          "attribution": {
+            "type": "object",
+            "description": "公開翻刻のクレジット、加工内容、固定版の出典。表示・再利用時に引き継ぐ。",
+            "properties": {
+              "credit": {
+                "type": "string"
+              },
+              "changes": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "credit",
+              "changes",
+              "url"
+            ]
+          },
+          "image_rights": {
+            "type": "object",
+            "description": "翻刻テキストのrightsとは別の原本画像の利用条件。",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "edition_label": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "rights": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label"
+            ]
+          },
+          "span_start": {
+            "type": "integer",
+            "description": "元のOCRページに対するUnicodeコードポイント位置。半開区間。"
+          },
+          "span_end": {
+            "type": "integer",
+            "description": "元のOCRページに対するUnicodeコードポイント位置。半開区間。"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "iiif_manifest_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "canvas_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "page",
+          "source_url",
+          "rights"
+        ]
+      },
+      "Candidate": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "string"
+          },
+          "surface": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "headword": {
+            "type": "string"
+          },
+          "reading": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part_of_speech": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "form_type": {
+            "type": "string"
+          },
+          "conjugation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "match_type": {
+            "enum": [
+              "exact_surface",
+              "normalized"
+            ]
+          },
+          "senses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sense_id": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "definition_kind": {
+                  "enum": [
+                    "original",
+                    "modern"
+                  ]
+                },
+                "review_status": {
+                  "enum": [
+                    "provisional",
+                    "human_verified",
+                    "source_transcription"
+                  ]
+                },
+                "citations": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Citation"
+                  }
+                }
+              },
+              "required": [
+                "sense_id",
+                "definition",
+                "review_status",
+                "citations"
+              ]
+            },
+            "description": "May be empty only with cited headword_index.definition_status=unlinked or source_transcription.note_status=not_in_dataset. Absence is never an empty fabricated sense."
+          },
+          "has_more_senses": {
+            "type": "boolean"
+          },
+          "entry_url": {
+            "type": "string"
+          },
+          "headword_index": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeadwordIndex"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_transcription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceTranscription"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "machine_extraction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MachineExtractionSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entry_id",
+          "surface",
+          "start",
+          "end",
+          "headword",
+          "senses",
+          "entry_url"
+        ]
+      },
+      "Lookup": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "const": "1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "offset_unit": {
+            "const": "unicode_codepoint"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            }
+          }
+        },
+        "required": [
+          "api_version",
+          "dataset_version",
+          "query",
+          "offset_unit",
+          "truncated",
+          "candidates"
+        ]
+      },
+      "TextLookup": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "const": "1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "offset_unit": {
+            "const": "unicode_codepoint"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer"
+                },
+                "end": {
+                  "type": "integer"
+                },
+                "surface": {
+                  "type": "string"
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Candidate"
+                  }
+                },
+                "truncated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "surface",
+                "candidates",
+                "truncated"
+              ]
+            }
+          }
+        },
+        "required": [
+          "api_version",
+          "dataset_version",
+          "query",
+          "offset_unit",
+          "truncated",
+          "matches"
+        ]
+      },
+      "BatchLookup": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "const": "1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Candidate"
+                  }
+                },
+                "truncated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "key",
+                "candidates",
+                "truncated"
+              ]
+            }
+          }
+        },
+        "required": [
+          "api_version",
+          "dataset_version",
+          "results"
+        ]
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "headword": {
+            "type": "string"
+          },
+          "reading": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part_of_speech": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "forms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "type"
+              ]
+            }
+          },
+          "senses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "definition_modern": {
+                  "type": "string"
+                },
+                "definition_original": {
+                  "type": "string"
+                },
+                "review_status": {
+                  "type": "string"
+                },
+                "modernization_status": {
+                  "type": "string"
+                },
+                "citations": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Citation"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "definition_modern",
+                "definition_original",
+                "review_status",
+                "citations"
+              ]
+            },
+            "description": "May be empty only with cited headword_index.definition_status=unlinked or source_transcription.note_status=not_in_dataset. Absence is never an empty fabricated sense."
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "headword_index": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeadwordIndex"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_transcription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceTranscription"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "machine_extraction": {
+            "$ref": "#/components/schemas/MachineExtraction"
+          }
+        },
+        "required": [
+          "id",
+          "headword",
+          "senses"
+        ]
+      },
+      "SearchRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "headword": {
+            "type": "string"
+          },
+          "reading": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part_of_speech": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "source_count": {
+            "type": "integer"
+          },
+          "exact_rank": {
+            "type": "integer"
+          },
+          "score": {
+            "type": "number"
+          },
+          "headword_highlights": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "reading_highlights": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "summary_highlights": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "headword",
+          "summary",
+          "source_count",
+          "exact_rank",
+          "score"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "HeadwordIndex": {
+        "type": "object",
+        "description": "NINJAL Genkai Ver.202510 headword-only TSV. No definitions are inferred. linked_ocr is a reciprocal exact match of page, reading, written headword and POS, not human review.",
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "pattern": "^GENKAI:[0-9]{6}$"
+          },
+          "version": {
+            "const": "202510"
+          },
+          "definition_status": {
+            "enum": [
+              "linked_ocr",
+              "unlinked"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ]
+          },
+          "credit": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          }
+        },
+        "required": [
+          "entry_id",
+          "version",
+          "definition_status",
+          "url",
+          "license",
+          "credit",
+          "changes",
+          "citations"
+        ]
+      },
+      "SourceTranscription": {
+        "type": "object",
+        "description": "Work-specific CC BY 4.0 public Jisho-goi transcription. Empty notes remain absent; no modern definition is inferred. Full fields with original spelling are supplied only by get_entry.",
+        "properties": {
+          "entry_id": {
+            "type": "string"
+          },
+          "dataset": {
+            "enum": [
+              "jiruisho",
+              "bunmei"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "snapshot_date": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "entry_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "note_status": {
+            "enum": [
+              "present",
+              "not_in_dataset"
+            ]
+          },
+          "license": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ]
+          },
+          "credit": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          },
+          "readings": {
+            "type": "array",
+            "description": "get_entry only. Source-separated whole-headword and character-specific readings with exact visible-table offsets; character readings are not lookup aliases for the whole word.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "headword_reading",
+                    "character_reading"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "original": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "integer"
+                },
+                "end": {
+                  "type": "integer"
+                },
+                "character_position": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "original",
+                "start",
+                "end",
+                "character_position"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entry_id",
+          "dataset",
+          "title",
+          "version",
+          "note_status",
+          "url",
+          "entry_url",
+          "license",
+          "credit",
+          "changes",
+          "citations"
+        ]
+      },
+      "MachineExtractionSummary": {
+        "type": "object",
+        "required": [
+          "definition_status",
+          "review_status",
+          "citations"
+        ],
+        "properties": {
+          "definition_status": {
+            "enum": [
+              "extracted",
+              "not_extracted"
+            ],
+            "description": "この機械抽出の語義取得状態。既存の説明が別途存在することがあります。"
+          },
+          "review_status": {
+            "const": "provisional"
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          }
+        }
+      },
+      "MachineExtraction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MachineExtractionSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "source_entry_key": {
+                "type": "string"
+              },
+              "record_sha256": {
+                "type": "string"
+              },
+              "run_id": {
+                "type": "string"
+              },
+              "import_id": {
+                "type": "string"
+              },
+              "engine_version": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "prompt_version": {
+                "type": "string"
+              },
+              "raw_text": {
+                "type": "string"
+              },
+              "engine": {
+                "const": "LangExtract"
+              },
+              "model_versions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "values"
+                  ],
+                  "properties": {
+                    "name": {
+                      "enum": [
+                        "headword",
+                        "reading",
+                        "historical_reading",
+                        "definition",
+                        "part_of_speech",
+                        "variants",
+                        "onyomi",
+                        "kunyomi",
+                        "examples",
+                        "citations",
+                        "category",
+                        "annotations"
+                      ]
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "text",
+                          "citations"
+                        ],
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          },
+                          "citations": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "$ref": "#/components/schemas/Citation"
+                            }
+                          },
+                          "highlights": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "input_hashes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "integer"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "raw_highlights": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "index_binding": {
+                "$ref": "#/components/schemas/GenkaiIndexBinding"
+              }
+            }
+          }
+        ]
+      },
+      "GenkaiIndexBinding": {
+        "type": "object",
+        "required": [
+          "entry_id",
+          "version",
+          "tsv_sha256",
+          "policy",
+          "matched_headword",
+          "matched_reading",
+          "matched_part_of_speech",
+          "page"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "pattern": "^GENKAI:[0-9]{6}$"
+          },
+          "version": {
+            "const": "202510"
+          },
+          "tsv_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "policy": {
+            "const": "same_head_page_headword_reading_pos_reciprocal_v1"
+          },
+          "matched_headword": {
+            "type": "string"
+          },
+          "matched_reading": {
+            "type": "string"
+          },
+          "matched_part_of_speech": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "description": "Exact reciprocal binding to the existing pinned NINJAL public index identity; OCR text remains uncorrected."
+      }
+    }
+  }
+}

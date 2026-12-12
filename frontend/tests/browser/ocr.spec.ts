@@ -1,0 +1,34 @@
+import { test, expect } from "./support";
+
+test("real OCR collection can be searched, read and traced to its source", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires the explicitly selected live-data profile and acquired NDL sources.");
+  await page.goto("/");
+  await page.getByLabel("検索対象").selectOption("ocr");
+  await page.getByLabel("見出し語・読み・意味").fill("山");
+  await page.getByRole("button", { name: "検索" }).click();
+  await expect(page).toHaveURL(/\/ocr\?/);
+  await expect(page.getByRole("heading", { name: "「山」のOCR検索結果" })).toBeVisible();
+  await page.getByLabel("資料で絞り込む").selectOption("992954");
+  await page.getByRole("button", { name: "絞り込む", exact: true }).click();
+  await expect(page).toHaveURL(/source=992954/);
+  const first = page.locator(".ocr-result a").first();
+  await expect(first).toBeVisible();
+  await expect(first).toContainText("言海");
+  await first.click();
+  await expect(page.locator(".ocr-text")).toContainText("山");
+  await expect(page.getByText("未校正OCR", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "原本画像を開く" })).toHaveAttribute("href", /^https:\/\/dl\.ndl\.go\.jp\/pid\/[0-9]+\/1\/[0-9]+$/);
+  await page.reload();
+  await expect(page.locator(".ocr-text")).toContainText("山");
+  await page.getByRole("link", { name: "OCR検索へ戻る" }).click();
+  await expect(page.getByLabel("見出し語・読み・意味")).toHaveValue("山");
+  await page.getByRole("link", { name: "収録資料", exact: true }).click();
+  await expect(page.locator(".source-card").filter({ hasText: "言海" }).first()).toBeVisible();
+  await expect(page.locator(".source-card").filter({ hasText: "大日本国語辞典" }).first()).toBeVisible();
+  const licenses = page.getByRole("region", { name: "資料別ライセンス一覧" });
+  await expect(licenses.getByRole("link", { name: "https://creativecommons.org/publicdomain/mark/1.0/deed.ja", exact: true }).first()).toBeVisible();
+  await expect(licenses.getByRole("link", { name: /PDM確認根拠/ }).first()).toHaveAttribute("href", /\/api\/iiif\/\d+\/manifest.json$/);
+  await expect(licenses.getByRole("link", { name: /OCR利用条件/ }).first()).toHaveAttribute("href", "https://lab.ndl.go.jp/service/tsugidigi/");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

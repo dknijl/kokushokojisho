@@ -1,0 +1,18 @@
+# Local verification — 2026-12-11
+
+`python3 scripts/verify.py --live-data` passed. `verification.json` binds all thirteen declared checks to the current source digest. This certifies the tested software flows, not scholarly accuracy, internet deployment, or all performance targets.
+
+- 38 ETL tests, 19 frontend/SDK tests, 7 real DB/HTTP/publication tests, and 14 Chromium browser flows passed (78 total), plus SQL assertions for query grammar, Unicode, all variant mappings, input limits and role isolation.
+- Svelte/TypeScript and production application/SDK builds passed. npm audit reported zero known vulnerabilities.
+- Browser checks covered actual dictionary entries, dictionary/OCR highlighting, selection and cursor lookup, whole-text suggestions, multiple candidates, mobile width, independent-origin HTML widgets, CORS including error responses, IME, paging and stale-response recovery.
+- All 199 curated entries and 110 forms passed public API lookup checks, including exact per-sense quote preservation and provisional status; see `modern-coverage.json` and `modern-lookup.json`. Browser tests also exercised all meanings in the reader popup, source links, inflected text selection and retry after a failed detail request.
+- Browser scenarios drain the shared-IP rate-limit buckets between cases; production throttling remains enabled and HTTP 429 is still tested.
+- Logical backup restored into a separate database. Reconstructed indexes, release metadata, dictionary detail hashes, lookup form counts, variant lookup, word/position responses, OCR metadata/text hashes and search results matched. See `restore.txt`.
+- LAN `/read` returned HTTP 200 at `http://192.168.0.200:9090`. DB and PostgREST remain private to Docker.
+- Corpus: 127,115 provisional dictionary entries / 128,425 original senses from 3 dictionaries in 7 volumes; 254,340 lookup-form rows (185,456 distinct surfaces). 199 entries (189 distinct readings) contain 339 source-grounded AI modern gloss drafts. 110 registered forms are supported by source examples or printed conjugation tables. Human-reviewed senses and independently indexed classical examples remain unpopulated.
+- OCR: 24 NDL PDM volumes / 5,532 pages. The revised highlight implementation processed all pages and retained 21,552 matches for the corpus probe. Immutable source acquisition evidence remains in `ocr-corpus-check.json` and `source-acquisition.json`.
+- All five revised Dainihon volumes were reprocessed: 101,848 entries across 2,749 OCR pages. Empty OCR boxes no longer quarantine whole pages; braced written forms are recognized with heading-position and token evidence. Every retained citation was checked against immutable raw OCR. Full headword recall remains unverified; see `dictionary-coverage.json` and `../dictionary-coverage.md`.
+- Restore comparison hashes every full entry before aggregating the ordered hashes, avoiding an 833 MB JSON concatenation. The same complete entry set, counts, source data, release information and searches are compared. A failed validation database was removed after recovery; the published database was retained.
+- Earlier lookup measurements (before this gloss expansion) are in `lookup-benchmark.json`; earlier implementations are retained separately. The 1,024-character concurrent case exceeds the provisional one-second target. Measurements include PostgREST/DB round trips, not nginx/LAN or a cold disk cache.
+
+Home, reader and external-widget screenshots are ignored artifacts under `frontend/test-results/`. Remaining data, review and deployment work is listed in `../reader-status.md`. No commit, push, npm publication or internet deployment was performed.

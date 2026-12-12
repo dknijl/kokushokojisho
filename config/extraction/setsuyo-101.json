@@ -1,0 +1,35 @@
+{
+  "dictionary":"setsuyo","volume":"本文","source_id":"3439535","version":"setsuyo-image-2",
+  "schema_fields":["headword","reading","definition","annotations"],
+  "input_kind":"image_transcription","page":101,
+  "ocr_sha256":"0c8027a3a566b7393d7f5d3116dd19b061724a67a7998412e360907daba901d9",
+  "image_sha256":"9ab702c1bf0cf15f4bcf85229e40138d22644b881b89957495e0af9939cfc50c",
+  "example_image_sha256":"6c5d83ae36078fee49997db026be2c83aaf72c4ffaee33b74b2e0da76c0dfacc",
+  "prompt":"Extract entries from this vertical transcription of 節用集. Each new line corresponds to a red entry mark. Quote each complete line verbatim, spaces included, as entry. Separate the large kanji headword, the small katakana reading (array), and the explanatory Chinese text after it. A descriptive gloss, including the name or function of an object, goes into definition as an array. A ditto mark 同 or 同上, and notes with 又作 or 或作 belong in annotations, not reading. Do not expand 同, invent missing kana, restore 〓 or modernize the text. Omit absent fields. Return JSON.",
+  "examples":[
+    {"page":103,"source_url":"https://dl.ndl.go.jp/pid/3439535/1/103","xywh":[3850,475,265,620],
+     "text":"拙者 セツシヤ\n小師 弟子","extractions":[
+      {"extraction_class":"entry","extraction_text":"拙者 セツシヤ","attributes":{"headword":"拙者","reading":["セツシヤ"]}},
+      {"extraction_class":"entry","extraction_text":"小師 弟子","attributes":{"headword":"小師","definition":["弟子"]}}]},
+    {"page":103,"source_url":"https://dl.ndl.go.jp/pid/3439535/1/103","xywh":[1695,1350,275,805],
+     "text":"錢 ゼニ\n青銅 セイドウ 銅錢名\n青蚨 セイフ 同上","extractions":[
+      {"extraction_class":"entry","extraction_text":"錢 ゼニ","attributes":{"headword":"錢","reading":["ゼニ"]}},
+      {"extraction_class":"entry","extraction_text":"青銅 セイドウ 銅錢名","attributes":{"headword":"青銅","reading":["セイドウ"],"definition":["銅錢名"]}},
+      {"extraction_class":"entry","extraction_text":"青蚨 セイフ 同上","attributes":{"headword":"青蚨","reading":["セイフ"],"annotations":"同上"}}]}
+  ],
+  "columns":[
+    "文章博士 モンシヤウノ 翰林學士\n主水正 モントノカミ 膳部〓",
+    "〓 モトヽリ\n股 モ",
+    "門無關 モンムクワン 〓\n牧溪\n默庵 モクアン 宋人〓\n蒙恬 モウテン 始製筆",
+    "牧溪和尚 モツケイワシヤウ 宋朝〓",
+    "伯勞 モズ\n百舌鳥 同\n鵙 同",
+    "毛氈 モウセン\n木蘭地 モクランヂ\n燒〓 モエグイ\n木綿 モメン\n帽子 モウス\n物相 モツサウ 盛飯器\n紋紗 モンシヤ",
+    "梅花 モイクワ 綾\n母度呂權 モトロシトシ\n毛顆 筆名\n灰 モヂ 布名\n萌黄權 モヨギソドシ",
+    "文書 モンシヨ 文證\n持籠 モツコ 持土\n〓 モタイ 〓酒器\n目録 モクロク\n蒙求 モウギウ\n質 モツコ 〓",
+    "鬢 モトイ 古語〓\n文選 モンセン\n裳衣 モスソ\n裳 モ\n鉗 モガネ 鐵\n青黃 モエギ\n萌黃 同",
+    "櫻瓜 モミウリ\n海雲 モヅク 海藻\n粉 モミ 米〓\n餅 モチ",
+    "問許 モンジン 〓\n物怪 モノケ 或作物化\n文盲 モンマウ 又作文亡\n蒙昧 モウマイ 無智\n沒収 モツシユ 〓",
+    "勿論 モチロン\n朦 モウ\n問答 モンタフ\n模樣 モヤウ\n持成 モテナス 又作面成\n不屑 モノノカストモ\n以外 モツテノホカ",
+    "師友 モロトモニ\n淺聞 モリキク〓\n門標 モンジヤク\n門着 同\n蒙機 モウキ 又作蒙氣\n罔絶 モダエル\n物云 モノイフ\n沐浴 モクヨク"
+  ]
+}

@@ -1,0 +1,887 @@
+{
+  "run_id": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+  "metrics": {
+    "aligned": 28,
+    "clear": 20,
+    "definition_matches": 3,
+    "definitions": 3,
+    "eligible": 20,
+    "explicit_readings": 13,
+    "field_matches": 27,
+    "head_matches": 20,
+    "held": 8,
+    "missing": 0,
+    "outputs": 28,
+    "pair_matches": 13,
+    "reading_matches": 13,
+    "slots": 28,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/3438234/1/3",
+  "validation": {
+    "entries": 20,
+    "errors": 8,
+    "missing_chunks": 0,
+    "report_id": "d73e5a2470f945340bd1a3fe36d8eb0aa0371ae70f9b235a4129a7d99455a972",
+    "run_id": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+    "status": "image_check_partial",
+    "uncovered_spans": 7
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 8986,
+    "invocation_wall_seconds_measured": 68.8554811659269,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 1178,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 68.3333286633715,
+    "run_id": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+    "source_characters_per_second": 3.2967600568062085,
+    "successful_requests": 15,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_responses": [
+    {
+      "chunk_id": "6168b83807dc42a95001ca6246e2faafe7d2d90b116eb4fb100ad502b4d8380c",
+      "prompt_sha256": "45f46b9104140dd2c5755174349b3bd8971598514945606008840b6334f71b94",
+      "usage": {
+        "input_tokens": 891,
+        "model_version": "dk9b:latest",
+        "output_tokens": 157
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "織女 シヨク ニヨ タナハタツメ",
+            "entry_attributes": {
+              "headword": "織女",
+              "reading": [
+                "シヨク",
+                "ニヨ",
+                "タナハタツメ"
+              ]
+            }
+          },
+          {
+            "entry": "穗 タルヒ",
+            "entry_attributes": {
+              "headword": "穗",
+              "reading": [
+                "タルヒ"
+              ]
+            }
+          },
+          {
+            "entry": "〓 タナヒク",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "タナヒク"
+              ]
+            }
+          },
+          {
+            "entry": "炁〓〓 已上同",
+            "entry_attributes": {
+              "headword": "炁〓〓",
+              "annotations": "已上同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "8dba7f81121b94283dad8ec5c52c8797b744e544d21bc11d7ba169c51f7c96a2",
+      "prompt_sha256": "43a3736488b03894b7ad7670dc5e105bd79c3e1c072a3515c180dd86f2c2059b",
+      "usage": {
+        "input_tokens": 796,
+        "model_version": "dk9b:latest",
+        "output_tokens": 104
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "嵩 タケ 山大曰一山高也 又作崧",
+            "entry_attributes": {
+              "headword": "嵩",
+              "reading": [
+                "タケ"
+              ],
+              "definition": [
+                "山大曰一山高也"
+              ],
+              "annotations": "又作崧"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "190d5cd07e1ab545305746b99a26713b65d034f0dcf9c3d77e5b815033691253",
+      "prompt_sha256": "44de0b547aab8b234b3c151580bcc24ac2158adec7b551c4f9314c8218fbe3f0",
+      "usage": {
+        "input_tokens": 293,
+        "model_version": "dk9b:latest",
+        "output_tokens": 33
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "嶽 同",
+            "entry_attributes": {
+              "headword": "嶽",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "f2e2645387329810863134fe5aeb669b1f8393e2912bf2983478f5f4da1ffa35",
+      "prompt_sha256": "920c7be88c0f1ef21b625314690c88d2971aaed21ed70fb0e7858e5ff0d581b3",
+      "usage": {
+        "input_tokens": 873,
+        "model_version": "dk9b:latest",
+        "output_tokens": 110
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "谷 コク タニ",
+            "entry_attributes": {
+              "headword": "谷",
+              "reading": [
+                "コク",
+                "タニ"
+              ]
+            }
+          },
+          {
+            "entry": "〓 カク 同",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "カク"
+              ],
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "坑 カウ 同",
+            "entry_attributes": {
+              "headword": "坑",
+              "reading": [
+                "カウ"
+              ],
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "468068a9667e5e5c335f69ec5ab455956ec4a5d5804859f8ac67225f9d0970b0",
+      "prompt_sha256": "2e3d38294b1e02b3683445780bb2f75ebb118db7b7b5800e85a6b1159c3fe433",
+      "usage": {
+        "input_tokens": 292,
+        "model_version": "dk9b:latest",
+        "output_tokens": 57
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "豁 同",
+            "entry_attributes": {
+              "headword": "豁",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "fee08c4071f0d6d08c81548761e208a04573235945568961d1ba9f16badad9eb",
+      "prompt_sha256": "7e8969383704e6c4754db8f7713024924549bb3ffd381d08bc35909b1a5671d7",
+      "usage": {
+        "input_tokens": 869,
+        "model_version": "dk9b:latest",
+        "output_tokens": 61
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "谿 ケイ 同又作溪",
+            "entry_attributes": {
+              "headword": "谿",
+              "reading": [
+                "ケイ"
+              ],
+              "annotations": "同又作溪"
+            }
+          },
+          {
+            "entry": "澗 カン",
+            "entry_attributes": {
+              "headword": "澗",
+              "reading": [
+                "カン"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "0ae11c7e00bc44713d07baac42f1190d926529a1fe43f1374fb7bf535d5f5d71",
+      "prompt_sha256": "e9b1700ed5c4f2693eb3024d40e76104e07fb490b8d1f7bf01166e95b6956e26",
+      "usage": {
+        "input_tokens": 292,
+        "model_version": "dk9b:latest",
+        "output_tokens": 57
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "干 同",
+            "entry_attributes": {
+              "headword": "干",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "b3ec1866a6d18220671e65c366f29edb40a1f2f2095db371df5cde74ff899a82",
+      "prompt_sha256": "1143c29a04f88532162061e1fff38d39a3359e56de87029810eede6a670921c5",
+      "usage": {
+        "input_tokens": 861,
+        "model_version": "dk9b:latest",
+        "output_tokens": 33
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "瀧 ラウ タキ",
+            "entry_attributes": {
+              "headword": "瀧",
+              "reading": [
+                "ラウ",
+                "タキ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "2289ad6564a4f8007edb9fc4630a7dcbc2e13d70f5b6d4e7598b40afbcddc557",
+      "prompt_sha256": "4a9ec51736ca3965ae6a8f193bef08ef1f291a215eb1a28b40c60e1ad8c22232",
+      "usage": {
+        "input_tokens": 293,
+        "model_version": "dk9b:latest",
+        "output_tokens": 59
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "飛泉 同",
+            "entry_attributes": {
+              "headword": "飛泉",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "141c9de3162a93dc3bfc5424f50e4750956e21d6131c5ae521b69280938e3d5f",
+      "prompt_sha256": "f7f57eed84ebceda55d79eda2a08a7f3dccdc8f13fde4c3ebd0135f25a52a1c7",
+      "usage": {
+        "input_tokens": 864,
+        "model_version": "dk9b:latest",
+        "output_tokens": 37
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "〓 〓 タマリミツ",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "タマリミツ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "be0990d169d38db587f3a79629b7388414bc5dc71f7c3bb7a5b670b091dc0655",
+      "prompt_sha256": "7e82d98c939216f7fd3f5f278a75439945bf4f7f1fae073cf2b568c543f244e4",
+      "usage": {
+        "input_tokens": 292,
+        "model_version": "dk9b:latest",
+        "output_tokens": 57
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "潤 同",
+            "entry_attributes": {
+              "headword": "潤",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "507412f2f87b6f61ead8c87a13285caaf8b7a911c81f6df7701f5ebcfdd491f3",
+      "prompt_sha256": "cf30556659f4046b279572134fd4b1505675c40a0de3aa2e8c1bc5920737f747",
+      "usage": {
+        "input_tokens": 293,
+        "model_version": "dk9b:latest",
+        "output_tokens": 33
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "〓 同",
+            "entry_attributes": {
+              "headword": "〓",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "11fd376faa94152aa1db20756c0c77f41657086e7bd1f79b6332a04e038bf81a",
+      "prompt_sha256": "599b68a7a7dc8ccf2030cd1647b88ee3e35e5483cac532790e99df305ae539bf",
+      "usage": {
+        "input_tokens": 293,
+        "model_version": "dk9b:latest",
+        "output_tokens": 59
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "渟 同",
+            "entry_attributes": {
+              "headword": "渟",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "39f47f2b89fd1bd5f2c133a2d046e208808bed466b9b620ac0cb5483ac28a340",
+      "prompt_sha256": "a34c3e387b33f7fc73090a9fd87f193ca486c7ea6f2849ad1d40cf73cf0f72ee",
+      "usage": {
+        "input_tokens": 881,
+        "model_version": "dk9b:latest",
+        "output_tokens": 98
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "田 テン タ",
+            "entry_attributes": {
+              "headword": "田",
+              "reading": [
+                "テン",
+                "タ"
+              ]
+            }
+          },
+          {
+            "entry": "〓 同荒田〓",
+            "entry_attributes": {
+              "headword": "〓",
+              "annotations": "同荒田〓"
+            }
+          },
+          {
+            "entry": "畎 ケン タミソ 田中溝也",
+            "entry_attributes": {
+              "headword": "畎",
+              "reading": [
+                "ケン",
+                "タミソ"
+              ],
+              "definition": [
+                "田中溝也"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "53430d128cbcfe075187c37b3b6daf9a552f30e195880bfbb7049fefb6d07c7f",
+      "prompt_sha256": "a779db96faee84f44c71ab524c6406c00c349ce643864f5975d019b0e91c9994",
+      "usage": {
+        "input_tokens": 903,
+        "model_version": "dk9b:latest",
+        "output_tokens": 223
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "住路 タ〓チ",
+            "entry_attributes": {
+              "headword": "住路",
+              "reading": [
+                "タ〓チ"
+              ]
+            }
+          },
+          {
+            "entry": "阡 行南北曰一",
+            "entry_attributes": {
+              "headword": "阡",
+              "definition": [
+                "行南北曰一"
+              ]
+            }
+          },
+          {
+            "entry": "廊廟 ラウ ヘウ タカミクラ",
+            "entry_attributes": {
+              "headword": "廊廟",
+              "reading": [
+                "ラウ",
+                "ヘウ",
+                "タカミクラ"
+              ]
+            }
+          },
+          {
+            "entry": "樓閣 ロウ カク タカトノ",
+            "entry_attributes": {
+              "headword": "樓閣",
+              "reading": [
+                "ロウ",
+                "カク",
+                "タカトノ"
+              ]
+            }
+          },
+          {
+            "entry": "臺 タイ",
+            "entry_attributes": {
+              "headword": "臺",
+              "reading": [
+                "タイ"
+              ]
+            }
+          },
+          {
+            "entry": "對 同用〓北一",
+            "entry_attributes": {
+              "headword": "對",
+              "annotations": "同用〓北一"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "same_input_trials": [
+    {
+      "version": 20,
+      "run_id": "16b78b882565f1a957c12637fea1b24f931915f787877e1a96f6a38c64b0c313",
+      "metrics": {
+        "aligned": 28,
+        "clear": 20,
+        "definition_matches": 3,
+        "definitions": 3,
+        "eligible": 18,
+        "explicit_readings": 13,
+        "field_matches": 25,
+        "head_matches": 20,
+        "held": 10,
+        "missing": 0,
+        "outputs": 28,
+        "pair_matches": 13,
+        "reading_matches": 13,
+        "slots": 28,
+        "spurious_readings": 2,
+        "ungrounded": 0
+      },
+      "usage": {
+        "estimated_usd": null,
+        "failed_attempts": 0,
+        "input_tokens_measured": 5262,
+        "invocation_wall_seconds_measured": 45.6297470421996,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "output_tokens_measured": 929,
+        "possible_unrecorded_requests": false,
+        "pricing_source": "operator_supplied_rates",
+        "request_seconds": 45.574433541856706,
+        "run_id": "16b78b882565f1a957c12637fea1b24f931915f787877e1a96f6a38c64b0c313",
+        "source_characters_per_second": 4.974824861292007,
+        "successful_requests": 6,
+        "unfinished_invocations": 0,
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+        "usage_unavailable_requests": 0
+      }
+    }
+  ],
+  "cumulative_usage": {
+    "successful_requests": 21,
+    "failed_attempts": 0,
+    "request_seconds": 113.90776220522821,
+    "input_tokens_measured": 14248,
+    "output_tokens_measured": 2107
+  },
+  "publication": {
+    "bound_entries": 0,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "1022544039134993665"
+    ],
+    "errors": [
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:251838bbfcde634de1a824e193a42eda3e87b80fd35c40363cd10e1867618aaf"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:3c9249e60c9e35190f6a27b6e12c0fb5fc9add6a14548cce38a30dc59492444a"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:127af4ef02e7de17ae7d94bbeeecfc7f75bbc53bb53ac1b1dfc4733a7a285eef"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:9d6e363b34dacb9ab0aa434b45d13370519cd42a2683add9a8d34965d858c3f1"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:63ed6a1cd2e499401d59358864981dbf0234475b0b9628ed5255c248b554f1f8"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:5669405366709dd90964d56c43211a899998ee05e26f4dde57e7ce29c4a2316c"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:9359c38c37a4ddf8c2c0b391ac92f1d8a5e3448d118be86deef122c104cb94e7"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:1de827cf8a788a22c4b139fb792f1f252d9fa653bea540ae366e3e883fe56200"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:8f0a0b9bac8c28a9fa26c0839e4d37b9c1c5640629ce3bf7b3486b733acad029"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:79f8d17b008f57e61bd0fb300bd505f17191b5a6b379318c6335d381d0abc5b4"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:31e6ff96025e0270b71d3820beae13320bf704ea274a4541b4f7f54b10e6a1a8"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:b7def9744ef56cfa6de17eaf4e248dda14937ca5c270b3109441ab0664b60cdd"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:5fad245bffecc45032e8d08ee23e49fd0919e832ba13296f86bd8ca967d3001f"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:3d5520762c5ff600b0b37287ecdb24bdf0d5a32fcf04b01456be9eda677f869c"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:c11c79407249f37d5497f69e022ee132c8e5036e182c8bb2c4a9b446febe367c"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:d2715735440f677bf6b681e5c80eb46198b5dec083dfd141d1fbf8321d6f79cc"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:e0eb7fa234596628e8e181da6697a44fc877c3d007954ab242ec0b98efdd656f"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:23749f3cc0e7bd98a57c7930b144d93ef8fc1a2103479c369bfe559aa4a422dc"
+      },
+      {
+        "reason": "canonical_conflict",
+        "source_entry_key": "lx:be33b75cb29b2dc3b1ff0d10fa561db1012606d054abf7a15a9ccbaa3e27182e"
+      }
+    ],
+    "import_id": "cb554c789a85305c15230ae4253dfbde227f28b6f69a611a9fa119f024fa9888",
+    "model_called": false,
+    "new_entries": 1,
+    "preview_sha256": "94cdba921ebda3a2a446e186b71ba102ccc6be9ff59e5d2bc4dcecccde17cb0c",
+    "review_status": "provisional",
+    "run_id": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+    "status": "published"
+  },
+  "previous": "iroha-middle-3-v19",
+  "retained_entries": 19,
+  "released": [
+    {
+      "region": [
+        1640,
+        780,
+        335,
+        480
+      ],
+      "entry_id": "162709931480765441",
+      "text": "織女 シヨク ニヨ タナハタツメ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "33f0e0e29f6ed387df82805de78e4f8cb883416164f87c3ee99818ba51197cd9"
+    },
+    {
+      "region": [
+        1640,
+        1260,
+        335,
+        420
+      ],
+      "entry_id": "249671958553021621",
+      "text": "穗 タルヒ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "119bb759ca52706f040db7a15ca54253f81920d429eb5896693a2d0472aaa9d3"
+    },
+    {
+      "region": [
+        1150,
+        1250,
+        305,
+        415
+      ],
+      "entry_id": "801139895276277888",
+      "text": "嶽 同",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "fdd8edbec636092b03ec46592d5e1dc835e835ae34818ecc12203384d7614a72"
+    },
+    {
+      "region": [
+        1150,
+        1665,
+        305,
+        460
+      ],
+      "entry_id": "482340756202507971",
+      "text": "谷 コク タニ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "9bfd8cc32499ff1614823c7170974bd715e43223d4c929a5a354474ef3c6fec3"
+    },
+    {
+      "region": [
+        1150,
+        2560,
+        305,
+        445
+      ],
+      "entry_id": "752015774335048953",
+      "text": "坑 カウ 同",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "5e0bdb07ea6e40493e1e68fca977d9df566b9592bbfbd5e59e4095a185ad9601"
+    },
+    {
+      "region": [
+        1150,
+        3005,
+        305,
+        490
+      ],
+      "entry_id": "688458140533014462",
+      "text": "豁 同",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "2f68fbd05b8e9d059c05dda4c1f0d8356f1bcf2fa61cf8553205883d3f05ed28"
+    },
+    {
+      "region": [
+        885,
+        775,
+        302,
+        465
+      ],
+      "entry_id": "140958754132368444",
+      "text": "谿 ケイ 同又作溪",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "eaa9eecef1cf9064fc613779fe6b1840a05e45ebda826554c6661ce387042ec2"
+    },
+    {
+      "region": [
+        885,
+        1665,
+        302,
+        460
+      ],
+      "entry_id": "880228871586896861",
+      "text": "干 同",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "177074ce05bce09a4bbb028f1d0ff5b0022039ebfb35810cef4b82e5080e17ee"
+    },
+    {
+      "region": [
+        885,
+        2125,
+        302,
+        430
+      ],
+      "entry_id": "1135003073995850621",
+      "text": "瀧 ラウ タキ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "c8029d31c75105ca0d299b8f810782abe6caae4412886bf6345bad817fada6ce"
+    },
+    {
+      "region": [
+        674,
+        775,
+        268,
+        460
+      ],
+      "entry_id": "314394311126826309",
+      "text": "潤 同",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "22d7ffa5b18e08e55a3f2bb056e42bb4d19644d52958a3cbef109df8072cef4e"
+    },
+    {
+      "region": [
+        674,
+        1665,
+        268,
+        460
+      ],
+      "entry_id": "901675881027394926",
+      "text": "渟 同",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "11521252bfeb55f12e7780e43c802afaddf472cc34668dd09382eb2feb3142d9"
+    },
+    {
+      "region": [
+        674,
+        2125,
+        268,
+        425
+      ],
+      "entry_id": "701013315340749052",
+      "text": "田 テン タ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "c3b6eda16ea2d646b57112632b9c38c0401c7a019e5ccb16e788f4188ff10069"
+    },
+    {
+      "region": [
+        390,
+        1685,
+        300,
+        450
+      ],
+      "entry_id": "320602162832414918",
+      "text": "廊廟 ラウ ヘウ タカミクラ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "4bfab82b50b520ef937930062b2a9b1154798441a5050ee232079dca77989b2f"
+    },
+    {
+      "region": [
+        390,
+        2135,
+        300,
+        435
+      ],
+      "entry_id": "1003133621422228117",
+      "text": "樓閣 ロウ カク タカトノ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "3046ae6860812f259f662addb86cb597a6a2bce0caf8985527c08d467359e8a8"
+    },
+    {
+      "region": [
+        390,
+        2570,
+        300,
+        435
+      ],
+      "entry_id": "852671970609866126",
+      "text": "臺 タイ",
+      "published_run": "233a356fa5adbf97ccb58faa051b382a811e67c2c66caeec702795c5626ddae6",
+      "published_sha256": "8cfcb978dfb795c034fc705db058e3182c4a698d5264fdfcd83f047f15ffaf9e"
+    },
+    {
+      "region": [
+        674,
+        3005,
+        268,
+        490
+      ],
+      "entry_id": "245441529578903043",
+      "text": "畎 ケン タミソ 田中溝也",
+      "published_run": "943b652ae7a0bbf7eff5c3710745164e246332f42985361f19b62cb4df429504",
+      "published_sha256": "29c33e98fb03f9ad859d57a8ffa0ad917e27ce4bf4bd8f624bfa19e355d22994"
+    },
+    {
+      "region": [
+        1150,
+        775,
+        305,
+        475
+      ],
+      "entry_id": "935051452867043279",
+      "text": "嵩 タケ 山大曰一山高也 又作崧",
+      "published_run": "1f9b824f82a1051da5bd58886d646f9092e1b4cc4eca8db0ee34730b3433b6de",
+      "published_sha256": "13f6dc4dedf71aac5865d7662243379fd345c80ae7745704108d32266d54b7ea"
+    },
+    {
+      "region": [
+        885,
+        1240,
+        302,
+        425
+      ],
+      "entry_id": "143013011438511871",
+      "text": "澗 カン",
+      "published_run": "4b8f67014252bb46cf651a8edaa649f19ca179f10f070bb759c438e4741df1a4",
+      "published_sha256": "d9c2eeb0db53f33f144d806ec760a1efc800e8c673357248e68858fecdecb366"
+    },
+    {
+      "region": [
+        390,
+        1240,
+        300,
+        445
+      ],
+      "entry_id": "696412776634392136",
+      "text": "阡 行南北曰一",
+      "published_run": "4b8f67014252bb46cf651a8edaa649f19ca179f10f070bb759c438e4741df1a4",
+      "published_sha256": "e69554cb27cc36751a16d01eda38a566b5881428805728e1a80a70d365629845"
+    },
+    {
+      "region": [
+        885,
+        2555,
+        302,
+        485
+      ],
+      "entry_id": "1022544039134993665",
+      "text": "飛泉 同",
+      "published_run": "cdca49e01004c3d50d5a3eb2abc2760376866cd86d04a54e949fe562ef1008b4",
+      "published_sha256": "594b99255f9e3983c11953dcd7723ad068ec0d417155fba1c8ba44c7d1598a55"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "dictionary": "iroha",
+  "volume": "中",
+  "source_id": "3438234",
+  "version": "iroha-image-6",
+  "input_kind": "image_transcription",
+  "page": 3,
+  "ocr_sha256": "b6bea5bf14b231ae3d07cca3e44fbfa01bd0590047aa2d2979e8728a6c4a5ef3",
+  "image_sha256": "77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "prompt": "Extract entries from this transcription of a vertically laid out Japanese dictionary. Each physical tier is a new line. Copy each complete line verbatim as entry (including spaces). Analyze the small text next to each large headword:\nheadword = printed heading at the beginning of the line.\nreading = list of ALL separate katakana strings on this line, INCLUDING the final Japanese kun reading, in printed order. Split the three readings into THREE array elements if there are two on readings and one kun reading. Never classify katakana as annotations.\nannotations = the full Chinese small-print note, including 同, 已上同, 又作 etc., as one string. 同 by itself is always an annotation. Never classify Chinese characters as readings.\nKeep 〓 as an unresolved glyph. Omit missing attributes. Never supply text by inference. Output JSON.",
+  "example_image_sha256": "b8189db3f2e03bb2b123fcb96f21c5676ac92fc19d60903cc861efe78e2181e4",
+  "examples": [
+    {
+      "page": 31,
+      "source_url": "https://dl.ndl.go.jp/pid/3438234/1/31",
+      "xywh": [
+        1030,
+        776,
+        504,
+        860
+      ],
+      "text": "圖書寮 フムノツカサ ツシヨレウ\n追捕使 ツイフシ",
+      "extractions": [
+        {
+          "extraction_class": "entry",
+          "extraction_text": "圖書寮 フムノツカサ ツシヨレウ",
+          "attributes": {
+            "headword": "圖書寮",
+            "reading": [
+              "フムノツカサ",
+              "ツシヨレウ"
+            ]
+          }
+        },
+        {
+          "extraction_class": "entry",
+          "extraction_text": "追捕使 ツイフシ",
+          "attributes": {
+            "headword": "追捕使",
+            "reading": [
+              "ツイフシ"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "source_url": "https://dl.ndl.go.jp/pid/3438234/1/31",
+      "xywh": [
+        1940,
+        1960,
+        205,
+        572
+      ],
+      "text": "八部 ヤノヘ\n有馬 アリマ\n能勢",
+      "extractions": [
+        {
+          "extraction_class": "entry",
+          "extraction_text": "八部 ヤノヘ",
+          "attributes": {
+            "headword": "八部",
+            "reading": [
+              "ヤノヘ"
+            ]
+          }
+        },
+        {
+          "extraction_class": "entry",
+          "extraction_text": "有馬 アリマ",
+          "attributes": {
+            "headword": "有馬",
+            "reading": [
+              "アリマ"
+            ]
+          }
+        },
+        {
+          "extraction_class": "entry",
+          "extraction_text": "能勢",
+          "attributes": {
+            "headword": "能勢"
+          }
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "source_url": "https://dl.ndl.go.jp/pid/3438234/1/31",
+      "xywh": [
+        4145,
+        1670,
+        255,
+        857
+      ],
+      "text": "徒然 ツレ〱\n无事 同",
+      "extractions": [
+        {
+          "extraction_class": "entry",
+          "extraction_text": "徒然 ツレ〱",
+          "attributes": {
+            "headword": "徒然",
+            "reading": [
+              "ツレ〱"
+            ]
+          }
+        },
+        {
+          "extraction_class": "entry",
+          "extraction_text": "无事 同",
+          "attributes": {
+            "headword": "无事",
+            "annotations": "同"
+          }
+        }
+      ]
+    }
+  ],
+  "columns": [
+    "織女 シヨク ニヨ タナハタツメ\n穗 タルヒ\n〓 タナヒク\n炁〓〓 已上同",
+    "嵩 タケ 山大曰一山高也又作山〓\n嶽 同\n谷 コク タニ\n〓 カク 同\n坑 カウ 同\n豁 同",
+    "谿 ケイ 同又作溪\n澗 カン 同又作〓〓\n干 同\n瀧 ラウ タキ\n飛泉 同〓懸河〓下〓又作〓\n〓 〓 タマリミツ",
+    "潤 同\n〓 同\n渟 同\n田 テン タ\n〓 同荒田〓\n畎 〓 タミソ 田中溝也",
+    "住路 タ〓チ\n阡 タ〓ノミチ 行南北曰一\n廊廟 ラウ ヘウ タカミクラ\n樓閣 ロウ カク タカトノ\n臺 タイ\n對 同用〓北一"
+  ]
+}

@@ -1,0 +1,6279 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 114,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-114-2",
+    "image_sha256": "a7178c1e1a14ad80f348518524f9e9ecbc2f70804b76944f1196fc0cccca3d59",
+    "ocr_sha256": "61c2fed92eeb16c567fadde6f6865cf33c3d0964301ac29851e4f67e95106fdd",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "printed_variants": true,
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "いもがほ(名)痘瘡アル顏。麻面",
+        "ranges": [
+          [
+            29,
+            45
+          ]
+        ],
+        "xyxy": [
+          4018,
+          478,
+          4091,
+          987
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003261",
+        "fields": {
+          "headword": [
+            "いもがほ"
+          ],
+          "reading": [
+            "いもがほ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "痘瘡アル顏。麻面"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-がら(名)【芋幹】芋ノ莖ヲ乾シタルモノ、食用トス。芋莖共生ナルヲずのきト云フ。芋苗",
+        "ranges": [
+          [
+            45,
+            88
+          ]
+        ],
+        "xyxy": [
+          3888,
+          478,
+          4017,
+          1250
+        ],
+        "location": "右頁上段",
+        "hold": "芋莖の枠とずのきの仮名が不鮮明",
+        "index_id": "GENKAI:003262",
+        "fields": {
+          "headword": [
+            "芋幹"
+          ],
+          "reading": [
+            "いも-がら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "芋ノ莖ヲ乾シタルモノ、食用トス。芋莖共生ナルヲずのきト云フ。芋苗"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-ざけ(名)【薯酒】やまのいもヲ擂リテ加ヘタル酒。",
+        "ranges": [
+          [
+            88,
+            114
+          ]
+        ],
+        "xyxy": [
+          3825,
+          477,
+          3889,
+          1253
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003263",
+        "fields": {
+          "headword": [
+            "薯酒"
+          ],
+          "reading": [
+            "いも-ざけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "やまのいもヲ擂リテ加ヘタル酒。"
+          ]
+        }
+      },
+      {
+        "quote": "いもし(名)芋莖ニ同ジ。",
+        "ranges": [
+          [
+            114,
+            131
+          ]
+        ],
+        "xyxy": [
+          3751,
+          461,
+          3847,
+          845
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003264",
+        "fields": {
+          "headword": [
+            "いもし"
+          ],
+          "reading": [
+            "いもし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "芋莖ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "いもじ(名)鑄物師ニ同ジ。",
+        "ranges": [
+          [
+            131,
+            145
+          ]
+        ],
+        "xyxy": [
+          3702,
+          461,
+          3762,
+          901
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003265",
+        "fields": {
+          "headword": [
+            "いもじ"
+          ],
+          "reading": [
+            "いもじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鑄物師ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "い-もじ(名)ゆもじニ同ジ。",
+        "ranges": [
+          [
+            145,
+            157
+          ]
+        ],
+        "xyxy": [
+          3637,
+          453,
+          3695,
+          865
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003266",
+        "fields": {
+          "headword": [
+            "い-もじ"
+          ],
+          "reading": [
+            "い-もじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ゆもじニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "いも-しうとめ(名)妻ノ姉妹。",
+        "ranges": [
+          [
+            157,
+            171
+          ]
+        ],
+        "xyxy": [
+          3581,
+          464,
+          3634,
+          919
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003267",
+        "fields": {
+          "headword": [
+            "いも-しうとめ"
+          ],
+          "reading": [
+            "いも-しうとめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妻ノ姉妹。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-しんじよ(名)【薯糝薯】やまのいも、又ハつくねいもヲ擦シ、豆腐ニ和シテ、茹デタルモノ。",
+        "ranges": [
+          [
+            171,
+            215
+          ]
+        ],
+        "xyxy": [
+          3452,
+          474,
+          3576,
+          1242
+        ],
+        "location": "右頁上段",
+        "hold": "見出し中央の糝と動詞の字形",
+        "index_id": "GENKAI:003268",
+        "fields": {
+          "headword": [
+            "薯糝薯"
+          ],
+          "reading": [
+            "いも-しんじよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "やまのいも、又ハつくねいもヲ擦シ、豆腐ニ和シテ、茹デタルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-じる(名)【芋汁】いものはヲ入レテ煮タル味噌汁。",
+        "ranges": [
+          [
+            215,
+            240
+          ]
+        ],
+        "xyxy": [
+          3323,
+          477,
+          3451,
+          1240
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003269",
+        "fields": {
+          "headword": [
+            "芋汁"
+          ],
+          "reading": [
+            "いも-じる"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いものはヲ入レテ煮タル味噌汁。"
+          ]
+        }
+      },
+      {
+        "quote": "いも-じる(名)【薯汁】とろろぢるニ同ジ。",
+        "ranges": [
+          [
+            240,
+            257
+          ]
+        ],
+        "xyxy": [
+          3260,
+          475,
+          3318,
+          1051
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003270",
+        "fields": {
+          "headword": [
+            "薯汁"
+          ],
+          "reading": [
+            "いも-じる"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "とろろぢるニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-せ(名)【妹脊】(一)妹ト夫ト。男女(二)夫婦。メヲト。(三)兄妹。姉弟。",
+        "ranges": [
+          [
+            257,
+            294
+          ]
+        ],
+        "xyxy": [
+          3133,
+          477,
+          3267,
+          1237
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003271",
+        "fields": {
+          "headword": [
+            "妹脊"
+          ],
+          "reading": [
+            "いも-せ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妹ト夫ト。男女",
+            "夫婦。メヲト。",
+            "兄妹。姉弟。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いもせ-どり(名)【妹脊鳥】ほととぎすノ異名。",
+        "ranges": [
+          [
+            294,
+            317
+          ]
+        ],
+        "xyxy": [
+          3064,
+          460,
+          3126,
+          1125
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003272",
+        "fields": {
+          "headword": [
+            "妹脊鳥"
+          ],
+          "reading": [
+            "いもせ-どり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ほととぎすノ異名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-だこ(名)【芋蛸】いものはト蛸ノ肉トヲ共ニ煮ツケタルモノ。",
+        "ranges": [
+          [
+            317,
+            346
+          ]
+        ],
+        "xyxy": [
+          2940,
+          477,
+          3064,
+          1234
+        ],
+        "location": "右頁上段",
+        "hold": "いものはの末字不鮮明",
+        "index_id": "GENKAI:003273",
+        "fields": {
+          "headword": [
+            "芋蛸"
+          ],
+          "reading": [
+            "いも-だこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いものはト蛸ノ肉トヲ共ニ煮ツケタルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-でんがく(名)【芋田樂】さといもノ根塊、子、共ニ串ニサシ、豆腐ノでんがくノ如ク味噌ヲ塗リテ炙リタルモノ。",
+        "ranges": [
+          [
+            346,
+            399
+          ]
+        ],
+        "xyxy": [
+          2761,
+          474,
+          2952,
+          1237
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003274",
+        "fields": {
+          "headword": [
+            "芋田樂"
+          ],
+          "reading": [
+            "いも-でんがく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さといもノ根塊、子、共ニ串ニサシ、豆腐ノでんがくノ如ク味噌ヲ塗リテ炙リタルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "いもと(名)【妹】いもうとノ約。",
+        "ranges": [
+          [
+            399,
+            412
+          ]
+        ],
+        "xyxy": [
+          2692,
+          477,
+          2758,
+          919
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003275",
+        "fields": {
+          "headword": [
+            "妹"
+          ],
+          "reading": [
+            "いもと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いもうとノ約。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いもの(名)【鑄物】金類ヲ鎔シテ鑄テ作レル器ノ總稱。(鍛物ニ對ス)鑄器",
+        "ranges": [
+          [
+            412,
+            443
+          ]
+        ],
+        "xyxy": [
+          2570,
+          475,
+          2686,
+          1234
+        ],
+        "location": "右頁上段",
+        "hold": "鑄テの直前の字形",
+        "index_id": "GENKAI:003276",
+        "fields": {
+          "headword": [
+            "鑄物"
+          ],
+          "reading": [
+            "いもの"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "金類ヲ鎔シテ鑄テ作レル器ノ總稱。(鍛物ニ對ス)鑄器"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いものこ(名)【芋子】さといもノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            444,
+            464
+          ]
+        ],
+        "xyxy": [
+          4150,
+          1276,
+          4212,
+          1895
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003277",
+        "fields": {
+          "headword": [
+            "芋子"
+          ],
+          "reading": [
+            "いものこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さといもノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "いもの-し(名)【鑄物師】鑄物ヲ作ル工人。イモシ。鑄工",
+        "ranges": [
+          [
+            464,
+            487
+          ]
+        ],
+        "xyxy": [
+          4025,
+          1275,
+          4147,
+          2035
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003278",
+        "fields": {
+          "headword": [
+            "鑄物師"
+          ],
+          "reading": [
+            "いもの-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鑄物ヲ作ル工人。イモシ。鑄工"
+          ]
+        }
+      },
+      {
+        "quote": "いもばたけ(名)【芋畠】さといもヲ植エタル畑。",
+        "ranges": [
+          [
+            487,
+            509
+          ]
+        ],
+        "xyxy": [
+          3958,
+          1275,
+          4018,
+          1934
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003279",
+        "fields": {
+          "headword": [
+            "芋畠"
+          ],
+          "reading": [
+            "いもばたけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さといもヲ植エタル畑。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いもひ(名)齋フコト。「ーノ場」",
+        "ranges": [
+          [
+            509,
+            530
+          ]
+        ],
+        "xyxy": [
+          3897,
+          1257,
+          3974,
+          1709
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003280",
+        "fields": {
+          "headword": [
+            "いもひ"
+          ],
+          "reading": [
+            "いもひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "齋フコト。「ーノ場」"
+          ]
+        }
+      },
+      {
+        "quote": "いも-ふ(自動・規・一)齋ム、ノ延。",
+        "ranges": [
+          [
+            530,
+            560
+          ]
+        ],
+        "xyxy": [
+          3831,
+          1260,
+          3894,
+          1912
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003281",
+        "fields": {
+          "headword": [
+            "いも-ふ"
+          ],
+          "reading": [
+            "いも-ふ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "齋ム、ノ延。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いも-むし(名)【芋蟲】芋ノ葉ノ上ニ生ズル蟲、形、蠶ニ似テ、大サ、一二寸ヨリ三四寸ニ至ル、色ハ綠、黑、褐ナド數種アリ、後ニ羽化シテ、大蝶トナル、多クハやまてふてふナリ、種類多シ。蛹",
+        "ranges": [
+          [
+            560,
+            645
+          ]
+        ],
+        "xyxy": [
+          3581,
+          1276,
+          3827,
+          2036
+        ],
+        "location": "右頁中段",
+        "hold": "末尾の枠字が不鮮明",
+        "index_id": "GENKAI:003282",
+        "fields": {
+          "headword": [
+            "芋蟲"
+          ],
+          "reading": [
+            "いも-むし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "芋ノ葉ノ上ニ生ズル蟲、形、蠶ニ似テ、大サ、一二寸ヨリ三四寸ニ至ル、色ハ綠、黑、褐ナド數種アリ、後ニ羽化シテ、大蝶トナル、多クハやまてふてふナリ、種類多シ。蛹"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや(副)否ノ轉。「ー、然ルコトアラズ」",
+        "ranges": [
+          [
+            645,
+            666
+          ]
+        ],
+        "xyxy": [
+          3515,
+          1274,
+          3589,
+          1796
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003283",
+        "fields": {
+          "headword": [
+            "いや"
+          ],
+          "reading": [
+            "いや"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "否ノ轉。「ー、然ルコトアラズ」"
+          ]
+        }
+      },
+      {
+        "quote": "いや(名)否ト嫌フコト。欲セヌコト。「ーニ思フ」ー諾無シ」",
+        "ranges": [
+          [
+            666,
+            697
+          ]
+        ],
+        "xyxy": [
+          3454,
+          1252,
+          3531,
+          2044
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003284",
+        "fields": {
+          "headword": [
+            "いや"
+          ],
+          "reading": [
+            "いや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "否ト嫌フコト。欲セヌコト。「ーニ思フ」ー諾無シ」"
+          ]
+        }
+      },
+      {
+        "quote": "い-や(感)〔いハ發語〕驚歎スル聲。ヤ。「ーコレハ」ーハヤ」",
+        "ranges": [
+          [
+            697,
+            725
+          ]
+        ],
+        "xyxy": [
+          3393,
+          1252,
+          3448,
+          2044
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003285",
+        "fields": {
+          "headword": [
+            "い-や"
+          ],
+          "reading": [
+            "い-や"
+          ],
+          "part_of_speech": [
+            "感"
+          ],
+          "definition": [
+            "〔いハ發語〕驚歎スル聲。ヤ。「ーコレハ」ーハヤ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや(接頭)【彌】イヨイヨ。最モ。「ー增ス」ー遠シ」ー先ニ」",
+        "ranges": [
+          [
+            725,
+            755
+          ]
+        ],
+        "xyxy": [
+          3265,
+          1271,
+          3390,
+          2027
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003286",
+        "fields": {
+          "headword": [
+            "彌"
+          ],
+          "reading": [
+            "いや"
+          ],
+          "part_of_speech": [
+            "接頭"
+          ],
+          "definition": [
+            "イヨイヨ。最モ。「ー增ス」ー遠シ」ー先ニ」"
+          ]
+        }
+      },
+      {
+        "quote": "いや-いとこ(名)【彌從弟】父ノいとこノ子。フタイトコ。マタイトコ。再從兄弟",
+        "ranges": [
+          [
+            755,
+            790
+          ]
+        ],
+        "xyxy": [
+          3134,
+          1276,
+          3258,
+          2040
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003287",
+        "fields": {
+          "headword": [
+            "彌從弟"
+          ],
+          "reading": [
+            "いや-いとこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "父ノいとこノ子。フタイトコ。マタイトコ。再從兄弟"
+          ]
+        }
+      },
+      {
+        "quote": "いや-いや(副)否ヲ重ネテ意ヲ强クスル語。",
+        "ranges": [
+          [
+            790,
+            809
+          ]
+        ],
+        "xyxy": [
+          3066,
+          1268,
+          3143,
+          1885
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003288",
+        "fields": {
+          "headword": [
+            "いや-いや"
+          ],
+          "reading": [
+            "いや-いや"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "否ヲ重ネテ意ヲ强クスル語。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-おひ(名)【彌生】(一)草木ノイヨイヨ生ヒ重ナルコト。(二)陰曆、三月ノ異稱、草木、日ニ茂レバナリ。ヤヨヒ。「ーノ月」三月",
+        "ranges": [
+          [
+            809,
+            869
+          ]
+        ],
+        "xyxy": [
+          2886,
+          1248,
+          3064,
+          2044
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003289",
+        "fields": {
+          "headword": [
+            "彌生"
+          ],
+          "reading": [
+            "いや-おひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草木ノイヨイヨ生ヒ重ナルコト。",
+            "陰曆、三月ノ異稱、草木、日ニ茂レバナリ。ヤヨヒ。「ーノ月」三月"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-が-うへ-に(副)【彌上】イヨイヨ。其上ニ。",
+        "ranges": [
+          [
+            869,
+            893
+          ]
+        ],
+        "xyxy": [
+          2817,
+          1257,
+          2872,
+          1906
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003290",
+        "fields": {
+          "headword": [
+            "彌上"
+          ],
+          "reading": [
+            "いや-が-うへ-に"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "イヨイヨ。其上ニ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-し(形・二)【賤】〈卑〉(一)尊カラズ。身分低シ。「位ー」(二)賤ムベシ。劣リタリ。下品ナリ。「風俗ー」(三)卑劣ナリ。潔カラズ。「心ー」",
+        "ranges": [
+          [
+            893,
+            977
+          ]
+        ],
+        "xyxy": [
+          2629,
+          1276,
+          2811,
+          2030
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003291",
+        "fields": {
+          "headword": [
+            "賤"
+          ],
+          "reading": [
+            "いや-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "尊カラズ。身分低シ。「位ー」",
+            "賤ムベシ。劣リタリ。下品ナリ。「風俗ー」",
+            "卑劣ナリ。潔カラズ。「心ー」"
+          ],
+          "variants": [
+            "卑"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いやしく-も(副)【苟】〔賤シクトモ、ノ義〕假初ニモ。「ー名家ノ子ニ生レ」",
+        "ranges": [
+          [
+            977,
+            1001
+          ],
+          [
+            1002,
+            1010
+          ]
+        ],
+        "xyxy": [
+          2569,
+          1273,
+          4208,
+          2336
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003292",
+        "fields": {
+          "headword": [
+            "苟"
+          ],
+          "reading": [
+            "いやしく-も"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔賤シクトモ、ノ義〕假初ニモ。「ー名家ノ子ニ生レ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いやしみ(名)【賤】イヤシムコト。サゲスミ。「人ノーヲ受ク」",
+        "ranges": [
+          [
+            1010,
+            1038
+          ]
+        ],
+        "xyxy": [
+          4088,
+          2070,
+          4155,
+          2841
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003293",
+        "fields": {
+          "headword": [
+            "賤"
+          ],
+          "reading": [
+            "いやしみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イヤシムコト。サゲスミ。「人ノーヲ受ク」"
+          ]
+        }
+      },
+      {
+        "quote": "いやし-む(他動・規・一)【賤】賤シト見ル。見下ス。輕ンズ。サゲスム。",
+        "ranges": [
+          [
+            1038,
+            1084
+          ]
+        ],
+        "xyxy": [
+          3963,
+          2071,
+          4091,
+          2841
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003294",
+        "fields": {
+          "headword": [
+            "賤"
+          ],
+          "reading": [
+            "いやし-む"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "賤シト見ル。見下ス。輕ンズ。サゲスム。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いやし-ん-ず(他動・不規・二)【賤】〔懸ミズ、ノ音便〕いやしむニ同ジ。",
+        "ranges": [
+          [
+            1084,
+            1133
+          ]
+        ],
+        "xyxy": [
+          3831,
+          2070,
+          3979,
+          2851
+        ],
+        "location": "右頁下段",
+        "hold": "音便注の冒頭の字形",
+        "index_id": "GENKAI:003295",
+        "fields": {
+          "headword": [
+            "賤"
+          ],
+          "reading": [
+            "いやし-ん-ず"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "〔懸ミズ、ノ音便〕いやしむニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-す(他動・規・一)【癒】病ヲ治ム。治ス。ナホス。",
+        "ranges": [
+          [
+            1133,
+            1169
+          ]
+        ],
+        "xyxy": [
+          3711,
+          2072,
+          3836,
+          2841
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003296",
+        "fields": {
+          "headword": [
+            "癒"
+          ],
+          "reading": [
+            "いや-す"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "病ヲ治ム。治ス。ナホス。"
+          ]
+        }
+      },
+      {
+        "quote": "いやちこ-に(副)イチジルク。甚ダ明ニ。灼然",
+        "ranges": [
+          [
+            1169,
+            1190
+          ]
+        ],
+        "xyxy": [
+          3645,
+          2070,
+          3701,
+          2700
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003297",
+        "fields": {
+          "headword": [
+            "いやちこ-に"
+          ],
+          "reading": [
+            "いやちこ-に"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "イチジルク。甚ダ明ニ。灼然"
+          ]
+        }
+      },
+      {
+        "quote": "いや-つぎつぎ-に(副)【彌繼嗣】永ク跡ヲ繼ギテ。「ー天ノ下知シ召シシヲ」",
+        "ranges": [
+          [
+            1190,
+            1225
+          ]
+        ],
+        "xyxy": [
+          3515,
+          2051,
+          3640,
+          2838
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003298",
+        "fields": {
+          "headword": [
+            "彌繼嗣"
+          ],
+          "reading": [
+            "いや-つぎつぎ-に"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "永ク跡ヲ繼ギテ。「ー天ノ下知シ召シシヲ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-まし(副)【彌增】イヨイヨ增シテ。マスマス。彌",
+        "ranges": [
+          [
+            1225,
+            1249
+          ]
+        ],
+        "xyxy": [
+          3454,
+          2072,
+          3525,
+          2756
+        ],
+        "location": "右頁下段",
+        "hold": "增の字体が索引と異なる",
+        "index_id": "GENKAI:003299",
+        "fields": {
+          "headword": [
+            "彌增"
+          ],
+          "reading": [
+            "いや-まし"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "イヨイヨ增シテ。マスマス。彌"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-む(他動・規・一)【否】否ミ嫌フ。",
+        "ranges": [
+          [
+            1249,
+            1279
+          ]
+        ],
+        "xyxy": [
+          3393,
+          2056,
+          3467,
+          2777
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003300",
+        "fields": {
+          "headword": [
+            "否"
+          ],
+          "reading": [
+            "いや-む"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "否ミ嫌フ。"
+          ]
+        }
+      },
+      {
+        "quote": "いややか-に(副)いよやかにニ同ジ。",
+        "ranges": [
+          [
+            1279,
+            1296
+          ]
+        ],
+        "xyxy": [
+          3327,
+          2054,
+          3385,
+          2581
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003301",
+        "fields": {
+          "headword": [
+            "いややか-に"
+          ],
+          "reading": [
+            "いややか-に"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "いよやかにニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いや-ら-し(形・二)〔否ラシ、ノ義〕(一)嫌ハシ。(二)イロメカシ。",
+        "ranges": [
+          [
+            1296,
+            1346
+          ]
+        ],
+        "xyxy": [
+          3204,
+          2051,
+          3339,
+          2841
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003302",
+        "fields": {
+          "headword": [
+            "いや-ら-し"
+          ],
+          "reading": [
+            "いや-ら-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "嫌ハシ。",
+            "イロメカシ。"
+          ],
+          "annotations": [
+            "〔否ラシ、ノ義〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いやををな-し(形・一)否モ諾モナシ。(否ムヲ强フル意)",
+        "ranges": [
+          [
+            1346,
+            1385
+          ]
+        ],
+        "xyxy": [
+          3074,
+          2070,
+          3217,
+          2830
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003303",
+        "fields": {
+          "headword": [
+            "いやををな-し"
+          ],
+          "reading": [
+            "いやををな-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "否モ諾モナシ。(否ムヲ强フル意)"
+          ]
+        }
+      },
+      {
+        "quote": "い-ゆ(自動・規・二)【癒】病、治マル。治ス。全快ス。本復ス。",
+        "ranges": [
+          [
+            1385,
+            1431
+          ]
+        ],
+        "xyxy": [
+          2947,
+          2072,
+          3085,
+          2830
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003304",
+        "fields": {
+          "headword": [
+            "癒"
+          ],
+          "reading": [
+            "い-ゆ"
+          ],
+          "part_of_speech": [
+            "自動・規・二"
+          ],
+          "definition": [
+            "病、治マル。治ス。全快ス。本復ス。"
+          ]
+        }
+      },
+      {
+        "quote": "い-ゆ-く(自動・規・一)【行】〔いハ發語〕行クニ同ジ。",
+        "ranges": [
+          [
+            1431,
+            1469
+          ]
+        ],
+        "xyxy": [
+          2822,
+          2058,
+          2947,
+          2830
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003305",
+        "fields": {
+          "headword": [
+            "行"
+          ],
+          "reading": [
+            "い-ゆ-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔いハ發語〕行クニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ(副)彌ノ轉。「ー以テ」",
+        "ranges": [
+          [
+            1469,
+            1484
+          ]
+        ],
+        "xyxy": [
+          2760,
+          2070,
+          2826,
+          2474
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003306",
+        "fields": {
+          "headword": [
+            "いよ"
+          ],
+          "reading": [
+            "いよ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "彌ノ轉。「ー以テ」"
+          ]
+        }
+      },
+      {
+        "quote": "いよ(感)喝采ハヤス聲。「ーウマイ」",
+        "ranges": [
+          [
+            1484,
+            1504
+          ]
+        ],
+        "xyxy": [
+          2700,
+          2048,
+          2770,
+          2564
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003307",
+        "fields": {
+          "headword": [
+            "いよ"
+          ],
+          "reading": [
+            "いよ"
+          ],
+          "part_of_speech": [
+            "感"
+          ],
+          "definition": [
+            "喝采ハヤス聲。「ーウマイ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-いよ(副)【彌】(一)其上ニ進ミテ。マスマス。「ー高シ」ー行ハル」(二)事極マリテ。終ニ。「ー此ノ如ク決ル」到頭",
+        "ranges": [
+          [
+            1504,
+            1560
+          ],
+          [
+            1561,
+            1563
+          ]
+        ],
+        "xyxy": [
+          2280,
+          506,
+          2702,
+          2835
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003308",
+        "fields": {
+          "headword": [
+            "彌"
+          ],
+          "reading": [
+            "いよ-いよ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "其上ニ進ミテ。マスマス。「ー高シ」ー行ハル」",
+            "事極マリテ。終ニ。「ー此ノ如ク決ル」到頭"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-かづら(名)すずめのをだけノ蔓生ナルモノ、葉ハくそかづらニ似テ、長クシテ毛ナク臭ナシ、秋、葉ノ間ニ、小叉ヲ出シテ、數小花ヲ開ク、五瓣ニシテ、色、紫黑ナリ、ふなばらノ花ニ似タリ、莢モ同ジ。蔓生白前",
+        "ranges": [
+          [
+            1563,
+            1663
+          ]
+        ],
+        "xyxy": [
+          2030,
+          474,
+          2291,
+          1241
+        ],
+        "location": "左頁上段",
+        "hold": "植物名の仮名を保留",
+        "index_id": "GENKAI:003309",
+        "fields": {
+          "headword": [
+            "いよ-かづら"
+          ],
+          "reading": [
+            "いよ-かづら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "すずめのをだけノ蔓生ナルモノ、葉ハくそかづらニ似テ、長クシテ毛ナク臭ナシ、秋、葉ノ間ニ、小叉ヲ出シテ、數小花ヲ開ク、五瓣ニシテ、色、紫黑ナリ、ふなばらノ花ニ似タリ、莢モ同ジ。蔓生白前"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-じろめ(名)【伊豫鑞】〔伊豫ノ產、其名ヲ專ラニス〕鑛物、硫化安素、色錫ニ似テ芒線ナシ、質堅クシテ碎ケ易シ、藥用トシ、又、活字、或ハ半鐘ヲ鑄ルナド種種ノ工作ニ用ヰル、伊豫、溫泉郡、川登村、阿波、海部郡、皆瀨村、肥後ノ天草島等ヨリ產ズ。",
+        "ranges": [
+          [
+            1663,
+            1782
+          ]
+        ],
+        "xyxy": [
+          1722,
+          473,
+          2033,
+          1248
+        ],
+        "location": "左頁上段",
+        "hold": "芒線の語と村名を保留",
+        "index_id": "GENKAI:003310",
+        "fields": {
+          "headword": [
+            "伊豫鑞"
+          ],
+          "reading": [
+            "いよ-じろめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔伊豫ノ產、其名ヲ專ラニス〕鑛物、硫化安素、色錫ニ似テ芒線ナシ、質堅クシテ碎ケ易シ、藥用トシ、又、活字、或ハ半鐘ヲ鑄ルナド種種ノ工作ニ用ヰル、伊豫、溫泉郡、川登村、阿波、海部郡、皆瀨村、肥後ノ天草島等ヨリ產ズ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよす(名)いよすだれニ同ジ。",
+        "ranges": [
+          [
+            1782,
+            1796
+          ]
+        ],
+        "xyxy": [
+          1660,
+          475,
+          1720,
+          924
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003311",
+        "fields": {
+          "headword": [
+            "いよす"
+          ],
+          "reading": [
+            "いよす"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いよすだれニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-すだれ(名)【伊豫簾】伊豫、浮穴郡、父之川村ヨリ產出スル簾、露ノ峯ノ山中ノ篠、極メテ細ク、六七尺モ延ブ、其莖ニテ編ムト云。",
+        "ranges": [
+          [
+            1796,
+            1857
+          ]
+        ],
+        "xyxy": [
+          1472,
+          477,
+          1664,
+          1251
+        ],
+        "location": "左頁上段",
+        "hold": "峯の名の字形を保留",
+        "index_id": "GENKAI:003312",
+        "fields": {
+          "headword": [
+            "伊豫簾"
+          ],
+          "reading": [
+            "いよ-すだれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "伊豫、浮穴郡、父之川村ヨリ產出スル簾、露ノ峯ノ山中ノ篠、極メテ細ク、六七尺モ延ブ、其莖ニテ編ムト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-ぞめ(名)【伊豫染】染物地紋ノ名、いよすだれヲ重ネテ日ノ影ヲ透シ見タル文ニ象レルモノナリ、木理ノ如クニシテ地ニ密線アリ。",
+        "ranges": [
+          [
+            1857,
+            1919
+          ]
+        ],
+        "xyxy": [
+          1285,
+          482,
+          1477,
+          1243
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003313",
+        "fields": {
+          "headword": [
+            "伊豫染"
+          ],
+          "reading": [
+            "いよ-ぞめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染物地紋ノ名、いよすだれヲ重ネテ日ノ影ヲ透シ見タル文ニ象レルモノナリ、木理ノ如クニシテ地ニ密線アリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-だ-つ(自動・規・一)【彌立】寒サ、又ハ怖レ、ナドニテ、毛孔起キアガル。「身ノ毛ー」毛モイヨダチヌ、スズロサムサニ」毛竪",
+        "ranges": [
+          [
+            1919,
+            1988
+          ]
+        ],
+        "xyxy": [
+          1099,
+          487,
+          1285,
+          1243
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003314",
+        "fields": {
+          "headword": [
+            "彌立"
+          ],
+          "reading": [
+            "いよ-だ-つ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "寒サ、又ハ怖レ、ナドニテ、毛孔起キアガル。「身ノ毛ー」毛モイヨダチヌ、スズロサムサニ」毛竪"
+          ]
+        }
+      },
+      {
+        "quote": "いよ-まさ(名)【伊豫正】伊豫ノ東方諸郡ヨリ產ズル正目紙、大ナルヲ西條正トイフ、多ク錦繪ナド摺ルニ用ヰル。",
+        "ranges": [
+          [
+            1988,
+            2037
+          ]
+        ],
+        "xyxy": [
+          897,
+          483,
+          1097,
+          1246
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003315",
+        "fields": {
+          "headword": [
+            "伊豫正"
+          ],
+          "reading": [
+            "いよ-まさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "伊豫ノ東方諸郡ヨリ產ズル正目紙、大ナルヲ西條正トイフ、多ク錦繪ナド摺ルニ用ヰル。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよめ(名)鳰ニ同ジ。(阿波)",
+        "ranges": [
+          [
+            2037,
+            2054
+          ]
+        ],
+        "xyxy": [
+          829,
+          486,
+          916,
+          928
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003316",
+        "fields": {
+          "headword": [
+            "いよめ"
+          ],
+          "reading": [
+            "いよめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鳰ニ同ジ。(阿波)"
+          ]
+        }
+      },
+      {
+        "quote": "いよ-やか-に(副)〔彌、やかに、ノ義〕高ク聳エテ。イヤヤカニ。イヨヨカニ。(樹ナド)森森",
+        "ranges": [
+          [
+            2054,
+            2097
+          ]
+        ],
+        "xyxy": [
+          710,
+          469,
+          838,
+          1249
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:003317",
+        "fields": {
+          "headword": [
+            "いよ-やか-に"
+          ],
+          "reading": [
+            "いよ-やか-に"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔彌、やかに、ノ義〕高ク聳エテ。イヤヤカニ。イヨヨカニ。(樹ナド)森森"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いよ-よ(副)【彌】いよいよノ約。「ーマスマス悲シカリケリ」",
+        "ranges": [
+          [
+            2098,
+            2125
+          ]
+        ],
+        "xyxy": [
+          2246,
+          1247,
+          2356,
+          2018
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003318",
+        "fields": {
+          "headword": [
+            "彌"
+          ],
+          "reading": [
+            "いよ-よ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "いよいよノ約。「ーマスマス悲シカリケリ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら(名)【刺】(一)草木ノ刺。(二)いらくさ。(三)脊鰭。",
+        "ranges": [
+          [
+            2125,
+            2154
+          ]
+        ],
+        "xyxy": [
+          2177,
+          1263,
+          2254,
+          2031
+        ],
+        "location": "左頁中段",
+        "hold": "第二義の仮名の濁点",
+        "index_id": "GENKAI:003319",
+        "fields": {
+          "headword": [
+            "刺"
+          ],
+          "reading": [
+            "いら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草木ノ刺。",
+            "いらくさ。",
+            "脊鰭。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "い-らい(名)【以來】(一)ソレヨリコノカタ。(二)誤テ、以後。「ー愼ムベシ」",
+        "ranges": [
+          [
+            2154,
+            2192
+          ]
+        ],
+        "xyxy": [
+          2052,
+          1268,
+          2180,
+          2034
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003320",
+        "fields": {
+          "headword": [
+            "以來"
+          ],
+          "reading": [
+            "い-らい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソレヨリコノカタ。",
+            "誤テ、以後。「ー愼ムベシ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "い-らい(名)【依賴】人ニ依リ賴ムコト。人ヲ賴ニスルコト。",
+        "ranges": [
+          [
+            2192,
+            2220
+          ]
+        ],
+        "xyxy": [
+          1986,
+          1268,
+          2065,
+          2034
+        ],
+        "location": "左頁中段",
+        "hold": "賴の字体が索引と異なる",
+        "index_id": "GENKAI:003321",
+        "fields": {
+          "headword": [
+            "依賴"
+          ],
+          "reading": [
+            "い-らい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ニ依リ賴ムコト。人ヲ賴ニスルコト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-いら(副)【刺刺】刺ナド肌ニ觸ルル感アルニイフ語。「ースル」",
+        "ranges": [
+          [
+            2220,
+            2249
+          ]
+        ],
+        "xyxy": [
+          1864,
+          1265,
+          2007,
+          2037
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003322",
+        "fields": {
+          "headword": [
+            "刺刺"
+          ],
+          "reading": [
+            "いら-いら"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "刺ナド肌ニ觸ルル感アルニイフ語。「ースル」"
+          ]
+        }
+      },
+      {
+        "quote": "いらいら-し(形・二)【苛苛】心苛ツコト甚シ。「未ダ來ラザラム報ヲ、イライラシク願ヒ求メテ」燥氣",
+        "ranges": [
+          [
+            2249,
+            2311
+          ]
+        ],
+        "xyxy": [
+          1678,
+          1254,
+          1876,
+          2029
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003323",
+        "fields": {
+          "headword": [
+            "苛苛"
+          ],
+          "reading": [
+            "いらいら-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "心苛ツコト甚シ。「未ダ來ラザラム報ヲ、イライラシク願ヒ求メテ」燥氣"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いらか(名)【甍】〔鱗ノ轉〕(一)屋ニ葺キタル瓦。(二)瓦葺ノ棟。",
+        "ranges": [
+          [
+            2311,
+            2350
+          ]
+        ],
+        "xyxy": [
+          1545,
+          1252,
+          1690,
+          2030
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003324",
+        "fields": {
+          "headword": [
+            "甍"
+          ],
+          "reading": [
+            "いらか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "屋ニ葺キタル瓦。",
+            "瓦葺ノ棟。"
+          ],
+          "annotations": [
+            "〔鱗ノ轉〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-ぐさ(名)【刺草】廢林中ニ多シ、高サ三四尺、叢生ス、莖ハ方ニシテ、葉ハからむしニ似テ、尖リテ對生ス、又互生スルアリ、莖葉共ニ刺アリテ、觸ルレバ刺ス、花、實、からむしニ同ジ、但シ、穗葉ノ上ニ聳ユルヲ、異ナリトス、莖ノ皮ヨリ絲ヲ製スベシ、亦、からむしニ似テ美ナリ。イラ。オニアサ。イタイタグサ。蕁麻",
+        "ranges": [
+          [
+            2350,
+            2501
+          ]
+        ],
+        "xyxy": [
+          1169,
+          1276,
+          1548,
+          2039
+        ],
+        "location": "左頁中段",
+        "hold": "冒頭の林の修飾字と花穗の文を保留",
+        "index_id": "GENKAI:003325",
+        "fields": {
+          "headword": [
+            "刺草"
+          ],
+          "reading": [
+            "いら-ぐさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "廢林中ニ多シ、高サ三四尺、叢生ス、莖ハ方ニシテ、葉ハからむしニ似テ、尖リテ對生ス、又互生スルアリ、莖葉共ニ刺アリテ、觸ルレバ刺ス、花、實、からむしニ同ジ、但シ、穗葉ノ上ニ聳ユルヲ、異ナリトス、莖ノ皮ヨリ絲ヲ製スベシ、亦、からむしニ似テ美ナリ。イラ。オニアサ。イタイタグサ。蕁麻"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-す(他動・規・一)【貸】貸シテ利息ヲ取ル。イラフ。",
+        "ranges": [
+          [
+            2501,
+            2537
+          ]
+        ],
+        "xyxy": [
+          1043,
+          1262,
+          1176,
+          2036
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003326",
+        "fields": {
+          "headword": [
+            "貸"
+          ],
+          "reading": [
+            "いら-す"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "貸シテ利息ヲ取ル。イラフ。"
+          ]
+        }
+      },
+      {
+        "quote": "いら-たか-あぢ(名)【刺高鰺】あぢノ一種、皮厚ク、大サ三四寸ナルモノ。",
+        "ranges": [
+          [
+            2537,
+            2570
+          ]
+        ],
+        "xyxy": [
+          913,
+          1279,
+          1047,
+          2038
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003327",
+        "fields": {
+          "headword": [
+            "刺高鰺"
+          ],
+          "reading": [
+            "いら-たか-あぢ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "あぢノ一種、皮厚ク、大サ三四寸ナルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "いら-たか-ずず(名)【苛高數珠】念珠ノ顆ノ扁キ製ノモノ。",
+        "ranges": [
+          [
+            2570,
+            2602
+          ]
+        ],
+        "xyxy": [
+          791,
+          1279,
+          936,
+          2041
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003328",
+        "fields": {
+          "headword": [
+            "苛高數珠"
+          ],
+          "reading": [
+            "いら-たか-ずず"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "念珠ノ顆ノ扁キ製ノモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-だ-つ(自動・規・一)【苛立】心急ク。イソグ。「心ー」焦燥",
+        "ranges": [
+          [
+            2602,
+            2633
+          ],
+          [
+            2634,
+            2644
+          ]
+        ],
+        "xyxy": [
+          727,
+          1287,
+          2365,
+          2373
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:003329",
+        "fields": {
+          "headword": [
+            "苛立"
+          ],
+          "reading": [
+            "いら-だ-つ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "心急ク。イソグ。「心ー」焦燥"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-だ-つ(他動・規・二)【苛立】急カス。イソガス。「氣ヲー」燥氣",
+        "ranges": [
+          [
+            2644,
+            2689
+          ]
+        ],
+        "xyxy": [
+          2193,
+          2059,
+          2315,
+          2814
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003330",
+        "fields": {
+          "headword": [
+            "苛立"
+          ],
+          "reading": [
+            "いら-だ-つ"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "急カス。イソガス。「氣ヲー」燥氣"
+          ]
+        }
+      },
+      {
+        "quote": "いら-つ(自動・規・一)【苛】いらだつ(規、一)ニ同ジ。",
+        "ranges": [
+          [
+            2689,
+            2727
+          ]
+        ],
+        "xyxy": [
+          2065,
+          2062,
+          2196,
+          2829
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003331",
+        "fields": {
+          "headword": [
+            "苛"
+          ],
+          "reading": [
+            "いら-つ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "いらだつ(規、一)ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "いら-つこ(名)【郎】〔色之子ノ義〕古ヘ、男子ヲ愛シミ親ミテ呼ベル語。女ニいらつめト云。",
+        "ranges": [
+          [
+            2727,
+            2773
+          ]
+        ],
+        "xyxy": [
+          1935,
+          2042,
+          2079,
+          2809
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003332",
+        "fields": {
+          "headword": [
+            "郎"
+          ],
+          "reading": [
+            "いら-つこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔色之子ノ義〕古ヘ、男子ヲ愛シミ親ミテ呼ベル語。女ニいらつめト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-つめ(名)【娘】いらつこノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2773,
+            2795
+          ]
+        ],
+        "xyxy": [
+          1869,
+          2046,
+          1930,
+          2639
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003333",
+        "fields": {
+          "headword": [
+            "娘"
+          ],
+          "reading": [
+            "いら-つめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いらつこノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "いら-な(名)【刺菜】芥ノ一種、葉大クシテ、色、紫ヲ帶ビ、周ニ、細カキきざみ多キモノ。花芥",
+        "ranges": [
+          [
+            2795,
+            2841
+          ]
+        ],
+        "xyxy": [
+          1745,
+          2064,
+          1881,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003334",
+        "fields": {
+          "headword": [
+            "刺菜"
+          ],
+          "reading": [
+            "いら-な"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "芥ノ一種、葉大クシテ、色、紫ヲ帶ビ、周ニ、細カキきざみ多キモノ。花芥"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-な-し(形・一)〔苛痛シノ意〕苛苛シ。コトゴトシ。「候フ人人モ、イラナクナム泣キアハレガリケル」イラナク擧動ヒテ」",
+        "ranges": [
+          [
+            2841,
+            2910
+          ]
+        ],
+        "xyxy": [
+          1549,
+          2051,
+          1751,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003335",
+        "fields": {
+          "headword": [
+            "いら-な-し"
+          ],
+          "reading": [
+            "いら-な-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "〔苛痛シノ意〕苛苛シ。コトゴトシ。「候フ人人モ、イラナクナム泣キアハレガリケル」イラナク擧動ヒテ」"
+          ]
+        }
+      },
+      {
+        "quote": "いら-ひど-し(形・一)〔苛甚シノ意〕苛シ。甚ダシ。苛",
+        "ranges": [
+          [
+            2910,
+            2946
+          ]
+        ],
+        "xyxy": [
+          1435,
+          2048,
+          1562,
+          2836
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003336",
+        "fields": {
+          "headword": [
+            "いら-ひど-し"
+          ],
+          "reading": [
+            "いら-ひど-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "〔苛甚シノ意〕苛シ。甚ダシ。苛"
+          ]
+        }
+      },
+      {
+        "quote": "いら-ふ(他動・規・一)貸シテ利息ヲ取ル。イラス。",
+        "ranges": [
+          [
+            2946,
+            2983
+          ]
+        ],
+        "xyxy": [
+          1311,
+          2054,
+          1436,
+          2827
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003337",
+        "fields": {
+          "headword": [
+            "いら-ふ"
+          ],
+          "reading": [
+            "いら-ふ"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "貸シテ利息ヲ取ル。イラス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-ふ(他動・規・一)弄フノ訛。",
+        "ranges": [
+          [
+            2983,
+            3015
+          ]
+        ],
+        "xyxy": [
+          1248,
+          2051,
+          1325,
+          2700
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003338",
+        "fields": {
+          "headword": [
+            "いら-ふ"
+          ],
+          "reading": [
+            "いら-ふ"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "弄フノ訛。"
+          ]
+        }
+      },
+      {
+        "quote": "いら-ふ(自動・規・二)【應】答フ。返答ス。返辭ス。",
+        "ranges": [
+          [
+            3015,
+            3056
+          ]
+        ],
+        "xyxy": [
+          1123,
+          2056,
+          1256,
+          2830
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003339",
+        "fields": {
+          "headword": [
+            "應"
+          ],
+          "reading": [
+            "いら-ふ"
+          ],
+          "part_of_speech": [
+            "自動・規・二"
+          ],
+          "definition": [
+            "答フ。返答ス。返辭ス。"
+          ]
+        }
+      },
+      {
+        "quote": "いらへ(名)【應】イラフルコト。コタヘ。",
+        "ranges": [
+          [
+            3056,
+            3074
+          ]
+        ],
+        "xyxy": [
+          1057,
+          2054,
+          1123,
+          2573
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003340",
+        "fields": {
+          "headword": [
+            "應"
+          ],
+          "reading": [
+            "いらへ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イラフルコト。コタヘ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いらぼ(名)【伊良保】〔苛疣ノ約ト云、或云朝鮮ノ地名ナラムカト〕朝鮮古渡リノ一種ノ陶器ノ稱、茶家ニ珍重ス。",
+        "ranges": [
+          [
+            3074,
+            3130
+          ]
+        ],
+        "xyxy": [
+          860,
+          2072,
+          1071,
+          2836
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:003341",
+        "fields": {
+          "headword": [
+            "伊良保"
+          ],
+          "reading": [
+            "いらぼ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔苛疣ノ約ト云、或云朝鮮ノ地名ナラムカト〕朝鮮古渡リノ一種ノ陶器ノ稱、茶家ニ珍重ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "いら-むし(名)【刺蟲】毛蟲ノ中ノ大ナルモノ、梅、林檎、桑等ニ棲ミテ葉ヲ食フ、長サ七八分、形、扁ク、色、",
+        "ranges": [
+          [
+            3130,
+            3183
+          ]
+        ],
+        "xyxy": [
+          732,
+          2078,
+          873,
+          2844
+        ],
+        "location": "左頁下段",
+        "hold": "115コマへ続く",
+        "index_id": "GENKAI:003342",
+        "fields": {
+          "headword": [
+            "刺蟲"
+          ],
+          "reading": [
+            "いら-むし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "毛蟲ノ中ノ大ナルモノ、梅、林檎、桑等ニ棲ミテ葉ヲ食フ、長サ七八分、形、扁ク、色、"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "いもがほ(名)痘瘡アル顏。麻面",
+    "いも-がら(名)【芋幹】芋ノ莖ヲ乾シタルモノ、食用トス。芋莖共生ナルヲずのきト云フ。芋苗",
+    "いも-ざけ(名)【薯酒】やまのいもヲ擂リテ加ヘタル酒。いもし(名)芋莖ニ同ジ。いもじ(名)鑄物師ニ同ジ。",
+    "い-もじ(名)ゆもじニ同ジ。いも-しうとめ(名)妻ノ姉妹。",
+    "いも-しんじよ(名)【薯糝薯】やまのいも、又ハつくねいもヲ擦シ、豆腐ニ和シテ、茹デタルモノ。",
+    "いも-じる(名)【芋汁】いものはヲ入レテ煮タル味噌汁。いも-じる(名)【薯汁】とろろぢるニ同ジ。",
+    "いも-せ(名)【妹脊】(一)妹ト夫ト。男女(二)夫婦。メヲト。(三)兄妹。姉弟。",
+    "いもせ-どり(名)【妹脊鳥】ほととぎすノ異名。",
+    "いも-だこ(名)【芋蛸】いものはト蛸ノ肉トヲ共ニ煮ツケタルモノ。",
+    "いも-でんがく(名)【芋田樂】さといもノ根塊、子、共ニ串ニサシ、豆腐ノでんがくノ如ク味噌ヲ塗リテ炙リタルモノ。いもと(名)【妹】いもうとノ約。",
+    "いもの(名)【鑄物】金類ヲ鎔シテ鑄テ作レル器ノ總稱。(鍛物ニ對ス)鑄器",
+    "いものこ(名)【芋子】さといもノ條ヲ見ヨ。いもの-し(名)【鑄物師】鑄物ヲ作ル工人。イモシ。鑄工いもばたけ(名)【芋畠】さといもヲ植エタル畑。",
+    "いもひ(名)齋フコト。「ーノ場」いも-ふ(自動・規・一)齋ム、ノ延。",
+    "いも-むし(名)【芋蟲】芋ノ葉ノ上ニ生ズル蟲、形、蠶ニ似テ、大サ、一二寸ヨリ三四寸ニ至ル、色ハ綠、黑、褐ナド數種アリ、後ニ羽化シテ、大蝶トナル、多クハやまてふてふナリ、種類多シ。蛹",
+    "いや(副)否ノ轉。「ー、然ルコトアラズ」いや(名)否ト嫌フコト。欲セヌコト。「ーニ思フ」ー諾無シ」い-や(感)〔いハ發語〕驚歎スル聲。ヤ。「ーコレハ」ーハヤ」",
+    "いや(接頭)【彌】イヨイヨ。最モ。「ー增ス」ー遠シ」ー先ニ」いや-いとこ(名)【彌從弟】父ノいとこノ子。フタイトコ。マタイトコ。再從兄弟いや-いや(副)否ヲ重ネテ意ヲ强クスル語。",
+    "いや-おひ(名)【彌生】(一)草木ノイヨイヨ生ヒ重ナルコト。(二)陰曆、三月ノ異稱、草木、日ニ茂レバナリ。ヤヨヒ。「ーノ月」三月",
+    "いや-が-うへ-に(副)【彌上】イヨイヨ。其上ニ。",
+    "いや-し(形・二)【賤】〈卑〉(一)尊カラズ。身分低シ。「位ー」(二)賤ムベシ。劣リタリ。下品ナリ。「風俗ー」(三)卑劣ナリ。潔カラズ。「心ー」",
+    "いやしく-も(副)【苟】〔賤シクトモ、ノ義〕假初ニモ。「ー名家ノ子ニ生レ」",
+    "いやしみ(名)【賤】イヤシムコト。サゲスミ。「人ノーヲ受ク」いやし-む(他動・規・一)【賤】賤シト見ル。見下ス。輕ンズ。サゲスム。",
+    "いやし-ん-ず(他動・不規・二)【賤】〔懸ミズ、ノ音便〕いやしむニ同ジ。",
+    "いや-す(他動・規・一)【癒】病ヲ治ム。治ス。ナホス。いやちこ-に(副)イチジルク。甚ダ明ニ。灼然いや-つぎつぎ-に(副)【彌繼嗣】永ク跡ヲ繼ギテ。「ー天ノ下知シ召シシヲ」",
+    "いや-まし(副)【彌增】イヨイヨ增シテ。マスマス。彌",
+    "いや-む(他動・規・一)【否】否ミ嫌フ。いややか-に(副)いよやかにニ同ジ。",
+    "いや-ら-し(形・二)〔否ラシ、ノ義〕(一)嫌ハシ。(二)イロメカシ。",
+    "いやををな-し(形・一)否モ諾モナシ。(否ムヲ强フル意)い-ゆ(自動・規・二)【癒】病、治マル。治ス。全快ス。本復ス。い-ゆ-く(自動・規・一)【行】〔いハ發語〕行クニ同ジ。",
+    "いよ(副)彌ノ轉。「ー以テ」いよ(感)喝采ハヤス聲。「ーウマイ」",
+    "いよ-いよ(副)【彌】(一)其上ニ進ミテ。マスマス。「ー高シ」ー行ハル」(二)事極マリテ。終ニ。「ー此ノ如ク決ル」到頭",
+    "いよ-かづら(名)すずめのをだけノ蔓生ナルモノ、葉ハくそかづらニ似テ、長クシテ毛ナク臭ナシ、秋、葉ノ間ニ、小叉ヲ出シテ、數小花ヲ開ク、五瓣ニシテ、色、紫黑ナリ、ふなばらノ花ニ似タリ、莢モ同ジ。蔓生白前",
+    "いよ-じろめ(名)【伊豫鑞】〔伊豫ノ產、其名ヲ專ラニス〕鑛物、硫化安素、色錫ニ似テ芒線ナシ、質堅クシテ碎ケ易シ、藥用トシ、又、活字、或ハ半鐘ヲ鑄ルナド種種ノ工作ニ用ヰル、伊豫、溫泉郡、川登村、阿波、海部郡、皆瀨村、肥後ノ天草島等ヨリ產ズ。",
+    "いよす(名)いよすだれニ同ジ。",
+    "いよ-すだれ(名)【伊豫簾】伊豫、浮穴郡、父之川村ヨリ產出スル簾、露ノ峯ノ山中ノ篠、極メテ細ク、六七尺モ延ブ、其莖ニテ編ムト云。",
+    "いよ-ぞめ(名)【伊豫染】染物地紋ノ名、いよすだれヲ重ネテ日ノ影ヲ透シ見タル文ニ象レルモノナリ、木理ノ如クニシテ地ニ密線アリ。",
+    "いよ-だ-つ(自動・規・一)【彌立】寒サ、又ハ怖レ、ナドニテ、毛孔起キアガル。「身ノ毛ー」毛モイヨダチヌ、スズロサムサニ」毛竪いよ-まさ(名)【伊豫正】伊豫ノ東方諸郡ヨリ產ズル正目紙、大ナルヲ西條正トイフ、多ク錦繪ナド摺ルニ用ヰル。",
+    "いよめ(名)鳰ニ同ジ。(阿波)いよ-やか-に(副)〔彌、やかに、ノ義〕高ク聳エテ。イヤヤカニ。イヨヨカニ。(樹ナド)森森",
+    "いよ-よ(副)【彌】いよいよノ約。「ーマスマス悲シカリケリ」",
+    "いら(名)【刺】(一)草木ノ刺。(二)いらくさ。(三)脊鰭。",
+    "い-らい(名)【以來】(一)ソレヨリコノカタ。(二)誤テ、以後。「ー愼ムベシ」",
+    "い-らい(名)【依賴】人ニ依リ賴ムコト。人ヲ賴ニスルコト。",
+    "いら-いら(副)【刺刺】刺ナド肌ニ觸ルル感アルニイフ語。「ースル」いらいら-し(形・二)【苛苛】心苛ツコト甚シ。「未ダ來ラザラム報ヲ、イライラシク願ヒ求メテ」燥氣",
+    "いらか(名)【甍】〔鱗ノ轉〕(一)屋ニ葺キタル瓦。(二)瓦葺ノ棟。",
+    "いら-ぐさ(名)【刺草】廢林中ニ多シ、高サ三四尺、叢生ス、莖ハ方ニシテ、葉ハからむしニ似テ、尖リテ對生ス、又互生スルアリ、莖葉共ニ刺アリテ、觸ルレバ刺ス、花、實、からむしニ同ジ、但シ、穗葉ノ上ニ聳ユルヲ、異ナリトス、莖ノ皮ヨリ絲ヲ製スベシ、亦、からむしニ似テ美ナリ。イラ。オニアサ。イタイタグサ。蕁麻",
+    "いら-す(他動・規・一)【貸】貸シテ利息ヲ取ル。イラフ。いら-たか-あぢ(名)【刺高鰺】あぢノ一種、皮厚ク、大サ三四寸ナルモノ。いら-たか-ずず(名)【苛高數珠】念珠ノ顆ノ扁キ製ノモノ。",
+    "いら-だ-つ(自動・規・一)【苛立】心急ク。イソグ。「心ー」焦燥",
+    "いら-だ-つ(他動・規・二)【苛立】急カス。イソガス。「氣ヲー」燥氣いら-つ(自動・規・一)【苛】いらだつ(規、一)ニ同ジ。いら-つこ(名)【郎】〔色之子ノ義〕古ヘ、男子ヲ愛シミ親ミテ呼ベル語。女ニいらつめト云。",
+    "いら-つめ(名)【娘】いらつこノ條ヲ見ヨ。いら-な(名)【刺菜】芥ノ一種、葉大クシテ、色、紫ヲ帶ビ、周ニ、細カキきざみ多キモノ。花芥",
+    "いら-な-し(形・一)〔苛痛シノ意〕苛苛シ。コトゴトシ。「候フ人人モ、イラナクナム泣キアハレガリケル」イラナク擧動ヒテ」いら-ひど-し(形・一)〔苛甚シノ意〕苛シ。甚ダシ。苛いら-ふ(他動・規・一)貸シテ利息ヲ取ル。イラス。",
+    "いら-ふ(他動・規・一)弄フノ訛。いら-ふ(自動・規・二)【應】答フ。返答ス。返辭ス。いらへ(名)【應】イラフルコト。コタヘ。",
+    "いらぼ(名)【伊良保】〔苛疣ノ約ト云、或云朝鮮ノ地名ナラムカト〕朝鮮古渡リノ一種ノ陶器ノ稱、茶家ニ珍重ス。",
+    "いら-むし(名)【刺蟲】毛蟲ノ中ノ大ナルモノ、梅、林檎、桑等ニ棲ミテ葉ヲ食フ、長サ七八分、形、扁ク、色、"
+  ],
+  "sheet_sha256": "c0d0f90ffee3c3ba601ac594aca00a033a9ab6d50c944f7e5cbb117a204ae1cd",
+  "index_rows": 82,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「小種種ナリ、色モ、白クシテ、赤、黒ノ斑アルナド、種種ナリ。」は前コマ末項の続きとして別に保存。",
+  "leading_fragment": {
+    "index_id": "GENKAI:003260",
+    "end": 29,
+    "text": "小種種ナリ、色モ、白クシテ、赤、黒ノ斑アルナド、種種ナリ。",
+    "ocr_ranges": [
+      {
+        "box": 1,
+        "char_start": 3,
+        "char_end": 29
+      },
+      {
+        "box": 6,
+        "char_start": 49,
+        "char_end": 52
+      }
+    ]
+  },
+  "prior_sections": {
+    "genkai-spread-114-1": {
+      "profile": {
+        "dictionary": "genkai",
+        "source_id": "992954",
+        "volume": "1-4",
+        "page": 114,
+        "input_kind": "image_transcription",
+        "version": "genkai-spread-114-1",
+        "image_sha256": "a7178c1e1a14ad80f348518524f9e9ecbc2f70804b76944f1196fc0cccca3d59",
+        "ocr_sha256": "61c2fed92eeb16c567fadde6f6865cf33c3d0964301ac29851e4f67e95106fdd",
+        "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+        "schema_fields": [
+          "headword",
+          "reading",
+          "part_of_speech",
+          "definition"
+        ],
+        "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+        "examples": [
+          {
+            "page": 97,
+            "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+            "xywh": [
+              3760,
+              1220,
+              128,
+              485
+            ],
+            "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+            "extractions": [
+              {
+                "extraction_class": "entry",
+                "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+                "attributes": {
+                  "headword": "以後",
+                  "reading": [
+                    "い-ご"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "コレヨリ後。"
+                  ]
+                }
+              },
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いごき(名)【動】うごきノ訛。",
+                "attributes": {
+                  "headword": "動",
+                  "reading": [
+                    "いごき"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "うごきノ訛。"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "page": 97,
+            "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+            "xywh": [
+              2222,
+              1200,
+              68,
+              740
+            ],
+            "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "extractions": [
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+                "attributes": {
+                  "headword": "勇魚",
+                  "reading": [
+                    "いさ-な"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "鯨ヲ美メテイヘル古言。"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "page": 97,
+            "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+            "xywh": [
+              1315,
+              2080,
+              127,
+              681
+            ],
+            "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "extractions": [
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+                "attributes": {
+                  "headword": "漁火",
+                  "reading": [
+                    "いさり-び"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "漁ニ用ヰル炬火。"
+                  ]
+                }
+              },
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+                "attributes": {
+                  "headword": "漁舟",
+                  "reading": [
+                    "いさり-ぶね"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "漁リスル舟。獵船。"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "page": 97,
+            "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+            "xywh": [
+              1190,
+              1230,
+              130,
+              810
+            ],
+            "text": "いさみ-はだ(名)市虎ノ風采。",
+            "extractions": [
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+                "attributes": {
+                  "headword": "いさみ-はだ",
+                  "reading": [
+                    "いさみ-はだ"
+                  ],
+                  "part_of_speech": [
+                    "名"
+                  ],
+                  "definition": [
+                    "市虎ノ風采。"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "page": 97,
+            "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+            "xywh": [
+              797,
+              1230,
+              75,
+              810
+            ],
+            "text": "いさめる(動)諫ムノ訛。",
+            "extractions": [
+              {
+                "extraction_class": "entry",
+                "extraction_text": "いさめる(動)諫ムノ訛。",
+                "attributes": {
+                  "headword": "いさめる",
+                  "reading": [
+                    "いさめる"
+                  ],
+                  "part_of_speech": [
+                    "動"
+                  ],
+                  "definition": [
+                    "諫ムノ訛。"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "framed_headwords": true,
+        "numbered_senses": {
+          "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+          "examples": [
+            {
+              "page": 97,
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+              "xywh": [
+                3815,
+                1225,
+                68,
+                480
+              ],
+              "text": "い-ご(名)【以後】コレヨリ後。",
+              "extractions": [
+                {
+                  "extraction_class": "entry",
+                  "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+                  "attributes": {
+                    "headword": "以後",
+                    "reading": [
+                      "い-ご"
+                    ],
+                    "part_of_speech": [
+                      "名"
+                    ],
+                    "definition": [
+                      "コレヨリ後。"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "page": 97,
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+              "xywh": [
+                2222,
+                1200,
+                68,
+                740
+              ],
+              "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "extractions": [
+                {
+                  "extraction_class": "entry",
+                  "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+                  "attributes": {
+                    "headword": "勇魚",
+                    "reading": [
+                      "いさ-な"
+                    ],
+                    "part_of_speech": [
+                      "名"
+                    ],
+                    "definition": [
+                      "鯨ヲ美メテイヘル古言。"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "page": 97,
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+              "xywh": [
+                1310,
+                1230,
+                147,
+                825
+              ],
+              "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "extractions": [
+                {
+                  "extraction_class": "entry",
+                  "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+                  "attributes": {
+                    "headword": "勇",
+                    "reading": [
+                      "いさみ"
+                    ],
+                    "part_of_speech": [
+                      "名"
+                    ],
+                    "definition": [
+                      "勇ムコト。イキホヒ。",
+                      "市人ノ氣概ヲ衒フ者。市虎"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "schema_fields": [
+            "headword",
+            "reading",
+            "part_of_speech",
+            "definition"
+          ]
+        },
+        "printed_variants": true,
+        "introductory_notes": true
+      },
+      "groups": [
+        [
+          {
+            "quote": "いもがほ(名)痘瘡アル顏。麻面",
+            "ranges": [
+              [
+                29,
+                45
+              ]
+            ],
+            "xyxy": [
+              4018,
+              478,
+              4091,
+              987
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003261",
+            "fields": {
+              "headword": [
+                "いもがほ"
+              ],
+              "reading": [
+                "いもがほ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "痘瘡アル顏。麻面"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-がら(名)【芋幹】芋ノ莖ヲ乾シタルモノ、食用トス。芋莖共生ナルヲずのきト云フ。芋苗",
+            "ranges": [
+              [
+                45,
+                88
+              ]
+            ],
+            "xyxy": [
+              3888,
+              478,
+              4017,
+              1250
+            ],
+            "location": "右頁上段",
+            "hold": "芋莖の枠とずのきの仮名が不鮮明",
+            "index_id": "GENKAI:003262",
+            "fields": {
+              "headword": [
+                "芋幹"
+              ],
+              "reading": [
+                "いも-がら"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "芋ノ莖ヲ乾シタルモノ、食用トス。芋莖共生ナルヲずのきト云フ。芋苗"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-ざけ(名)【薯酒】やまのいもヲ擂リテ加ヘタル酒。",
+            "ranges": [
+              [
+                88,
+                114
+              ]
+            ],
+            "xyxy": [
+              3825,
+              477,
+              3889,
+              1253
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003263",
+            "fields": {
+              "headword": [
+                "薯酒"
+              ],
+              "reading": [
+                "いも-ざけ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "やまのいもヲ擂リテ加ヘタル酒。"
+              ]
+            }
+          },
+          {
+            "quote": "いもし(名)芋莖ニ同ジ。",
+            "ranges": [
+              [
+                114,
+                131
+              ]
+            ],
+            "xyxy": [
+              3751,
+              461,
+              3847,
+              845
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003264",
+            "fields": {
+              "headword": [
+                "いもし"
+              ],
+              "reading": [
+                "いもし"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "芋莖ニ同ジ。"
+              ]
+            }
+          },
+          {
+            "quote": "いもじ(名)鑄物師ニ同ジ。",
+            "ranges": [
+              [
+                131,
+                145
+              ]
+            ],
+            "xyxy": [
+              3702,
+              461,
+              3762,
+              901
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003265",
+            "fields": {
+              "headword": [
+                "いもじ"
+              ],
+              "reading": [
+                "いもじ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鑄物師ニ同ジ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "い-もじ(名)ゆもじニ同ジ。",
+            "ranges": [
+              [
+                145,
+                157
+              ]
+            ],
+            "xyxy": [
+              3637,
+              453,
+              3695,
+              865
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003266",
+            "fields": {
+              "headword": [
+                "い-もじ"
+              ],
+              "reading": [
+                "い-もじ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "ゆもじニ同ジ。"
+              ]
+            }
+          },
+          {
+            "quote": "いも-しうとめ(名)妻ノ姉妹。",
+            "ranges": [
+              [
+                157,
+                171
+              ]
+            ],
+            "xyxy": [
+              3581,
+              464,
+              3634,
+              919
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003267",
+            "fields": {
+              "headword": [
+                "いも-しうとめ"
+              ],
+              "reading": [
+                "いも-しうとめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "妻ノ姉妹。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-しんじよ(名)【薯糝薯】やまのいも、又ハつくねいもヲ擦シ、豆腐ニ和シテ、茹デタルモノ。",
+            "ranges": [
+              [
+                171,
+                215
+              ]
+            ],
+            "xyxy": [
+              3452,
+              474,
+              3576,
+              1242
+            ],
+            "location": "右頁上段",
+            "hold": "見出し中央の糝と動詞の字形",
+            "index_id": "GENKAI:003268",
+            "fields": {
+              "headword": [
+                "薯糝薯"
+              ],
+              "reading": [
+                "いも-しんじよ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "やまのいも、又ハつくねいもヲ擦シ、豆腐ニ和シテ、茹デタルモノ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-じる(名)【芋汁】いものはヲ入レテ煮タル味噌汁。",
+            "ranges": [
+              [
+                215,
+                240
+              ]
+            ],
+            "xyxy": [
+              3323,
+              477,
+              3451,
+              1240
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003269",
+            "fields": {
+              "headword": [
+                "芋汁"
+              ],
+              "reading": [
+                "いも-じる"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いものはヲ入レテ煮タル味噌汁。"
+              ]
+            }
+          },
+          {
+            "quote": "いも-じる(名)【薯汁】とろろぢるニ同ジ。",
+            "ranges": [
+              [
+                240,
+                257
+              ]
+            ],
+            "xyxy": [
+              3260,
+              475,
+              3318,
+              1051
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003270",
+            "fields": {
+              "headword": [
+                "薯汁"
+              ],
+              "reading": [
+                "いも-じる"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "とろろぢるニ同ジ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-せ(名)【妹脊】(一)妹ト夫ト。男女(二)夫婦。メヲト。(三)兄妹。姉弟。",
+            "ranges": [
+              [
+                257,
+                294
+              ]
+            ],
+            "xyxy": [
+              3133,
+              477,
+              3267,
+              1237
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003271",
+            "fields": {
+              "headword": [
+                "妹脊"
+              ],
+              "reading": [
+                "いも-せ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "妹ト夫ト。男女",
+                "夫婦。メヲト。",
+                "兄妹。姉弟。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いもせ-どり(名)【妹脊鳥】ほととぎすノ異名。",
+            "ranges": [
+              [
+                294,
+                317
+              ]
+            ],
+            "xyxy": [
+              3064,
+              460,
+              3126,
+              1125
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003272",
+            "fields": {
+              "headword": [
+                "妹脊鳥"
+              ],
+              "reading": [
+                "いもせ-どり"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "ほととぎすノ異名。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-だこ(名)【芋蛸】いものはト蛸ノ肉トヲ共ニ煮ツケタルモノ。",
+            "ranges": [
+              [
+                317,
+                346
+              ]
+            ],
+            "xyxy": [
+              2940,
+              477,
+              3064,
+              1234
+            ],
+            "location": "右頁上段",
+            "hold": "いものはの末字不鮮明",
+            "index_id": "GENKAI:003273",
+            "fields": {
+              "headword": [
+                "芋蛸"
+              ],
+              "reading": [
+                "いも-だこ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いものはト蛸ノ肉トヲ共ニ煮ツケタルモノ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-でんがく(名)【芋田樂】さといもノ根塊、子、共ニ串ニサシ、豆腐ノでんがくノ如ク味噌ヲ塗リテ炙リタルモノ。",
+            "ranges": [
+              [
+                346,
+                399
+              ]
+            ],
+            "xyxy": [
+              2761,
+              474,
+              2952,
+              1237
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003274",
+            "fields": {
+              "headword": [
+                "芋田樂"
+              ],
+              "reading": [
+                "いも-でんがく"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "さといもノ根塊、子、共ニ串ニサシ、豆腐ノでんがくノ如ク味噌ヲ塗リテ炙リタルモノ。"
+              ]
+            }
+          },
+          {
+            "quote": "いもと(名)【妹】いもうとノ約。",
+            "ranges": [
+              [
+                399,
+                412
+              ]
+            ],
+            "xyxy": [
+              2692,
+              477,
+              2758,
+              919
+            ],
+            "location": "右頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003275",
+            "fields": {
+              "headword": [
+                "妹"
+              ],
+              "reading": [
+                "いもと"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いもうとノ約。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いもの(名)【鑄物】金類ヲ鎔シテ鑄テ作レル器ノ總稱。(鍛物ニ對ス)鑄器",
+            "ranges": [
+              [
+                412,
+                443
+              ]
+            ],
+            "xyxy": [
+              2570,
+              475,
+              2686,
+              1234
+            ],
+            "location": "右頁上段",
+            "hold": "鑄テの直前の字形",
+            "index_id": "GENKAI:003276",
+            "fields": {
+              "headword": [
+                "鑄物"
+              ],
+              "reading": [
+                "いもの"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "金類ヲ鎔シテ鑄テ作レル器ノ總稱。(鍛物ニ對ス)鑄器"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いものこ(名)【芋子】さといもノ條ヲ見ヨ。",
+            "ranges": [
+              [
+                444,
+                464
+              ]
+            ],
+            "xyxy": [
+              4150,
+              1276,
+              4212,
+              1895
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003277",
+            "fields": {
+              "headword": [
+                "芋子"
+              ],
+              "reading": [
+                "いものこ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "さといもノ條ヲ見ヨ。"
+              ]
+            }
+          },
+          {
+            "quote": "いもの-し(名)【鑄物師】鑄物ヲ作ル工人。イモシ。鑄工",
+            "ranges": [
+              [
+                464,
+                487
+              ]
+            ],
+            "xyxy": [
+              4025,
+              1275,
+              4147,
+              2035
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003278",
+            "fields": {
+              "headword": [
+                "鑄物師"
+              ],
+              "reading": [
+                "いもの-し"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鑄物ヲ作ル工人。イモシ。鑄工"
+              ]
+            }
+          },
+          {
+            "quote": "いもばたけ(名)【芋畠】さといもヲ植エタル畑。",
+            "ranges": [
+              [
+                487,
+                509
+              ]
+            ],
+            "xyxy": [
+              3958,
+              1275,
+              4018,
+              1934
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003279",
+            "fields": {
+              "headword": [
+                "芋畠"
+              ],
+              "reading": [
+                "いもばたけ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "さといもヲ植エタル畑。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いもひ(名)齋フコト。「ーノ場」",
+            "ranges": [
+              [
+                509,
+                530
+              ]
+            ],
+            "xyxy": [
+              3897,
+              1257,
+              3974,
+              1709
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003280",
+            "fields": {
+              "headword": [
+                "いもひ"
+              ],
+              "reading": [
+                "いもひ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "齋フコト。「ーノ場」"
+              ]
+            }
+          },
+          {
+            "quote": "いも-ふ(自動・規・一)齋ム、ノ延。",
+            "ranges": [
+              [
+                530,
+                560
+              ]
+            ],
+            "xyxy": [
+              3831,
+              1260,
+              3894,
+              1912
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003281",
+            "fields": {
+              "headword": [
+                "いも-ふ"
+              ],
+              "reading": [
+                "いも-ふ"
+              ],
+              "part_of_speech": [
+                "自動・規・一"
+              ],
+              "definition": [
+                "齋ム、ノ延。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いも-むし(名)【芋蟲】芋ノ葉ノ上ニ生ズル蟲、形、蠶ニ似テ、大サ、一二寸ヨリ三四寸ニ至ル、色ハ綠、黑、褐ナド數種アリ、後ニ羽化シテ、大蝶トナル、多クハやまてふてふナリ、種類多シ。蛹",
+            "ranges": [
+              [
+                560,
+                645
+              ]
+            ],
+            "xyxy": [
+              3581,
+              1276,
+              3827,
+              2036
+            ],
+            "location": "右頁中段",
+            "hold": "末尾の枠字が不鮮明",
+            "index_id": "GENKAI:003282",
+            "fields": {
+              "headword": [
+                "芋蟲"
+              ],
+              "reading": [
+                "いも-むし"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "芋ノ葉ノ上ニ生ズル蟲、形、蠶ニ似テ、大サ、一二寸ヨリ三四寸ニ至ル、色ハ綠、黑、褐ナド數種アリ、後ニ羽化シテ、大蝶トナル、多クハやまてふてふナリ、種類多シ。蛹"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや(副)否ノ轉。「ー、然ルコトアラズ」",
+            "ranges": [
+              [
+                645,
+                666
+              ]
+            ],
+            "xyxy": [
+              3515,
+              1274,
+              3589,
+              1796
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003283",
+            "fields": {
+              "headword": [
+                "いや"
+              ],
+              "reading": [
+                "いや"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "否ノ轉。「ー、然ルコトアラズ」"
+              ]
+            }
+          },
+          {
+            "quote": "いや(名)否ト嫌フコト。欲セヌコト。「ーニ思フ」ー諾無シ」",
+            "ranges": [
+              [
+                666,
+                697
+              ]
+            ],
+            "xyxy": [
+              3454,
+              1252,
+              3531,
+              2044
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003284",
+            "fields": {
+              "headword": [
+                "いや"
+              ],
+              "reading": [
+                "いや"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "否ト嫌フコト。欲セヌコト。「ーニ思フ」ー諾無シ」"
+              ]
+            }
+          },
+          {
+            "quote": "い-や(感)〔いハ發語〕驚歎スル聲。ヤ。「ーコレハ」ーハヤ」",
+            "ranges": [
+              [
+                697,
+                725
+              ]
+            ],
+            "xyxy": [
+              3393,
+              1252,
+              3448,
+              2044
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003285",
+            "fields": {
+              "headword": [
+                "い-や"
+              ],
+              "reading": [
+                "い-や"
+              ],
+              "part_of_speech": [
+                "感"
+              ],
+              "definition": [
+                "〔いハ發語〕驚歎スル聲。ヤ。「ーコレハ」ーハヤ」"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや(接頭)【彌】イヨイヨ。最モ。「ー增ス」ー遠シ」ー先ニ」",
+            "ranges": [
+              [
+                725,
+                755
+              ]
+            ],
+            "xyxy": [
+              3265,
+              1271,
+              3390,
+              2027
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003286",
+            "fields": {
+              "headword": [
+                "彌"
+              ],
+              "reading": [
+                "いや"
+              ],
+              "part_of_speech": [
+                "接頭"
+              ],
+              "definition": [
+                "イヨイヨ。最モ。「ー增ス」ー遠シ」ー先ニ」"
+              ]
+            }
+          },
+          {
+            "quote": "いや-いとこ(名)【彌從弟】父ノいとこノ子。フタイトコ。マタイトコ。再從兄弟",
+            "ranges": [
+              [
+                755,
+                790
+              ]
+            ],
+            "xyxy": [
+              3134,
+              1276,
+              3258,
+              2040
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003287",
+            "fields": {
+              "headword": [
+                "彌從弟"
+              ],
+              "reading": [
+                "いや-いとこ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "父ノいとこノ子。フタイトコ。マタイトコ。再從兄弟"
+              ]
+            }
+          },
+          {
+            "quote": "いや-いや(副)否ヲ重ネテ意ヲ强クスル語。",
+            "ranges": [
+              [
+                790,
+                809
+              ]
+            ],
+            "xyxy": [
+              3066,
+              1268,
+              3143,
+              1885
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003288",
+            "fields": {
+              "headword": [
+                "いや-いや"
+              ],
+              "reading": [
+                "いや-いや"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "否ヲ重ネテ意ヲ强クスル語。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-おひ(名)【彌生】(一)草木ノイヨイヨ生ヒ重ナルコト。(二)陰曆、三月ノ異稱、草木、日ニ茂レバナリ。ヤヨヒ。「ーノ月」三月",
+            "ranges": [
+              [
+                809,
+                869
+              ]
+            ],
+            "xyxy": [
+              2886,
+              1248,
+              3064,
+              2044
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003289",
+            "fields": {
+              "headword": [
+                "彌生"
+              ],
+              "reading": [
+                "いや-おひ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "草木ノイヨイヨ生ヒ重ナルコト。",
+                "陰曆、三月ノ異稱、草木、日ニ茂レバナリ。ヤヨヒ。「ーノ月」三月"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-が-うへ-に(副)【彌上】イヨイヨ。其上ニ。",
+            "ranges": [
+              [
+                869,
+                893
+              ]
+            ],
+            "xyxy": [
+              2817,
+              1257,
+              2872,
+              1906
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003290",
+            "fields": {
+              "headword": [
+                "彌上"
+              ],
+              "reading": [
+                "いや-が-うへ-に"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "イヨイヨ。其上ニ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-し(形・二)【賤】〈卑〉(一)尊カラズ。身分低シ。「位ー」(二)賤ムベシ。劣リタリ。下品ナリ。「風俗ー」(三)卑劣ナリ。潔カラズ。「心ー」",
+            "ranges": [
+              [
+                893,
+                977
+              ]
+            ],
+            "xyxy": [
+              2629,
+              1276,
+              2811,
+              2030
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003291",
+            "fields": {
+              "headword": [
+                "賤"
+              ],
+              "reading": [
+                "いや-し"
+              ],
+              "part_of_speech": [
+                "形・二"
+              ],
+              "definition": [
+                "尊カラズ。身分低シ。「位ー」",
+                "賤ムベシ。劣リタリ。下品ナリ。「風俗ー」",
+                "卑劣ナリ。潔カラズ。「心ー」"
+              ],
+              "variants": [
+                "卑"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いやしく-も(副)【苟】〔賤シクトモ、ノ義〕假初ニモ。「ー名家ノ子ニ生レ」",
+            "ranges": [
+              [
+                977,
+                1001
+              ],
+              [
+                1002,
+                1010
+              ]
+            ],
+            "xyxy": [
+              2569,
+              1273,
+              4208,
+              2336
+            ],
+            "location": "右頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003292",
+            "fields": {
+              "headword": [
+                "苟"
+              ],
+              "reading": [
+                "いやしく-も"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "〔賤シクトモ、ノ義〕假初ニモ。「ー名家ノ子ニ生レ」"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いやしみ(名)【賤】イヤシムコト。サゲスミ。「人ノーヲ受ク」",
+            "ranges": [
+              [
+                1010,
+                1038
+              ]
+            ],
+            "xyxy": [
+              4088,
+              2070,
+              4155,
+              2841
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003293",
+            "fields": {
+              "headword": [
+                "賤"
+              ],
+              "reading": [
+                "いやしみ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "イヤシムコト。サゲスミ。「人ノーヲ受ク」"
+              ]
+            }
+          },
+          {
+            "quote": "いやし-む(他動・規・一)【賤】賤シト見ル。見下ス。輕ンズ。サゲスム。",
+            "ranges": [
+              [
+                1038,
+                1084
+              ]
+            ],
+            "xyxy": [
+              3963,
+              2071,
+              4091,
+              2841
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003294",
+            "fields": {
+              "headword": [
+                "賤"
+              ],
+              "reading": [
+                "いやし-む"
+              ],
+              "part_of_speech": [
+                "他動・規・一"
+              ],
+              "definition": [
+                "賤シト見ル。見下ス。輕ンズ。サゲスム。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いやし-ん-ず(他動・不規・二)【賤】〔懸ミズ、ノ音便〕いやしむニ同ジ。",
+            "ranges": [
+              [
+                1084,
+                1133
+              ]
+            ],
+            "xyxy": [
+              3831,
+              2070,
+              3979,
+              2851
+            ],
+            "location": "右頁下段",
+            "hold": "音便注の冒頭の字形",
+            "index_id": "GENKAI:003295",
+            "fields": {
+              "headword": [
+                "賤"
+              ],
+              "reading": [
+                "いやし-ん-ず"
+              ],
+              "part_of_speech": [
+                "他動・不規・二"
+              ],
+              "definition": [
+                "〔懸ミズ、ノ音便〕いやしむニ同ジ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-す(他動・規・一)【癒】病ヲ治ム。治ス。ナホス。",
+            "ranges": [
+              [
+                1133,
+                1169
+              ]
+            ],
+            "xyxy": [
+              3711,
+              2072,
+              3836,
+              2841
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003296",
+            "fields": {
+              "headword": [
+                "癒"
+              ],
+              "reading": [
+                "いや-す"
+              ],
+              "part_of_speech": [
+                "他動・規・一"
+              ],
+              "definition": [
+                "病ヲ治ム。治ス。ナホス。"
+              ]
+            }
+          },
+          {
+            "quote": "いやちこ-に(副)イチジルク。甚ダ明ニ。灼然",
+            "ranges": [
+              [
+                1169,
+                1190
+              ]
+            ],
+            "xyxy": [
+              3645,
+              2070,
+              3701,
+              2700
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003297",
+            "fields": {
+              "headword": [
+                "いやちこ-に"
+              ],
+              "reading": [
+                "いやちこ-に"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "イチジルク。甚ダ明ニ。灼然"
+              ]
+            }
+          },
+          {
+            "quote": "いや-つぎつぎ-に(副)【彌繼嗣】永ク跡ヲ繼ギテ。「ー天ノ下知シ召シシヲ」",
+            "ranges": [
+              [
+                1190,
+                1225
+              ]
+            ],
+            "xyxy": [
+              3515,
+              2051,
+              3640,
+              2838
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003298",
+            "fields": {
+              "headword": [
+                "彌繼嗣"
+              ],
+              "reading": [
+                "いや-つぎつぎ-に"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "永ク跡ヲ繼ギテ。「ー天ノ下知シ召シシヲ」"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-まし(副)【彌增】イヨイヨ增シテ。マスマス。彌",
+            "ranges": [
+              [
+                1225,
+                1249
+              ]
+            ],
+            "xyxy": [
+              3454,
+              2072,
+              3525,
+              2756
+            ],
+            "location": "右頁下段",
+            "hold": "增の字体が索引と異なる",
+            "index_id": "GENKAI:003299",
+            "fields": {
+              "headword": [
+                "彌增"
+              ],
+              "reading": [
+                "いや-まし"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "イヨイヨ增シテ。マスマス。彌"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-む(他動・規・一)【否】否ミ嫌フ。",
+            "ranges": [
+              [
+                1249,
+                1279
+              ]
+            ],
+            "xyxy": [
+              3393,
+              2056,
+              3467,
+              2777
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003300",
+            "fields": {
+              "headword": [
+                "否"
+              ],
+              "reading": [
+                "いや-む"
+              ],
+              "part_of_speech": [
+                "他動・規・一"
+              ],
+              "definition": [
+                "否ミ嫌フ。"
+              ]
+            }
+          },
+          {
+            "quote": "いややか-に(副)いよやかにニ同ジ。",
+            "ranges": [
+              [
+                1279,
+                1296
+              ]
+            ],
+            "xyxy": [
+              3327,
+              2054,
+              3385,
+              2581
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003301",
+            "fields": {
+              "headword": [
+                "いややか-に"
+              ],
+              "reading": [
+                "いややか-に"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "いよやかにニ同ジ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いや-ら-し(形・二)〔否ラシ、ノ義〕(一)嫌ハシ。(二)イロメカシ。",
+            "ranges": [
+              [
+                1296,
+                1346
+              ]
+            ],
+            "xyxy": [
+              3204,
+              2051,
+              3339,
+              2841
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003302",
+            "fields": {
+              "headword": [
+                "いや-ら-し"
+              ],
+              "reading": [
+                "いや-ら-し"
+              ],
+              "part_of_speech": [
+                "形・二"
+              ],
+              "definition": [
+                "嫌ハシ。",
+                "イロメカシ。"
+              ],
+              "annotations": [
+                "〔否ラシ、ノ義〕"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いやををな-し(形・一)否モ諾モナシ。(否ムヲ强フル意)",
+            "ranges": [
+              [
+                1346,
+                1385
+              ]
+            ],
+            "xyxy": [
+              3074,
+              2070,
+              3217,
+              2830
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003303",
+            "fields": {
+              "headword": [
+                "いやををな-し"
+              ],
+              "reading": [
+                "いやををな-し"
+              ],
+              "part_of_speech": [
+                "形・一"
+              ],
+              "definition": [
+                "否モ諾モナシ。(否ムヲ强フル意)"
+              ]
+            }
+          },
+          {
+            "quote": "い-ゆ(自動・規・二)【癒】病、治マル。治ス。全快ス。本復ス。",
+            "ranges": [
+              [
+                1385,
+                1431
+              ]
+            ],
+            "xyxy": [
+              2947,
+              2072,
+              3085,
+              2830
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003304",
+            "fields": {
+              "headword": [
+                "癒"
+              ],
+              "reading": [
+                "い-ゆ"
+              ],
+              "part_of_speech": [
+                "自動・規・二"
+              ],
+              "definition": [
+                "病、治マル。治ス。全快ス。本復ス。"
+              ]
+            }
+          },
+          {
+            "quote": "い-ゆ-く(自動・規・一)【行】〔いハ發語〕行クニ同ジ。",
+            "ranges": [
+              [
+                1431,
+                1469
+              ]
+            ],
+            "xyxy": [
+              2822,
+              2058,
+              2947,
+              2830
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003305",
+            "fields": {
+              "headword": [
+                "行"
+              ],
+              "reading": [
+                "い-ゆ-く"
+              ],
+              "part_of_speech": [
+                "自動・規・一"
+              ],
+              "definition": [
+                "〔いハ發語〕行クニ同ジ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ(副)彌ノ轉。「ー以テ」",
+            "ranges": [
+              [
+                1469,
+                1484
+              ]
+            ],
+            "xyxy": [
+              2760,
+              2070,
+              2826,
+              2474
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003306",
+            "fields": {
+              "headword": [
+                "いよ"
+              ],
+              "reading": [
+                "いよ"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "彌ノ轉。「ー以テ」"
+              ]
+            }
+          },
+          {
+            "quote": "いよ(感)喝采ハヤス聲。「ーウマイ」",
+            "ranges": [
+              [
+                1484,
+                1504
+              ]
+            ],
+            "xyxy": [
+              2700,
+              2048,
+              2770,
+              2564
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003307",
+            "fields": {
+              "headword": [
+                "いよ"
+              ],
+              "reading": [
+                "いよ"
+              ],
+              "part_of_speech": [
+                "感"
+              ],
+              "definition": [
+                "喝采ハヤス聲。「ーウマイ」"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-いよ(副)【彌】(一)其上ニ進ミテ。マスマス。「ー高シ」ー行ハル」(二)事極マリテ。終ニ。「ー此ノ如ク決ル」到頭",
+            "ranges": [
+              [
+                1504,
+                1560
+              ],
+              [
+                1561,
+                1563
+              ]
+            ],
+            "xyxy": [
+              2280,
+              506,
+              2702,
+              2835
+            ],
+            "location": "右頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003308",
+            "fields": {
+              "headword": [
+                "彌"
+              ],
+              "reading": [
+                "いよ-いよ"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "其上ニ進ミテ。マスマス。「ー高シ」ー行ハル」",
+                "事極マリテ。終ニ。「ー此ノ如ク決ル」到頭"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-かづら(名)すずめのをだけノ蔓生ナルモノ、葉ハくそかづらニ似テ、長クシテ毛ナク臭ナシ、秋、葉ノ間ニ、小叉ヲ出シテ、數小花ヲ開ク、五瓣ニシテ、色、紫黑ナリ、ふなばらノ花ニ似タリ、莢モ同ジ。蔓生白前",
+            "ranges": [
+              [
+                1563,
+                1663
+              ]
+            ],
+            "xyxy": [
+              2030,
+              474,
+              2291,
+              1241
+            ],
+            "location": "左頁上段",
+            "hold": "植物名の仮名を保留",
+            "index_id": "GENKAI:003309",
+            "fields": {
+              "headword": [
+                "いよ-かづら"
+              ],
+              "reading": [
+                "いよ-かづら"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "すずめのをだけノ蔓生ナルモノ、葉ハくそかづらニ似テ、長クシテ毛ナク臭ナシ、秋、葉ノ間ニ、小叉ヲ出シテ、數小花ヲ開ク、五瓣ニシテ、色、紫黑ナリ、ふなばらノ花ニ似タリ、莢モ同ジ。蔓生白前"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-じろめ(名)【伊豫鑞】〔伊豫ノ產、其名ヲ專ラニス〕鑛物、硫化安素、色錫ニ似テ芒線ナシ、質堅クシテ碎ケ易シ、藥用トシ、又、活字、或ハ半鐘ヲ鑄ルナド種種ノ工作ニ用ヰル、伊豫、溫泉郡、川登村、阿波、海部郡、皆瀨村、肥後ノ天草島等ヨリ產ズ。",
+            "ranges": [
+              [
+                1663,
+                1782
+              ]
+            ],
+            "xyxy": [
+              1722,
+              473,
+              2033,
+              1248
+            ],
+            "location": "左頁上段",
+            "hold": "芒線の語と村名を保留",
+            "index_id": "GENKAI:003310",
+            "fields": {
+              "headword": [
+                "伊豫鑞"
+              ],
+              "reading": [
+                "いよ-じろめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "〔伊豫ノ產、其名ヲ專ラニス〕鑛物、硫化安素、色錫ニ似テ芒線ナシ、質堅クシテ碎ケ易シ、藥用トシ、又、活字、或ハ半鐘ヲ鑄ルナド種種ノ工作ニ用ヰル、伊豫、溫泉郡、川登村、阿波、海部郡、皆瀨村、肥後ノ天草島等ヨリ產ズ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよす(名)いよすだれニ同ジ。",
+            "ranges": [
+              [
+                1782,
+                1796
+              ]
+            ],
+            "xyxy": [
+              1660,
+              475,
+              1720,
+              924
+            ],
+            "location": "左頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003311",
+            "fields": {
+              "headword": [
+                "いよす"
+              ],
+              "reading": [
+                "いよす"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いよすだれニ同ジ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-すだれ(名)【伊豫簾】伊豫、浮穴郡、父之川村ヨリ產出スル簾、露ノ峯ノ山中ノ篠、極メテ細ク、六七尺モ延ブ、其莖ニテ編ムト云。",
+            "ranges": [
+              [
+                1796,
+                1857
+              ]
+            ],
+            "xyxy": [
+              1472,
+              477,
+              1664,
+              1251
+            ],
+            "location": "左頁上段",
+            "hold": "峯の名の字形を保留",
+            "index_id": "GENKAI:003312",
+            "fields": {
+              "headword": [
+                "伊豫簾"
+              ],
+              "reading": [
+                "いよ-すだれ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "伊豫、浮穴郡、父之川村ヨリ產出スル簾、露ノ峯ノ山中ノ篠、極メテ細ク、六七尺モ延ブ、其莖ニテ編ムト云。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-ぞめ(名)【伊豫染】染物地紋ノ名、いよすだれヲ重ネテ日ノ影ヲ透シ見タル文ニ象レルモノナリ、木理ノ如クニシテ地ニ密線アリ。",
+            "ranges": [
+              [
+                1857,
+                1919
+              ]
+            ],
+            "xyxy": [
+              1285,
+              482,
+              1477,
+              1243
+            ],
+            "location": "左頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003313",
+            "fields": {
+              "headword": [
+                "伊豫染"
+              ],
+              "reading": [
+                "いよ-ぞめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "染物地紋ノ名、いよすだれヲ重ネテ日ノ影ヲ透シ見タル文ニ象レルモノナリ、木理ノ如クニシテ地ニ密線アリ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-だ-つ(自動・規・一)【彌立】寒サ、又ハ怖レ、ナドニテ、毛孔起キアガル。「身ノ毛ー」毛モイヨダチヌ、スズロサムサニ」毛竪",
+            "ranges": [
+              [
+                1919,
+                1988
+              ]
+            ],
+            "xyxy": [
+              1099,
+              487,
+              1285,
+              1243
+            ],
+            "location": "左頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003314",
+            "fields": {
+              "headword": [
+                "彌立"
+              ],
+              "reading": [
+                "いよ-だ-つ"
+              ],
+              "part_of_speech": [
+                "自動・規・一"
+              ],
+              "definition": [
+                "寒サ、又ハ怖レ、ナドニテ、毛孔起キアガル。「身ノ毛ー」毛モイヨダチヌ、スズロサムサニ」毛竪"
+              ]
+            }
+          },
+          {
+            "quote": "いよ-まさ(名)【伊豫正】伊豫ノ東方諸郡ヨリ產ズル正目紙、大ナルヲ西條正トイフ、多ク錦繪ナド摺ルニ用ヰル。",
+            "ranges": [
+              [
+                1988,
+                2037
+              ]
+            ],
+            "xyxy": [
+              897,
+              483,
+              1097,
+              1246
+            ],
+            "location": "左頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003315",
+            "fields": {
+              "headword": [
+                "伊豫正"
+              ],
+              "reading": [
+                "いよ-まさ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "伊豫ノ東方諸郡ヨリ產ズル正目紙、大ナルヲ西條正トイフ、多ク錦繪ナド摺ルニ用ヰル。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよめ(名)鳰ニ同ジ。(阿波)",
+            "ranges": [
+              [
+                2037,
+                2054
+              ]
+            ],
+            "xyxy": [
+              829,
+              486,
+              916,
+              928
+            ],
+            "location": "左頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003316",
+            "fields": {
+              "headword": [
+                "いよめ"
+              ],
+              "reading": [
+                "いよめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鳰ニ同ジ。(阿波)"
+              ]
+            }
+          },
+          {
+            "quote": "いよ-やか-に(副)〔彌、やかに、ノ義〕高ク聳エテ。イヤヤカニ。イヨヨカニ。(樹ナド)森森",
+            "ranges": [
+              [
+                2054,
+                2097
+              ]
+            ],
+            "xyxy": [
+              710,
+              469,
+              838,
+              1249
+            ],
+            "location": "左頁上段",
+            "hold": "",
+            "index_id": "GENKAI:003317",
+            "fields": {
+              "headword": [
+                "いよ-やか-に"
+              ],
+              "reading": [
+                "いよ-やか-に"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "〔彌、やかに、ノ義〕高ク聳エテ。イヤヤカニ。イヨヨカニ。(樹ナド)森森"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いよ-よ(副)【彌】いよいよノ約。「ーマスマス悲シカリケリ」",
+            "ranges": [
+              [
+                2098,
+                2125
+              ]
+            ],
+            "xyxy": [
+              2246,
+              1247,
+              2356,
+              2018
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003318",
+            "fields": {
+              "headword": [
+                "彌"
+              ],
+              "reading": [
+                "いよ-よ"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "いよいよノ約。「ーマスマス悲シカリケリ」"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら(名)【刺】(一)草木ノ刺。(二)いらくさ。(三)脊鰭。",
+            "ranges": [
+              [
+                2125,
+                2154
+              ]
+            ],
+            "xyxy": [
+              2177,
+              1263,
+              2254,
+              2031
+            ],
+            "location": "左頁中段",
+            "hold": "第二義の仮名の濁点",
+            "index_id": "GENKAI:003319",
+            "fields": {
+              "headword": [
+                "刺"
+              ],
+              "reading": [
+                "いら"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "草木ノ刺。",
+                "いらくさ。",
+                "脊鰭。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "い-らい(名)【以來】(一)ソレヨリコノカタ。(二)誤テ、以後。「ー愼ムベシ」",
+            "ranges": [
+              [
+                2154,
+                2192
+              ]
+            ],
+            "xyxy": [
+              2052,
+              1268,
+              2180,
+              2034
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003320",
+            "fields": {
+              "headword": [
+                "以來"
+              ],
+              "reading": [
+                "い-らい"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "ソレヨリコノカタ。",
+                "誤テ、以後。「ー愼ムベシ」"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "い-らい(名)【依賴】人ニ依リ賴ムコト。人ヲ賴ニスルコト。",
+            "ranges": [
+              [
+                2192,
+                2220
+              ]
+            ],
+            "xyxy": [
+              1986,
+              1268,
+              2065,
+              2034
+            ],
+            "location": "左頁中段",
+            "hold": "賴の字体が索引と異なる",
+            "index_id": "GENKAI:003321",
+            "fields": {
+              "headword": [
+                "依賴"
+              ],
+              "reading": [
+                "い-らい"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "人ニ依リ賴ムコト。人ヲ賴ニスルコト。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-いら(副)【刺刺】刺ナド肌ニ觸ルル感アルニイフ語。「ースル」",
+            "ranges": [
+              [
+                2220,
+                2249
+              ]
+            ],
+            "xyxy": [
+              1864,
+              1265,
+              2007,
+              2037
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003322",
+            "fields": {
+              "headword": [
+                "刺刺"
+              ],
+              "reading": [
+                "いら-いら"
+              ],
+              "part_of_speech": [
+                "副"
+              ],
+              "definition": [
+                "刺ナド肌ニ觸ルル感アルニイフ語。「ースル」"
+              ]
+            }
+          },
+          {
+            "quote": "いらいら-し(形・二)【苛苛】心苛ツコト甚シ。「未ダ來ラザラム報ヲ、イライラシク願ヒ求メテ」燥氣",
+            "ranges": [
+              [
+                2249,
+                2311
+              ]
+            ],
+            "xyxy": [
+              1678,
+              1254,
+              1876,
+              2029
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003323",
+            "fields": {
+              "headword": [
+                "苛苛"
+              ],
+              "reading": [
+                "いらいら-し"
+              ],
+              "part_of_speech": [
+                "形・二"
+              ],
+              "definition": [
+                "心苛ツコト甚シ。「未ダ來ラザラム報ヲ、イライラシク願ヒ求メテ」燥氣"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いらか(名)【甍】〔鱗ノ轉〕(一)屋ニ葺キタル瓦。(二)瓦葺ノ棟。",
+            "ranges": [
+              [
+                2311,
+                2350
+              ]
+            ],
+            "xyxy": [
+              1545,
+              1252,
+              1690,
+              2030
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003324",
+            "fields": {
+              "headword": [
+                "甍"
+              ],
+              "reading": [
+                "いらか"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "屋ニ葺キタル瓦。",
+                "瓦葺ノ棟。"
+              ],
+              "annotations": [
+                "〔鱗ノ轉〕"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-ぐさ(名)【刺草】廢林中ニ多シ、高サ三四尺、叢生ス、莖ハ方ニシテ、葉ハからむしニ似テ、尖リテ對生ス、又互生スルアリ、莖葉共ニ刺アリテ、觸ルレバ刺ス、花、實、からむしニ同ジ、但シ、穗葉ノ上ニ聳ユルヲ、異ナリトス、莖ノ皮ヨリ絲ヲ製スベシ、亦、からむしニ似テ美ナリ。イラ。オニアサ。イタイタグサ。蕁麻",
+            "ranges": [
+              [
+                2350,
+                2501
+              ]
+            ],
+            "xyxy": [
+              1169,
+              1276,
+              1548,
+              2039
+            ],
+            "location": "左頁中段",
+            "hold": "冒頭の林の修飾字と花穗の文を保留",
+            "index_id": "GENKAI:003325",
+            "fields": {
+              "headword": [
+                "刺草"
+              ],
+              "reading": [
+                "いら-ぐさ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "廢林中ニ多シ、高サ三四尺、叢生ス、莖ハ方ニシテ、葉ハからむしニ似テ、尖リテ對生ス、又互生スルアリ、莖葉共ニ刺アリテ、觸ルレバ刺ス、花、實、からむしニ同ジ、但シ、穗葉ノ上ニ聳ユルヲ、異ナリトス、莖ノ皮ヨリ絲ヲ製スベシ、亦、からむしニ似テ美ナリ。イラ。オニアサ。イタイタグサ。蕁麻"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-す(他動・規・一)【貸】貸シテ利息ヲ取ル。イラフ。",
+            "ranges": [
+              [
+                2501,
+                2537
+              ]
+            ],
+            "xyxy": [
+              1043,
+              1262,
+              1176,
+              2036
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003326",
+            "fields": {
+              "headword": [
+                "貸"
+              ],
+              "reading": [
+                "いら-す"
+              ],
+              "part_of_speech": [
+                "他動・規・一"
+              ],
+              "definition": [
+                "貸シテ利息ヲ取ル。イラフ。"
+              ]
+            }
+          },
+          {
+            "quote": "いら-たか-あぢ(名)【刺高鰺】あぢノ一種、皮厚ク、大サ三四寸ナルモノ。",
+            "ranges": [
+              [
+                2537,
+                2570
+              ]
+            ],
+            "xyxy": [
+              913,
+              1279,
+              1047,
+              2038
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003327",
+            "fields": {
+              "headword": [
+                "刺高鰺"
+              ],
+              "reading": [
+                "いら-たか-あぢ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "あぢノ一種、皮厚ク、大サ三四寸ナルモノ。"
+              ]
+            }
+          },
+          {
+            "quote": "いら-たか-ずず(名)【苛高數珠】念珠ノ顆ノ扁キ製ノモノ。",
+            "ranges": [
+              [
+                2570,
+                2602
+              ]
+            ],
+            "xyxy": [
+              791,
+              1279,
+              936,
+              2041
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003328",
+            "fields": {
+              "headword": [
+                "苛高數珠"
+              ],
+              "reading": [
+                "いら-たか-ずず"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "念珠ノ顆ノ扁キ製ノモノ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-だ-つ(自動・規・一)【苛立】心急ク。イソグ。「心ー」焦燥",
+            "ranges": [
+              [
+                2602,
+                2633
+              ],
+              [
+                2634,
+                2644
+              ]
+            ],
+            "xyxy": [
+              727,
+              1287,
+              2365,
+              2373
+            ],
+            "location": "左頁中段",
+            "hold": "",
+            "index_id": "GENKAI:003329",
+            "fields": {
+              "headword": [
+                "苛立"
+              ],
+              "reading": [
+                "いら-だ-つ"
+              ],
+              "part_of_speech": [
+                "自動・規・一"
+              ],
+              "definition": [
+                "心急ク。イソグ。「心ー」焦燥"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-だ-つ(他動・規・二)【苛立】急カス。イソガス。「氣ヲー」燥氣",
+            "ranges": [
+              [
+                2644,
+                2689
+              ]
+            ],
+            "xyxy": [
+              2193,
+              2059,
+              2315,
+              2814
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003330",
+            "fields": {
+              "headword": [
+                "苛立"
+              ],
+              "reading": [
+                "いら-だ-つ"
+              ],
+              "part_of_speech": [
+                "他動・規・二"
+              ],
+              "definition": [
+                "急カス。イソガス。「氣ヲー」燥氣"
+              ]
+            }
+          },
+          {
+            "quote": "いら-つ(自動・規・一)【苛】いらだつ(規、一)ニ同ジ。",
+            "ranges": [
+              [
+                2689,
+                2727
+              ]
+            ],
+            "xyxy": [
+              2065,
+              2062,
+              2196,
+              2829
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003331",
+            "fields": {
+              "headword": [
+                "苛"
+              ],
+              "reading": [
+                "いら-つ"
+              ],
+              "part_of_speech": [
+                "自動・規・一"
+              ],
+              "definition": [
+                "いらだつ(規、一)ニ同ジ。"
+              ]
+            }
+          },
+          {
+            "quote": "いら-つこ(名)【郎】〔色之子ノ義〕古ヘ、男子ヲ愛シミ親ミテ呼ベル語。女ニいらつめト云。",
+            "ranges": [
+              [
+                2727,
+                2773
+              ]
+            ],
+            "xyxy": [
+              1935,
+              2042,
+              2079,
+              2809
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003332",
+            "fields": {
+              "headword": [
+                "郎"
+              ],
+              "reading": [
+                "いら-つこ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "〔色之子ノ義〕古ヘ、男子ヲ愛シミ親ミテ呼ベル語。女ニいらつめト云。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-つめ(名)【娘】いらつこノ條ヲ見ヨ。",
+            "ranges": [
+              [
+                2773,
+                2795
+              ]
+            ],
+            "xyxy": [
+              1869,
+              2046,
+              1930,
+              2639
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003333",
+            "fields": {
+              "headword": [
+                "娘"
+              ],
+              "reading": [
+                "いら-つめ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "いらつこノ條ヲ見ヨ。"
+              ]
+            }
+          },
+          {
+            "quote": "いら-な(名)【刺菜】芥ノ一種、葉大クシテ、色、紫ヲ帶ビ、周ニ、細カキきざみ多キモノ。花芥",
+            "ranges": [
+              [
+                2795,
+                2841
+              ]
+            ],
+            "xyxy": [
+              1745,
+              2064,
+              1881,
+              2825
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003334",
+            "fields": {
+              "headword": [
+                "刺菜"
+              ],
+              "reading": [
+                "いら-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "芥ノ一種、葉大クシテ、色、紫ヲ帶ビ、周ニ、細カキきざみ多キモノ。花芥"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-な-し(形・一)〔苛痛シノ意〕苛苛シ。コトゴトシ。「候フ人人モ、イラナクナム泣キアハレガリケル」イラナク擧動ヒテ」",
+            "ranges": [
+              [
+                2841,
+                2910
+              ]
+            ],
+            "xyxy": [
+              1549,
+              2051,
+              1751,
+              2825
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003335",
+            "fields": {
+              "headword": [
+                "いら-な-し"
+              ],
+              "reading": [
+                "いら-な-し"
+              ],
+              "part_of_speech": [
+                "形・一"
+              ],
+              "definition": [
+                "〔苛痛シノ意〕苛苛シ。コトゴトシ。「候フ人人モ、イラナクナム泣キアハレガリケル」イラナク擧動ヒテ」"
+              ]
+            }
+          },
+          {
+            "quote": "いら-ひど-し(形・一)〔苛甚シノ意〕苛シ。甚ダシ。苛",
+            "ranges": [
+              [
+                2910,
+                2946
+              ]
+            ],
+            "xyxy": [
+              1435,
+              2048,
+              1562,
+              2836
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003336",
+            "fields": {
+              "headword": [
+                "いら-ひど-し"
+              ],
+              "reading": [
+                "いら-ひど-し"
+              ],
+              "part_of_speech": [
+                "形・一"
+              ],
+              "definition": [
+                "〔苛甚シノ意〕苛シ。甚ダシ。苛"
+              ]
+            }
+          },
+          {
+            "quote": "いら-ふ(他動・規・一)貸シテ利息ヲ取ル。イラス。",
+            "ranges": [
+              [
+                2946,
+                2983
+              ]
+            ],
+            "xyxy": [
+              1311,
+              2054,
+              1436,
+              2827
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003337",
+            "fields": {
+              "headword": [
+                "いら-ふ"
+              ],
+              "reading": [
+                "いら-ふ"
+              ],
+              "part_of_speech": [
+                "他動・規・一"
+              ],
+              "definition": [
+                "貸シテ利息ヲ取ル。イラス。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-ふ(他動・規・一)弄フノ訛。",
+            "ranges": [
+              [
+                2983,
+                3016
+              ]
+            ],
+            "xyxy": [
+              1226,
+              2051,
+              1325,
+              2700
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003338",
+            "fields": {
+              "headword": [
+                "いら-ふ"
+              ],
+              "reading": [
+                "いら-ふ"
+              ],
+              "part_of_speech": [
+                "他動・規・一"
+              ],
+              "definition": [
+                "弄フノ訛。"
+              ]
+            }
+          },
+          {
+            "quote": "いら-ふ(自動・規・二)【應】答フ。返答ス。返辭ス。",
+            "ranges": [
+              [
+                3016,
+                3056
+              ]
+            ],
+            "xyxy": [
+              1123,
+              2056,
+              1253,
+              2830
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003339",
+            "fields": {
+              "headword": [
+                "應"
+              ],
+              "reading": [
+                "いら-ふ"
+              ],
+              "part_of_speech": [
+                "自動・規・二"
+              ],
+              "definition": [
+                "答フ。返答ス。返辭ス。"
+              ]
+            }
+          },
+          {
+            "quote": "いらへ(名)【應】イラフルコト。コタヘ。",
+            "ranges": [
+              [
+                3056,
+                3074
+              ]
+            ],
+            "xyxy": [
+              1057,
+              2054,
+              1123,
+              2573
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003340",
+            "fields": {
+              "headword": [
+                "應"
+              ],
+              "reading": [
+                "いらへ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "イラフルコト。コタヘ。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いらぼ(名)【伊良保】〔苛疣ノ約ト云、或云朝鮮ノ地名ナラムカト〕朝鮮古渡リノ一種ノ陶器ノ稱、茶家ニ珍重ス。",
+            "ranges": [
+              [
+                3074,
+                3130
+              ]
+            ],
+            "xyxy": [
+              860,
+              2072,
+              1071,
+              2836
+            ],
+            "location": "左頁下段",
+            "hold": "",
+            "index_id": "GENKAI:003341",
+            "fields": {
+              "headword": [
+                "伊良保"
+              ],
+              "reading": [
+                "いらぼ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "〔苛疣ノ約ト云、或云朝鮮ノ地名ナラムカト〕朝鮮古渡リノ一種ノ陶器ノ稱、茶家ニ珍重ス。"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "quote": "いら-むし(名)【刺蟲】毛蟲ノ中ノ大ナルモノ、梅、林檎、桑等ニ棲ミテ葉ヲ食フ、長サ七八分、形、扁ク、色、",
+            "ranges": [
+              [
+                3130,
+                3183
+              ]
+            ],
+            "xyxy": [
+              732,
+              2078,
+              873,
+              2844
+            ],
+            "location": "左頁下段",
+            "hold": "115コマへ続く",
+            "index_id": "GENKAI:003342",
+            "fields": {
+              "headword": [
+                "刺蟲"
+              ],
+              "reading": [
+                "いら-むし"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "毛蟲ノ中ノ大ナルモノ、梅、林檎、桑等ニ棲ミテ葉ヲ食フ、長サ七八分、形、扁ク、色、"
+              ]
+            }
+          }
+        ]
+      ],
+      "passages": [
+        "いもがほ(名)痘瘡アル顏。麻面",
+        "いも-がら(名)【芋幹】芋ノ莖ヲ乾シタルモノ、食用トス。芋莖共生ナルヲずのきト云フ。芋苗",
+        "いも-ざけ(名)【薯酒】やまのいもヲ擂リテ加ヘタル酒。いもし(名)芋莖ニ同ジ。いもじ(名)鑄物師ニ同ジ。",
+        "い-もじ(名)ゆもじニ同ジ。いも-しうとめ(名)妻ノ姉妹。",
+        "いも-しんじよ(名)【薯糝薯】やまのいも、又ハつくねいもヲ擦シ、豆腐ニ和シテ、茹デタルモノ。",
+        "いも-じる(名)【芋汁】いものはヲ入レテ煮タル味噌汁。いも-じる(名)【薯汁】とろろぢるニ同ジ。",
+        "いも-せ(名)【妹脊】(一)妹ト夫ト。男女(二)夫婦。メヲト。(三)兄妹。姉弟。",
+        "いもせ-どり(名)【妹脊鳥】ほととぎすノ異名。",
+        "いも-だこ(名)【芋蛸】いものはト蛸ノ肉トヲ共ニ煮ツケタルモノ。",
+        "いも-でんがく(名)【芋田樂】さといもノ根塊、子、共ニ串ニサシ、豆腐ノでんがくノ如ク味噌ヲ塗リテ炙リタルモノ。いもと(名)【妹】いもうとノ約。",
+        "いもの(名)【鑄物】金類ヲ鎔シテ鑄テ作レル器ノ總稱。(鍛物ニ對ス)鑄器",
+        "いものこ(名)【芋子】さといもノ條ヲ見ヨ。いもの-し(名)【鑄物師】鑄物ヲ作ル工人。イモシ。鑄工いもばたけ(名)【芋畠】さといもヲ植エタル畑。",
+        "いもひ(名)齋フコト。「ーノ場」いも-ふ(自動・規・一)齋ム、ノ延。",
+        "いも-むし(名)【芋蟲】芋ノ葉ノ上ニ生ズル蟲、形、蠶ニ似テ、大サ、一二寸ヨリ三四寸ニ至ル、色ハ綠、黑、褐ナド數種アリ、後ニ羽化シテ、大蝶トナル、多クハやまてふてふナリ、種類多シ。蛹",
+        "いや(副)否ノ轉。「ー、然ルコトアラズ」いや(名)否ト嫌フコト。欲セヌコト。「ーニ思フ」ー諾無シ」い-や(感)〔いハ發語〕驚歎スル聲。ヤ。「ーコレハ」ーハヤ」",
+        "いや(接頭)【彌】イヨイヨ。最モ。「ー增ス」ー遠シ」ー先ニ」いや-いとこ(名)【彌從弟】父ノいとこノ子。フタイトコ。マタイトコ。再從兄弟いや-いや(副)否ヲ重ネテ意ヲ强クスル語。",
+        "いや-おひ(名)【彌生】(一)草木ノイヨイヨ生ヒ重ナルコト。(二)陰曆、三月ノ異稱、草木、日ニ茂レバナリ。ヤヨヒ。「ーノ月」三月",
+        "いや-が-うへ-に(副)【彌上】イヨイヨ。其上ニ。",
+        "いや-し(形・二)【賤】〈卑〉(一)尊カラズ。身分低シ。「位ー」(二)賤ムベシ。劣リタリ。下品ナリ。「風俗ー」(三)卑劣ナリ。潔カラズ。「心ー」",
+        "いやしく-も(副)【苟】〔賤シクトモ、ノ義〕假初ニモ。「ー名家ノ子ニ生レ」",
+        "いやしみ(名)【賤】イヤシムコト。サゲスミ。「人ノーヲ受ク」いやし-む(他動・規・一)【賤】賤シト見ル。見下ス。輕ンズ。サゲスム。",
+        "いやし-ん-ず(他動・不規・二)【賤】〔懸ミズ、ノ音便〕いやしむニ同ジ。",
+        "いや-す(他動・規・一)【癒】病ヲ治ム。治ス。ナホス。いやちこ-に(副)イチジルク。甚ダ明ニ。灼然いや-つぎつぎ-に(副)【彌繼嗣】永ク跡ヲ繼ギテ。「ー天ノ下知シ召シシヲ」",
+        "いや-まし(副)【彌增】イヨイヨ增シテ。マスマス。彌",
+        "いや-む(他動・規・一)【否】否ミ嫌フ。いややか-に(副)いよやかにニ同ジ。",
+        "いや-ら-し(形・二)〔否ラシ、ノ義〕(一)嫌ハシ。(二)イロメカシ。",
+        "いやををな-し(形・一)否モ諾モナシ。(否ムヲ强フル意)い-ゆ(自動・規・二)【癒】病、治マル。治ス。全快ス。本復ス。い-ゆ-く(自動・規・一)【行】〔いハ發語〕行クニ同ジ。",
+        "いよ(副)彌ノ轉。「ー以テ」いよ(感)喝采ハヤス聲。「ーウマイ」",
+        "いよ-いよ(副)【彌】(一)其上ニ進ミテ。マスマス。「ー高シ」ー行ハル」(二)事極マリテ。終ニ。「ー此ノ如ク決ル」到頭",
+        "いよ-かづら(名)すずめのをだけノ蔓生ナルモノ、葉ハくそかづらニ似テ、長クシテ毛ナク臭ナシ、秋、葉ノ間ニ、小叉ヲ出シテ、數小花ヲ開ク、五瓣ニシテ、色、紫黑ナリ、ふなばらノ花ニ似タリ、莢モ同ジ。蔓生白前",
+        "いよ-じろめ(名)【伊豫鑞】〔伊豫ノ產、其名ヲ專ラニス〕鑛物、硫化安素、色錫ニ似テ芒線ナシ、質堅クシテ碎ケ易シ、藥用トシ、又、活字、或ハ半鐘ヲ鑄ルナド種種ノ工作ニ用ヰル、伊豫、溫泉郡、川登村、阿波、海部郡、皆瀨村、肥後ノ天草島等ヨリ產ズ。",
+        "いよす(名)いよすだれニ同ジ。",
+        "いよ-すだれ(名)【伊豫簾】伊豫、浮穴郡、父之川村ヨリ產出スル簾、露ノ峯ノ山中ノ篠、極メテ細ク、六七尺モ延ブ、其莖ニテ編ムト云。",
+        "いよ-ぞめ(名)【伊豫染】染物地紋ノ名、いよすだれヲ重ネテ日ノ影ヲ透シ見タル文ニ象レルモノナリ、木理ノ如クニシテ地ニ密線アリ。",
+        "いよ-だ-つ(自動・規・一)【彌立】寒サ、又ハ怖レ、ナドニテ、毛孔起キアガル。「身ノ毛ー」毛モイヨダチヌ、スズロサムサニ」毛竪いよ-まさ(名)【伊豫正】伊豫ノ東方諸郡ヨリ產ズル正目紙、大ナルヲ西條正トイフ、多ク錦繪ナド摺ルニ用ヰル。",
+        "いよめ(名)鳰ニ同ジ。(阿波)いよ-やか-に(副)〔彌、やかに、ノ義〕高ク聳エテ。イヤヤカニ。イヨヨカニ。(樹ナド)森森",
+        "いよ-よ(副)【彌】いよいよノ約。「ーマスマス悲シカリケリ」",
+        "いら(名)【刺】(一)草木ノ刺。(二)いらくさ。(三)脊鰭。",
+        "い-らい(名)【以來】(一)ソレヨリコノカタ。(二)誤テ、以後。「ー愼ムベシ」",
+        "い-らい(名)【依賴】人ニ依リ賴ムコト。人ヲ賴ニスルコト。",
+        "いら-いら(副)【刺刺】刺ナド肌ニ觸ルル感アルニイフ語。「ースル」いらいら-し(形・二)【苛苛】心苛ツコト甚シ。「未ダ來ラザラム報ヲ、イライラシク願ヒ求メテ」燥氣",
+        "いらか(名)【甍】〔鱗ノ轉〕(一)屋ニ葺キタル瓦。(二)瓦葺ノ棟。",
+        "いら-ぐさ(名)【刺草】廢林中ニ多シ、高サ三四尺、叢生ス、莖ハ方ニシテ、葉ハからむしニ似テ、尖リテ對生ス、又互生スルアリ、莖葉共ニ刺アリテ、觸ルレバ刺ス、花、實、からむしニ同ジ、但シ、穗葉ノ上ニ聳ユルヲ、異ナリトス、莖ノ皮ヨリ絲ヲ製スベシ、亦、からむしニ似テ美ナリ。イラ。オニアサ。イタイタグサ。蕁麻",
+        "いら-す(他動・規・一)【貸】貸シテ利息ヲ取ル。イラフ。いら-たか-あぢ(名)【刺高鰺】あぢノ一種、皮厚ク、大サ三四寸ナルモノ。いら-たか-ずず(名)【苛高數珠】念珠ノ顆ノ扁キ製ノモノ。",
+        "いら-だ-つ(自動・規・一)【苛立】心急ク。イソグ。「心ー」焦燥",
+        "いら-だ-つ(他動・規・二)【苛立】急カス。イソガス。「氣ヲー」燥氣いら-つ(自動・規・一)【苛】いらだつ(規、一)ニ同ジ。いら-つこ(名)【郎】〔色之子ノ義〕古ヘ、男子ヲ愛シミ親ミテ呼ベル語。女ニいらつめト云。",
+        "いら-つめ(名)【娘】いらつこノ條ヲ見ヨ。いら-な(名)【刺菜】芥ノ一種、葉大クシテ、色、紫ヲ帶ビ、周ニ、細カキきざみ多キモノ。花芥",
+        "いら-な-し(形・一)〔苛痛シノ意〕苛苛シ。コトゴトシ。「候フ人人モ、イラナクナム泣キアハレガリケル」イラナク擧動ヒテ」いら-ひど-し(形・一)〔苛甚シノ意〕苛シ。甚ダシ。苛いら-ふ(他動・規・一)貸シテ利息ヲ取ル。イラス。",
+        "いら-ふ(他動・規・一)弄フノ訛。いら-ふ(自動・規・二)【應】答フ。返答ス。返辭ス。いらへ(名)【應】イラフルコト。コタヘ。",
+        "いらぼ(名)【伊良保】〔苛疣ノ約ト云、或云朝鮮ノ地名ナラムカト〕朝鮮古渡リノ一種ノ陶器ノ稱、茶家ニ珍重ス。",
+        "いら-むし(名)【刺蟲】毛蟲ノ中ノ大ナルモノ、梅、林檎、桑等ニ棲ミテ葉ヲ食フ、長サ七八分、形、扁ク、色、"
+      ],
+      "sheet_sha256": "c0d0f90ffee3c3ba601ac594aca00a033a9ab6d50c944f7e5cbb117a204ae1cd",
+      "index_rows": 82,
+      "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「小種種ナリ、色モ、白クシテ、赤、黒ノ斑アルナド、種種ナリ。」は前コマ末項の続きとして別に保存。",
+      "leading_fragment": {
+        "index_id": "GENKAI:003260",
+        "end": 29,
+        "text": "小種種ナリ、色モ、白クシテ、赤、黒ノ斑アルナド、種種ナリ。",
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 29
+          },
+          {
+            "box": 6,
+            "char_start": 49,
+            "char_end": 52
+          }
+        ]
+      }
+    }
+  },
+  "boundary_changes": [
+    {
+      "key": "GENKAI:003339",
+      "old": 3016,
+      "new": 3015,
+      "ocr": "〓",
+      "note": "左頁下段。「いらふ」の自動詞のふに付くウは前項「弄フノ訛。」の後、次の活用欄の右側にある。"
+    }
+  ]
+}

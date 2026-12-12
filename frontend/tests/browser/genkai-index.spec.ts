@@ -1,0 +1,32 @@
+import {test,expect} from './support';
+test('NINJAL index-only entry has explicit missing sense, source and license in search and reader',async({page,request})=>{
+ test.skip(process.env.LIVE_OCR!=='1','Requires acquired NINJAL index');
+ const response=await request.post('/api/v1/rpc/lookup_word',{data:{q:'GENKAI:000868'}});
+ expect(response.ok()).toBe(true);const candidate=(await response.json()).candidates[0];
+ expect(candidate.senses).toEqual([]);expect(candidate.headword_index.entry_id).toBe('GENKAI:000868');
+ await page.goto('/search?q=GENKAI%3A000868&mode=literal');
+ await page.locator('.result-list li a').first().click();
+ await expect(page.getByRole('heading',{name:'哀',exact:true})).toBeVisible();
+ const index=page.getByLabel('国語研の見出し索引');
+ await expect(index).toContainText('語義未照合');
+ await expect(index.getByRole('link',{name:/原本画像/})).toHaveAttribute('href','https://dl.ndl.go.jp/pid/992954/1/82');
+ await expect(index.getByRole('link',{name:'CC BY 4.0 ↗'})).toHaveAttribute('href','https://creativecommons.org/licenses/by/4.0/');
+ await page.screenshot({path:'test-results/genkai-index.png',fullPage:true});
+ await page.goto('/read');const input=page.getByLabel('翻刻テキスト（文章抽出は1,024文字まで）');
+ await input.fill('GENKAI:000868');await input.evaluate((node:HTMLTextAreaElement)=>node.setSelectionRange(0,13));
+ await page.getByRole('button',{name:'選択語・カーソル位置を引く',exact:true}).click();
+ await expect(page.getByRole('dialog').getByLabel('国語研の見出し索引')).toContainText('語義未照合');
+ await page.keyboard.press('Escape');
+ await page.goto('/sources');
+ const table=page.getByRole('region',{name:'資料別ライセンス一覧'});
+ await expect(table).toContainText('CC BY 4.0');
+ await expect(table.getByRole('link',{name:/国語研見出しデータ/})).toHaveAttribute('href','https://www2.ninjal.ac.jp/textdb_dataset/genk/');
+});
+test('bound NINJAL index preserves the modern explanation',async({page,request})=>{
+ test.skip(process.env.LIVE_OCR!=='1','Requires acquired NINJAL index');
+ const r=await request.post('/api/v1/rpc/lookup_word',{data:{q:'GENKAI:001994'}});expect(r.ok()).toBe(true);
+ const c=(await r.json()).candidates[0];expect(c.senses[0].definition_kind).toBe('modern');
+ await page.goto(c.entry_url);
+ await expect(page.getByLabel('国語研の見出し索引')).toContainText('未校正OCRへ結合');
+ await expect(page.locator('.entry-page')).toContainText(c.senses[0].definition);
+});

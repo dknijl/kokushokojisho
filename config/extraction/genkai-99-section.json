@@ -1,0 +1,177 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 99,
+    "input_kind": "image_transcription",
+    "version": "genkai-image-section-1",
+    "image_sha256": "d2c81601aed9077b5a6741ff1f1f4e2d84d4a316f4755f9afa9bde0121d133af",
+    "ocr_sha256": "8770906ffa0aecbc91da7bcc29785fb07e9d3b965f8bacb0b22fea783d60e358",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition",
+      "examples",
+      "annotations"
+    ],
+    "prompt": "『言海』の縦書き本文を原文順に抽出する。各行は独立した辞書項目。entryには行を全文そのまま写す。罫線で囲まれた漢字は翻刻で【】内に置いた。その中の語だけがheadword。先頭のかなをreading、続く丸括弧内をpart_of_speechとする。枠の後の語釈はdefinition。語釈中の同義語を削らない。「」内の用例はexamples。各値はその行から一字も変更せず引用し、括弧自体を値には入れない。入力外の例示の再出力は禁止。未記載の情報は省略する。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3815,
+          1225,
+          68,
+          480
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "status": "左頁中段のうち、索引に未収録の語義3件を再翻刻。AI判読・未校正。枠線は【】、見出し内部の区切りは-と表記した。既に語義のある「以前」「依然」は飛ばし、項目の間に空行を置いた。",
+  "groups": [
+    [
+      {
+        "quote": "い-せつ(名)【異說】他ニ異ナル說。「一ヲ立ツ」",
+        "xyxy": [
+          2276,
+          1220,
+          2340,
+          1990
+        ],
+        "range": [
+          2144,
+          2165
+        ],
+        "fields": {
+          "headword": [
+            "異說"
+          ],
+          "reading": [
+            "い-せつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ニ異ナル說。"
+          ],
+          "examples": [
+            "一ヲ立ツ"
+          ]
+        },
+        "hold": "索引は異説。異体字と用例中の記号の同定を保留。"
+      },
+      {
+        "quote": "いせ-ばうふう(名)【伊勢防風】はまばうふうニ同ジ。",
+        "xyxy": [
+          2200,
+          1220,
+          2274,
+          2058
+        ],
+        "range": [
+          2165,
+          2188
+        ],
+        "fields": {
+          "headword": [
+            "伊勢防風"
+          ],
+          "reading": [
+            "いせ-ばうふう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "はまばうふうニ同ジ。"
+          ]
+        },
+        "hold": ""
+      }
+    ],
+    [
+      {
+        "quote": "い-ぜん-げん(名)【已然言】語學ノ語、篇首ノ語法指南、動詞ノ條ノ語尾變化ノ表ヲ見ヨ。",
+        "xyxy": [
+          1930,
+          1220,
+          2074,
+          2060
+        ],
+        "range": [
+          2235,
+          2277
+        ],
+        "fields": {
+          "headword": [
+            "已然言"
+          ],
+          "reading": [
+            "い-ぜん-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "語學ノ語、篇首ノ語法指南、動詞ノ條ノ語尾變化ノ表ヲ見ヨ。"
+          ]
+        },
+        "hold": ""
+      }
+    ]
+  ],
+  "location": "左頁中段"
+}

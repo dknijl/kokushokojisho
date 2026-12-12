@@ -1,0 +1,96 @@
+{
+  "rows": 100000,
+  "load_seconds": 0.7482899170000001,
+  "architecture": "aarch64",
+  "database": {
+    "version": "PostgreSQL 18.7 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "shared_buffers": "128MB",
+    "work_mem": "4MB"
+  },
+  "dataset": "synthetic, not dictionary quality evidence",
+  "cache_note": "first observation is not a controlled OS cold-cache measurement; subsequent batches are warmed",
+  "http_path": "PostgREST directly on the internal Docker network; excludes public Nginx/TLS",
+  "results": [
+    {
+      "case": "rare",
+      "query": {
+        "q": "稀少語"
+      },
+      "first_observation": {
+        "ms": 8.082679007202387,
+        "status": 200,
+        "rows": 51
+      },
+      "requests": 40,
+      "concurrency": 10,
+      "p50_ms": 2.6401214418001473,
+      "p95_ms": 139.20601503923535,
+      "failures": []
+    },
+    {
+      "case": "variant",
+      "query": {
+        "q": "笔衟"
+      },
+      "first_observation": {
+        "ms": 1.0581320384517312,
+        "status": 200,
+        "rows": 51
+      },
+      "requests": 40,
+      "concurrency": 10,
+      "p50_ms": 4.147091007325798,
+      "p95_ms": 6.038664956577122,
+      "failures": []
+    },
+    {
+      "case": "OR",
+      "query": {
+        "q": "筆道 OR あはれ"
+      },
+      "first_observation": {
+        "ms": 2.23726499825716,
+        "status": 200,
+        "rows": 51
+      },
+      "requests": 40,
+      "concurrency": 10,
+      "p50_ms": 5.939268448855728,
+      "p95_ms": 11.816286947578192,
+      "failures": []
+    },
+    {
+      "case": "frequent",
+      "query": {
+        "q": "草木"
+      },
+      "first_observation": {
+        "ms": 43.23441500309855,
+        "status": 200,
+        "rows": 51
+      },
+      "requests": 40,
+      "concurrency": 10,
+      "p50_ms": 195.12511999346316,
+      "p95_ms": 275.2659691032022,
+      "failures": []
+    },
+    {
+      "case": "deep-offset",
+      "query": {
+        "q": "草木",
+        "page_offset": 5000
+      },
+      "first_observation": {
+        "ms": 46.48418596480042,
+        "status": 200,
+        "rows": 51
+      },
+      "requests": 40,
+      "concurrency": 10,
+      "p50_ms": 243.3420040179044,
+      "p95_ms": 269.3927609361708,
+      "failures": []
+    }
+  ]
+}

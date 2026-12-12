@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "real pinned NINJAL TSV + real NDL OCR; explicit fixture responses in isolated DB/API only",
+  "model_called": false,
+  "public_index_entries": 3,
+  "bound_entries": 2,
+  "added_entries": 0,
+  "held_reading_mismatch": 1,
+  "checks": [
+    "stable public IDs",
+    "individual original meanings",
+    "exact field positions",
+    "TSV and license preserved",
+    "lookup/search/reader RPC",
+    "dry run/replay/rollback",
+    "old publisher rollback"
+  ],
+  "real_model_quality": "not_evaluated"
+}

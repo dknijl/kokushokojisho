@@ -1,0 +1,2029 @@
+{
+  "run_id": "bae301d46fca4f2edb19a8b82fc0d3983995f1eb1ec9d4d9fc8b4aabca3836c3",
+  "metrics": {
+    "aligned": 74,
+    "clear": 47,
+    "definition_matches": 44,
+    "definitions": 47,
+    "eligible": 42,
+    "explicit_readings": 47,
+    "field_matches": 64,
+    "head_matches": 45,
+    "held": 32,
+    "missing": 0,
+    "outputs": 74,
+    "pair_matches": 45,
+    "reading_matches": 47,
+    "slots": 74,
+    "spurious_readings": 0,
+    "ungrounded": 2
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/103",
+  "summary": {
+    "assisted_intervals": 11,
+    "index_rows": 74,
+    "publication_holds": 5,
+    "published": 37,
+    "held": 37,
+    "published_senses": 42
+  },
+  "validation": {
+    "entries": 42,
+    "errors": 42,
+    "missing_chunks": 0,
+    "report_id": "4a7990458e5cb4597b42388fa4a69c814c94c63a6b67794a1045a0e1a2168d0d",
+    "run_id": "bae301d46fca4f2edb19a8b82fc0d3983995f1eb1ec9d4d9fc8b4aabca3836c3",
+    "status": "image_check_partial",
+    "uncovered_spans": 24
+  },
+  "publication": {
+    "bound_entries": 37,
+    "database_written": true,
+    "entries": 37,
+    "entry_ids": [
+      "828195967924399077",
+      "807421951359897701",
+      "250854108830492235",
+      "517637537683171281",
+      "86605749955808642",
+      "1142148503496534535",
+      "1089260605209652834",
+      "6279765283061004",
+      "673353227405234833",
+      "91277455923705140",
+      "276134501631378464",
+      "351911254898967606",
+      "997739082417463271",
+      "488785530580729214",
+      "610881516579023976",
+      "608048493768866556",
+      "318200807727262589",
+      "780407516552385332",
+      "1038242745777001071",
+      "281383822399071193",
+      "250070899600234714",
+      "383568274946395450",
+      "134189254742725493",
+      "651548524913985884",
+      "362667127407908560",
+      "1080791277275237243",
+      "830258096281938804",
+      "83738370153222604",
+      "858489418636707736",
+      "164141763877270349",
+      "462522215168015137",
+      "1013467231974148544",
+      "482106436690124861",
+      "434225350117154076",
+      "793540661785728556",
+      "806561674957362875",
+      "716887336191162603"
+    ],
+    "errors": [
+      {
+        "existing_ids": [
+          "327630290303963525"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:c3d4e9a31deed6b52152f248a015e7abf3e822ffea9552fb19fd500fd16b0990"
+      },
+      {
+        "existing_ids": [
+          "1078718070926491962"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:84abf4ef95d3885cc2ed50e1b4d9d22ddf5ca564eeb9ff7e4df7c861120e556c"
+      },
+      {
+        "existing_ids": [
+          "1078718070926491962"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:68394dcfb560d6b32d712a6216b361c6f215180c5bc91828efaebe981336fd8a"
+      },
+      {
+        "existing_ids": [
+          "479376356306585232"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:e9a569d7b43c0b3c3dc53e388c608323ef924e7302e2542ba3e26d903ededee3"
+      },
+      {
+        "existing_ids": [
+          "32664931619024450"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:3c9175aeec2d8b0f92b9e444267fff8dedf8f9295483e4a10af26bf381832daf"
+      }
+    ],
+    "import_id": "3c397ed09e07dc3243b50fdd9ab1688ef7899ccc4fcb37e5a8c086f84aaf39a9",
+    "model_called": false,
+    "new_entries": 0,
+    "redirects": {
+      "1049004673082495263": "6279765283061004",
+      "1055155907124788573": "91277455923705140",
+      "126168205627125251": "716887336191162603",
+      "148484553999143245": "651548524913985884",
+      "256495476521751707": "86605749955808642",
+      "262203813238926821": "997739082417463271",
+      "363362499714162679": "164141763877270349",
+      "3896413050902401": "276134501631378464",
+      "406828684020451773": "610881516579023976",
+      "441569651957678191": "1080791277275237243",
+      "485595211152080008": "1038242745777001071",
+      "511781773962254325": "830258096281938804",
+      "549038863187330397": "828195967924399077",
+      "629794845326222476": "780407516552385332",
+      "71084710275991311": "806561674957362875",
+      "808386110988966823": "83738370153222604",
+      "810243120888639447": "383568274946395450",
+      "893832924347541136": "134189254742725493",
+      "977021590549510395": "1089260605209652834"
+    },
+    "review_status": "provisional",
+    "run_id": "bae301d46fca4f2edb19a8b82fc0d3983995f1eb1ec9d4d9fc8b4aabca3836c3",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "bae301d46fca4f2edb19a8b82fc0d3983995f1eb1ec9d4d9fc8b4aabca3836c3",
+    "reused_chunks": 58,
+    "parent_run": "34104074d7dc2149ca5c74bba6ceac11adaded66887b88f9c65adf8b000fd35e",
+    "successful_requests": 11,
+    "failed_attempts": 0,
+    "input_tokens_measured": 9364,
+    "output_tokens_measured": 906,
+    "usage_unavailable_requests": 0,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 52.18799083610065,
+    "invocation_wall_seconds_measured": 52.33999783289619,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": null,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [
+    {
+      "run_id": "34104074d7dc2149ca5c74bba6ceac11adaded66887b88f9c65adf8b000fd35e",
+      "usage": {
+        "run_id": "34104074d7dc2149ca5c74bba6ceac11adaded66887b88f9c65adf8b000fd35e",
+        "successful_requests": 58,
+        "failed_attempts": 0,
+        "input_tokens_measured": 70989,
+        "output_tokens_measured": 7944,
+        "usage_unavailable_requests": 0,
+        "possible_unrecorded_requests": false,
+        "request_seconds": 439.36822792026214,
+        "invocation_wall_seconds_measured": 440.0022058747709,
+        "unfinished_invocations": 0,
+        "source_characters_per_second": 7.2408727898668035,
+        "model_versions": [
+          "dk9b:latest"
+        ],
+        "estimated_usd": null,
+        "pricing_source": "operator_supplied_rates",
+        "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+      },
+      "metrics": {
+        "aligned": 67,
+        "clear": 47,
+        "definition_matches": 37,
+        "definitions": 47,
+        "eligible": 36,
+        "explicit_readings": 47,
+        "field_matches": 58,
+        "head_matches": 39,
+        "held": 38,
+        "missing": 7,
+        "outputs": 73,
+        "pair_matches": 39,
+        "reading_matches": 40,
+        "slots": 74,
+        "spurious_readings": 0,
+        "ungrounded": 4
+      }
+    }
+  ],
+  "cumulative_usage": {
+    "input_tokens_measured": 80353,
+    "output_tokens_measured": 8850,
+    "successful_requests": 69,
+    "request_seconds": 491.5562187563628,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "8076eb26f488880e472918f7387ef55a5e32ac799e4c8e26a73772dcc463bec1",
+  "rows": [
+    {
+      "index_id": "GENKAI:002404",
+      "location": "右頁上段",
+      "index_reading": "いちび",
+      "index_spellings": [
+        "いちび"
+      ],
+      "transcription": "いちび(名)一年草ノ名、春、種ヲ下ス、苗ノ高サ六七尺、葉、圓クシテ、桐ニ似テ毛アリ、互生ス、夏、葉ノ間ニ、五瓣ノ黃花ヲ開ク、實ハ房ニシテ、中ニ細カキ子アリ、莖ノ皮ヲ剝ギテ、繩トス、白クシテ美シケレドモ、脆シ。一名、桐麻。〓麻",
+      "start": 0,
+      "end": 112,
+      "boxes": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の別表記の字形と黄の字体に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002405",
+      "location": "右頁上段",
+      "index_reading": "いちひがし",
+      "index_spellings": [
+        "いちひがし"
+      ],
+      "transcription": "いちひ-がし(名)樹ノ名、いちひニ同ジ。",
+      "start": 114,
+      "end": 134,
+      "boxes": [
+        15,
+        16
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "84c28133792bd0e6730c0c36fcfe49ba09fb78356fe39b6e8c9cbcaf8ea31962",
+      "entry_id": "828195967924399077",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002406",
+      "location": "右頁上段",
+      "index_reading": "いちびがら",
+      "index_spellings": [
+        "いちびがら"
+      ],
+      "transcription": "いちび-がら(名)〓麻ノ幹ヲ燒キテ炭トセルモノ、ほくちトス。",
+      "start": 136,
+      "end": 166,
+      "boxes": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "status": "held",
+      "reasons": [
+        "第一字の判読に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002407",
+      "location": "右頁上段",
+      "index_reading": "いちびと",
+      "index_spellings": [
+        "市人"
+      ],
+      "transcription": "いち-びと(名)【市人】市ニ物賣ル人。商人。",
+      "start": 168,
+      "end": 190,
+      "boxes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fcdcda466c5675429e386903516872f7c45b5fc6c6397eed0b96ec0712b6c749",
+      "entry_id": "807421951359897701",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002408",
+      "location": "右頁上段",
+      "index_reading": "いちひめ",
+      "index_spellings": [
+        "市姫"
+      ],
+      "transcription": "いち-ひめ(名)【市姫】市ヲ守ル女神。",
+      "start": 190,
+      "end": 209,
+      "boxes": [
+        25,
+        26,
+        27
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0939d79766f9354956e143b7bea2aaf281a348bd53d5fd736db95af90e7c7c86",
+      "entry_id": "250854108830492235",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002409",
+      "location": "右頁上段",
+      "index_reading": "いちぶ",
+      "index_spellings": [
+        "いちぶ"
+      ],
+      "transcription": "いちぶ(名)(一)〓麻ノ一名。(二)黃麻ノ一名。",
+      "start": 211,
+      "end": 235,
+      "boxes": [
+        28,
+        29,
+        30
+      ],
+      "status": "held",
+      "reasons": [
+        "最初の植物名の字体に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002410",
+      "location": "右頁上段",
+      "index_reading": "いちぶしじう",
+      "index_spellings": [
+        "一部始終"
+      ],
+      "transcription": "いち-ぶ-し-じう(句)【一部始終】(一)一部ノ書物ノ始ヨリ終リマデ。(二)轉ジテ、事ノ始メ終リ。「ーノ物語」一五一什",
+      "start": 237,
+      "end": 296,
+      "boxes": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "status": "held",
+      "reasons": [
+        "割書きと末尾の字形を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002411",
+      "location": "右頁上段",
+      "index_reading": "いちぶん",
+      "index_spellings": [
+        "一分"
+      ],
+      "transcription": "いち-ぶん(名)【一分】其身一人丈ノ分際。",
+      "start": 298,
+      "end": 319,
+      "boxes": [
+        38
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "23c0cceea9198ef50be73088feb6766a059fd5027f79978d2fbcc8a7c16658ec",
+      "publication_hold": {
+        "existing_ids": [
+          "327630290303963525"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:c3d4e9a31deed6b52152f248a015e7abf3e822ffea9552fb19fd500fd16b0990"
+      }
+    },
+    {
+      "index_id": "GENKAI:002412",
+      "location": "右頁上段",
+      "index_reading": "いちべついらい",
+      "index_spellings": [
+        "一別以來"
+      ],
+      "transcription": "いち-べつ-い-らい(句)【一別以來】人ニ一度別レシヨリコノカタ。",
+      "start": 319,
+      "end": 352,
+      "boxes": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "cb66cd68fbfa33bce934f768e5ce5c36a7dec6ae9de107ce7167fc135a78b9ef",
+      "entry_id": "517637537683171281",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002413",
+      "location": "右頁上段",
+      "index_reading": "いちまいかんばん",
+      "index_spellings": [
+        "一枚看版"
+      ],
+      "transcription": "いちまい-かんばん(名)【一枚看版】(一)看版ニ、連名ナラズシテ、獨リ其名ヲ揭ゲルコト、芝居ノ俳優ノ魁ニイフ。(二)轉ジテ、衆クノ中ニ頭立ツコト。",
+      "start": 354,
+      "end": 427,
+      "boxes": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "status": "held",
+      "reasons": [
+        "魁と衆クの判読に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002414",
+      "location": "右頁上段",
+      "index_reading": "いちまいゑ",
+      "index_spellings": [
+        "一枚繪"
+      ],
+      "transcription": "いちまい-ゑ(名)【一枚繪】にしきゑノ條ヲ見ヨ。",
+      "start": 429,
+      "end": 453,
+      "boxes": [
+        53,
+        54
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "da92aee6ba1dff396ee392428e14052a3e0618d2a8520042ebefe0822b45dce8",
+      "entry_id": "86605749955808642",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002415",
+      "location": "右頁中段",
+      "index_reading": "いちまつ",
+      "index_spellings": [
+        "いちまつ"
+      ],
+      "transcription": "いちまつ(名)いちまつもやうノ條ヲ見ヨ。",
+      "start": 455,
+      "end": 475,
+      "boxes": [
+        56,
+        57
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ac8b7f28e939581ed0b2e7c0640fb33c70a988d71b064105a9742cd04b4b4d4d",
+      "entry_id": "1142148503496534535",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002416",
+      "location": "右頁中段",
+      "index_reading": "いちまつもやう",
+      "index_spellings": [
+        "市松模樣"
+      ],
+      "transcription": "いちまつ-もやう(名)【市松模樣】〔元文ノ頃ノ俳優、佐野川市松ノ此文ノ服ヲ着タルニ起ル〕地紋ノ名、いしだたみニ同ジ。(東京)",
+      "start": 477,
+      "end": 539,
+      "boxes": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "status": "held",
+      "reasons": [
+        "注の末尾と句読点に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002417",
+      "location": "右頁中段",
+      "index_reading": "いちみ",
+      "index_spellings": [
+        "一味"
+      ],
+      "transcription": "いち-み(名)【一味】同ジ味方。「ー同心ノ面面」",
+      "start": 541,
+      "end": 565,
+      "boxes": [
+        66,
+        67,
+        68
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e92ccf5083677395762fdef5800216844602890800d6cad786ff96ae2a324cc2",
+      "entry_id": "1089260605209652834",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002418",
+      "location": "右頁中段",
+      "index_reading": "いちみやう",
+      "index_spellings": [
+        "一名"
+      ],
+      "transcription": "いち-みやう(名)【一名】又ノ名。別ニアル名。異名。別名",
+      "start": 565,
+      "end": 593,
+      "boxes": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7444b83ef9dd68f72e334943261b3a5780e2dc27508e7a0262d3fc81f07ded9e",
+      "entry_id": "6279765283061004",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002419",
+      "location": "右頁中段",
+      "index_reading": "いちめ",
+      "index_spellings": [
+        "市女"
+      ],
+      "transcription": "いち-め(名)【市女】市ニ住ム女。女ノ商人。",
+      "start": 593,
+      "end": 615,
+      "boxes": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "79ac9c80ce94151fcb8e3ad8ac919c8cce65059899cd7e47a66ed12072402c3b",
+      "entry_id": "673353227405234833",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002420",
+      "location": "右頁中段",
+      "index_reading": "いちめい",
+      "index_spellings": [
+        "一命"
+      ],
+      "transcription": "いち-めい(名)【一命】ヒトツノ命。「ーヲ捨テテ」",
+      "start": 617,
+      "end": 642,
+      "boxes": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "a6f9869df0223c0de4b932235f7c83d5988f359ee75a6fdfd13f89af9e9a442d",
+      "entry_id": "91277455923705140",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002421",
+      "location": "右頁中段",
+      "index_reading": "いちめがさ",
+      "index_spellings": [
+        "市女笠"
+      ],
+      "transcription": "いちめ-がさ(名)【市女笠】古ヘ婦人ノ用ヰシ被笠、頂ノ處、突キ出デテ高ク、深ク顏ヲ覆フ、漆塗ニス。",
+      "start": 644,
+      "end": 693,
+      "boxes": [
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "status": "held",
+      "reasons": [
+        "被笠と顏の字体を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002422",
+      "location": "右頁中段",
+      "index_reading": "いちめんに",
+      "index_spellings": [
+        "一面"
+      ],
+      "transcription": "いちめん-に(副)【一面】(一)ヒトツラニ。一列(二)アマネク。オシナベテ。滿面",
+      "start": 695,
+      "end": 735,
+      "boxes": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8a59f6b772ce5d57e71cb5d971fcc13b0193bb458d394be8b9f85e103895a9f9",
+      "entry_id": "276134501631378464",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002423",
+      "location": "右頁中段",
+      "index_reading": "いぢめる",
+      "index_spellings": [
+        "いぢめる"
+      ],
+      "transcription": "いぢめる(他動・規・四・變)虐グ。苦シムル。サイナム。虐",
+      "start": 737,
+      "end": 765,
+      "boxes": [
+        93,
+        94,
+        188,
+        95,
+        96
+      ],
+      "status": "held",
+      "reasons": [
+        "割書きと動詞の送りに疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002424",
+      "location": "右頁中段",
+      "index_reading": "いちもく",
+      "index_spellings": [
+        "一目"
+      ],
+      "transcription": "いち-もく(名)【一目】一目ニ見ルコト。「ーニワカル」",
+      "start": 767,
+      "end": 794,
+      "boxes": [
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "32b2ad73153ec84b1de71e1654bdd8affa1c5fa0d35fba30e533e01ab5890b50",
+      "entry_id": "351911254898967606",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002425",
+      "location": "右頁中段",
+      "index_reading": "いちもくさんに",
+      "index_spellings": [
+        "一目散"
+      ],
+      "transcription": "いちもく-さん-に(副)【一目散】いつさんにニ同ジ。",
+      "start": 794,
+      "end": 820,
+      "boxes": [
+        102,
+        103,
+        104,
+        105
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c937bc47e0921a7160de1a38a7637a0a99447d6d2a82324209a5a2c8d079ccfd",
+      "entry_id": "997739082417463271",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002426",
+      "location": "右頁中段",
+      "index_reading": "いちもつ",
+      "index_spellings": [
+        "逸物"
+      ],
+      "transcription": "いち-もつ(名)【逸物】衆ニ勝レ拔ケ出デタルモノ。人、馬、犬、鷹ナド皆云フ。",
+      "start": 820,
+      "end": 858,
+      "boxes": [
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "a65f4e5870f05b8871f0284c481840280366c625d98d7fc398cdca39ca94c24d",
+      "entry_id": "488785530580729214",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002427",
+      "location": "右頁中段",
+      "index_reading": "いちもつ",
+      "index_spellings": [
+        "一物"
+      ],
+      "transcription": "いち-もつ(名)【一物】ヒトツノモノ。ヒトツノ心計。「腹ニーアリ」",
+      "start": 860,
+      "end": 893,
+      "boxes": [
+        111,
+        112,
+        113,
+        114
+      ],
+      "status": "held",
+      "reasons": [
+        "モノの次の句点と心計の字形を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002428",
+      "location": "右頁中段",
+      "index_reading": "いちもん",
+      "index_spellings": [
+        "一門"
+      ],
+      "transcription": "いち-もん(名)【一門】(一)同ジ門流。同姓ノ族。一家。(貴族ニイフ)宗族(二)後ニ、本家ノ次ニ屬ク同姓ノ族。",
+      "start": 895,
+      "end": 950,
+      "boxes": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "status": "held",
+      "reasons": [
+        "最後の動詞の送りに疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002429",
+      "location": "右頁中段",
+      "index_reading": "いちもんじ",
+      "index_spellings": [
+        "一文字"
+      ],
+      "transcription": "いち-もん-じ(名)【一文字】(一)一トイフ文字。(二)一ノ字ノ如ク直ナルコト。「ーニ切リ入ル」(三)掛物ノ名所、書畫ノ紙ノ上下ニ、橫ニ細ク付クル綾、錦、金襴ナド。引首",
+      "start": 952,
+      "end": 1036,
+      "boxes": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        129,
+        130,
+        131,
+        132
+      ],
+      "status": "held",
+      "reasons": [
+        "下段冒頭の織物名と末尾の字形に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002430",
+      "location": "右頁下段",
+      "index_reading": "いちもんせん",
+      "index_spellings": [
+        "一文錢"
+      ],
+      "transcription": "いちもん-せん(名)【一文錢】錢ノ一文ニ當ルモノ。",
+      "start": 1038,
+      "end": 1063,
+      "boxes": [
+        133,
+        134
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "14a8519a224669bf0c52de610cbfe3719ac6b523e24f0b7743dcf4cf6e6b9fb3",
+      "entry_id": "610881516579023976",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002431",
+      "location": "右頁下段",
+      "index_reading": "いちもんふつう",
+      "index_spellings": [
+        "一文不通"
+      ],
+      "transcription": "いち-もん-ふ-つう(句)【一文不通】一字ノ意モ通セズ。一字モ讀ミ得ズ。不知丁字",
+      "start": 1063,
+      "end": 1103,
+      "boxes": [
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f648635e6b966aa08bd65f2277aea9b8d07668b9d0dd8982ff017acaad17693d",
+      "entry_id": "608048493768866556",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002432",
+      "location": "右頁下段",
+      "index_reading": "いちや",
+      "index_spellings": [
+        "一夜"
+      ],
+      "transcription": "いち-や(名)【一夜】ヒトヨ。夜ノ間。「ーヅケ」ー明クレバ」ーノ中ニ」",
+      "start": 1103,
+      "end": 1138,
+      "boxes": [
+        140,
+        141,
+        142
+      ],
+      "status": "held",
+      "reasons": [
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002433",
+      "location": "右頁下段",
+      "index_reading": "いちやうに",
+      "index_spellings": [
+        "一樣"
+      ],
+      "transcription": "いち-やう-に(副)【一樣】同ジ樣ニ。",
+      "start": 1140,
+      "end": 1159,
+      "boxes": [
+        143,
+        144,
+        145,
+        146,
+        147
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0e0147b988d36a75b7cac4494605dfec814814cbde582e4278bc3deab607c012",
+      "entry_id": "318200807727262589",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002434",
+      "location": "右頁下段",
+      "index_reading": "いちやうらいふく",
+      "index_spellings": [
+        "一陽來復"
+      ],
+      "transcription": "いち-やう-らい-ふく(句)【一陽來復】曆家ニ、陰曆十一月、又ハ冬至ニ稱スル語。十月ヲ、易ノ坤ノ卦ニ當テテ、極陰トシ、十一月ヲ、復ノ卦ニ當テテ、一陽來リ復ルトス。",
+      "start": 1161,
+      "end": 1242,
+      "boxes": [
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156
+      ],
+      "status": "held",
+      "reasons": [
+        "曆と暦の字体を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002435",
+      "location": "右頁下段",
+      "index_reading": "いちやぐさ",
+      "index_spellings": [
+        "一夜草"
+      ],
+      "transcription": "いちや-ぐさ(名)【一夜草】草ノ名、べんけいさうニ同ジ。",
+      "start": 1244,
+      "end": 1272,
+      "boxes": [
+        157,
+        158,
+        159,
+        160
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "64ffe56baeb2de7a5e027fc6009a4e538957eeef1eda637c525ede077fac9e5a",
+      "entry_id": "780407516552385332",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002436",
+      "location": "右頁下段",
+      "index_reading": "いちやくさう",
+      "index_spellings": [
+        "一藥草"
+      ],
+      "transcription": "いちやく-さう(名)【一藥草】(一)莖、四寸許、葉ノ徑、二寸許、楕圓ニシテ、厚ク、深綠ニシテ、冬、凋マズ、夏、別ニ、莖ヲ出シ、六瓣ノ白花ヲ開ク、徑、三四分、又紫花ナルモアリ。鹿蹄草(二)べんけいさうノ一名。",
+      "start": 1274,
+      "end": 1377,
+      "boxes": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ],
+      "status": "held",
+      "reasons": [
+        "花の弁数と冬の後の文字を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002437",
+      "location": "右頁下段",
+      "index_reading": "いちやざけ",
+      "index_spellings": [
+        "一夜酒"
+      ],
+      "transcription": "いちや-ざけ(名)【一夜酒】一夜製ノ酒。(甘酒ニイフ)",
+      "start": 1379,
+      "end": 1406,
+      "boxes": [
+        170,
+        171,
+        172,
+        173
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "51fe5385e663eee63bdd70f8da3f958b6ab7c11916f4a36cc79a39e1357365d0",
+      "entry_id": "1038242745777001071",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002438",
+      "location": "右頁下段",
+      "index_reading": "いちやづくり",
+      "index_spellings": [
+        "一夜作"
+      ],
+      "transcription": "いちや-づくり(名)【一夜作】一夜ノ中ニ造ルコト。「ーノ甘酒」ーノ品」",
+      "start": 1406,
+      "end": 1441,
+      "boxes": [
+        174,
+        175,
+        176
+      ],
+      "status": "held",
+      "reasons": [
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002439",
+      "location": "右頁下段",
+      "index_reading": "いちゆう",
+      "index_spellings": [
+        "意中"
+      ],
+      "transcription": "い-ちゆう(名)【意中】ココロノウチ。カンガヘ。",
+      "start": 1441,
+      "end": 1465,
+      "boxes": [
+        177,
+        178,
+        179,
+        180
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c6679614a5b7e0cb7bc3393525aabe32dd8d57b986d200c9d0a6988d3280a0bb",
+      "entry_id": "281383822399071193",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002440",
+      "location": "右頁下段",
+      "index_reading": "いぢゆう",
+      "index_spellings": [
+        "移住"
+      ],
+      "transcription": "い-ぢゆう(名)【移住】移リテ住ムコト。住居ヲ易フルコト。",
+      "start": 1467,
+      "end": 1496,
+      "boxes": [
+        181,
+        182,
+        183,
+        184,
+        185
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2eb459fc14f6f08b82510004f6b6e26caf0cd77851f593d13ecea62edd876b09",
+      "entry_id": "250070899600234714",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002441",
+      "location": "右頁下段",
+      "index_reading": "いちらくおり",
+      "index_spellings": [
+        "一樂織"
+      ],
+      "transcription": "いちらく-おり(名)【一樂織】〔泉州ノ人、土屋一樂ノ工夫ニ起ル〕藤ヲ甚ダ細ソク削リテ、精好ニ、種種ノ器物ヲ組ミ織ル細工ノ名。",
+      "start": 1498,
+      "end": 1560,
+      "boxes": [
+        186,
+        187,
+        189,
+        190
+      ],
+      "status": "held",
+      "reasons": [
+        "見開きにまたがる注と細ソクの表記に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002442",
+      "location": "左頁上段",
+      "index_reading": "いぢらし",
+      "index_spellings": [
+        "いぢらし"
+      ],
+      "transcription": "いぢらし(形・二)傷ハシ。カハイサウナリ。(小兒ナドニ)",
+      "start": 1562,
+      "end": 1590,
+      "boxes": [
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "cafb736532bc1e7b3aac3cc8e1bbe36fddf4e189b88cde67812e8902f69ad783",
+      "entry_id": "383568274946395450",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002443",
+      "location": "左頁上段",
+      "index_reading": "いちらす",
+      "index_spellings": [
+        "射散"
+      ],
+      "transcription": "い-ちらす(他動・規・一)【射散】射掛ケテ追散ラス。",
+      "start": 1590,
+      "end": 1616,
+      "boxes": [
+        196,
+        197,
+        198
+      ],
+      "status": "held",
+      "reasons": [
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002444",
+      "location": "左頁上段",
+      "index_reading": "いちらふ",
+      "index_spellings": [
+        "一臈"
+      ],
+      "transcription": "いち-らふ(名)【一臈】年功ヲ積ミテ長タル人ノ稱。(臈ノ條ヲ見合ハスベシ)",
+      "start": 1616,
+      "end": 1653,
+      "boxes": [
+        199,
+        200,
+        201,
+        202,
+        203
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e08e6040762cb256601e14b69c69df8e5ba37cbe7851c72e469a9d2c3aa5aa04",
+      "entry_id": "134189254742725493",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002445",
+      "location": "左頁上段",
+      "index_reading": "いちらん",
+      "index_spellings": [
+        "一覽"
+      ],
+      "transcription": "いち-らん(名)【一覽】ヒトワタリ見ルコト。",
+      "start": 1655,
+      "end": 1677,
+      "boxes": [
+        204,
+        205
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "66c06104d9dc68e41e8407bce35a8b2755b2bc588db814b32f9aae30cea7a967",
+      "entry_id": "651548524913985884",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002446",
+      "location": "左頁上段",
+      "index_reading": "いちり",
+      "index_spellings": [
+        "一理"
+      ],
+      "transcription": "いち-り(名)【一理】ヒトツノ道理。",
+      "start": 1677,
+      "end": 1695,
+      "boxes": [
+        206,
+        207
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b982ff5aaf675541312883a0f315db017c148e68af04ba3ce6b779b48d253882",
+      "entry_id": "362667127407908560",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002447",
+      "location": "左頁上段",
+      "index_reading": "いちりう",
+      "index_spellings": [
+        "一流"
+      ],
+      "transcription": "いち-りう(名)【一流】別ニヒトツノ流儀。",
+      "start": 1695,
+      "end": 1716,
+      "boxes": [
+        208,
+        209,
+        210
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "429ce72b408673b510fea1f5a9290a0ed02462c9125e595ffbb689863136cf17",
+      "entry_id": "1080791277275237243",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002448",
+      "location": "左頁上段",
+      "index_reading": "いちりづか",
+      "index_spellings": [
+        "一里塚"
+      ],
+      "transcription": "いちり-づか(名)【一里塚】諸國ノ街道ニ、一里每ニ、道ノ左右ニ、標トシテ築ケル塚、上ニ樹木ヲ植ウ。里堠",
+      "start": 1718,
+      "end": 1769,
+      "boxes": [
+        211,
+        212,
+        213,
+        214
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の漢語の第二字が不鮮明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002449",
+      "location": "左頁上段",
+      "index_reading": "いちりふまんばい",
+      "index_spellings": [
+        "一粒萬倍"
+      ],
+      "transcription": "いちりふ-まん-ばい(句)【一粒萬倍】(一)一粒ノ種、殖エテ、萬倍ノ粒トナル。(多クハ稻ニイフ)(二)轉ジテ、僅ナル物、殖エテ、許多トナル。",
+      "start": 1771,
+      "end": 1841,
+      "boxes": [
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ],
+      "status": "held",
+      "reasons": [
+        "殖エテの表記と僅の字形を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002450",
+      "location": "左頁上段",
+      "index_reading": "いちりんさう",
+      "index_spellings": [
+        "一輪草"
+      ],
+      "transcription": "いちりん-さう(名)【一輪草】莖、高サ一尺許、風露草ニ似タリ、春夏ノ際ニ、一花ヲ開ク、單瓣ニシテ白シ、狀、梅ノ花ニ似テ大ナリ。又、一花草。",
+      "start": 1843,
+      "end": 1912,
+      "boxes": [
+        224,
+        225,
+        226,
+        227,
+        228
+      ],
+      "status": "held",
+      "reasons": [
+        "類似植物名の文字に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002451",
+      "location": "左頁上段",
+      "index_reading": "いちりやう",
+      "index_spellings": [
+        "一兩"
+      ],
+      "transcription": "いち-りやう(接頭)【一兩】一ツ、又ハ二ツノ。「ー日」ー人」ー年」",
+      "start": 1914,
+      "end": 1947,
+      "boxes": [
+        229,
+        230,
+        231,
+        232,
+        233
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "dbaf47ae7c7c93e30c1c99b88ebcb4c59bddeaafa5edbfa83ea8910b011242ef",
+      "entry_id": "830258096281938804",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002452",
+      "location": "左頁上段",
+      "index_reading": "いぢる",
+      "index_spellings": [
+        "いぢる"
+      ],
+      "transcription": "いぢる(他動・規・一)手ヲ觸レテ動カシ弄ブ。弄",
+      "start": 1949,
+      "end": 1972,
+      "boxes": [
+        234,
+        235,
+        236,
+        237
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の漢字と送りの判読に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002453",
+      "location": "左頁上段",
+      "index_reading": "いちるゐ",
+      "index_spellings": [
+        "一類"
+      ],
+      "transcription": "いち-るゐ(名)【一類】(一)同ジタクヒ。(二)同ジ族。同族",
+      "start": 1974,
+      "end": 2004,
+      "boxes": [
+        238,
+        239,
+        240,
+        241,
+        242
+      ],
+      "status": "held",
+      "reasons": [
+        "タクヒの濁点要確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002454",
+      "location": "左頁中段",
+      "index_reading": "いちれい",
+      "index_spellings": [
+        "一禮"
+      ],
+      "transcription": "いち-れい(名)【一禮】一度、拜スルコト。「ーヲ行フ」",
+      "start": 2006,
+      "end": 2033,
+      "boxes": [
+        245,
+        246,
+        247
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "e3750241692154b0a290540b25b3277f42ad392d12e52616774a0d9b0849a376",
+      "publication_hold": {
+        "existing_ids": [
+          "1078718070926491962"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:84abf4ef95d3885cc2ed50e1b4d9d22ddf5ca564eeb9ff7e4df7c861120e556c"
+      }
+    },
+    {
+      "index_id": "GENKAI:002455",
+      "location": "左頁中段",
+      "index_reading": "いちれつ",
+      "index_spellings": [
+        "一列"
+      ],
+      "transcription": "いち-れつ(名)【一列】ヒトツラニ列ブコト。",
+      "start": 2033,
+      "end": 2055,
+      "boxes": [
+        248,
+        249,
+        250,
+        252,
+        251
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "4ec25c074f9e44cc58180f1fb7cbb8f8d12f79ab56c5e09fe14597ff447b2755",
+      "publication_hold": {
+        "existing_ids": [
+          "1078718070926491962"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:68394dcfb560d6b32d712a6216b361c6f215180c5bc91828efaebe981336fd8a"
+      }
+    },
+    {
+      "index_id": "GENKAI:002456",
+      "location": "左頁中段",
+      "index_reading": "いちれんたくしやう",
+      "index_spellings": [
+        "一蓮託生"
+      ],
+      "transcription": "いちれん-たく-しやう(句)【一蓮託生】同ジ蓮華ノ上ニ、倶ニ生ヲ託ス。佛說ニ、彌陀ノ稱號ヲ唱フル人人ハ、死シテ極樂ノ同ジ蓮華ニ生ルト云。",
+      "start": 2057,
+      "end": 2125,
+      "boxes": [
+        253,
+        254,
+        255,
+        256,
+        257,
+        258
+      ],
+      "status": "held",
+      "reasons": [
+        "彌陀の第一字と倶の字体に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002457",
+      "location": "左頁中段",
+      "index_reading": "いちろく",
+      "index_spellings": [
+        "一六"
+      ],
+      "transcription": "いち-ろく(名)【一六】(一)雙六、又、博奕ニ、采ノ目ニ、一ト六トノ出デタルコト。(二)月ノ中ノ一日、六日、十一日、十六日、廿一日、廿六日ノ稱。",
+      "start": 2127,
+      "end": 2199,
+      "boxes": [
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "status": "held",
+      "reasons": [
+        "采と釆の字体を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002458",
+      "location": "左頁中段",
+      "index_reading": "いちろくしようぶ",
+      "index_spellings": [
+        "一六勝負"
+      ],
+      "transcription": "いちろく-しようぶ(名)【一六勝負】(一)博奕ニ、一カ六カ、賭ケテ勝負ヲ決スルコト。(二)轉ジテ、危キ事ヲ、運ニ任セテ、決心シテ行フコト。行險",
+      "start": 2201,
+      "end": 2272,
+      "boxes": [
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "dee42d60ab3bcb950d03bab6cadd914fbdd2c78c522fd0529d114e96322adf7c",
+      "entry_id": "83738370153222604",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002459",
+      "location": "左頁中段",
+      "index_reading": "いちゐ",
+      "index_spellings": [
+        "一位"
+      ],
+      "transcription": "いち-ゐ(名)【一位】第一ノ位。(くらゐノ條ヲ見ヨ)",
+      "start": 2274,
+      "end": 2300,
+      "boxes": [
+        274,
+        275,
+        276
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "09cde945dc0ca771021d027250a4f789b8385368e9302757db724537ae3fb539",
+      "entry_id": "858489418636707736",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002460",
+      "location": "左頁中段",
+      "index_reading": "いちゐ",
+      "index_spellings": [
+        "いちゐ"
+      ],
+      "transcription": "いち-ゐ(名)〔笏ニ作ル料トシテ名アルガ故ニ、一位ニ寄セテ名ヅクトゾ〕樹ノ名、高サ丈餘ニ及ブ、葉ハもみ、又ハ、かやノ如ク、柔ニシテ茂ル、實ハ豆ノ如ク、熟スレバ紅ニシテ甘シ、材、甚ダ好ク、木理、奇楠ノ如シ、笏ニ作ル、飛彈ノ位山ノ材、名アリ。一名、アララギ。オンコ。オツコ。水松又びやくだんのき、又ハ、きやらぼくト稱スル樹モ此類ナリ。",
+      "start": 2302,
+      "end": 2467,
+      "boxes": [
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "status": "held",
+      "reasons": [
+        "別称の濁点と木理の比喩の表記が不明"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002461",
+      "location": "左頁中段",
+      "index_reading": "いちゐん",
+      "index_spellings": [
+        "一院"
+      ],
+      "transcription": "いち-ゐん(名)【一院】院ノ條ヲ見ヨ。",
+      "start": 2469,
+      "end": 2488,
+      "boxes": [
+        291,
+        292
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c55186b0881b91ba0aee904e993a811f79943e4b8cf647b88c4a67d23d858af1",
+      "entry_id": "164141763877270349",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002462",
+      "location": "左頁中段",
+      "index_reading": "いちゑん",
+      "index_spellings": [
+        "一圓"
+      ],
+      "transcription": "いち-ゑん(副)【一圓】(一)皆。ノコラズ。ソウタイ。「所領ー」(二)サラサラ。一向。「ー知ラズ」",
+      "start": 2490,
+      "end": 2539,
+      "boxes": [
+        293,
+        294,
+        295
+      ],
+      "status": "held",
+      "reasons": [
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002463",
+      "location": "左頁中段",
+      "index_reading": "いつ",
+      "index_spellings": [
+        "稜威"
+      ],
+      "transcription": "いつ(名)【稜威】銳キ勢。",
+      "start": 2541,
+      "end": 2554,
+      "boxes": [
+        296,
+        297,
+        298
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b22479f130355eb3ea0bef545c3e40371244d51ba20ce5104a2cfd52577ab99f",
+      "entry_id": "462522215168015137",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002464",
+      "location": "左頁中段",
+      "index_reading": "いつ",
+      "index_spellings": [
+        "何時"
+      ],
+      "transcription": "いつ(名)【何時】(一)何レノ時。慥ニ知ラレヌ時。「ーノ世」ーノ時」(二)例ノ時。「ーヨリモ早シ」平生",
+      "start": 2556,
+      "end": 2607,
+      "boxes": [
+        299,
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "903b98c6e98436db47e33f0f1b6fa0d8e9aa1369f7de9c30927ed58a6c6d1c8b",
+      "entry_id": "1013467231974148544",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002465",
+      "location": "左頁中段",
+      "index_reading": "いつ",
+      "index_spellings": [
+        "何時"
+      ],
+      "transcription": "いつ(副)【何時】何レノ時ニ。「ー參リツルゾ」ー來ラムカ」",
+      "start": 2609,
+      "end": 2638,
+      "boxes": [
+        305,
+        306,
+        307,
+        309
+      ],
+      "status": "held",
+      "reasons": [
+        "段をまたぐ用例の語尾に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002466",
+      "location": "左頁下段",
+      "index_reading": "いつ",
+      "index_spellings": [
+        "五"
+      ],
+      "transcription": "いつ(數)【五】二ト三ト合セタル。イツツノ。「ー月」ー度」",
+      "start": 2640,
+      "end": 2669,
+      "boxes": [
+        310,
+        311,
+        312,
+        313
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "9ae7756001b06ca063077a88f18660407ad256f0a007ead4730af12390e0e5a1",
+      "publication_hold": {
+        "existing_ids": [
+          "479376356306585232"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:e9a569d7b43c0b3c3dc53e388c608323ef924e7302e2542ba3e26d903ededee3"
+      }
+    },
+    {
+      "index_id": "GENKAI:002467",
+      "location": "左頁下段",
+      "index_reading": "いつ",
+      "index_spellings": [
+        "一"
+      ],
+      "transcription": "いつ(數)【一】(一)ヒトツ。イチ。「ーヲ聞テ十ヲ知ル」(二)熟語ニ用ヰテ、全キ、同ジキ、ノ意ヲナス。「ー國」ー家」ー天下」(三)又、或ル、ノ意ヲ示ス。「ー說」ー年」",
+      "start": 2671,
+      "end": 2754,
+      "boxes": [
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "status": "held",
+      "reasons": [
+        "第一義の聞の送りと第二義の読点に疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002468",
+      "location": "左頁下段",
+      "index_reading": "いつ",
+      "index_spellings": [
+        "冱"
+      ],
+      "transcription": "いつ(自動・規・二)【冱】凍ル。イテル。",
+      "start": 2756,
+      "end": 2776,
+      "boxes": [
+        323,
+        322,
+        324
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7da450d35ea8cabda4a409181ee6e4db61a22e957a3318cca267d3493fb3ec60",
+      "entry_id": "482106436690124861",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002469",
+      "location": "左頁下段",
+      "index_reading": "いづ",
+      "index_spellings": [
+        "出"
+      ],
+      "transcription": "いづ(自動・規・二)【出】(一)發ル。生ズ。デル。(二)外ニ現ハル。(三)家ノ外ニ行ク。立出ヅ。",
+      "start": 2778,
+      "end": 2826,
+      "boxes": [
+        327,
+        325,
+        326,
+        328,
+        329,
+        330,
+        331
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "51e9b582b047f1d90c728b155dae3a681e043b8135ce5a321005432a855c67b6",
+      "publication_hold": {
+        "existing_ids": [
+          "32664931619024450"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:3c9175aeec2d8b0f92b9e444267fff8dedf8f9295483e4a10af26bf381832daf"
+      }
+    },
+    {
+      "index_id": "GENKAI:002470",
+      "location": "左頁下段",
+      "index_reading": "いづ",
+      "index_spellings": [
+        "出"
+      ],
+      "transcription": "いづ(他動・規・二)【出】いだすニ同ジ。(熟語ニノミ用ヰル)「擇リー」言ヒー」取リ出デテ」",
+      "start": 2828,
+      "end": 2873,
+      "boxes": [
+        332,
+        333,
+        334,
+        335,
+        336
+      ],
+      "status": "held",
+      "reasons": [
+        "言の送りと用例の終わりに疑い"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002471",
+      "location": "左頁下段",
+      "index_reading": "いづ",
+      "index_spellings": [
+        "何"
+      ],
+      "transcription": "いづ(接頭)【何】何レノ。「ー方」ー處」",
+      "start": 2875,
+      "end": 2895,
+      "boxes": [
+        337,
+        338,
+        339,
+        340,
+        341
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8d85b6f6b486fc3103ca2973f33b7b84cd41f22e189d02f69775ae110ed722bd",
+      "entry_id": "434225350117154076",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002472",
+      "location": "左頁下段",
+      "index_reading": "いづいし",
+      "index_spellings": [
+        "伊豆石"
+      ],
+      "transcription": "いづ-いし(名)【伊豆石】伊豆國ヨリ產出スル石材ノ泛稱。",
+      "start": 2895,
+      "end": 2923,
+      "boxes": [
+        342,
+        343,
+        344,
+        345
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2ab8d5c66249faae919e8c4b618dd7a2d37c4dd0696ec2fd1ec8ba4ce2121f38",
+      "entry_id": "793540661785728556",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:002473",
+      "location": "左頁下段",
+      "index_reading": "いつか",
+      "index_spellings": [
+        "五日"
+      ],
+      "transcription": "いつ-か(名)【五日】(一)日數、五ツ。(二)每月、第五ノ日。",
+      "start": 2925,
+      "end": 2956,
+      "boxes": [
+        346,
+        347,
+        348,
+        349,
+        383,
+        350,
+        351,
+        352
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "179e5d9c066a2e55752da18068e19bf0fd713004a03569231393a045f1d6c2e4",
+      "entry_id": "806561674957362875",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002474",
+      "location": "左頁下段",
+      "index_reading": "いつか",
+      "index_spellings": [
+        "いつか"
+      ],
+      "transcription": "いつ-か(副)(一)〔何時歟ノ義〕何レノ時ニカ。(未來ニ)「ー逢フベキ」何時(二)遲カレ速カレ。「ー成就セン」早晩(三)イツシカ。イツノマニカ。(過去ニ)「ー變ハレル」(四)サイツゾヤ。マヘカタニ。「ー見タ物」曾",
+      "start": 2958,
+      "end": 3064,
+      "boxes": [
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        367
+      ],
+      "status": "held",
+      "reasons": [
+        "頭注と末尾漢語の判読に疑い",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002475",
+      "location": "左頁下段",
+      "index_reading": "いつか",
+      "index_spellings": [
+        "一家"
+      ],
+      "transcription": "いつ-か(名)【一家】(一)ヒトツ家族。「ーヲ治ム」(二)其家ニ限レル趣。一流。(學藝ニ)「ーノ風」ーヲ成ス」",
+      "start": 3066,
+      "end": 3121,
+      "boxes": [
+        366,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373
+      ],
+      "status": "held",
+      "reasons": [
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:002476",
+      "location": "左頁下段",
+      "index_reading": "いつかう",
+      "index_spellings": [
+        "一向"
+      ],
+      "transcription": "いつ-かう(副)【一向】(一)ヒトムキニ。(二)一切。絕エテ。「ー知ラズ」",
+      "start": 3123,
+      "end": 3160,
+      "boxes": [
+        374,
+        375,
+        376,
+        377,
+        378
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4a39be5b73f3bf4568050f36012d0827a739fcc8d433c947aa7cc5a7f4a0f022",
+      "entry_id": "716887336191162603",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:002477",
+      "location": "左頁下段",
+      "index_reading": "いつかうしゆう",
+      "index_spellings": [
+        "一向宗"
+      ],
+      "transcription": "いつかう-しゆう(名)【一向宗】佛敎、淨土宗ノ一",
+      "start": 3162,
+      "end": 3186,
+      "boxes": [
+        379,
+        380,
+        381
+      ],
+      "status": "held",
+      "reasons": [
+        "次コマへ続く"
+      ]
+    }
+  ],
+  "continuation": {
+    "index_id": "GENKAI:002403",
+    "following_id": "GENKAI:002404",
+    "status": "held",
+    "headword": "いちび",
+    "parts": [
+      {
+        "page": 102,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/102",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/102",
+        "image_sha256": "31925195ed79435b211054b6ac3983b036b93097a3e8bc80a2d4e509241b30df",
+        "ocr_sha256": "0c52dfb4e052f98155fa955889f42fb320df59e7fc00d1b6dba690b13c1900ce",
+        "xyxy": [
+          726,
+          2079,
+          795,
+          2855
+        ],
+        "ocr_ranges": [
+          {
+            "box": 359,
+            "char_start": 3043,
+            "char_end": 3046
+          },
+          {
+            "box": 360,
+            "char_start": 3046,
+            "char_end": 3047
+          },
+          {
+            "box": 361,
+            "char_start": 3047,
+            "char_end": 3066
+          }
+        ],
+        "ocr": "いちび名一年草ノ名、高サ三五尺、葉ハ榎ニ似テ、",
+        "text": "いちび(名)一年草ノ名、高サ三五尺、葉ハ榎ニ似テ、",
+        "start": 0,
+        "end": 25
+      },
+      {
+        "page": 103,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/103",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/103",
+        "image_sha256": "fa7fa82fafc76532dd6bdeedbcd90b01c52bdbce16791726dd83984754c8a287",
+        "ocr_sha256": "0cde4beb3073b4467bd0481218004b61bdf4e0860a7f91ad56146e64f89cb6f8",
+        "xyxy": [
+          3963,
+          398,
+          4290,
+          1184
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 26,
+            "char_start": 2
+          },
+          {
+            "box": 2,
+            "char_end": 51,
+            "char_start": 26
+          },
+          {
+            "box": 3,
+            "char_end": 54,
+            "char_start": 51
+          },
+          {
+            "box": 4,
+            "char_end": 78,
+            "char_start": 54
+          },
+          {
+            "box": 5,
+            "char_end": 103,
+            "char_start": 78
+          },
+          {
+            "box": 6,
+            "char_end": 109,
+            "char_start": 103
+          },
+          {
+            "box": 7,
+            "char_end": 110,
+            "char_start": 109
+          }
+        ],
+        "ocr": "長クシテ失リ、本ニ、煩ノ如キ〓二ツアリ。花ハ商麻ニ似テ小ク、實ハいちざゆ~〓小キガ如ク、子ハ胡麻ニcha似テ、小ケ扁シ、海邊ニテ多ク植三、ヲヲ判キテ船ノ總トシ、又覺ヲ刺ス絲トス、質租ナレドモ、至テ强シ。一名、綱麻。覇",
+        "text": "長クシテ尖リ、本ニ〓ノ如キモノ二ツアリ、花ハ〓麻ニ似テ小ク、實ハいち〓ノ小キガ如ク、子ハ胡麻ニ似テ、小ク扁シ、海邊ニテ多ク植ヱ、皮ヲ剝ギテ船ノ綱トシ、又〓ヲ刺ス絲トス、質粗ナレドモ、至テ强シ。一名、綱麻。黃麻",
+        "start": 25,
+        "end": 129
+      }
+    ],
+    "note": "右頁上段の五列目の別表記まで。植物名、實の比喩、網の字形などを保留。続く「いちび」は別の見出し。",
+    "reading_sha256": "fc88bdd0a31f8a4724042aa479c925db8e41d0ab4a80c8cc3a01024f7eadc05c"
+  }
+}

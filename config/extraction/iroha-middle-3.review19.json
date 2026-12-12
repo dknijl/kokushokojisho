@@ -1,0 +1,19 @@
+{
+  "base_version": "iroha-image-18",
+  "image_sha256": "77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked": [
+    {
+      "column": 2, "row": 1,
+      "observed": ["澗", ["カン"], "同又作〓〓"],
+      "defer": "annotations",
+      "note": "大字の右上にカン。下の同又作に続く二字が不鮮明なので、異体字の注は全体を保留する。"
+    },
+    {
+      "column": 4, "row": 1,
+      "observed": ["阡", ["タ〓ノミチ"], "行南北曰一"],
+      "defer": "reading",
+      "note": "左の小字は行南北曰一。別列の右下の和訓は途中が難読のため全体を保留する。"
+    }
+  ],
+  "profile": {"version": "iroha-image-19"}
+}

@@ -1,0 +1,66 @@
+{
+  "snapshot_date": "2026-12-11",
+  "license": {
+    "label": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "datasets": {
+    "jiruisho": {
+      "title": "色葉字類抄",
+      "version": "v2023-02",
+      "creator": "辞書語彙データベース（作業統括：藤本灯・劉冠偉、翻字作業者：林禔映・北﨑勇帆・久保柾子・康凱欣・佐々木委久・古川愛野・藤本灯・森上亜希子・李媛）",
+      "url": "https://jisho-goi.kojisho.com/jiruisho",
+      "results_url": "https://jisho-goi.kojisho.com/jiruisho/results",
+      "sha256": "9c55dfb34cdbadb8c1bd7c0aaa7651b4a6491f24466f3dd5705685a078300cb4",
+      "bytes": 1825562,
+      "rights_page_sha256": "f271605e9ac39b504fa137938068f2e2de35d2e7f48e94708064ce9cd7c51000",
+      "rows": 1261,
+      "expected_exceptions": 1,
+      "exception_note": "公開項目 /jiruisho/397 は見出し字が空欄。読み（ノフ）と黒川本64コマの位置は保存するが、見出しは補わない。"
+    },
+    "bunmei": {
+      "title": "文明本節用集",
+      "version": "v2023-11",
+      "creator": "辞書語彙データベース（翻字提供：萩原義雄、作業統括：大島英之・藤本灯・高田智和・劉冠偉、タグ付け：大島英之、翻字協力：堀川宗一郎、修正協力：奥山光・小幡幸輝・岩﨑凜太郎・堀萌笑）",
+      "url": "https://jisho-goi.kojisho.com/bunmei",
+      "results_url": "https://jisho-goi.kojisho.com/bunmei/results",
+      "sha256": "a0aa2a35da210eab6966abac260212f8b00f0a25239fa88fa304872d7dec7484",
+      "bytes": 8966295,
+      "rights_page_sha256": "f651e20f9d88469bdf9aa2ec8ab43b5462e7b61cf50219bf59e86f18078a92f5",
+      "rows": 6245,
+      "expected_exceptions": 1
+    }
+  },
+  "manifests": {
+    "1182105": {
+      "sha256": "7acbd65784fc55bd728d62e83dbc03d85dd80ff30893691c24c711893258756f",
+      "edition_label": "前田本 上巻",
+      "url": "https://dl.ndl.go.jp/api/iiif/1182105/manifest.json"
+    },
+    "1182119": {
+      "sha256": "a8eaedb86364a5d125ce2e984c1620877f817f7987e396ca02029b3dd81957ef",
+      "edition_label": "前田本 下巻",
+      "url": "https://dl.ndl.go.jp/api/iiif/1182119/manifest.json"
+    },
+    "3438233": {
+      "sha256": "6c4e9f9c9c17d3223c2d1132656ef5dac9139034061b688ac0fdc179719f35ed",
+      "edition_label": "黒川本 上巻",
+      "url": "https://dl.ndl.go.jp/api/iiif/3438233/manifest.json"
+    },
+    "3438234": {
+      "sha256": "427d253f82d8d1f494a1925b2b104104577bb0571bf04a5cc0468d0d4ffbbbac",
+      "edition_label": "黒川本 中巻",
+      "url": "https://dl.ndl.go.jp/api/iiif/3438234/manifest.json"
+    },
+    "3438235": {
+      "sha256": "19850db7a71e18c9fcd3db941e4d1d7e15d5ad927a06e6ad5a1f29e7054ab32b",
+      "edition_label": "黒川本 下巻",
+      "url": "https://dl.ndl.go.jp/api/iiif/3438235/manifest.json"
+    },
+    "1286982": {
+      "sha256": "6dd2047669f6d7389d9ecb13ba8780d76900ba446f2ba743bd3b9d953b560752",
+      "edition_label": "国立国会図書館蔵〔雑字類書〕",
+      "url": "https://dl.ndl.go.jp/api/iiif/1286982/manifest.json"
+    }
+  }
+}

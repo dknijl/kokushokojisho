@@ -1,0 +1,862 @@
+{
+  "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+  "metrics": {
+    "aligned": 61,
+    "clear": 17,
+    "definition_matches": 5,
+    "definitions": 5,
+    "eligible": 15,
+    "explicit_readings": 14,
+    "field_matches": 48,
+    "head_matches": 17,
+    "held": 46,
+    "missing": 0,
+    "outputs": 61,
+    "pair_matches": 14,
+    "reading_matches": 14,
+    "slots": 61,
+    "spurious_readings": 1,
+    "ungrounded": 0
+  },
+  "usage": {
+    "estimated_usd": null,
+    "failed_attempts": 0,
+    "input_tokens_measured": 8626,
+    "invocation_wall_seconds_measured": 110.7303442498669,
+    "model_versions": [
+      "dk9b:latest"
+    ],
+    "output_tokens_measured": 2084,
+    "possible_unrecorded_requests": false,
+    "pricing_source": "operator_supplied_rates",
+    "request_seconds": 110.67751228879206,
+    "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+    "source_characters_per_second": 5.021207183690918,
+    "successful_requests": 13,
+    "unfinished_invocations": 0,
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts.",
+    "usage_unavailable_requests": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/3439535/1/101",
+  "validation": {
+    "entries": 15,
+    "errors": 46,
+    "missing_chunks": 0,
+    "report_id": "a1c7f2f259a330579005e4daa5bd90996e542e5e8ddd62885b249236e76a0ee0",
+    "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+    "status": "image_check_partial",
+    "uncovered_spans": 12
+  },
+  "publication": {
+    "bound_entries": 0,
+    "database_written": true,
+    "entries": 15,
+    "entry_ids": [
+      "629636096848551569",
+      "704528863183029825",
+      "827231797933351975",
+      "881702318895724106",
+      "700504811728322769",
+      "54322560106519524",
+      "746022648154349127",
+      "288106613193991335",
+      "464826521707093647",
+      "983346158419617500",
+      "136091037252122522",
+      "75047632634088487",
+      "819713641555460652",
+      "629273789607852345",
+      "281311537462708891"
+    ],
+    "errors": [],
+    "import_id": "b447b15be5fa8f100941bbd4af227007d89c4cfd89b7c7419527b4da7c014efb",
+    "model_called": false,
+    "new_entries": 15,
+    "review_status": "provisional",
+    "run_id": "aad6426685d7dcf04aaf2e3090b1ea122bff5db18590292619e5da3c870e988e",
+    "status": "published"
+  },
+  "reference": "AI image transcription, not independently reviewed",
+  "model_id": "92fd50de08de",
+  "model_responses": [
+    {
+      "chunk_id": "acf5c0d0273ee176132ff21402ce36c2203ab797d367a0a3672b41313b12c0f6",
+      "prompt_sha256": "957c03cd71e9848c4384433f09b42b2308c8cb5329a20f7e9177a1570eece960",
+      "usage": {
+        "input_tokens": 654,
+        "model_version": "dk9b:latest",
+        "output_tokens": 109
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "文章博士 モンシヤウノ 翰林學士",
+            "entry_attributes": {
+              "headword": "文章博士",
+              "reading": [
+                "モンシヤウノ"
+              ],
+              "definition": [
+                "翰林學士"
+              ]
+            }
+          },
+          {
+            "entry": "主水正 モントノカミ 膳部〓",
+            "entry_attributes": {
+              "headword": "主水正",
+              "reading": [
+                "モントノカミ"
+              ],
+              "definition": [
+                "膳部"
+              ],
+              "annotations": "〓"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "699c42327fcf46df8b2983c8cc38e37d3f32fd968d89ca135a0baccfe30209a6",
+      "prompt_sha256": "6e34ee76fc1cf86e81fff7d08c234fbecead00a58cf62e61a1c2292198eb8f22",
+      "usage": {
+        "input_tokens": 637,
+        "model_version": "dk9b:latest",
+        "output_tokens": 64
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "〓 モトヽリ",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "モトヽリ"
+              ]
+            }
+          },
+          {
+            "entry": "股 モ",
+            "entry_attributes": {
+              "headword": "股",
+              "reading": [
+                "モ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "814f7b44422e6571ac16afbe0d95e7b42581935bd6a31476c6e18992e5697b17",
+      "prompt_sha256": "bb736474fb98439adfbe074c8dc1c701dab017c739bb18c4d4f6a54afe2ced01",
+      "usage": {
+        "input_tokens": 662,
+        "model_version": "dk9b:latest",
+        "output_tokens": 131
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "門無關 モンムクワン 〓",
+            "entry_attributes": {
+              "headword": "門無關",
+              "reading": [
+                "モンムクワン"
+              ],
+              "annotations": "〓"
+            }
+          },
+          {
+            "entry": "牧溪",
+            "entry_attributes": {
+              "headword": "牧溪"
+            }
+          },
+          {
+            "entry": "默庵 モクアン 宋人〓",
+            "entry_attributes": {
+              "headword": "默庵",
+              "reading": [
+                "モクアン"
+              ],
+              "definition": [
+                "宋人"
+              ],
+              "annotations": "〓"
+            }
+          },
+          {
+            "entry": "蒙恬 モウテン 始製筆",
+            "entry_attributes": {
+              "headword": "蒙恬",
+              "reading": [
+                "モウテン"
+              ],
+              "definition": [
+                "始製筆"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "67a7bda6697397327b9c2ae74fb721c49e2a8bb7fdf506cfa9c71d59ef64414f",
+      "prompt_sha256": "873feb55b39457751adff422ed19e2397ef8ff983eaaa1c58ae3bf3e7949e5f0",
+      "usage": {
+        "input_tokens": 643,
+        "model_version": "dk9b:latest",
+        "output_tokens": 61
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "牧溪和尚 モツケイワシヤウ 宋朝〓",
+            "entry_attributes": {
+              "headword": "牧溪和尚",
+              "reading": [
+                "モツケイワシヤウ"
+              ],
+              "definition": [
+                "宋朝〓"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "7d5071e41ce7645afe1176702b6e58e62c33652c0f333f38edecb39b117f9079",
+      "prompt_sha256": "1bddbb50b6f36860021576435646708cb2a88feb73874b497c587c567e365449",
+      "usage": {
+        "input_tokens": 644,
+        "model_version": "dk9b:latest",
+        "output_tokens": 94
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "伯勞 モズ",
+            "entry_attributes": {
+              "headword": "伯勞",
+              "reading": [
+                "モズ"
+              ]
+            }
+          },
+          {
+            "entry": "百舌鳥 同",
+            "entry_attributes": {
+              "headword": "百舌鳥",
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "鵙 同",
+            "entry_attributes": {
+              "headword": "鵙",
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "13a894414c3cd96f5d3087c5120b7970c99211352857c44c1c856894ace25bd9",
+      "prompt_sha256": "48c83a3ae4f372d91da9ebd795f8e5d2b6c6e44dd9aefe077cb28562c48b6c2c",
+      "usage": {
+        "input_tokens": 677,
+        "model_version": "dk9b:latest",
+        "output_tokens": 240
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "毛氈 モウセン",
+            "entry_attributes": {
+              "headword": "毛氈",
+              "reading": [
+                "モウセン"
+              ]
+            }
+          },
+          {
+            "entry": "木蘭地 モクランヂ",
+            "entry_attributes": {
+              "headword": "木蘭地",
+              "reading": [
+                "モクランヂ"
+              ]
+            }
+          },
+          {
+            "entry": "燒〓 モエグイ",
+            "entry_attributes": {
+              "headword": "燒",
+              "reading": [
+                "モエグイ"
+              ]
+            }
+          },
+          {
+            "entry": "木綿 モメン",
+            "entry_attributes": {
+              "headword": "木綿",
+              "reading": [
+                "モメン"
+              ]
+            }
+          },
+          {
+            "entry": "帽子 モウス",
+            "entry_attributes": {
+              "headword": "帽子",
+              "reading": [
+                "モウス"
+              ]
+            }
+          },
+          {
+            "entry": "物相 モツサウ 盛飯器",
+            "entry_attributes": {
+              "headword": "物相",
+              "reading": [
+                "モツサウ"
+              ],
+              "definition": [
+                "盛飯器"
+              ]
+            }
+          },
+          {
+            "entry": "紋紗 モンシヤ",
+            "entry_attributes": {
+              "headword": "紋紗",
+              "reading": [
+                "モンシヤ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "6f709036511829217a8271e792038b4b7225d25c843b0cc1bacd9bad9f17554b",
+      "prompt_sha256": "a1f2618cdf1cc7b9a73ae04a8ecacd639cc9140a7c28b070abfcd345185a5f33",
+      "usage": {
+        "input_tokens": 667,
+        "model_version": "dk9b:latest",
+        "output_tokens": 192
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "梅花 モイクワ 綾",
+            "entry_attributes": {
+              "headword": "梅花",
+              "reading": [
+                "モイクワ"
+              ],
+              "definition": [
+                "綾"
+              ]
+            }
+          },
+          {
+            "entry": "母度呂權 モトロシトシ",
+            "entry_attributes": {
+              "headword": "母度呂權",
+              "reading": [
+                "モトロシトシ"
+              ]
+            }
+          },
+          {
+            "entry": "毛顆 筆名",
+            "entry_attributes": {
+              "headword": "毛顆",
+              "reading": [],
+              "definition": [
+                "筆名"
+              ]
+            }
+          },
+          {
+            "entry": "灰 モヂ 布名",
+            "entry_attributes": {
+              "headword": "灰",
+              "reading": [
+                "モヂ"
+              ],
+              "definition": [
+                "布名"
+              ]
+            }
+          },
+          {
+            "entry": "萌黄權 モヨギソドシ",
+            "entry_attributes": {
+              "headword": "萌黄權",
+              "reading": [
+                "モヨギソドシ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "ab151dde5c0991841fdbb8cef90292ace5774641619cc48d8d1c99be0fd0708f",
+      "prompt_sha256": "f17edf074f9a6929b100b83276198360940ef49d5a3d0c701f7547da3cb3f6b0",
+      "usage": {
+        "input_tokens": 677,
+        "model_version": "dk9b:latest",
+        "output_tokens": 192
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "文書 モンシヨ 文證",
+            "entry_attributes": {
+              "headword": "文書",
+              "reading": [
+                "モンシヨ"
+              ],
+              "definition": [
+                "文證"
+              ]
+            }
+          },
+          {
+            "entry": "持籠 モツコ 持土",
+            "entry_attributes": {
+              "headword": "持籠",
+              "reading": [
+                "モツコ"
+              ],
+              "definition": [
+                "持土"
+              ]
+            }
+          },
+          {
+            "entry": "〓 モタイ 〓酒器",
+            "entry_attributes": {
+              "headword": "〓",
+              "reading": [
+                "モタイ"
+              ],
+              "definition": [
+                "〓酒器"
+              ]
+            }
+          },
+          {
+            "entry": "目録 モクロク",
+            "entry_attributes": {
+              "headword": "目録",
+              "reading": [
+                "モクロク"
+              ]
+            }
+          },
+          {
+            "entry": "蒙求 モウギウ",
+            "entry_attributes": {
+              "headword": "蒙求",
+              "reading": [
+                "モウギウ"
+              ]
+            }
+          },
+          {
+            "entry": "質 モツコ 〓",
+            "entry_attributes": {
+              "headword": "質",
+              "reading": [
+                "モツコ"
+              ],
+              "definition": [
+                "〓"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "2f5be3ccb4cd78d804ab6506e51a1e1aac62c120161e83883a13638190a91baa",
+      "prompt_sha256": "2367e44aaff530999b67866b3bf63bfa341eb10190d5a71732bbf8c0ceb87d02",
+      "usage": {
+        "input_tokens": 672,
+        "model_version": "dk9b:latest",
+        "output_tokens": 240
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "鬢 モトイ 古語〓",
+            "entry_attributes": {
+              "headword": "鬢",
+              "reading": [
+                "モトイ"
+              ],
+              "annotations": "古語〓"
+            }
+          },
+          {
+            "entry": "文選 モンセン",
+            "entry_attributes": {
+              "headword": "文選",
+              "reading": [
+                "モンセン"
+              ]
+            }
+          },
+          {
+            "entry": "裳衣 モスソ",
+            "entry_attributes": {
+              "headword": "裳衣",
+              "reading": [
+                "モスソ"
+              ]
+            }
+          },
+          {
+            "entry": "裳 モ",
+            "entry_attributes": {
+              "headword": "裳",
+              "reading": [
+                "モ"
+              ]
+            }
+          },
+          {
+            "entry": "鉗 モガネ 鐵",
+            "entry_attributes": {
+              "headword": "鉗",
+              "reading": [
+                "モガネ"
+              ],
+              "definition": [
+                "鐵"
+              ]
+            }
+          },
+          {
+            "entry": "青黃 モエギ",
+            "entry_attributes": {
+              "headword": "青黃",
+              "reading": [
+                "モエギ"
+              ]
+            }
+          },
+          {
+            "entry": "萌黃 同",
+            "entry_attributes": {
+              "headword": "萌黃",
+              "reading": [
+                "同"
+              ],
+              "annotations": "同"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "ec88c71f35c7ea38a52278edbdd386101512a28570413e79d3881d7546ae857e",
+      "prompt_sha256": "aa0ced399389ca0bdafe24ee33eada56d3b61b0eb3a3897833c4ee0e26c19f4d",
+      "usage": {
+        "input_tokens": 655,
+        "model_version": "dk9b:latest",
+        "output_tokens": 116
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "櫻瓜 モミウリ",
+            "entry_attributes": {
+              "headword": "櫻瓜",
+              "reading": [
+                "モミウリ"
+              ]
+            }
+          },
+          {
+            "entry": "海雲 モヅク 海藻",
+            "entry_attributes": {
+              "headword": "海雲",
+              "reading": [
+                "モヅク"
+              ],
+              "definition": [
+                "海藻"
+              ]
+            }
+          },
+          {
+            "entry": "粉 モミ 米〓",
+            "entry_attributes": {
+              "headword": "粉",
+              "reading": [
+                "モミ"
+              ],
+              "definition": [
+                "米〓"
+              ]
+            }
+          },
+          {
+            "entry": "餅 モチ",
+            "entry_attributes": {
+              "headword": "餅",
+              "reading": [
+                "モチ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "e6a82fef7d2f0644b0ad6d3d9194578eb1ce458bc7e4e92dc7c801058c4c5ff1",
+      "prompt_sha256": "22f432d047809582eab84f75f90bd593553b59161a196758d3bbd1964ab1ec4f",
+      "usage": {
+        "input_tokens": 676,
+        "model_version": "dk9b:latest",
+        "output_tokens": 173
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "問許 モンジン 〓",
+            "entry_attributes": {
+              "headword": "問許",
+              "reading": [
+                "モンジン"
+              ],
+              "annotations": "〓"
+            }
+          },
+          {
+            "entry": "物怪 モノケ 或作物化",
+            "entry_attributes": {
+              "headword": "物怪",
+              "reading": [
+                "モノケ"
+              ],
+              "definition": [
+                "或作物化"
+              ]
+            }
+          },
+          {
+            "entry": "文盲 モンマウ 又作文亡",
+            "entry_attributes": {
+              "headword": "文盲",
+              "reading": [
+                "モンマウ"
+              ],
+              "definition": [
+                "又作文亡"
+              ]
+            }
+          },
+          {
+            "entry": "蒙昧 モウマイ 無智",
+            "entry_attributes": {
+              "headword": "蒙昧",
+              "reading": [
+                "モウマイ"
+              ],
+              "definition": [
+                "無智"
+              ]
+            }
+          },
+          {
+            "entry": "沒収 モツシユ 〓",
+            "entry_attributes": {
+              "headword": "沒収",
+              "reading": [
+                "モツシユ"
+              ],
+              "annotations": "〓"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "ccd9d63082220de63939009257039aa09fd866431b4988bb632ad95fe3e8ed8b",
+      "prompt_sha256": "19661bfe479d446aeb843a3efa8a4dde04b75e330ddaf1fee5bed5fed71abbd4",
+      "usage": {
+        "input_tokens": 676,
+        "model_version": "dk9b:latest",
+        "output_tokens": 238
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "勿論 モチロン",
+            "entry_attributes": {
+              "headword": "勿論",
+              "reading": [
+                "モチロン"
+              ]
+            }
+          },
+          {
+            "entry": "朦 モウ",
+            "entry_attributes": {
+              "headword": "朦",
+              "reading": [
+                "モウ"
+              ]
+            }
+          },
+          {
+            "entry": "問答 モンタフ",
+            "entry_attributes": {
+              "headword": "問答",
+              "reading": [
+                "モンタフ"
+              ]
+            }
+          },
+          {
+            "entry": "模樣 モヤウ",
+            "entry_attributes": {
+              "headword": "模樣",
+              "reading": [
+                "モヤウ"
+              ]
+            }
+          },
+          {
+            "entry": "持成 モテナス 又作面成",
+            "entry_attributes": {
+              "headword": "持成",
+              "reading": [
+                "モテナス"
+              ],
+              "annotations": "又作面成"
+            }
+          },
+          {
+            "entry": "不屑 モノノカストモ",
+            "entry_attributes": {
+              "headword": "不屑",
+              "reading": [
+                "モノノカストモ"
+              ]
+            }
+          },
+          {
+            "entry": "以外 モツテノホカ",
+            "entry_attributes": {
+              "headword": "以外",
+              "reading": [
+                "モツテノホカ"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chunk_id": "4efba2b6c00079e867474a3e29adedcb2697af1d4d77dfaae2780ed76d9ad631",
+      "prompt_sha256": "200a392fed498c460f74de0b9779edd60b74aee47e9dd95037e3b7f5e6c6b1ed",
+      "usage": {
+        "input_tokens": 686,
+        "model_version": "dk9b:latest",
+        "output_tokens": 234
+      },
+      "output": {
+        "extractions": [
+          {
+            "entry": "師友 モロトモニ",
+            "entry_attributes": {
+              "headword": "師友",
+              "reading": [
+                "モロトモニ"
+              ]
+            }
+          },
+          {
+            "entry": "淺聞 モリキク〓",
+            "entry_attributes": {
+              "headword": "淺聞",
+              "reading": [
+                "モリキク"
+              ],
+              "definition": [
+                "〓"
+              ]
+            }
+          },
+          {
+            "entry": "門標 モンジヤク",
+            "entry_attributes": {
+              "headword": "門標",
+              "reading": [
+                "モンジヤク"
+              ]
+            }
+          },
+          {
+            "entry": "門着 同",
+            "entry_attributes": {
+              "headword": "門着",
+              "reading": [
+                "同"
+              ],
+              "annotations": "同"
+            }
+          },
+          {
+            "entry": "蒙機 モウキ 又作蒙氣",
+            "entry_attributes": {
+              "headword": "蒙機",
+              "reading": [
+                "モウキ"
+              ],
+              "annotations": "又作蒙氣"
+            }
+          },
+          {
+            "entry": "罔絶 モダエル",
+            "entry_attributes": {
+              "headword": "罔絶",
+              "reading": [
+                "モダエル"
+              ]
+            }
+          },
+          {
+            "entry": "物云 モノイフ",
+            "entry_attributes": {
+              "headword": "物云",
+              "reading": [
+                "モノイフ"
+              ]
+            }
+          },
+          {
+            "entry": "沐浴 モクヨク",
+            "entry_attributes": {
+              "headword": "沐浴",
+              "reading": [
+                "モクヨク"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

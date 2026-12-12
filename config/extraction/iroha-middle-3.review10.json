@@ -1,0 +1,14 @@
+{
+  "base_version":"iroha-image-9",
+  "image_sha256":"77985df09fb5e516cf1358756402a2b2686c126efec1f5a97a5eb5776d713021",
+  "rechecked":[
+    {"column":3,"row":5,"observed":["畎",["〓","タミソ"],"田中溝也"],
+     "replacement":"畎 ケン タミソ 田中溝也","field":"definition",
+     "note":"地儀付、田の二段下。右肩にケと右下へ小さく続くン（犬の払いに接する）、下にタミソ。左下の田中溝也は水路を説明する漢文。OCRのメッ・田中浜地は不採用。AI判読・未校正。"}
+  ],
+  "profile":{
+    "version":"iroha-image-10",
+    "schema_fields":["headword","reading","annotations","definition"],
+    "prompt":"古辞書の縦書き一列を解析する。各行が一段。上から順に空白・記号を含む一行全文をentryに転記する。大字の見出しをheadword、右肩および字下の片仮名の音訓をreadingの配列に一つずつその順で入れる。片仮名がない行でreadingを出力しない。漢文で語の意味を述べた独立した文はdefinitionに全文を入れる。同、已上同、又作を含む参照や異体の注記はannotationsに全文を入れる。前後から補完しない。〓は変更しない。"
+  }
+}

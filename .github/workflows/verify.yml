@@ -1,0 +1,26 @@
+name: Verify application
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start isolated database
+        run: |
+          make setup
+          ./scripts/compose up -d --wait db
+      - name: Verify the declared local scope
+        run: make verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            docs/evidence/
+            frontend/test-results/
+      - name: Stop disposable services
+        if: always()
+        run: ./scripts/compose down

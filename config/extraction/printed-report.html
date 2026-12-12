@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原画像と抽出の照合</title>
+<style>
+:root{font:16px/1.65 system-ui;color:#1f383c;background:#faf9f5}
+body{max-width:1300px;margin:auto;padding:1rem 3vw}
+h1{font:600 1.65rem serif}h2{font-size:1.05rem;margin:.8rem 0 .25rem}
+nav,.controls{display:flex;gap:1em;flex-wrap:wrap;align-items:center}
+a{color:#096560}select,input,button{padding:.4em;font:inherit;max-width:100%;background:white;color:inherit;border:1px solid #9fada9}
+button{cursor:pointer}
+main{display:grid;grid-template-columns:minmax(240px,35%) 1fr;gap:2rem;margin:1rem auto}
+aside{max-height:80vh;overflow:auto}aside button{text-align:left;display:block;width:100%;border-width:0 0 1px;overflow-wrap:anywhere}
+aside button[aria-current=true]{background:#175b5a;color:white}
+canvas{display:block;max-width:100%;max-height:53vh;margin:auto}
+article{min-width:0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:20rem;overflow:auto;margin:.3rem 0}
+details,section{border-top:1px solid #c1cfca;padding:.65rem 0}summary{cursor:pointer}
+#status{color:#813724}#fields,#ordered{font-size:1.1rem}
+@media(max-width:750px){main{display:block}aside{height:23vh}}
+</style>
+<nav><a id="ndl">NDL原画像 ↗</a><a href="../../langextract/{{run}}/visualization/index.html">全区間のLangExtract出力</a><a href="{{snapshot}}">検証データ</a></nav>
+<h1></h1><p id="stats"></p>
+<p>未校正。原画像のAI判読と一致した候補のみを取り込み対象にします。照合は一部で、人手による全項目の評価は未実施です。赤枠は文字に対応するOCR行全体を示します。</p>
+<div class="controls">
+<select id="page" aria-label="コマ"></select>
+<select id="filter" aria-label="照合状況"><option value="all">全候補と照合箇所</option><option value="matched">画像照合一致</option><option value="held">保留・未抽出</option><option value="unchecked">未照合</option></select>
+<input type="search" id="query" placeholder="引用・見出し・読み" aria-label="語を絞り込む">
+<label><input type="checkbox" id="wide">見開き</label></div>
+<main><aside></aside><article>
+<canvas aria-label="原典の該当箇所"></canvas>
+<p id="status" role="status"></p>
+<h2>読み順復元後の前後の文</h2><pre id="ordered"></pre>
+<h2>モデルが抽出した項目</h2><pre id="fields"></pre>
+<details open><summary>元のOCR行と文字位置</summary><pre id="ocr"></pre></details>
+<details><summary>原画像の照合記録</summary><pre id="review"></pre></details>
+</article></main>
+<details><summary>読み順復元後の全文</summary><pre id="full"></pre></details>
+<details><summary>NDL提供のOCR全文</summary><pre id="raw"></pre></details>
+<details><summary>検証エラーと未抽出範囲（全コマ）</summary><pre id="errors"></pre></details>
+<details><summary>推論使用量と抽出例</summary><pre id="usage"></pre></details>
+<script>
+const data=/*REPORT*/, $=s=>document.querySelector(s), m=data.metrics;
+const labels={matched:'画像照合一致',printed_not_checked:'未照合',printed_image_uncertain:'判読・解釈を保留',printed_boundary_mismatch:'項目境界が不一致',printed_field_mismatch:'属性が不一致',no_match:'この開始位置に検証を通過した候補なし'};
+const names={headword:'見出し',reading:'読み',definition:'語義',part_of_speech:'品詞',annotations:'注記',variants:'異表記',category:'分類',examples:'用例',citations:'典拠'};
+const fmt=v=>JSON.stringify(v,null,2);
+$('h1').textContent=data.title+'　原画像と抽出結果';
+$('#stats').textContent='原文と照合できた候補 '+m.output_candidates+' 件 ／ 画像の確認箇所 '+m.image_checks+' 件 ／ 取り込み対象 '+m.eligible+' 件 ／ 検証エラー '+m.validation_errors+' 件';
+if(m.missing_chunks)$('#stats').prepend('未完了・取込不可　未処理または失敗 '+m.missing_chunks+' 区間 ／ ');
+if(m.index_coverage){
+ const idx=m.index_coverage;
+ $('#stats').append(' ／ 国語研の索引 '+idx.index_entries+' 件のうち、コマ・見出し・読み・品詞が一意に一致 '+idx.unique_head_reading_pos+' 件');
+}
+$('#usage').textContent=fmt([data.usage,data.examples,m.index_coverage||{}]);
+$('#errors').textContent=fmt([data.errors,data.uncovered]);
+data.pages.forEach((p,i)=>$('#page').add(new Option(p.number+'コマ',i)));
+let current,selected,picture;
+function draw(){
+ const c=$('canvas'),ctx=c.getContext('2d');
+ if(!selected||!picture.naturalWidth)return;
+ const boxes=selected.boxes.map(i=>current.layout.ocr_regions[i].slice(2));
+ const wide=$('#wide').checked||!boxes.length;
+ const x=wide?0:Math.max(0,Math.min(...boxes.map(b=>b[0]))-165);
+ const y=wide?0:Math.max(0,Math.min(...boxes.map(b=>b[1]))-55);
+ c.width=(wide?picture.width:Math.min(picture.width,Math.max(...boxes.map(b=>b[2]))+165))-x;
+ c.height=(wide?picture.height:Math.min(picture.height,Math.max(...boxes.map(b=>b[3]))+55))-y;
+ ctx.drawImage(picture,-x,-y);ctx.lineWidth=wide?8:2;ctx.strokeStyle='#bc3a1c';
+ for(const [l,t,r,b] of boxes)ctx.strokeRect(l-x,t-y,r-l,b-t);
+}
+function select(row,button){
+ document.querySelectorAll('aside button').forEach(b=>b.setAttribute('aria-current',String(b===button)));
+ const {start:a,end:b}=row, text=current.raw,layout=current.layout;
+ const boxes=layout.mapping.filter(l=>l.start<b&&a<l.end).flatMap(l=>l.ocr_boxes);
+ selected={boxes};draw();
+ const mark=document.createElement('mark');mark.textContent=text.slice(a,b);
+ $('#ordered').replaceChildren(text.slice(Math.max(0,a-35),a),mark,text.slice(b,b+35));
+ $('#status').textContent=labels[row.status]+'　位置 '+a+'–'+b+'　'+(row.check?.hold||'')+(row.alignment==='unique_verbatim_quote'?'　引用の一意な完全一致で位置を復元':'');
+ $('#fields').textContent=row.fields?[row.quote,...Object.entries(row.fields).map(([k,v])=>(names[k]||k)+'　'+v.join(' ／ '))].join('\n'):'該当候補なし';
+ $('#ocr').textContent=boxes.map(i=>{const [lo,hi]=layout.ocr_regions[i];return '#'+i+' ['+lo+'–'+hi+'] '+layout.ocr.slice(lo,hi)}).join('\n');
+ $('#review').textContent=row.check?fmt(row.check):'未照合';
+}
+function render(){
+ const list=$('aside'),filter=$('#filter').value,q=$('#query').value;
+ list.replaceChildren();selected=null;$('canvas').width=0;
+ for(const sel of ['#status','#ordered','#fields','#ocr','#review'])$(sel).textContent='';
+ for(const row of current.rows){
+  if(filter==='held'&&['matched','printed_not_checked'].includes(row.status))continue;
+  if(filter==='matched'&&row.status!=='matched'||filter==='unchecked'&&row.status!=='printed_not_checked')continue;
+  if(![row.quote||row.check.quote,...Object.values(row.fields||{}).flat()].some(v=>v.includes(q)))continue;
+  const button=document.createElement('button');
+  button.textContent=labels[row.status]+'　'+(row.quote||row.check.quote).slice(0,56);
+  button.onclick=()=>select(row,button);list.append(button);
+ }
+ if(list.firstChild)list.firstChild.click();else list.textContent='該当なし';
+}
+function page(){
+ current=data.pages[Number($('#page').value)];
+ picture=new Image();picture.onload=draw;picture.src=current.image;
+ $('#ndl').href=current.source;$('#full').textContent=current.raw;$('#raw').textContent=current.layout.ocr;render();
+}
+$('#page').onchange=page;$('#filter').onchange=render;$('#query').oninput=render;$('#wide').onchange=draw;page();
+</script></html>
