@@ -121,10 +121,14 @@ def build():
             stats=f"段組復元後のOCR　原文照合を通った候補 {m['output_candidates']}　画像確認箇所 {m['image_checks']}　候補の保留 {m['held']}"
             usage=data['totals']
         a,b=usage['input_tokens_measured'],usage['output_tokens_measured']
+        token_label=f'入力 {a:,} ／ 出力 {b:,} トークン'
+        if dialogue:=data.get('dialogue'):
+            token_label=(f"{escape(dialogue['model'])}（対話） {dialogue['requests']}件の応答　"
+                         f"経過 {dialogue['wall_seconds']:.1f}秒　トークン数と費用は未計測")
         rows.append(f"""<article><h2><a href="{url}">{escape(title)}</a></h2>
         <strong>公開 {publication.get('entries',0)+data.get('retained_entries',0)}件</strong>
         <p>{stats}</p>
-        <p>入力 {a:,} ／ 出力 {b:,} トークン</p>
+        <p>{token_label}</p>
         <a href="{lx}">LangExtract 出力</a>　<a href="../../{evidence}">判定と使用量</a></article>""")
     doc="""<!doctype html><html lang="ja"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

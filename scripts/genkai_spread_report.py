@@ -164,6 +164,11 @@ def make_report(run, interrupted=()):
               rows=rows)
     if trials:
         data['interrupted_trials']=trials
+    if plan['settings']['provider']=='dialogue':
+        data['dialogue']=dict(model=plan['settings']['model'],
+            requests=sum(u['successful_requests'] for u in [stats]+[r['usage'] for r in parents]),
+            wall_seconds=sum(u['invocation_wall_seconds_measured'] for u in [stats]+[r['usage'] for r in parents]),
+            note='対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。')
     if focus:
         data['parent_interval']=focus
     elif joined:=continuation(page):

@@ -3,13 +3,13 @@
   "spreads": 559,
   "entries": 39409,
   "counts": {
-    "literal": 23163,
-    "missing": 2861,
-    "approximate": 12280,
-    "ambiguous": 1105
+    "literal": 23209,
+    "missing": 2789,
+    "approximate": 12320,
+    "ambiguous": 1091
   },
   "file": "data/processed/genkai-index/locations.jsonl",
-  "sha256": "8a89cb66a1e888acc8f5b8e257ba87683fc703d0b74e18e1227c50bedcfa32d6",
+  "sha256": "2f0e810bda63eb42949cd2150986f816ed17202a8a14efc5384cf2e2cf340def",
   "development_samples": {
     "101": {
       "inspected": {
@@ -175,8 +175,8 @@
       },
       "estimated": {
         "references": 82,
-        "located": 64,
-        "inside_reference": 64
+        "located": 65,
+        "inside_reference": 65
       }
     },
     "115": {
@@ -405,6 +405,30 @@
         "references": 77,
         "located": 64,
         "inside_reference": 64
+      }
+    },
+    "134": {
+      "inspected": {
+        "references": 94,
+        "located": 84,
+        "inside_reference": 84
+      },
+      "estimated": {
+        "references": 94,
+        "located": 84,
+        "inside_reference": 84
+      }
+    },
+    "135": {
+      "inspected": {
+        "references": 63,
+        "located": 56,
+        "inside_reference": 56
+      },
+      "estimated": {
+        "references": 63,
+        "located": 56,
+        "inside_reference": 56
       }
     }
   },

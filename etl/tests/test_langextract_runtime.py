@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 from langextract.core.types import ScoredOutput
 from kokusho_etl.storage import canonical, digest
-from kokusho_etl.langextract.config import Settings
+from kokusho_etl.langextract.config import Settings, from_environment
 from kokusho_etl.langextract.corpus import load_profile, windows, source_spans
 from kokusho_etl.langextract.models import RecordedModel, RateGate, ModelCallError
 from kokusho_etl.langextract.runtime import (plan_run, execute, read_run, run_lock,
@@ -45,6 +45,44 @@ class PipelineTests(unittest.TestCase):
         self.profile, self.page, self.answer = fixture(); self.calls = []
 
     def tearDown(self): self.tmp.cleanup()
+
+    def test_dialogue_uses_only_the_explicit_reply_and_resumes_without_network(self):
+        from types import SimpleNamespace
+        args=SimpleNamespace(provider='dialogue',model='test-dialogue',base_url=None,
+                             requests_per_minute=60000,retries=0,timeout=2)
+        settings=from_environment(args,{'LX_BASE_URL':'http://unused.invalid','LX_API_KEY':'unused'})
+        self.assertIsNone(settings.base_url)
+        self.assertIsNone(settings.api_key)
+        run=plan_run(self.profile,[self.page],settings)
+        def respond(_):
+            prompt,=self.root.rglob('*.prompt.json')
+            request=json.loads(prompt.read_bytes())
+            self.assertIn(self.page['raw_text'],request['prompt'])
+            self.assertNotIn('unused',request['prompt'])
+            reply=dict(id=request['id'],model=request['model'],output=self.answer)
+            prompt.with_name(reply['id']+'.reply.json').write_bytes(canonical(reply))
+        with patch('kokusho_etl.langextract.models.make_provider',side_effect=AssertionError), \
+                patch('kokusho_etl.langextract.models.time.sleep',side_effect=respond):
+            result=execute(run,settings,root=self.root)
+            self.assertEqual(result['entries'],1)
+            self.assertEqual(execute(run,settings,root=self.root,resume=True),result)
+        usage=statistics(run['id'],self.root)
+        self.assertEqual(usage['usage_unavailable_requests'],1)
+        self.assertIsNone(usage['estimated_usd'])
+
+    def test_dialogue_no_fallback_on_timeout_or_wrong_request(self):
+        settings=Settings('dialogue','test-dialogue',retries=0,timeout=0.01)
+        run=plan_run(self.profile,[self.page],settings)
+        with self.assertRaises(ModelCallError):
+            execute(run,settings,root=self.root)
+        prompt,=self.root.rglob('*.prompt.json')
+        reply=json.loads(prompt.read_bytes())
+        prompt.with_name(reply['id']+'.reply.json').write_bytes(canonical(
+            dict(id='wrong',model=reply['model'],output=self.answer)))
+        with self.assertRaises(ModelCallError):
+            execute(run,settings,root=self.root,resume=True)
+        self.assertFalse(list(self.root.rglob('raw.jsonl')))
+        self.assertFalse(list(self.root.rglob('complete.json')))
 
     def provider(self, settings, report):
         owner = self

@@ -71,9 +71,41 @@ def entry_schema(fields, *, annotation_list=False, required_fields=()):
             'required':['extractions'],'additionalProperties':False}
 
 
+class DialogueModel:
+    """Exchange LX prompts with an interactive model through the current chunk.
+
+    The responder supplies complete LX output. No access to the page, the
+    reference transcription fields or a second inference backend is needed.
+    """
+    def __init__(self, settings, report, directory):
+        self.settings = settings
+        self.report = report
+        self.directory = directory
+
+    def infer(self, batch_prompts, *, identity, **kwargs):
+        for prompt in batch_prompts:
+            request = dict(id=identity, model=self.settings.model, prompt=prompt, kwargs=kwargs)
+            save_immutable(self.directory / (identity+'.prompt.json'), canonical(request))
+            reply = self.directory / (identity+'.reply.json')
+            until = time.monotonic() + self.settings.timeout
+            while not reply.exists():
+                if time.monotonic() >= until:
+                    raise TimeoutError('Missing interactive model response')
+                time.sleep(0.25)
+            response = json.loads(reply.read_bytes())
+            if (response['id'] != identity or response['model'] != self.settings.model
+                    or not isinstance(response['output'].get('extractions'), list)):
+                raise ValueError('Invalid interactive model response')
+            self.report(dict(model_version=self.settings.model, transport='dialogue',
+                             response_sha256=digest(canonical(response))))
+            yield [ScoredOutput(score=None, output=canonical(response['output']).decode())]
+
+
 def make_provider(settings, report, *, fields=None, output_limit=None, annotation_list=False, required_fields=()):
     """Capture vendor-reported token/model data before LX discards it."""
     settings.require_credentials()
+    if settings.provider == 'dialogue':
+        raise ValueError('Dialogue requires a per-chunk directory')
     if settings.provider in {'openai', 'openai-compatible'}:
         from langextract.providers.openai import OpenAILanguageModel
         class MeteredOpenAI(OpenAILanguageModel):
@@ -129,7 +161,10 @@ class RecordedModel(BaseLanguageModel):
         super().__init__()
         self.settings = settings; self.directory = Path(directory); self.gate = gate
         self.counter = 0; self.local = threading.local()
-        self.provider = provider_factory(settings, self.capture_usage)
+        if settings.provider == 'dialogue':
+            self.provider = DialogueModel(settings, self.capture_usage, self.directory.parent / 'dialogue')
+        else:
+            self.provider = provider_factory(settings, self.capture_usage)
 
     def capture_usage(self, usage):
         self.local.usage = usage
@@ -149,7 +184,8 @@ class RecordedModel(BaseLanguageModel):
         for attempt in range(prior_attempts, prior_attempts + self.settings.retries + 1):
             self.gate.wait(); started = time.monotonic(); self.local.usage = None
             try:
-                responses = list(self.provider.infer([prompt], **kwargs))
+                options = dict(kwargs, identity=request_id) if self.settings.provider == 'dialogue' else kwargs
+                responses = list(self.provider.infer([prompt], **options))
                 if len(responses) != 1 or not responses[0]: raise ModelCallError('Empty model response')
                 outputs = [{'score': value.score, 'output': value.output} for value in responses[0]]
                 record = {'request_id': request_id, 'ordinal': ordinal, 'prompt_sha256': digest(prompt.encode()),

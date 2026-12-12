@@ -9,10 +9,24 @@ from kokusho_etl.storage import digest
 from kokusho_etl.langextract.genkai_binding import physical
 from kokusho_etl.langextract.image_page import SECTIONS
 from kokusho_etl.langextract.recovery import same_image_input
-from scripts.genkai_locations import align, tier, locate
+from scripts.genkai_locations import align, tier, locate, outer_column
 
 
 class LocationTests(unittest.TestCase):
+    def test_short_last_column_requires_three_aligned_tiers(self):
+        starts=[367,1233,2074]
+        # Genkai 135, left leaf. The running head and the repeated OCR
+        # of 地楡 must not count as additional tiers.
+        body=[[0,4,687,368,740,499], [4,11,698,1273,753,1468],
+              [11,19,703,2086,759,2328]]
+        margin=[[19,27,594,402,644,672], [27,28,600,1247,656,1357],
+                [28,31,613,2104,661,2211]]
+        self.assertEqual(outer_column(margin+body,starts,784,-1),725.5)
+        for remove in range(3):
+            rest=body[:remove]+body[remove+1:]
+            self.assertEqual(outer_column(margin+rest*2,starts,784,-1),784)
+        self.assertEqual(outer_column(body,starts,784,1),784)
+
     def test_damaged_ryo_heading_does_not_claim_the_preceding_noun(self):
         short=dict(reading='うまれ',headwords=['生'],part_of_speech='名')
         long=dict(reading='うまれう',headwords=['右馬寮'],part_of_speech='名')

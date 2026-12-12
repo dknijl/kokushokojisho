@@ -22,8 +22,10 @@ class Settings:
     api_key: str | None = field(default=None, repr=False, compare=False)
 
     def __post_init__(self):
-        if self.provider not in {'openai', 'openai-compatible', 'gemini', 'ollama'}:
+        if self.provider not in {'openai', 'openai-compatible', 'gemini', 'ollama', 'dialogue'}:
             raise ValueError('Unsupported LX_PROVIDER')
+        if self.provider == 'dialogue' and (self.base_url or self.api_key):
+            raise ValueError('Dialogue uses local prompt files only')
         if not self.model or len(self.model) > 200 or any(ord(c) < 32 for c in self.model):
             raise ValueError('Set LX_MODEL or --model to an explicit model ID')
         for name, low, high in [('workers', 1, 16), ('passes', 1, 5),
@@ -52,7 +54,7 @@ class Settings:
         return {key: value for key, value in asdict(self).items() if key != 'api_key'}
 
     def require_credentials(self):
-        if self.provider != 'ollama' and not self.api_key:
+        if self.provider not in {'ollama','dialogue'} and not self.api_key:
             raise ValueError('Model API key is not configured; set GEMINI_API_KEY, OPENAI_API_KEY, or LX_API_KEY in the environment')
 
 
@@ -71,5 +73,8 @@ def from_environment(args, environ=None):
         if value not in (None, ''):
             try: values[name] = cast(value)
             except (TypeError, ValueError): raise ValueError('Invalid extraction setting: ' + name) from None
-    values['api_key'] = env.get('LX_API_KEY') or env.get('GEMINI_API_KEY' if provider == 'gemini' else 'OPENAI_API_KEY')
+    if provider == 'dialogue':
+        values['base_url'] = args.base_url
+    else:
+        values['api_key'] = env.get('LX_API_KEY') or env.get('GEMINI_API_KEY' if provider == 'gemini' else 'OPENAI_API_KEY')
     return Settings(**values)

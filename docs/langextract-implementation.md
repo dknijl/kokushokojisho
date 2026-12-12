@@ -18,9 +18,9 @@
 
 NDLの座標データを原文順に照合し、空白以外の飛びや画像の範囲外の座標があるコマでは座標を返さない。位置は原画像のピクセル単位で、左からの距離・上からの距離・幅・高さの順。各属性に重なるOCR行を囲む矩形を `image_region` として保存し、DBとAPIの引用では `bbox` で返す。文字ごとの推定はしない。本文のあるコマのうち『言海』640/641コマ、『辞林』872/872コマを[照合できた](evidence/ndl-line-regions.json)。『言海』638コマは座標を保留。これはモデルの抽出精度の測定とは別の検証である。
 
-辞林1907年版のプロファイルは `config/extraction/jirin.json`。NDL 863016・50コマの原文から2例・3項目を固定した。読み込む際には原文のハッシュと引用範囲を照合する。これはAIが選択したfew-shotで、人手確認済み正解データではない。言海は国語研の39,409件を直接取り込み済みで、既存OCRへ2,080件を直接結合し、417件は原文の冒頭と照合した（[仕様](genkai-index.md)）。さらに原画像に基づく再翻刻から1,793件に語義を追加し、既存の109件で旧語義を退避して画像に基づく語義を採用した。[全索引照合](evidence/genkai-index-acceptance.json)で語義付きは4,290件、未照合は35,119件。色葉字類抄・文明本節用集の公開検索結果も直接取り込み、1,260件・6,244件を公開した。欠落2行は保留し、原データを保存している（[取り込み記録](jisho-goi-import.md)）。公開翻刻の範囲を除いた資料には[巻別の抽出設定](early-ocr.md)を用意した。未準備の辞書やKRMをこのCLIからモデルへ送信することはできない。
+辞林1907年版のプロファイルは `config/extraction/jirin.json`。NDL 863016・50コマの原文から2例・3項目を固定した。読み込む際には原文のハッシュと引用範囲を照合する。これはAIが選択したfew-shotで、人手確認済み正解データではない。言海は国語研の39,409件を直接取り込み済みで、既存OCRへ2,080件を直接結合し、417件は原文の冒頭と照合した（[仕様](genkai-index.md)）。さらに原画像に基づく再翻刻から1,910件に語義を追加し、既存の116件で旧語義を退避して画像に基づく語義を採用した。[全索引照合](evidence/genkai-index-acceptance.json)で語義付きは4,407件、未照合は35,002件。色葉字類抄・文明本節用集の公開検索結果も直接取り込み、1,260件・6,244件を公開した。欠落2行は保留し、原データを保存している（[取り込み記録](jisho-goi-import.md)）。公開翻刻の範囲を除いた資料には[巻別の抽出設定](early-ocr.md)を用意した。未準備の辞書やKRMをこのCLIからモデルへ送信することはできない。
 
-LangExtract抽出結果を既存DBの原文・候補・語形・原辞書語義・用例・典拠へ下書きとして取り込む `lx import` を追加した。`--publish` で検索・lookup・全属性の取得・原文ハイライトへ接続する。[実推論から公開までの検査](evidence/lx-publication-verified.json)で、4資料1,947項目、2,274語義を確認した。このうち[123・124コマなどの登録分](evidence/iroha21-genkai124-receipts.json)は115項目136語義。全巻の構造化は未完了。人手確認済みの評価データも未作成。既存の決定的パーサーの出力を正解データとして流用しない。KRMの直接取込と既存のOCR辞書公開は従来どおり利用できる。
+LangExtract抽出結果を既存DBの原文・候補・語形・原辞書語義・用例・典拠へ下書きとして取り込む `lx import` を追加した。`--publish` で検索・lookup・全属性の取得・原文ハイライトへ接続する。[実推論から公開までの検査](evidence/lx-publication-verified.json)で、4資料2,071項目、2,410語義を確認した。このうち[123・124コマなどの登録分](evidence/iroha21-genkai124-receipts.json)は115項目136語義。全巻の構造化は未完了。人手確認済みの評価データも未作成。既存の決定的パーサーの出力を正解データとして流用しない。KRMの直接取込と既存のOCR辞書公開は従来どおり利用できる。
 
 モデル設定は `LX_PROVIDER`、`LX_MODEL`、`GEMINI_API_KEY` または `OPENAI_API_KEY`。ユーザーはGemini／OpenAIの環境変数設定を選択済み。APIキーはログ・実行ID・抽出履歴に含めない。
 
@@ -144,3 +144,18 @@ COPYと一つのDBトランザクションで、`ingest.source_assets/pages/extr
 ```sh
 .venv/bin/python scripts/genkai_overlap_review.py 53974e69dacbf2b0bdfa63913191929df735f5f192f0e9ee5127a50b8d8b4bc1 data/processed/genkai-992954/122-before.json --review-boxes config/extraction/transcriptions/992954-122-boxes.json
 ```
+
+### 対話中のモデルで抽出する
+
+画像を判読した対話モデル自身が回答する場合は、明示的に `--provider dialogue --model Codex` を指定する。別の推論サーバーや外部APIの認証情報は使用しない。コマンド単独で応答を自動生成する機能はない。
+
+```sh
+.venv/bin/kokusho-dictionary lx extract --dictionary genkai --volume 1-4 --page 135 \
+  --image-section --provider dialogue --model Codex --workers 16 --timeout 1200 \
+  --retries 0 --requests-per-minute 1200 --resume --resolve-image
+```
+
+1. LangExtract が UnicodeTokenizer と実例を使って作ったプロンプトを `data/processed/langextract/<run>/chunks/<chunk>/dialogue/<id>.prompt.json` に出力する。各依頼には識別子、モデル名、プロンプト、推論設定を記録する。
+2. 対話中のモデルが依頼を読み、原文から項目境界と各属性を判断する。回答は同じ場所の `<id>.reply.json` に、一時ファイルを介して一括で書く。`id` と `model` は依頼と一致させ、`output.extractions` に LangExtract の実例と同じ形式で `entry` と `entry_attributes` を渡す。照合用の正解欄を回答として転記しない。
+3. 回答がなければタイムアウトし、識別子やモデル名の不一致、形式の誤りでも失敗する。別プロバイダーや正規表現への代替処理はない。再開する際は同じ入力、設定、コードで `--resume` を使う。抽出後の原文位置・補正翻刻・重複の検証と公開手順は共通。
+4. `usage_unavailable_requests` で計測できなかった回答を数える。並行して待つ時間が重なるため、経過時間は各実行の `invocation_wall_seconds_measured` を使う。モデル名は応答者による申告で、サービスによる認証は行わない。

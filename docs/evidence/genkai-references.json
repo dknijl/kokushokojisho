@@ -34,10 +34,12 @@
     130,
     131,
     132,
-    133
+    133,
+    134,
+    135
   ],
   "counts": {
-    "unique": 43,
+    "unique": 45,
     "ambiguous": 6,
     "missing": 10
   },
@@ -1420,6 +1422,52 @@
       "term": "衞門府",
       "targets": [
         "GENKAI:039079"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004807",
+      "entry_id": "1030958758396744807",
+      "record_sha256": "91ef7c4c66325e76f270de5f848d535ff81586282a6bb5524dc23c01af858da0",
+      "run_id": "f85d8d58825ab1aad9e7e8f5cb12c40307dc6c2a36d82323b4f887f644c16609",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/134",
+      "range": [
+        1494,
+        1503
+      ],
+      "quote": "うたひノ條ヲ見ヨ。",
+      "region": [
+        2979,
+        2078,
+        55,
+        643
+      ],
+      "term": "うたひ",
+      "targets": [
+        "GENKAI:003846"
+      ],
+      "status": "unique"
+    },
+    {
+      "index_id": "GENKAI:004889",
+      "entry_id": "803917035462871802",
+      "record_sha256": "606c1e7bf21b3c4f0ae455b3798d3285407dff18d1a3100fd32e78c6892af01a",
+      "run_id": "638f5c0996846516ac5f9f9be23bcd8f5c65569ab89c96ceea3b6db09c466e3a",
+      "source": "https://dl.ndl.go.jp/pid/992954/1/135",
+      "range": [
+        1887,
+        1893
+      ],
+      "quote": "前條ヲ見ヨ。",
+      "region": [
+        1777,
+        378,
+        77,
+        470
+      ],
+      "term": "前條",
+      "targets": [
+        "GENKAI:020732"
       ],
       "status": "unique"
     }

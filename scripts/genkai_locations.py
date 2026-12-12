@@ -19,6 +19,21 @@ def tier(entry):
     return int(locator[:-1])%2*3+'abc'.index(locator[-1])
 
 
+def outer_column(regions, starts, edge, direction):
+    """Recover one short column when it recurs in all three tiers."""
+    # Scan 135 ends with えばり, the end of 海老色 and えびすね. No
+    # individual line there is 300 pixels tall. A running head lies
+    # farther out, so require the normal pitch and a common column axis.
+    rows=[((r[2]+r[4])/2,r[3],r[5]) for r in regions
+          if 48 < direction*((r[2]+r[4])/2-edge) <= 85]
+    for x,_,_ in rows:
+        column=[(top,end) for center,top,end in rows if abs(center-x)<=16]
+        if (all(any(abs(top-start)<=70 for top,_ in column) for start in starts)
+                and any(end-top>=200 for top,end in column)):
+            return x
+    return edge
+
+
 def estimate(regions):
     # Central binding and horizontal rules vary with the position of the book.
     main=[r for r in regions if 37<=r[4]-r[2]<=90 and r[5]-r[3]>=90]
@@ -36,8 +51,8 @@ def estimate(regions):
         # recur across tiers; isolated running heads need not define a column.
         body=sorted((r[2]+r[4])/2 for r in leaf if r[5]-r[3]>=300)
         if len(body)>30 and body[-2]-body[1]>1450:
-            left=max(left,body[1]-48)
-            right=min(right,body[-2]+48)
+            left=max(left,outer_column(leaf,starts,body[1],-1)-48)
+            right=min(right,outer_column(leaf,starts,body[-2],1)+48)
         result.append([left,right,*starts,starts[-1]+starts[2]-starts[1],0,0])
     return result
 

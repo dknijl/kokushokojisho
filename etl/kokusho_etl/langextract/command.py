@@ -12,7 +12,7 @@ def add_parser(commands, page_range):
     extract.add_argument('--volume')
     extract.add_argument('--page', type=page_range)
     extract.add_argument('--limit', type=int)
-    extract.add_argument('--provider', choices=['openai', 'openai-compatible', 'gemini', 'ollama'])
+    extract.add_argument('--provider', choices=['openai', 'openai-compatible', 'gemini', 'ollama','dialogue'])
     extract.add_argument('--model')
     extract.add_argument('--base-url')
     for name in ('workers', 'passes', 'max-char-buffer', 'overlap', 'retries'):
