@@ -76,7 +76,13 @@ make backup
 python3 scripts/restore_check.py
 ```
 
-See [API](docs/api.md), [schema](docs/schema.md), [operations](docs/operations.md) and [design decisions](docs/decisions.md). The upstream variant mapping retains its [MIT license](vendor/kokusho-itaiji-search/LICENSE). No license for other newly written project code is implied; the repository owner should select one before redistribution.
+See [API](docs/api.md), [schema](docs/schema.md), [operations](docs/operations.md) and [design decisions](docs/decisions.md).
+
+## License
+
+The original 国書古辞書 code, including the frontend, SDK, widget, SQL and ETL tools, is available under the [MIT License](LICENSE). Copyright (c) 2026 Daichi Kuriki.
+
+Dictionary data, including the [sample database](example/README.md#sample-and-credits), retains its source-specific terms. These include [PDM for the NDL materials](docs/ocr-collection.md), CC BY 4.0 for the transcriptions and index listed below, and [CC BY-SA 4.0 for KRM and its adaptations](docs/krm-import.md). Third-party software retains its own licenses. The [NIJL variant mapping](vendor/kokusho-itaiji-search/LICENSE) has a separate MIT copyright notice.
 
 言海は国立国語研究所の公開見出し索引 Ver.202510（CC BY 4.0）全39,409行も収録しています。2,080件を既存OCRへ直接照合し、555コマまでの画像照合と原文冒頭の照合を含め30,397件に語義が付きました。残る9,012件は「語義未照合」と明示しています。既存の現代語説明・活用形は保持しています。[取り込み・再実行・制約](docs/genkai-index.md)。
 

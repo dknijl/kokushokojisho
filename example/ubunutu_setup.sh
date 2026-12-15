@@ -125,7 +125,7 @@ build_frontend() {
     mkdir build
     (
         cd "$root"
-        inputs=(frontend/{package*.json,*.ts,index.html,src} packages data/editorial scripts/sdk-manifest.mjs)
+        inputs=(frontend/{package*.json,*.ts,index.html,src,public} packages data/editorial scripts/sdk-manifest.mjs)
         if [[ -d frontend/docs ]]; then inputs+=(frontend/docs); fi
         tar -cf - "${inputs[@]}"
     ) | tar -xf - -C build
