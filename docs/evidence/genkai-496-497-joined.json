@@ -1,0 +1,400 @@
+{
+  "run_id": "cedbb7be9ed331a067e0a6e7c92c404671869bc98f614884690af080c8c8a72b",
+  "joined": {
+    "index_id": "GENKAI:030368",
+    "following_id": "GENKAI:030369",
+    "status": "provisional",
+    "headword": "蠻繪",
+    "parts": [
+      {
+        "page": 496,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+        "image_sha256": "2e0bcff2332fa62491fe62990763e584077d2e13a2cff03919c20718a9ea10f3",
+        "ocr_sha256": "3c5d64e357b2bb6dc8cb89e56ff42ca7abeac06b2b67aa3038b311f9504afbf4",
+        "xyxy": [
+          833,
+          2119,
+          968,
+          2963
+        ],
+        "ocr_ranges": [
+          {
+            "box": 342,
+            "char_start": 3037,
+            "char_end": 3046
+          },
+          {
+            "box": 343,
+            "char_start": 3046,
+            "char_end": 3061
+          },
+          {
+            "box": 344,
+            "char_start": 3061,
+            "char_end": 3084
+          }
+        ],
+        "ocr": "{ばんゑ(名)蠻繪〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名.獅子ノ丸、熊ノ丸、爲鴦ノ",
+        "text": "ばん-ゑ(名)【蠻繪】〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名、獅子ノ丸、熊ノ丸、鴛鴦ノ",
+        "start": 0,
+        "end": 49
+      },
+      {
+        "page": 497,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/497",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/497",
+        "image_sha256": "71d375b43b0c1e96f8cdd406aa992ff2d7c638f86f61f15e426c9fd8bc7a6cfe",
+        "ocr_sha256": "a8d750cd6b48d546216fd80affaead6d6fe5b3851004f740235cc93e84e6bb67",
+        "xyxy": [
+          4258,
+          434,
+          4318,
+          858
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 2,
+            "char_end": 16
+          }
+        ],
+        "ocr": "丸等ナリ。又、蒔繪ニモイフ。",
+        "text": "丸等ナリ。又、蒔繪ニモイフ。",
+        "start": 49,
+        "end": 63
+      }
+    ],
+    "note": "496コマ左下の「鴛鴦ノ」に497コマ右端の「丸等ナリ。」が続き「又、蒔繪ニモイフ。」で終わる。旧OCR末尾の「はん」は496コマ左欄外の柱。",
+    "reading_sha256": "9217f18299004884a2f093b5c57cf038141c439ce66760264139dd37cec54369"
+  },
+  "audit": {
+    "index_id": "GENKAI:030368",
+    "following_id": "GENKAI:030369",
+    "record_sha256": "f0aac689aa3eeb6bd3b887e86a788157ee77804f27e1607b7b60092c4b1bbdfa",
+    "boxes": [
+      [
+        342,
+        343,
+        344
+      ],
+      [
+        1
+      ]
+    ],
+    "note": "496コマ左下の「鴛鴦ノ」に497コマ右端の「丸等ナリ。」が続き「又、蒔繪ニモイフ。」で終わる。旧OCR末尾の「はん」は496コマ左欄外の柱。",
+    "previous_id": "852146749022435554",
+    "previous_sha256": "8a121dd478934c3a8e7e23bbb45bc98aec5cb57201372a04dfaca73a7f31df72",
+    "margin": [
+      345
+    ],
+    "following_boxes": [],
+    "missing_tail": {
+      "page": 497,
+      "sha256": "83b0ee893bcc00d0ca5b04d2b1519af69f43d00413728488d282da54b2a6d056"
+    },
+    "redirect_unindexed": true,
+    "trailing_margin": [
+      {
+        "box": 345,
+        "xyxy": [
+          746.0,
+          2165.0,
+          791.0,
+          2270.0
+        ],
+        "quote": "はん"
+      }
+    ]
+  },
+  "extraction": {
+    "source_entry_key": "lx:d2c01c284ee4cf9d7438bf5b21af3668988d92035f3b15299cf3aaf7f9a33ed3",
+    "raw_text": "ばん-ゑ(名)【蠻繪】〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名、獅子ノ丸、熊ノ丸、鴛鴦ノ丸等ナリ。又、蒔繪ニモイフ。",
+    "source_segments": [
+      {
+        "char_end": 49,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+        "image_region": [
+          833,
+          2119,
+          135,
+          844
+        ],
+        "ocr_ranges": [
+          {
+            "box": 342,
+            "char_end": 3046,
+            "char_start": 3037
+          },
+          {
+            "box": 343,
+            "char_end": 3061,
+            "char_start": 3046
+          },
+          {
+            "box": 344,
+            "char_end": 3084,
+            "char_start": 3061
+          }
+        ],
+        "page": 496,
+        "page_id": "992954_496_fragment_203e72b369d3c1e786594fc7a68377488213b0dca0601fe4122c15ff3a91ff43",
+        "raw_text": "ばん-ゑ(名)【蠻繪】〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名、獅子ノ丸、熊ノ丸、鴛鴦ノ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 14,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/497",
+        "image_region": [
+          4258,
+          434,
+          60,
+          424
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 16,
+            "char_start": 2
+          }
+        ],
+        "page": 497,
+        "page_id": "992954_497_fragment_2ac7ed950a795a04ca76f271651f21cc2274f344d9dad89b76204da6f80a1a38",
+        "raw_text": "丸等ナリ。又、蒔繪ニモイフ。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/497",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名、獅子ノ丸、熊ノ丸、鴛鴦ノ丸等ナリ。又、蒔繪ニモイフ。",
+          "source_segments": [
+            {
+              "char_end": 49,
+              "char_start": 11,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+              "image_region": [
+                833,
+                2119,
+                135,
+                844
+              ],
+              "page": 496,
+              "page_id": "992954_496_fragment_203e72b369d3c1e786594fc7a68377488213b0dca0601fe4122c15ff3a91ff43",
+              "raw_text": "〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名、獅子ノ丸、熊ノ丸、鴛鴦ノ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 14,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/497",
+              "image_region": [
+                4258,
+                434,
+                60,
+                424
+              ],
+              "page": 497,
+              "page_id": "992954_497_fragment_2ac7ed950a795a04ca76f271651f21cc2274f344d9dad89b76204da6f80a1a38",
+              "raw_text": "丸等ナリ。又、蒔繪ニモイフ。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/497",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "蠻繪",
+          "source_segments": [
+            {
+              "char_end": 10,
+              "char_start": 8,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+              "image_region": [
+                833,
+                2119,
+                135,
+                844
+              ],
+              "page": 496,
+              "page_id": "992954_496_fragment_203e72b369d3c1e786594fc7a68377488213b0dca0601fe4122c15ff3a91ff43",
+              "raw_text": "蠻繪",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "名",
+          "source_segments": [
+            {
+              "char_end": 6,
+              "char_start": 5,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+              "image_region": [
+                833,
+                2119,
+                135,
+                844
+              ],
+              "page": 496,
+              "page_id": "992954_496_fragment_203e72b369d3c1e786594fc7a68377488213b0dca0601fe4122c15ff3a91ff43",
+              "raw_text": "名",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "ばん-ゑ",
+          "source_segments": [
+            {
+              "char_end": 4,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+              "image_region": [
+                833,
+                2119,
+                135,
+                844
+              ],
+              "page": 496,
+              "page_id": "992954_496_fragment_203e72b369d3c1e786594fc7a68377488213b0dca0601fe4122c15ff3a91ff43",
+              "raw_text": "ばん-ゑ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "index_id": "GENKAI:030368",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/496",
+          "end": 49,
+          "image_sha256": "2e0bcff2332fa62491fe62990763e584077d2e13a2cff03919c20718a9ea10f3",
+          "ocr": "{ばんゑ(名)蠻繪〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名.獅子ノ丸、熊ノ丸、爲鴦ノ",
+          "ocr_ranges": [
+            {
+              "box": 342,
+              "char_end": 3046,
+              "char_start": 3037
+            },
+            {
+              "box": 343,
+              "char_end": 3061,
+              "char_start": 3046
+            },
+            {
+              "box": 344,
+              "char_end": 3084,
+              "char_start": 3061
+            }
+          ],
+          "ocr_sha256": "3c5d64e357b2bb6dc8cb89e56ff42ca7abeac06b2b67aa3038b311f9504afbf4",
+          "page": 496,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/496",
+          "start": 0,
+          "text": "ばん-ゑ(名)【蠻繪】〔盤繪ノ借字、盤曲團文ヲイフ〕袍ノ織模樣染模樣ノ名、獅子ノ丸、熊ノ丸、鴛鴦ノ",
+          "xyxy": [
+            833,
+            2119,
+            968,
+            2963
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/497",
+          "end": 63,
+          "image_sha256": "71d375b43b0c1e96f8cdd406aa992ff2d7c638f86f61f15e426c9fd8bc7a6cfe",
+          "ocr": "丸等ナリ。又、蒔繪ニモイフ。",
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_end": 16,
+              "char_start": 2
+            }
+          ],
+          "ocr_sha256": "a8d750cd6b48d546216fd80affaead6d6fe5b3851004f740235cc93e84e6bb67",
+          "page": 497,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/497",
+          "start": 49,
+          "text": "丸等ナリ。又、蒔繪ニモイフ。",
+          "xyxy": [
+            4258,
+            434,
+            4318,
+            858
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "9217f18299004884a2f093b5c57cf038141c439ce66760264139dd37cec54369"
+    },
+    "record_sha256": "f0aac689aa3eeb6bd3b887e86a788157ee77804f27e1607b7b60092c4b1bbdfa"
+  },
+  "usage": {
+    "run_id": "cedbb7be9ed331a067e0a6e7c92c404671869bc98f614884690af080c8c8a72b",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 14.68258595908992,
+    "invocation_wall_seconds_measured": 14.69393075001426,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 4.287484477217838,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "346b706ed0c44bcd660d23614affa4724a618398cda702f3aadb72cdea2c48bc",
+    "run_id": "cedbb7be9ed331a067e0a6e7c92c404671869bc98f614884690af080c8c8a72b",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "363604726374157534"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "redirects": {
+      "852146749022435554": "363604726374157534"
+    },
+    "preview_sha256": "d5cc50357beedcb2be835e8f5d5a59d87f415e57eed3f13da32bd7d124812182"
+  }
+}

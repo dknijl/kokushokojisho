@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from kokusho_etl.genkai_drafts import apply_margin_receipts
 if __package__:
     from .extraction_reports import REPORTS
 else:
@@ -20,6 +21,25 @@ def head_scores(matches, predictions, references):
                 precision=matches/predictions if predictions else None,
                 recall=matches/references if references else None,
                 f1=2*matches/(predictions+references) if predictions+references else None)
+
+
+def exact_ocr_coverage(rows, candidates, page):
+    """Compare all cited OCR code points, independent of corrected reading order."""
+    def offsets(spans):
+        return {i for span in spans for i in range(span['start'], span['end'])}
+
+    matches = 0
+    for row, entries in zip(rows, candidates, strict=True):
+        expected = offsets(row['boxes'])
+        if not expected:
+            continue
+        for entry in entries:
+            citations = entry['citations']
+            if (all(c['page'] == page for c in citations)
+                    and offsets(citations) == expected):
+                matches += 1
+                break
+    return head_scores(matches, sum(map(len, candidates)), len(rows))
 
 
 def variant_agreement(rows):
@@ -48,6 +68,29 @@ def first_pass(evidence):
                 intervals_exact=[metrics['aligned'],metrics['slots']],
                 head_reading_pairs=[metrics['pair_matches'],metrics['explicit_readings']],
                 headwords=[metrics['head_matches'],metrics['clear']])
+
+
+def split_publications(name, evidence):
+    """Count releases of held records without counting their predictions twice."""
+    if not (name.startswith('genkai-') and name.endswith('-section')):
+        return 0
+    held = {r['record_sha256']: r for r in evidence.get('rows', []) if r.get('publication_hold')}
+    count = 0
+    for path in sorted(Path('docs/evidence').glob(name.removesuffix('section')+'split-*.json')):
+        split = json.loads(path.read_bytes())
+        release = split['publication']
+        if (split['run_id'] != evidence['run_id'] or release['run_id'] != split['run_id']
+                or release['status'] != 'published' or release['entries'] != 2
+                or len(split['rows']) != 2 or release['errors']
+                or release['entry_ids'] != [r['entry_id'] for r in split['rows']]):
+            raise ValueError('Invalid split receipt')
+        for row in split['rows']:
+            original = held.pop(row['record_sha256'], None)
+            if (not original or row['prior_hold'] != original['publication_hold']
+                    or any(row[k] != original[k] for k in ('index_id','transcription','boxes'))):
+                raise ValueError('Unknown or repeated split prediction')
+            count += 1
+    return count
 
 
 def compare(name,folder):
@@ -106,12 +149,18 @@ def compare(name,folder):
         if len({u['run_id'] for u in stages})!=len(stages):
             raise ValueError('Duplicate inference trial')
     extra={}
+    margins=apply_margin_receipts(Path('docs/evidence',name+'.json'),evidence)
+    if margins:
+        extra['margin_publications']=margins
+    released=split_publications(name,evidence)
+    if released:
+        extra['split_publications']=released
     if 'parent_interval' in evidence:
         extra['parent_interval']=evidence['parent_interval']
     return dict(run_id=run,dictionary=plan['profile']['dictionary'],source=report['source_url'],**extra,
                 reference='AI image transcription, development sample',
                 stages=stages,first_pass=first_pass(evidence),
-                published=evidence['publication']['entries']+evidence.get('retained_entries',0),
+                published=evidence['publication']['entries']+evidence.get('retained_entries',0)+released+margins,
                 head_reading_pairs=[m['pair_matches'],m['explicit_readings']],
                 spurious_readings=m['spurious_readings'],
                 assisted_intervals=len(report.get('assisted_intervals', [])),
@@ -119,6 +168,7 @@ def compare(name,folder):
                 baseline_sha256=sha256(path.read_bytes()).hexdigest(),
                 clear_headwords=head_scores(m['head_matches'],predictions,len(rows)),
                 ocr_parser_anchored_headwords=head_scores(hits,sum(map(len,candidates)),len(rows)),
+                ocr_parser_exact_coverage=exact_ocr_coverage(rows,candidates,int(n)),
                 reading_exact=[m['reading_matches'],m['explicit_readings']],
                 variant_lists_exact=variant_agreement(rows),
                 definition_lists_exact=[sum(r['definition_match'] for r in rows if r.get('definition')),
@@ -176,7 +226,7 @@ def summarize(samples):
                 totals['first_pass'][key]=sum(m[key] for m in initial)
         for key in ('headwords','head_reading_pairs','intervals_exact'):
             totals['first_pass'][key]=[sum(m[key][i] for m in initial) for i in range(2)]
-        for key in ('clear_headwords','ocr_parser_anchored_headwords'):
+        for key in ('clear_headwords','ocr_parser_anchored_headwords','ocr_parser_exact_coverage'):
             totals[key]=head_scores(*(sum(s[key][k] for s in rows)
                                      for k in ('matches','predictions','references')))
         for key in ('head_reading_pairs','reading_exact','definition_lists_exact','variant_lists_exact',
@@ -191,8 +241,9 @@ def summarize(samples):
 if __name__=='__main__':
     results={name:r for _,name,folder in REPORTS if (r:=compare(name,folder))}
     for name,r in results.items():
-        print(name,r['ocr_parser_anchored_headwords'],r['all_fields'])
+        print(name,'OCR heads',r['ocr_parser_anchored_headwords'],
+              'OCR coverage',r['ocr_parser_exact_coverage'],'LX fields',r['all_fields'])
     Path('docs/evidence/image-sample-comparison.json').write_text(json.dumps(dict(
         independent_human_review=False,
-        scope='Clear slots only for headwords. OCR baseline restricted to first citation in one clear OCR box group. Different inputs. Assisted intervals use image boundaries in the prompt. No full-page recall inference.',
+        scope='Clear slots only for headwords. OCR baseline restricted to first citation in one clear OCR box group. Coverage compares the entire set of cited OCR code point positions to the reference boxes, independent of order and spelling. Different inputs. Assisted intervals use image boundaries in the prompt. No full-page recall inference.',
         dictionaries=summarize(list(results.values())),samples=results),ensure_ascii=False,indent=2)+'\n')

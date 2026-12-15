@@ -64,4 +64,37 @@ DO $$ BEGIN
  IF pg_has_role('kokusho_etl','MEMBER') THEN RAISE EXCEPTION 'role escalation'; END IF;
 END $$;
 SELECT id,headword FROM api.search_entries('笔衟');
+RESET ROLE;
+INSERT INTO published.entry_documents VALUES
+ (101,'よろし',NULL,NULL,'{}','よろし','よろし','01',1),
+ (102,'ヨロシ',NULL,NULL,'{}','ヨロシ','ヨロシ','02',1),
+ (103,'yoroshi',NULL,NULL,'{}','yoroshi','yoroshi','03',1),
+ (104,'宜','よろし',NULL,'{}','𠮷 ヨロシ','宜 よろし','04',1),
+ (105,'よろしく',NULL,NULL,'{}','よろしく','よろしく','05',1);
+INSERT INTO published.example_documents VALUES (101,101,'ヨロシ','ヨロシ','{}');
+SET LOCAL ROLE kokusho_anon;
+DO $$ DECLARE term text; BEGIN
+ FOREACH term IN ARRAY ARRAY['yoroshi','よろし','ヨロシ','YOROSHI','ｙｏｒｏｓｈｉ','ﾖﾛｼ','yorosi'] LOOP
+   ASSERT (SELECT array_agg(headword ORDER BY id) FROM api.search_entries(term,'literal'))
+          = ARRAY['よろし','ヨロシ','yoroshi','宜','よろしく'], term;
+   ASSERT (SELECT count(*) FROM api.search_entries(term,'query'))=5, term;
+   ASSERT (SELECT quote FROM api.search_examples(term))='ヨロシ', term;
+ END LOOP;
+ FOREACH term IN ARRAY ARRAY['yoroshi','よろし','ヨロシ'] LOOP
+   ASSERT (SELECT headword FROM api.search_entries(term) LIMIT 1)=term;
+   ASSERT published.match_positions('𠮷 よろし ヨロシ yoroshi ﾖﾛｼ',term,'literal','')
+          ='[[2,3],[6,3],[10,7],[18,3]]'::jsonb;
+ END LOOP;
+ ASSERT (SELECT reading_highlights='[[0,3]]' AND summary_highlights='[[2,3]]'
+         FROM api.search_entries('yoroshi') WHERE id='104');
+ ASSERT (SELECT count(*) FROM api.search_entries('yoroshi OR ヨロシ'))=2;
+ ASSERT (SELECT count(*) FROM api.search_entries('yoroshi OR ヨロシ','literal'))=0;
+ ASSERT published.match_positions('ｶﾞ が が','ga','literal','')='[[0,2],[3,2],[6,1]]'::jsonb;
+ ASSERT 'きょう'=ANY(published.search_variants('kyou'));
+ ASSERT 'がっこう'=ANY(published.search_variants('gakkou'));
+ ASSERT 'しんぶん'=ANY(published.search_variants('shimbun'));
+ ASSERT 'ふじ'=ANY(published.search_variants('fuji'));
+ ASSERT published.search_variants('xyz')='{}';
+ ASSERT published.search_variants('F00001')='{}';
+END $$;
 ROLLBACK;

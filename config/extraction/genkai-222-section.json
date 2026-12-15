@@ -1,0 +1,3311 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 222,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-222-1",
+    "image_sha256": "23258be5246578ef58d6dd93eb52f8b53ed5b4fb8431dfe8b4def363f942414b",
+    "ocr_sha256": "efea516b510214000654d2d5f102ea922ad9c5e0ac24d7a8f0670c851fe251b8",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "printed_variants": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "くわう-きよ(名)【皇居】帝王ノ御住居。御所。",
+        "ranges": [
+          [
+            0,
+            21
+          ]
+        ],
+        "xyxy": [
+          4054,
+          350,
+          4129,
+          1092
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011065",
+        "fields": {
+          "headword": [
+            "皇居"
+          ],
+          "reading": [
+            "くわう-きよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御住居。御所。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-くわうと(副)【煌煌】ヒカヒカト。キラキラト。「ー光リ耀ク」",
+        "ranges": [
+          [
+            21,
+            54
+          ]
+        ],
+        "xyxy": [
+          3942,
+          353,
+          4064,
+          1181
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011066",
+        "fields": {
+          "headword": [
+            "煌煌"
+          ],
+          "reading": [
+            "くわう-くわうと"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "ヒカヒカト。キラキラト。「ー光リ耀ク」"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-くわうと(副)【廣廣】ヒロビロト。廣闊",
+        "ranges": [
+          [
+            54,
+            73
+          ]
+        ],
+        "xyxy": [
+          3863,
+          353,
+          3934,
+          1051
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011067",
+        "fields": {
+          "headword": [
+            "廣廣"
+          ],
+          "reading": [
+            "くわう-くわうと"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "ヒロビロト。廣闊"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-けふ(名)【廣狹】ヒロキト、セマキト。",
+        "ranges": [
+          [
+            73,
+            94
+          ]
+        ],
+        "xyxy": [
+          3794,
+          350,
+          3889,
+          974
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011068",
+        "fields": {
+          "headword": [
+            "廣狹"
+          ],
+          "reading": [
+            "くわう-けふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒロキト、セマキト。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-げん(名)【廣言】〈荒言〉憚ルヿナク、口ニ任セテ物言フヿ。大言。漫語",
+        "ranges": [
+          [
+            94,
+            127
+          ]
+        ],
+        "xyxy": [
+          3666,
+          348,
+          3807,
+          1185
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011069",
+        "fields": {
+          "headword": [
+            "廣言"
+          ],
+          "reading": [
+            "くわう-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "憚ルヿナク、口ニ任セテ物言フヿ。大言。漫語"
+          ],
+          "variants": [
+            "荒言"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-ごう(名)【皇后】キサキ。帝王ノ嫡妻。后。皇后ニテ、次ノ帝王ノ母トナリ給ヒテ、尊稱ヲ奉レバ、太后、又、皇太后ト申ス。後ニ其祖母トナリ給ヘバ、太皇太后ト申ス。(皇ノ字ハ皆尊稱ナリ)",
+        "ranges": [
+          [
+            127,
+            217
+          ]
+        ],
+        "xyxy": [
+          3416,
+          350,
+          3684,
+          1179
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011070",
+        "fields": {
+          "headword": [
+            "皇后"
+          ],
+          "reading": [
+            "くわう-ごう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キサキ。帝王ノ嫡妻。后。皇后ニテ、次ノ帝王ノ母トナリ給ヒテ、尊稱ヲ奉レバ、太后、又、皇太后ト申ス。後ニ其祖母トナリ給ヘバ、太皇太后ト申ス。(皇ノ字ハ皆尊稱ナリ)"
+          ]
+        }
+      },
+      {
+        "quote": "くわうごうぐう-しき(名)【皇后宮職】中宮職ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            217,
+            242
+          ]
+        ],
+        "xyxy": [
+          3316,
+          345,
+          3425,
+          1174
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011071",
+        "fields": {
+          "headword": [
+            "皇后宮職"
+          ],
+          "reading": [
+            "くわうごうぐう-しき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "中宮職ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-こく(名)【皇國】スメラミクニ。日本國ノ尊稱。",
+        "ranges": [
+          [
+            242,
+            264
+          ]
+        ],
+        "xyxy": [
+          3225,
+          340,
+          3305,
+          1153
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011072",
+        "fields": {
+          "headword": [
+            "皇國"
+          ],
+          "reading": [
+            "くわう-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スメラミクニ。日本國ノ尊稱。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-こく(名)【廣告】廣ク世上ニ告ゲ知ラスルヿ。ヒロメ。",
+        "ranges": [
+          [
+            264,
+            290
+          ]
+        ],
+        "xyxy": [
+          3122,
+          340,
+          3238,
+          1174
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011073",
+        "fields": {
+          "headword": [
+            "廣告"
+          ],
+          "reading": [
+            "くわう-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "廣ク世上ニ告ゲ知ラスルヿ。ヒロメ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-こつ(名)【恍惚】見蕩レ、聞蕩レテ、精神ヲ失ハムトスル狀ナルヿ。",
+        "ranges": [
+          [
+            290,
+            322
+          ]
+        ],
+        "xyxy": [
+          2986,
+          337,
+          3106,
+          1171
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011074",
+        "fields": {
+          "headword": [
+            "恍惚"
+          ],
+          "reading": [
+            "くわう-こつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "見蕩レ、聞蕩レテ、精神ヲ失ハムトスル狀ナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-こん(名)【黄昏】(一)タソガレ。ユフグレ。(二)戌ノ時ノ異名。",
+        "ranges": [
+          [
+            322,
+            355
+          ]
+        ],
+        "xyxy": [
+          2859,
+          337,
+          2988,
+          1169
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011075",
+        "fields": {
+          "headword": [
+            "黄昏"
+          ],
+          "reading": [
+            "くわう-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タソガレ。ユフグレ。",
+            "戌ノ時ノ異名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-ざん(名)【礦山】〈鑛山〉礦物アル山、鑛物ヲ掘出ス山。",
+        "ranges": [
+          [
+            355,
+            382
+          ]
+        ],
+        "xyxy": [
+          2710,
+          334,
+          2851,
+          1169
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011076",
+        "fields": {
+          "headword": [
+            "礦山"
+          ],
+          "reading": [
+            "くわう-ざん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "礦物アル山、鑛物ヲ掘出ス山。"
+          ],
+          "variants": [
+            "鑛山"
+          ]
+        }
+      },
+      {
+        "quote": "くわうざん-がく(名)【礦山學】礦山ノ礦物ヲ探リ、又ハ、掘リ採ルヿノ學問。",
+        "ranges": [
+          [
+            382,
+            417
+          ]
+        ],
+        "xyxy": [
+          2593,
+          332,
+          2718,
+          1174
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011077",
+        "fields": {
+          "headword": [
+            "礦山學"
+          ],
+          "reading": [
+            "くわうざん-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "礦山ノ礦物ヲ探リ、又ハ、掘リ採ルヿノ學問。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-し(名)【皇子】わうじノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            417,
+            433
+          ]
+        ],
+        "xyxy": [
+          2513,
+          329,
+          2595,
+          953
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011078",
+        "fields": {
+          "headword": [
+            "皇子"
+          ],
+          "reading": [
+            "くわう-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "わうじノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-しつ(名)【皇室】天子ノ御家。帝王ノ御家筋。",
+        "ranges": [
+          [
+            433,
+            457
+          ]
+        ],
+        "xyxy": [
+          2459,
+          337,
+          2535,
+          1172
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011079",
+        "fields": {
+          "headword": [
+            "皇室"
+          ],
+          "reading": [
+            "くわう-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天子ノ御家。帝王ノ御家筋。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-じん(名)【荒神】天竺ノ神、惡人ヲ治罰ス、如來ー、麁亂ー、忿怒ーノ三身ヲ現ズ、佛法僧ノ三寶ヲ護ルトテ、三寶ートモ呼ブ。俗ニ竈ノ神トシテ祭ル。",
+        "ranges": [
+          [
+            458,
+            531
+          ]
+        ],
+        "xyxy": [
+          3849,
+          1236,
+          4119,
+          2060
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011080",
+        "fields": {
+          "headword": [
+            "荒神"
+          ],
+          "reading": [
+            "くわう-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天竺ノ神、惡人ヲ治罰ス、如來ー、麁亂ー、忿怒ーノ三身ヲ現ズ、佛法僧ノ三寶ヲ護ルトテ、三寶ートモ呼ブ。俗ニ竈ノ神トシテ祭ル。"
+          ]
+        }
+      },
+      {
+        "quote": "くわうじん-たな(名)【荒神棚】廚ノ竈ノ上ナドニ、荒神ヲ祀リ置ク棚。",
+        "ranges": [
+          [
+            531,
+            561
+          ]
+        ],
+        "xyxy": [
+          3736,
+          1226,
+          3860,
+          2056
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011081",
+        "fields": {
+          "headword": [
+            "荒神棚"
+          ],
+          "reading": [
+            "くわうじん-たな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "廚ノ竈ノ上ナドニ、荒神ヲ祀リ置ク棚。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわうじん-ばうき(名)【荒神帚】もろこしばうきノ小キモノ、他ノ不淨ノ帚ト別チテ、特ニ竈ヲ掃フニ用ヰル。煙箒",
+        "ranges": [
+          [
+            561,
+            614
+          ]
+        ],
+        "xyxy": [
+          3531,
+          1225,
+          3731,
+          2061
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011082",
+        "fields": {
+          "headword": [
+            "荒神帚"
+          ],
+          "reading": [
+            "くわうじん-ばうき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "もろこしばうきノ小キモノ、他ノ不淨ノ帚ト別チテ、特ニ竈ヲ掃フニ用ヰル。煙箒"
+          ]
+        }
+      },
+      {
+        "quote": "くわうじん-まつ(名)【荒神松】松ノ枝葉ニ胡粉ヲ塗シタルモノ、荒神棚ニ供フ、月ノ三十日ニ、新ト替フ。",
+        "ranges": [
+          [
+            614,
+            661
+          ]
+        ],
+        "xyxy": [
+          3406,
+          1222,
+          3555,
+          2050
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011083",
+        "fields": {
+          "headword": [
+            "荒神松"
+          ],
+          "reading": [
+            "くわうじん-まつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "松ノ枝葉ニ胡粉ヲ塗シタルモノ、荒神棚ニ供フ、月ノ三十日ニ、新ト替フ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-じやう(名)【皇上】今上ニ同ジ。",
+        "ranges": [
+          [
+            661,
+            678
+          ]
+        ],
+        "xyxy": [
+          3348,
+          1221,
+          3414,
+          1829
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011084",
+        "fields": {
+          "headword": [
+            "皇上"
+          ],
+          "reading": [
+            "くわう-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "今上ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわうじゆく-かう(名)【黄熟香】熱帶地ヨリ舶來セル香木ノ材、奇南ノ類ニテ、輕虚ナルモノト云、奈良ノ東大寺正倉院御藏ノ蘭奢待、此種ナリトゾ。",
+        "ranges": [
+          [
+            678,
+            748
+          ]
+        ],
+        "xyxy": [
+          3154,
+          1221,
+          3358,
+          2050
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011085",
+        "fields": {
+          "headword": [
+            "黄熟香"
+          ],
+          "reading": [
+            "くわうじゆく-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "熱帶地ヨリ舶來セル香木ノ材、奇南ノ類ニテ、輕虚ナルモノト云、奈良ノ東大寺正倉院御藏ノ蘭奢待、此種ナリトゾ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-せん(名)【黄泉】〔天玄、地黃、泉ハ地中ニアリ〕ヨミ。ヨミヂ。",
+        "ranges": [
+          [
+            748,
+            778
+          ]
+        ],
+        "xyxy": [
+          3045,
+          1213,
+          3165,
+          2058
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011086",
+        "fields": {
+          "headword": [
+            "黄泉"
+          ],
+          "reading": [
+            "くわう-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔天玄、地黃、泉ハ地中ニアリ〕ヨミ。ヨミヂ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-せん(名)【光線】日、火ノ光ノ屆キ亙ル力。ヒカリ。アカリ。",
+        "ranges": [
+          [
+            778,
+            807
+          ]
+        ],
+        "xyxy": [
+          2920,
+          1215,
+          3033,
+          2042
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011087",
+        "fields": {
+          "headword": [
+            "光線"
+          ],
+          "reading": [
+            "くわう-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "日、火ノ光ノ屆キ亙ル力。ヒカリ。アカリ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-そ(名)【皇祖】帝王ノ御先祖。",
+        "ranges": [
+          [
+            807,
+            822
+          ]
+        ],
+        "xyxy": [
+          2846,
+          1210,
+          2904,
+          1810
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011088",
+        "fields": {
+          "headword": [
+            "皇祖"
+          ],
+          "reading": [
+            "くわう-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御先祖。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-そ(名)【皇祚】皇位ニ同ジ。",
+        "ranges": [
+          [
+            822,
+            842
+          ]
+        ],
+        "xyxy": [
+          2764,
+          1210,
+          2861,
+          1757
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011089",
+        "fields": {
+          "headword": [
+            "皇祚"
+          ],
+          "reading": [
+            "くわう-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "皇位ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-ぞく(名)【皇族】帝王ノ御一族。",
+        "ranges": [
+          [
+            842,
+            860
+          ]
+        ],
+        "xyxy": [
+          2697,
+          1207,
+          2771,
+          1840
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011090",
+        "fields": {
+          "headword": [
+            "皇族"
+          ],
+          "reading": [
+            "くわう-ぞく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御一族。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-そん(名)【皇孫】帝王ノ御孫。",
+        "ranges": [
+          [
+            860,
+            877
+          ]
+        ],
+        "xyxy": [
+          2631,
+          1207,
+          2708,
+          1796
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011091",
+        "fields": {
+          "headword": [
+            "皇孫"
+          ],
+          "reading": [
+            "くわう-そん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御孫。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-だい(名)【廣大】ヒロクオホイナルヿ。「ー無邊」",
+        "ranges": [
+          [
+            877,
+            901
+          ]
+        ],
+        "xyxy": [
+          2565,
+          1203,
+          2646,
+          2000
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011092",
+        "fields": {
+          "headword": [
+            "廣大"
+          ],
+          "reading": [
+            "くわう-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒロクオホイナルヿ。「ー無邊」"
+          ]
+        }
+      },
+      {
+        "quote": "くわうたい-こう(名)【皇太后】皇后ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            901,
+            922
+          ]
+        ],
+        "xyxy": [
+          2519,
+          1207,
+          2580,
+          1967
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011093",
+        "fields": {
+          "headword": [
+            "皇太后"
+          ],
+          "reading": [
+            "くわうたい-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "皇后ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわうたい-こう-ぐう-しき(名)【皇太后宮職】中宮職ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            922,
+            944
+          ],
+          [
+            945,
+            954
+          ]
+        ],
+        "xyxy": [
+          2460,
+          1207,
+          4125,
+          2364
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011094",
+        "fields": {
+          "headword": [
+            "皇太后宮職"
+          ],
+          "reading": [
+            "くわうたい-こう-ぐう-しき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "中宮職ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-たいし(名)【皇太子】太子ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            954,
+            972
+          ]
+        ],
+        "xyxy": [
+          3969,
+          2093,
+          4048,
+          2819
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011095",
+        "fields": {
+          "headword": [
+            "皇太子"
+          ],
+          "reading": [
+            "くわう-たいし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "太子ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-たく(名)【光澤】ツヤ。ヒカリ。",
+        "ranges": [
+          [
+            972,
+            990
+          ]
+        ],
+        "xyxy": [
+          3900,
+          2100,
+          3982,
+          2633
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011096",
+        "fields": {
+          "headword": [
+            "光澤"
+          ],
+          "reading": [
+            "くわう-たく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツヤ。ヒカリ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-ぢよ(名)【皇女】わうによノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            990,
+            1010
+          ]
+        ],
+        "xyxy": [
+          3839,
+          2099,
+          3913,
+          2782
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011097",
+        "fields": {
+          "headword": [
+            "皇女"
+          ],
+          "reading": [
+            "くわう-ぢよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "わうによノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-てい(名)【皇帝】天子ノ稱號。ミカド。",
+        "ranges": [
+          [
+            1010,
+            1031
+          ]
+        ],
+        "xyxy": [
+          3788,
+          2099,
+          3849,
+          2793
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011098",
+        "fields": {
+          "headword": [
+            "皇帝"
+          ],
+          "reading": [
+            "くわう-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天子ノ稱號。ミカド。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-てう(名)【皇朝】和、漢、共ニ、其朝廷、又ハ其國ノ尊稱。",
+        "ranges": [
+          [
+            1031,
+            1059
+          ]
+        ],
+        "xyxy": [
+          3666,
+          2099,
+          3802,
+          2926
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011099",
+        "fields": {
+          "headword": [
+            "皇朝"
+          ],
+          "reading": [
+            "くわう-てう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "和、漢、共ニ、其朝廷、又ハ其國ノ尊稱。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-とう(名)【皇統】天子ノ御血統。",
+        "ranges": [
+          [
+            1059,
+            1078
+          ]
+        ],
+        "xyxy": [
+          3581,
+          2096,
+          3658,
+          2724
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011100",
+        "fields": {
+          "headword": [
+            "皇統"
+          ],
+          "reading": [
+            "くわう-とう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天子ノ御血統。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-ぶつ(名)【礦物】〈鑛物〉金、石、土、砂、玉、化石、鹽、水等、スベテ無機體ノ物ノ總名。(動物、植物ニ對ス)",
+        "ranges": [
+          [
+            1078,
+            1133
+          ]
+        ],
+        "xyxy": [
+          3413,
+          2096,
+          3592,
+          2921
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011101",
+        "fields": {
+          "headword": [
+            "礦物"
+          ],
+          "reading": [
+            "くわう-ぶつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "金、石、土、砂、玉、化石、鹽、水等、スベテ無機體ノ物ノ總名。(動物、植物ニ對ス)"
+          ],
+          "variants": [
+            "鑛物"
+          ]
+        }
+      },
+      {
+        "quote": "くわうぶつ-がく(名)【礦物學】博物學ノ一部、礦物ノ性質、種類、形狀、結構等ヲ知ル學問。",
+        "ranges": [
+          [
+            1133,
+            1174
+          ]
+        ],
+        "xyxy": [
+          3281,
+          2096,
+          3405,
+          2921
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011102",
+        "fields": {
+          "headword": [
+            "礦物學"
+          ],
+          "reading": [
+            "くわうぶつ-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "博物學ノ一部、礦物ノ性質、種類、形狀、結構等ヲ知ル學問。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-みやう(名)【光明】ヒカリ。「ー赫赫」",
+        "ranges": [
+          [
+            1174,
+            1195
+          ]
+        ],
+        "xyxy": [
+          3204,
+          2091,
+          3279,
+          2753
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011103",
+        "fields": {
+          "headword": [
+            "光明"
+          ],
+          "reading": [
+            "くわう-みやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒカリ。「ー赫赫」"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-もん(名)【黄門】中納言ノ唐名。",
+        "ranges": [
+          [
+            1195,
+            1212
+          ]
+        ],
+        "xyxy": [
+          3140,
+          2088,
+          3215,
+          2716
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011104",
+        "fields": {
+          "headword": [
+            "黄門"
+          ],
+          "reading": [
+            "くわう-もん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "中納言ノ唐名。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-らい(名)【光來】來ルヿノ敬語。オイデ。光臨。光駕。",
+        "ranges": [
+          [
+            1212,
+            1239
+          ]
+        ],
+        "xyxy": [
+          3034,
+          2091,
+          3148,
+          2926
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011105",
+        "fields": {
+          "headword": [
+            "光來"
+          ],
+          "reading": [
+            "くわう-らい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "來ルヿノ敬語。オイデ。光臨。光駕。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-りん(名)【光臨】光來ニ同ジ。",
+        "ranges": [
+          [
+            1239,
+            1255
+          ]
+        ],
+        "xyxy": [
+          2949,
+          2091,
+          3021,
+          2665
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011106",
+        "fields": {
+          "headword": [
+            "光臨"
+          ],
+          "reading": [
+            "くわう-りん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "光來ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-りやう(名)【荒凉】(一)秋ノ末ノ景色ナドノ、荒レテ物凄マジキヿ。(二)心ノスサマジキヿ。「短慮ノ至、極メテーノ事ナレド」御邊ハ、以ノ外ニ、心廣キ人哉、ソーニテハ、一定、天下ノ主トナリ給ヒナム」諸人、口ヲトヂテ止ミニケリ、ーニ物ハ難ズマジキコトナリ」",
+        "ranges": [
+          [
+            1255,
+            1384
+          ]
+        ],
+        "xyxy": [
+          2634,
+          2088,
+          2960,
+          2918
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011107",
+        "fields": {
+          "headword": [
+            "荒凉"
+          ],
+          "reading": [
+            "くわう-りやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秋ノ末ノ景色ナドノ、荒レテ物凄マジキヿ。",
+            "心ノスサマジキヿ。「短慮ノ至、極メテーノ事ナレド」御邊ハ、以ノ外ニ、心廣キ人哉、ソーニテハ、一定、天下ノ主トナリ給ヒナム」諸人、口ヲトヂテ止ミニケリ、ーニ物ハ難ズマジキコトナリ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわうろ-せん(名)【黄櫨染】天皇着御ノ御袍ノ染色ノ名、黃櫨、蘇芳、米酢灰等ニテ染ム、色黄ナリ、御紋ハ桐竹鳳凰ナリト云フ。",
+        "ranges": [
+          [
+            1384,
+            1446
+          ]
+        ],
+        "xyxy": [
+          2450,
+          2083,
+          2631,
+          2913
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011108",
+        "fields": {
+          "headword": [
+            "黄櫨染"
+          ],
+          "reading": [
+            "くわうろ-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天皇着御ノ御袍ノ染色ノ名、黃櫨、蘇芳、米酢灰等ニテ染ム、色黄ナリ、御紋ハ桐竹鳳凰ナリト云フ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわう-ゐ(名)【皇位】帝王ノ御位。",
+        "ranges": [
+          [
+            1447,
+            1466
+          ]
+        ],
+        "xyxy": [
+          2169,
+          342,
+          2246,
+          905
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011109",
+        "fields": {
+          "headword": [
+            "皇位"
+          ],
+          "reading": [
+            "くわう-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御位。"
+          ]
+        }
+      },
+      {
+        "quote": "くわう-ゐ(名)【皇威】帝王ノ御威光。",
+        "ranges": [
+          [
+            1466,
+            1481
+          ]
+        ],
+        "xyxy": [
+          2116,
+          340,
+          2172,
+          932
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011110",
+        "fields": {
+          "headword": [
+            "皇威"
+          ],
+          "reading": [
+            "くわう-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御威光。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-えう(名)【火曜】七曜ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1481,
+            1498
+          ]
+        ],
+        "xyxy": [
+          2052,
+          334,
+          2118,
+          950
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011111",
+        "fields": {
+          "headword": [
+            "火曜"
+          ],
+          "reading": [
+            "くわ-えう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "七曜ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-えん(名)【火焔】ホノホ。",
+        "ranges": [
+          [
+            1498,
+            1508
+          ]
+        ],
+        "xyxy": [
+          1988,
+          332,
+          2065,
+          791
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011112",
+        "fields": {
+          "headword": [
+            "火焔"
+          ],
+          "reading": [
+            "くわ-えん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホノホ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぐわ-えん(名)〔臥烟ノ音ニテ火消ノ稱ニ起ルカト云〕往時、江戶城ノ見附ノ警固ニ屬キタル奴僕ノ稱。",
+        "ranges": [
+          [
+            1508,
+            1557
+          ]
+        ],
+        "xyxy": [
+          1864,
+          315,
+          1999,
+          1158
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011113",
+        "fields": {
+          "headword": [
+            "ぐわ-えん"
+          ],
+          "reading": [
+            "ぐわ-えん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔臥烟ノ音ニテ火消ノ稱ニ起ルカト云〕往時、江戶城ノ見附ノ警固ニ屬キタル奴僕ノ稱。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-がい(名)【花街】ハナノチマタ。遊里。",
+        "ranges": [
+          [
+            1557,
+            1577
+          ]
+        ],
+        "xyxy": [
+          1795,
+          335,
+          1868,
+          946
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011114",
+        "fields": {
+          "headword": [
+            "花街"
+          ],
+          "reading": [
+            "くわ-がい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハナノチマタ。遊里。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-がく(名)【化學】理學ノ一部、物ノ元素、及ビ、其化合ノ分量法則等ヲ知ル學。舍密",
+        "ranges": [
+          [
+            1577,
+            1617
+          ]
+        ],
+        "xyxy": [
+          1659,
+          339,
+          1809,
+          1181
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011115",
+        "fields": {
+          "headword": [
+            "化學"
+          ],
+          "reading": [
+            "くわ-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "理學ノ一部、物ノ元素、及ビ、其化合ノ分量法則等ヲ知ル學。舍密"
+          ]
+        }
+      },
+      {
+        "quote": "ぐわ-がく(名)【畫學】畫ヲカク技。",
+        "ranges": [
+          [
+            1617,
+            1630
+          ]
+        ],
+        "xyxy": [
+          1599,
+          336,
+          1675,
+          876
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011116",
+        "fields": {
+          "headword": [
+            "畫學"
+          ],
+          "reading": [
+            "ぐわ-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "畫ヲカク技。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-がふ(名)【化合】化學ノ語、元素ト元素ト混化抱合シテ一種ノモノトナルヿ。",
+        "ranges": [
+          [
+            1630,
+            1666
+          ]
+        ],
+        "xyxy": [
+          1473,
+          338,
+          1619,
+          1168
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011117",
+        "fields": {
+          "headword": [
+            "化合"
+          ],
+          "reading": [
+            "くわ-がふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "化學ノ語、元素ト元素ト混化抱合シテ一種ノモノトナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-き(名)【火氣】ヒノケ。",
+        "ranges": [
+          [
+            1666,
+            1679
+          ]
+        ],
+        "xyxy": [
+          1406,
+          344,
+          1481,
+          766
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011118",
+        "fields": {
+          "headword": [
+            "火氣"
+          ],
+          "reading": [
+            "くわ-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒノケ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-ぎう(名)【蝸牛】カタツムリ。マヒマヒツブリ。デデムシ。",
+        "ranges": [
+          [
+            1679,
+            1707
+          ]
+        ],
+        "xyxy": [
+          1342,
+          343,
+          1414,
+          1153
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011119",
+        "fields": {
+          "headword": [
+            "蝸牛"
+          ],
+          "reading": [
+            "くわ-ぎう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カタツムリ。マヒマヒツブリ。デデムシ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-きふ(名)【火急】甚ダ俄ナルヿ。最モ急グヿ。",
+        "ranges": [
+          [
+            1707,
+            1732
+          ]
+        ],
+        "xyxy": [
+          1277,
+          342,
+          1365,
+          1076
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011120",
+        "fields": {
+          "headword": [
+            "火急"
+          ],
+          "reading": [
+            "くわ-きふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "甚ダ俄ナルヿ。最モ急グヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく(名)【畫】字ヲ書クニ、一筆ノあたり、卽チ、一ハ、一ーナリ、人ハ、二ーナリ、大ハ、三ーナルガ如シ。",
+        "ranges": [
+          [
+            1732,
+            1781
+          ]
+        ],
+        "xyxy": [
+          1156,
+          342,
+          1283,
+          1184
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011121",
+        "fields": {
+          "headword": [
+            "畫"
+          ],
+          "reading": [
+            "くわく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "字ヲ書クニ、一筆ノあたり、卽チ、一ハ、一ーナリ、人ハ、二ーナリ、大ハ、三ーナルガ如シ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわく-かう(名)【藿香】舶來藥品ノ名、植物ノ葉ナリ、葉大クシテ厚ク、毛茸アリ、五ツノ刻缺アリテ、邊ニ鋸齒アリ、兩對シテ生ズ、香氣アリ。",
+        "ranges": [
+          [
+            1781,
+            1842
+          ]
+        ],
+        "xyxy": [
+          943,
+          356,
+          1159,
+          1181
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011122",
+        "fields": {
+          "headword": [
+            "藿香"
+          ],
+          "reading": [
+            "くわく-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "舶來藥品ノ名、植物ノ葉ナリ、葉大クシテ厚ク、毛茸アリ、五ツノ刻缺アリテ、邊ニ鋸齒アリ、兩對シテ生ズ、香氣アリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-こう(名)【郭公】(一)かつこうどり。(二)誤テ、ほととぎす。",
+        "ranges": [
+          [
+            1842,
+            1875
+          ]
+        ],
+        "xyxy": [
+          838,
+          349,
+          964,
+          1181
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011123",
+        "fields": {
+          "headword": [
+            "郭公"
+          ],
+          "reading": [
+            "くわく-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "かつこうどり。",
+            "誤テ、ほととぎす。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-しつ(名)【確執】互ニ確ク我意ヲ執リテ爭フヿ。ナカタガヘ。",
+        "ranges": [
+          [
+            1875,
+            1907
+          ]
+        ],
+        "xyxy": [
+          718,
+          349,
+          852,
+          1181
+        ],
+        "location": "左頁上段",
+        "hold": "索引のかくしつと印刷されたくわくしつが異なる",
+        "index_id": "GENKAI:011124",
+        "fields": {
+          "headword": [
+            "確執"
+          ],
+          "reading": [
+            "くわく-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "互ニ確ク我意ヲ執リテ爭フヿ。ナカタガヘ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-しやうい(名)【鶴氅衣】隱者ナドノ着ル服、被風ノ長クシテ、總體白地ニテ、黒布ニテ緣取リタルモノ。",
+        "ranges": [
+          [
+            1907,
+            1959
+          ],
+          [
+            1960,
+            1962
+          ]
+        ],
+        "xyxy": [
+          585,
+          349,
+          2230,
+          1285
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011125",
+        "fields": {
+          "headword": [
+            "鶴氅衣"
+          ],
+          "reading": [
+            "くわく-しやうい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "隱者ナドノ着ル服、被風ノ長クシテ、總體白地ニテ、黒布ニテ緣取リタルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-しやく(名)【矍鑠】年老テ勇健シキヿ。",
+        "ranges": [
+          [
+            1962,
+            1985
+          ]
+        ],
+        "xyxy": [
+          2125,
+          1214,
+          2201,
+          1938
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011126",
+        "fields": {
+          "headword": [
+            "矍鑠"
+          ],
+          "reading": [
+            "くわく-しやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "年老テ勇健シキヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-せつ(名)【確説】確ナル說。",
+        "ranges": [
+          [
+            1985,
+            2000
+          ]
+        ],
+        "xyxy": [
+          2057,
+          1213,
+          2132,
+          1742
+        ],
+        "location": "左頁中段",
+        "hold": "索引のかくせつと印刷されたくわくせつが異なる",
+        "index_id": "GENKAI:011127",
+        "fields": {
+          "headword": [
+            "確説"
+          ],
+          "reading": [
+            "くわく-せつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "確ナル說。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-ちやう(名)【擴張】オシヒロムルヿ。",
+        "ranges": [
+          [
+            2000,
+            2022
+          ]
+        ],
+        "xyxy": [
+          2010,
+          1215,
+          2073,
+          1824
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011128",
+        "fields": {
+          "headword": [
+            "擴張"
+          ],
+          "reading": [
+            "くわく-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オシヒロムルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-ぢやう(名)【確定】シカトサダマルヿ。",
+        "ranges": [
+          [
+            2022,
+            2041
+          ]
+        ],
+        "xyxy": [
+          1941,
+          1210,
+          2010,
+          1879
+        ],
+        "location": "左頁中段",
+        "hold": "索引のかくぢやうと印刷されたくわくぢやうが異なる",
+        "index_id": "GENKAI:011129",
+        "fields": {
+          "headword": [
+            "確定"
+          ],
+          "reading": [
+            "くわく-ぢやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "シカトサダマルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-ちゆう(名)【郭中】クルワノナカ。",
+        "ranges": [
+          [
+            2041,
+            2060
+          ]
+        ],
+        "xyxy": [
+          1879,
+          1213,
+          1940,
+          1781
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011130",
+        "fields": {
+          "headword": [
+            "郭中"
+          ],
+          "reading": [
+            "くわく-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クルワノナカ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわく-ない(名)【郭内】クルワノウチ。",
+        "ranges": [
+          [
+            2060,
+            2077
+          ]
+        ],
+        "xyxy": [
+          1812,
+          1214,
+          1879,
+          1759
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011131",
+        "fields": {
+          "headword": [
+            "郭内"
+          ],
+          "reading": [
+            "くわく-ない"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クルワノウチ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-くん(名)【寡君】〔寡德ノ君ノ義〕諸侯ノ臣ノ、己ガ君ヲ、他ニ對シテ謙稱スル語。(漢文ノ上ニ)",
+        "ranges": [
+          [
+            2077,
+            2124
+          ]
+        ],
+        "xyxy": [
+          1688,
+          1214,
+          1818,
+          2055
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011132",
+        "fields": {
+          "headword": [
+            "寡君"
+          ],
+          "reading": [
+            "くわ-くん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔寡德ノ君ノ義〕諸侯ノ臣ノ、己ガ君ヲ、他ニ對シテ謙稱スル語。(漢文ノ上ニ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-よく(名)【鶴翼】〓",
+        "ranges": [
+          [
+            2124,
+            2168
+          ]
+        ],
+        "xyxy": [
+          1557,
+          1215,
+          1691,
+          2044
+        ],
+        "location": "左頁中段",
+        "hold": "原文再照合",
+        "index_id": "GENKAI:011133",
+        "fields": {
+          "headword": [
+            "鶴翼"
+          ],
+          "reading": [
+            "くわく-よく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわく-らん(名)【霍亂】〔揮霍變亂ノ義ト云〕甚シク吐キ、又、瀉ル病、多ク夏日ノ飲食ヨリ起ルニイフ。",
+        "ranges": [
+          [
+            2168,
+            2215
+          ]
+        ],
+        "xyxy": [
+          1427,
+          1215,
+          1559,
+          2046
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011134",
+        "fields": {
+          "headword": [
+            "霍亂"
+          ],
+          "reading": [
+            "くわく-らん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔揮霍變亂ノ義ト云〕甚シク吐キ、又、瀉ル病、多ク夏日ノ飲食ヨリ起ルニイフ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわく-らん(名)【鶴蘭】琉球ニ產ズ、花、白色、紫色等ニシテ、形、鶴ニ似タリ、盆栽トス。",
+        "ranges": [
+          [
+            2215,
+            2255
+          ]
+        ],
+        "xyxy": [
+          1298,
+          1218,
+          1425,
+          2046
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011135",
+        "fields": {
+          "headword": [
+            "鶴蘭"
+          ],
+          "reading": [
+            "くわく-らん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "琉球ニ產ズ、花、白色、紫色等ニシテ、形、鶴ニ似タリ、盆栽トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわくわん-ぷ(名)【火浣布】(一)支那人ノ說ニ、南荒ノ外ナル火山ニ、火鼠アリ、毛ノ長サ二尺許、コレヲ取リテ、布ニ織レルモノ、此布、垢ヅケルトキ、火ニ入ルレバ、燒ケズシテ、却テ鮮白トナルト云フ。(二)又、石絨ノわたニテ織リ作レルモノ、脆クシテ碎ケ易シ、油ヲ塗リ、墨ニテ汚シテ、火ニ燒クニ鮮白トナル、然レドモ玩物ナリ。",
+        "ranges": [
+          [
+            2255,
+            2411
+          ]
+        ],
+        "xyxy": [
+          915,
+          1220,
+          1297,
+          2061
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011136",
+        "fields": {
+          "headword": [
+            "火浣布"
+          ],
+          "reading": [
+            "くわくわん-ぷ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "支那人ノ說ニ、南荒ノ外ナル火山ニ、火鼠アリ、毛ノ長サ二尺許、コレヲ取リテ、布ニ織レルモノ、此布、垢ヅケルトキ、火ニ入ルレバ、燒ケズシテ、却テ鮮白トナルト云フ。",
+            "又、石絨ノわたニテ織リ作レルモノ、脆クシテ碎ケ易シ、油ヲ塗リ、墨ニテ汚シテ、火ニ燒クニ鮮白トナル、然レドモ玩物ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-こ(名)【過去】過ギ去リシ時。(現在、未來、ニ對ス)",
+        "ranges": [
+          [
+            2411,
+            2437
+          ]
+        ],
+        "xyxy": [
+          791,
+          1226,
+          914,
+          2058
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011137",
+        "fields": {
+          "headword": [
+            "過去"
+          ],
+          "reading": [
+            "くわ-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "過ギ去リシ時。(現在、未來、ニ對ス)"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-ご(名)【訛語】ナマリコトバ。",
+        "ranges": [
+          [
+            2437,
+            2452
+          ]
+        ],
+        "xyxy": [
+          727,
+          1226,
+          786,
+          1707
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011138",
+        "fields": {
+          "headword": [
+            "訛語"
+          ],
+          "reading": [
+            "くわ-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ナマリコトバ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぐわ-こう(名)【畫工】ヱカキ。繪師。",
+        "ranges": [
+          [
+            2452,
+            2468
+          ]
+        ],
+        "xyxy": [
+          663,
+          1227,
+          727,
+          1773
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011139",
+        "fields": {
+          "headword": [
+            "畫工"
+          ],
+          "reading": [
+            "ぐわ-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヱカキ。繪師。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-こく(名)【過刻】サキホド。先刻。",
+        "ranges": [
+          [
+            2468,
+            2483
+          ]
+        ],
+        "xyxy": [
+          599,
+          1227,
+          664,
+          1819
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011140",
+        "fields": {
+          "headword": [
+            "過刻"
+          ],
+          "reading": [
+            "くわ-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サキホド。先刻。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぐわごじ(名)面ヲ怒ラシテ小兒ヲ怖スニイフ語、昔シ、大和ノ元興寺ニ鬼住メル事アリシ由、言傳フルヨリシテイフナリ。訛シテ、ガゴジ。ガゴゼ。",
+        "ranges": [
+          [
+            2484,
+            2553
+          ]
+        ],
+        "xyxy": [
+          2086,
+          2061,
+          2270,
+          2907
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011141",
+        "fields": {
+          "headword": [
+            "ぐわごじ"
+          ],
+          "reading": [
+            "ぐわごじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "面ヲ怒ラシテ小兒ヲ怖スニイフ語、昔シ、大和ノ元興寺ニ鬼住メル事アリシ由、言傳フルヨリシテイフナリ。訛シテ、ガゴジ。ガゴゼ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわこ-ちやう(名)【過去帳】寺院ニテ、死者ノ法名ヲ記シ置ク帳。靈簿鬼簿",
+        "ranges": [
+          [
+            2553,
+            2587
+          ]
+        ],
+        "xyxy": [
+          1957,
+          2087,
+          2086,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011142",
+        "fields": {
+          "headword": [
+            "過去帳"
+          ],
+          "reading": [
+            "くわこ-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "寺院ニテ、死者ノ法名ヲ記シ置ク帳。靈簿鬼簿"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-ごん(名)【過言】無禮ノ言ナド言ヒ過グスヿ。",
+        "ranges": [
+          [
+            2587,
+            2610
+          ]
+        ],
+        "xyxy": [
+          1884,
+          2087,
+          1946,
+          2835
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011143",
+        "fields": {
+          "headword": [
+            "過言"
+          ],
+          "reading": [
+            "くわ-ごん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "無禮ノ言ナド言ヒ過グスヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-さ(名)【過差】過分ノ驕奢。「堀河ノ相國ハ、美男ノタノシキ人ニテソノ事トナク、ーヲ好ミ給ヘリ」",
+        "ranges": [
+          [
+            2610,
+            2662
+          ]
+        ],
+        "xyxy": [
+          1762,
+          2073,
+          1906,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011144",
+        "fields": {
+          "headword": [
+            "過差"
+          ],
+          "reading": [
+            "くわ-さ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "過分ノ驕奢。「堀河ノ相國ハ、美男ノタノシキ人ニテソノ事トナク、ーヲ好ミ給ヘリ」"
+          ]
+        }
+      },
+      {
+        "quote": "くわざ(名)【冠者】くわんじやノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2662,
+            2681
+          ]
+        ],
+        "xyxy": [
+          1694,
+          2075,
+          1763,
+          2742
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011145",
+        "fields": {
+          "headword": [
+            "冠者"
+          ],
+          "reading": [
+            "くわざ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "くわんじやノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぐわ-さ(名)【畫叉】カケジカケ。",
+        "ranges": [
+          [
+            2681,
+            2695
+          ]
+        ],
+        "xyxy": [
+          1632,
+          2092,
+          1695,
+          2581
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011146",
+        "fields": {
+          "headword": [
+            "畫叉"
+          ],
+          "reading": [
+            "ぐわ-さ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カケジカケ。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-さい(名)【火災】火ノワザハヒ。火事。火難。",
+        "ranges": [
+          [
+            2695,
+            2715
+          ]
+        ],
+        "xyxy": [
+          1564,
+          2088,
+          1632,
+          2804
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011147",
+        "fields": {
+          "headword": [
+            "火災"
+          ],
+          "reading": [
+            "くわ-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "火ノワザハヒ。火事。火難。"
+          ]
+        }
+      },
+      {
+        "quote": "くわ-さう(名)【火葬】屍ヲ燒キテ、骨ノミ收メテ葬ムルヿ。(土葬、水葬ナドニ對シテイフ)",
+        "ranges": [
+          [
+            2715,
+            2755
+          ]
+        ],
+        "xyxy": [
+          1432,
+          2091,
+          1571,
+          2921
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011148",
+        "fields": {
+          "headword": [
+            "火葬"
+          ],
+          "reading": [
+            "くわ-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "屍ヲ燒キテ、骨ノミ收メテ葬ムルヿ。(土葬、水葬ナドニ對シテイフ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-ざん(名)【火山】山ノ絕頂、或ハ、山腹ナドヨリ、常ニ、火煙、水蒸氣等ヲ噴クモノ。ヤケヤマ。噴火山。",
+        "ranges": [
+          [
+            2755,
+            2807
+          ]
+        ],
+        "xyxy": [
+          1306,
+          2093,
+          1436,
+          2928
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011149",
+        "fields": {
+          "headword": [
+            "火山"
+          ],
+          "reading": [
+            "くわ-ざん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "山ノ絕頂、或ハ、山腹ナドヨリ、常ニ、火煙、水蒸氣等ヲ噴クモノ。ヤケヤマ。噴火山。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわし(名)【菓子】食事ノ外ニ、茶請ニ食フモノノ總名。元ハくだものナリ、今、專ラ、米粉、小麥粉、餅、砂糖、餡ナドニテ、種種ニ製シタルモノヲイフ。餅ト餡トナドナルヲ餅ートイフ。餈餅粉ト砂糖トナドナルヲ乾ートイフ。糕而シテ、くだものナルヲバ、水ートイヒテ別ツ。",
+        "ranges": [
+          [
+            2807,
+            2936
+          ]
+        ],
+        "xyxy": [
+          932,
+          2096,
+          1306,
+          2929
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011150",
+        "fields": {
+          "headword": [
+            "菓子"
+          ],
+          "reading": [
+            "くわし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "食事ノ外ニ、茶請ニ食フモノノ總名。元ハくだものナリ、今、專ラ、米粉、小麥粉、餅、砂糖、餡ナドニテ、種種ニ製シタルモノヲイフ。餅ト餡トナドナルヲ餅ートイフ。餈餅粉ト砂糖トナドナルヲ乾ートイフ。糕而シテ、くだものナルヲバ、水ートイヒテ別ツ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわ-じ(名)【火事】火、發リテ、家、船ナドノ燒クルヿ。火災",
+        "ranges": [
+          [
+            2936,
+            2964
+          ]
+        ],
+        "xyxy": [
+          802,
+          2101,
+          923,
+          2937
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011151",
+        "fields": {
+          "headword": [
+            "火事"
+          ],
+          "reading": [
+            "くわ-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "火、發リテ、家、船ナドノ燒クルヿ。火災"
+          ]
+        }
+      },
+      {
+        "quote": "くわし-がた(名)【菓子型】乾菓子ノ落雁ナド製スルニ、粉ヲ打込ムニ用ヰル型。糕印",
+        "ranges": [
+          [
+            2964,
+            3001
+          ]
+        ],
+        "xyxy": [
+          677,
+          2101,
+          798,
+          2923
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011152",
+        "fields": {
+          "headword": [
+            "菓子型"
+          ],
+          "reading": [
+            "くわし-がた"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "乾菓子ノ落雁ナド製スルニ、粉ヲ打込ムニ用ヰル型。糕印"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "くわし-ぢゆう(名)【菓子重】菓子ヲ入ルルニ用ヰル小",
+        "ranges": [
+          [
+            3001,
+            3025
+          ]
+        ],
+        "xyxy": [
+          608,
+          2101,
+          673,
+          2923
+        ],
+        "location": "左頁下段",
+        "hold": "次コマへ続く",
+        "index_id": "GENKAI:011153",
+        "fields": {
+          "headword": [
+            "菓子重"
+          ],
+          "reading": [
+            "くわし-ぢゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "菓子ヲ入ルルニ用ヰル小"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "くわう-きよ(名)【皇居】帝王ノ御住居。御所。くわう-くわうと(副)【煌煌】ヒカヒカト。キラキラト。「ー光リ耀ク」くわう-くわうと(副)【廣廣】ヒロビロト。廣闊",
+    "くわう-けふ(名)【廣狹】ヒロキト、セマキト。くわう-げん(名)【廣言】〈荒言〉憚ルヿナク、口ニ任セテ物言フヿ。大言。漫語",
+    "くわう-ごう(名)【皇后】キサキ。帝王ノ嫡妻。后。皇后ニテ、次ノ帝王ノ母トナリ給ヒテ、尊稱ヲ奉レバ、太后、又、皇太后ト申ス。後ニ其祖母トナリ給ヘバ、太皇太后ト申ス。(皇ノ字ハ皆尊稱ナリ)くわうごうぐう-しき(名)【皇后宮職】中宮職ノ條ヲ見ヨ。",
+    "くわう-こく(名)【皇國】スメラミクニ。日本國ノ尊稱。くわう-こく(名)【廣告】廣ク世上ニ告ゲ知ラスルヿ。ヒロメ。くわう-こつ(名)【恍惚】見蕩レ、聞蕩レテ、精神ヲ失ハムトスル狀ナルヿ。",
+    "くわう-こん(名)【黄昏】(一)タソガレ。ユフグレ。(二)戌ノ時ノ異名。",
+    "くわう-ざん(名)【礦山】〈鑛山〉礦物アル山、鑛物ヲ掘出ス山。くわうざん-がく(名)【礦山學】礦山ノ礦物ヲ探リ、又ハ、掘リ採ルヿノ學問。くわう-し(名)【皇子】わうじノ條ヲ見ヨ。",
+    "くわう-しつ(名)【皇室】天子ノ御家。帝王ノ御家筋。",
+    "くわう-じん(名)【荒神】天竺ノ神、惡人ヲ治罰ス、如來ー、麁亂ー、忿怒ーノ三身ヲ現ズ、佛法僧ノ三寶ヲ護ルトテ、三寶ートモ呼ブ。俗ニ竈ノ神トシテ祭ル。くわうじん-たな(名)【荒神棚】廚ノ竈ノ上ナドニ、荒神ヲ祀リ置ク棚。",
+    "くわうじん-ばうき(名)【荒神帚】もろこしばうきノ小キモノ、他ノ不淨ノ帚ト別チテ、特ニ竈ヲ掃フニ用ヰル。煙箒くわうじん-まつ(名)【荒神松】松ノ枝葉ニ胡粉ヲ塗シタルモノ、荒神棚ニ供フ、月ノ三十日ニ、新ト替フ。",
+    "くわう-じやう(名)【皇上】今上ニ同ジ。くわうじゆく-かう(名)【黄熟香】熱帶地ヨリ舶來セル香木ノ材、奇南ノ類ニテ、輕虚ナルモノト云、奈良ノ東大寺正倉院御藏ノ蘭奢待、此種ナリトゾ。",
+    "くわう-せん(名)【黄泉】〔天玄、地黃、泉ハ地中ニアリ〕ヨミ。ヨミヂ。くわう-せん(名)【光線】日、火ノ光ノ屆キ亙ル力。ヒカリ。アカリ。くわう-そ(名)【皇祖】帝王ノ御先祖。",
+    "くわう-そ(名)【皇祚】皇位ニ同ジ。くわう-ぞく(名)【皇族】帝王ノ御一族。くわう-そん(名)【皇孫】帝王ノ御孫。",
+    "くわう-だい(名)【廣大】ヒロクオホイナルヿ。「ー無邊」くわうたい-こう(名)【皇太后】皇后ノ條ヲ見ヨ。くわうたい-こう-ぐう-しき(名)【皇太后宮職】中宮職ノ條ヲ見ヨ。",
+    "くわう-たいし(名)【皇太子】太子ノ條ヲ見ヨ。くわう-たく(名)【光澤】ツヤ。ヒカリ。くわう-ぢよ(名)【皇女】わうによノ條ヲ見ヨ。",
+    "くわう-てい(名)【皇帝】天子ノ稱號。ミカド。くわう-てう(名)【皇朝】和、漢、共ニ、其朝廷、又ハ其國ノ尊稱。くわう-とう(名)【皇統】天子ノ御血統。",
+    "くわう-ぶつ(名)【礦物】〈鑛物〉金、石、土、砂、玉、化石、鹽、水等、スベテ無機體ノ物ノ總名。(動物、植物ニ對ス)くわうぶつ-がく(名)【礦物學】博物學ノ一部、礦物ノ性質、種類、形狀、結構等ヲ知ル學問。",
+    "くわう-みやう(名)【光明】ヒカリ。「ー赫赫」くわう-もん(名)【黄門】中納言ノ唐名。くわう-らい(名)【光來】來ルヿノ敬語。オイデ。光臨。光駕。",
+    "くわう-りん(名)【光臨】光來ニ同ジ。",
+    "くわう-りやう(名)【荒凉】(一)秋ノ末ノ景色ナドノ、荒レテ物凄マジキヿ。(二)心ノスサマジキヿ。「短慮ノ至、極メテーノ事ナレド」御邊ハ、以ノ外ニ、心廣キ人哉、ソーニテハ、一定、天下ノ主トナリ給ヒナム」諸人、口ヲトヂテ止ミニケリ、ーニ物ハ難ズマジキコトナリ」",
+    "くわうろ-せん(名)【黄櫨染】天皇着御ノ御袍ノ染色ノ名、黃櫨、蘇芳、米酢灰等ニテ染ム、色黄ナリ、御紋ハ桐竹鳳凰ナリト云フ。",
+    "くわう-ゐ(名)【皇位】帝王ノ御位。くわう-ゐ(名)【皇威】帝王ノ御威光。くわ-えう(名)【火曜】七曜ノ條ヲ見ヨ。",
+    "くわ-えん(名)【火焔】ホノホ。ぐわ-えん(名)〔臥烟ノ音ニテ火消ノ稱ニ起ルカト云〕往時、江戶城ノ見附ノ警固ニ屬キタル奴僕ノ稱。くわ-がい(名)【花街】ハナノチマタ。遊里。",
+    "くわ-がく(名)【化學】理學ノ一部、物ノ元素、及ビ、其化合ノ分量法則等ヲ知ル學。舍密ぐわ-がく(名)【畫學】畫ヲカク技。くわ-がふ(名)【化合】化學ノ語、元素ト元素ト混化抱合シテ一種ノモノトナルヿ。",
+    "くわ-き(名)【火氣】ヒノケ。くわ-ぎう(名)【蝸牛】カタツムリ。マヒマヒツブリ。デデムシ。くわ-きふ(名)【火急】甚ダ俄ナルヿ。最モ急グヿ。",
+    "くわく(名)【畫】字ヲ書クニ、一筆ノあたり、卽チ、一ハ、一ーナリ、人ハ、二ーナリ、大ハ、三ーナルガ如シ。くわく-かう(名)【藿香】舶來藥品ノ名、植物ノ葉ナリ、葉大クシテ厚ク、毛茸アリ、五ツノ刻缺アリテ、邊ニ鋸齒アリ、兩對シテ生ズ、香氣アリ。",
+    "くわく-こう(名)【郭公】(一)かつこうどり。(二)誤テ、ほととぎす。",
+    "くわく-しつ(名)【確執】互ニ確ク我意ヲ執リテ爭フヿ。ナカタガヘ。",
+    "くわく-しやうい(名)【鶴氅衣】隱者ナドノ着ル服、被風ノ長クシテ、總體白地ニテ、黒布ニテ緣取リタルモノ。",
+    "くわく-しやく(名)【矍鑠】年老テ勇健シキヿ。",
+    "くわく-せつ(名)【確説】確ナル說。",
+    "くわく-ちやう(名)【擴張】オシヒロムルヿ。",
+    "くわく-ぢやう(名)【確定】シカトサダマルヿ。",
+    "くわく-ちゆう(名)【郭中】クルワノナカ。くわく-ない(名)【郭内】クルワノウチ。くわ-くん(名)【寡君】〔寡德ノ君ノ義〕諸侯ノ臣ノ、己ガ君ヲ、他ニ對シテ謙稱スル語。(漢文ノ上ニ)",
+    "くわく-よく(名)【鶴翼】〓",
+    "くわく-らん(名)【霍亂】〔揮霍變亂ノ義ト云〕甚シク吐キ、又、瀉ル病、多ク夏日ノ飲食ヨリ起ルニイフ。くわく-らん(名)【鶴蘭】琉球ニ產ズ、花、白色、紫色等ニシテ、形、鶴ニ似タリ、盆栽トス。",
+    "くわくわん-ぷ(名)【火浣布】(一)支那人ノ說ニ、南荒ノ外ナル火山ニ、火鼠アリ、毛ノ長サ二尺許、コレヲ取リテ、布ニ織レルモノ、此布、垢ヅケルトキ、火ニ入ルレバ、燒ケズシテ、却テ鮮白トナルト云フ。(二)又、石絨ノわたニテ織リ作レルモノ、脆クシテ碎ケ易シ、油ヲ塗リ、墨ニテ汚シテ、火ニ燒クニ鮮白トナル、然レドモ玩物ナリ。",
+    "くわ-こ(名)【過去】過ギ去リシ時。(現在、未來、ニ對ス)くわ-ご(名)【訛語】ナマリコトバ。ぐわ-こう(名)【畫工】ヱカキ。繪師。",
+    "くわ-こく(名)【過刻】サキホド。先刻。",
+    "ぐわごじ(名)面ヲ怒ラシテ小兒ヲ怖スニイフ語、昔シ、大和ノ元興寺ニ鬼住メル事アリシ由、言傳フルヨリシテイフナリ。訛シテ、ガゴジ。ガゴゼ。くわこ-ちやう(名)【過去帳】寺院ニテ、死者ノ法名ヲ記シ置ク帳。靈簿鬼簿",
+    "くわ-ごん(名)【過言】無禮ノ言ナド言ヒ過グスヿ。くわ-さ(名)【過差】過分ノ驕奢。「堀河ノ相國ハ、美男ノタノシキ人ニテソノ事トナク、ーヲ好ミ給ヘリ」くわざ(名)【冠者】くわんじやノ條ヲ見ヨ。",
+    "ぐわ-さ(名)【畫叉】カケジカケ。くわ-さい(名)【火災】火ノワザハヒ。火事。火難。くわ-さう(名)【火葬】屍ヲ燒キテ、骨ノミ收メテ葬ムルヿ。(土葬、水葬ナドニ對シテイフ)",
+    "くわ-ざん(名)【火山】山ノ絕頂、或ハ、山腹ナドヨリ、常ニ、火煙、水蒸氣等ヲ噴クモノ。ヤケヤマ。噴火山。",
+    "くわし(名)【菓子】食事ノ外ニ、茶請ニ食フモノノ總名。元ハくだものナリ、今、專ラ、米粉、小麥粉、餅、砂糖、餡ナドニテ、種種ニ製シタルモノヲイフ。餅ト餡トナドナルヲ餅ートイフ。餈餅粉ト砂糖トナドナルヲ乾ートイフ。糕而シテ、くだものナルヲバ、水ートイヒテ別ツ。",
+    "くわ-じ(名)【火事】火、發リテ、家、船ナドノ燒クルヿ。火災くわし-がた(名)【菓子型】乾菓子ノ落雁ナド製スルニ、粉ヲ打込ムニ用ヰル型。糕印",
+    "くわし-ぢゆう(名)【菓子重】菓子ヲ入ルルニ用ヰル小"
+  ],
+  "sheet_sha256": "86da987932fb2c5d83b7c40dcd60a49a977adf067dc4acc6c7b708764d52727d",
+  "index_rows": 89,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

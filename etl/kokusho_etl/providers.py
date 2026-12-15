@@ -1,7 +1,10 @@
 """Bounded NDL acquisition; only official HTTPS endpoints are reachable."""
+from copy import deepcopy
 import datetime as dt
+from functools import lru_cache
 import email.utils
 import json
+import os
 import re
 import time
 import urllib.error
@@ -67,19 +70,26 @@ class Downloader:
                 time.sleep(max(0, delay))
 
 
+@lru_cache(maxsize=1)
+def _sources(text):
+    return yaml.safe_load(text)['sources']
+
+
 def source_config(provider: str, external_id: str, manifest=Path('data/sources.yml')):
     if provider not in ('ndl', 'kokusho') or not re.fullmatch(r'[0-9]+', external_id):
         raise ValueError('Invalid provider or source id')
-    sources = yaml.safe_load(manifest.read_text())['sources']
+    sources = _sources(manifest.read_text())
     matches = [s for s in sources if s['provider'] == provider and s['external_id'] == external_id]
     if len(matches) != 1:
         raise ValueError('Source must have exactly one configured edition')
-    return matches[0]
+    return deepcopy(matches[0])
 
 
 def check_rights(source):
     review = source.get('rights_review', {})
-    if source.get('rights_status') != 'approved' or not all(review.get(k) for k in ('reviewer', 'checked_at', 'evidence_url', 'display', 'transform', 'redistribute')):
+    if (source.get('rights_status') != 'approved'
+            or not all(review.get(k) for k in ('reviewer', 'checked_at', 'evidence_url'))
+            or not all(review.get(k) is True for k in ('display', 'transform', 'redistribute'))):
         raise ValueError('Source rights are not approved for display, transformation and redistribution')
     safe_url(review['evidence_url'])
 
@@ -137,16 +147,42 @@ def fetch_source(source, root=Path('data/raw'), pages=(), refresh=False):
     return batch_id
 
 
+def file_version(stat):
+    """Identity of an immutable local file, including replacements with restored mtime."""
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+@lru_cache(maxsize=128)
+def _batch_info(path, version):
+    batch = load_json(Path(path))
+    return _edition(batch['source']), len(batch['files'])
+
+
+def _edition(source):
+    return source['provider'], source['external_id'], source['edition_label']
+
+
 def batch_for(source, root=Path('data/raw')):
-    batches = []
-    for path in (root / 'batches').glob('*.json'):
-        batch = load_json(path)
-        if all(batch['source'][k] == source[k] for k in ('provider','external_id','edition_label')):
-            batches.append((path, batch))
-    if not batches:
+    # Re-scan so new batches participate immediately. Re-read the winning receipt
+    # each time, caching only selection metadata for the other editions.
+    matches = []
+    edition = _edition(source)
+    folder = root / 'batches'
+    if not folder.is_dir():
         raise ValueError('Fetch this source first')
-    # Supersets from fetching more layout pages retain their immutable identities.
-    path, batch = max(batches, key=lambda item: (len(item[1]['files']), item[0].stat().st_mtime_ns))
+    with os.scandir(folder) as files:
+        for entry in files:
+            if entry.name.endswith('.json'):
+                stat = entry.stat()
+                key, count = _batch_info(entry.path, file_version(stat))
+                if key == edition:
+                    matches.append((count, stat.st_mtime_ns, Path(entry.path)))
+    if not matches:
+        raise ValueError('Fetch this source first')
+    _, _, path = max(matches, key=lambda item: item[:2])
+    batch = load_json(path)
+    if _edition(batch['source']) != edition:
+        raise ValueError('Source batch changed during selection')
     return path.stem, batch
 
 

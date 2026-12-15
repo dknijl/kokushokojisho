@@ -4,6 +4,28 @@ from kokusho_etl.genkai_drafts import add_drafts, image_drafts, inflections
 
 
 class ImageDrafts(unittest.TestCase):
+    def test_undivided_head_with_two_kana_ending_column(self):
+        drafts = image_drafts(206)['entries']
+        for key, reading, expected in [
+            ('GENKAI:009942', 'きる', ['きれ', 'き', 'きよ']),
+            ('GENKAI:009957', 'きれる', ['きれれ', 'きれ', 'きれろ']),
+        ]:
+            row = drafts[key]
+            self.assertEqual([f['text'] for f in inflections(row, reading, {})], expected)
+            for invalid in (dict(joined_lemma_ending=True), dict(undivided_lemma=False),
+                            dict(printed_lemma_ending='クル'), dict(stem='きき')):
+                with self.assertRaises(ValueError):
+                    inflections(dict(row, paradigm={**row['paradigm'], **invalid}), reading, {})
+            with self.assertRaises(ValueError):
+                inflections(dict(row, quote=row['quote'].replace('き', 'き-', 1)), reading, {})
+
+    def test_joined_ending_matches_the_printed_division(self):
+        row = image_drafts(142)['entries']['GENKAI:005425']
+        forms = inflections(row, 'おどける', {})
+        self.assertEqual([f['text'] for f in forms], ['おどけれ','おどけ','おどけよ'])
+        with self.assertRaises(ValueError):
+            inflections(dict(row, quote=row['quote'].replace('ける','け-る')), 'おどける', {})
+
     def test_whole_forms_only_for_a_one_kana_reading(self):
         row = image_drafts(117)['entries']['GENKAI:003511']
         forms = inflections(row, 'う', {})
@@ -56,3 +78,19 @@ class ImageDrafts(unittest.TestCase):
         self.sense['definition_modern'] = '既存の説明'
         with self.assertRaises(ValueError):
             add_drafts([self.item], self.page)
+
+    def test_corrected_senses_keep_ocr_history_and_require_matching_index(self):
+        detail = self.item['detail']
+        machine = detail['machine_extraction']
+        old = [dict(definition_original='旧OCR', definition_modern='')]
+        machine.update(previous_ocr_senses=deepcopy(old), index_binding=dict(entry_id=detail['headword_index']['entry_id']),
+                       review_status='provisional')
+        for conflict in (dict(index_binding=dict(entry_id='GENKAI:003153')),
+                         dict(previous_ocr_senses=[dict(definition_modern='既存の説明')])):
+            item = deepcopy(self.item)
+            item['detail']['machine_extraction'].update(conflict)
+            with self.assertRaises(ValueError):
+                add_drafts([item], self.page)
+        add_drafts([self.item], self.page)
+        self.assertEqual(self.sense['modernization_status'], 'ai_draft')
+        self.assertEqual(machine['previous_ocr_senses'], old)

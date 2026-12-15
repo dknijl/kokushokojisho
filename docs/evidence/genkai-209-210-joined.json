@@ -1,0 +1,372 @@
+{
+  "run_id": "e605e4bfa1e7f314b75b81c9d30c54e748e522c07bfeee8842f2045543fd71a7",
+  "joined": {
+    "index_id": "GENKAI:010197",
+    "following_id": "GENKAI:010198",
+    "status": "provisional",
+    "headword": "國栖",
+    "parts": [
+      {
+        "page": 209,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+        "image_sha256": "dc114b16e7fced0066d8d09d160d39477c8548a28e913358954c675c79b1c943",
+        "ocr_sha256": "10dad75bd9cb914b2a56f317b56750411534028c28f03edb3e5a11aaa841c5de",
+        "xyxy": [
+          670,
+          2083,
+          736,
+          2907
+        ],
+        "ocr_ranges": [
+          {
+            "box": 241,
+            "char_start": 2262,
+            "char_end": 2284
+          }
+        ],
+        "ocr": "{くず(名)國栖〓和和郡、國栖ノ人、(應神帝",
+        "text": "くず(名)【國栖】大和、吉野郡、國栖ノ人、(應神帝",
+        "start": 0,
+        "end": 25
+      },
+      {
+        "page": 210,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/210",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/210",
+        "image_sha256": "cd2fa16bd97dc7dd9d6b05830c572a8740e0a7b456232789fe2f94009456adef",
+        "ocr_sha256": "5f993990fb25417519a0dab143562cad822acd700df98d0b5b6a0f20a6634f52",
+        "xyxy": [
+          3942,
+          455,
+          4059,
+          1229
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 25
+          },
+          {
+            "box": 1,
+            "char_start": 25,
+            "char_end": 35
+          }
+        ],
+        "ocr": "以來)諸ノ節會ニ參リテ、寶ヲ献ジ、歌笛ヲ奏スル〓、コレヲーノ奏トイフ。",
+        "text": "以來)諸ノ節會ニ參リテ、贄ヲ獻ジ、歌笛ヲ奏スルヿ、コレヲーノ奏トイフ。",
+        "start": 25,
+        "end": 60
+      }
+    ],
+    "note": "209コマ左頁末「國栖」の「應神帝」に210コマ冒頭の二列が続く。OCR「寶」は147コマ「大贄」の同字と照合し「贄」と判読。次のぐすの活用表は含めない。",
+    "reading_sha256": "c9b42fa7a9bb50168f3d1d15435a280ee44a99dcd00eec5ba94bbadf685da97d"
+  },
+  "audit": {
+    "index_id": "GENKAI:010197",
+    "following_id": "GENKAI:010198",
+    "previous_id": "1057806141023202784",
+    "previous_sha256": "bc7e13a0643ff7acc1861999333c3c371a49460e8bf3ac3b266f4949e6078651",
+    "record_sha256": "f9941e4a627950d2a8d2729d9eea9fb28afa5833c216e86e7b174296050fb9e6",
+    "boxes": [
+      [
+        241
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "margin": [
+      242
+    ],
+    "following_boxes": [
+      2,
+      3,
+      4
+    ],
+    "redirect_unindexed": true,
+    "note": "國栖の語義を次コマの奏トイフまで接続し、欄外の柱と次の自動詞ぐすを分離。"
+  },
+  "extraction": {
+    "source_entry_key": "lx:b2bdc3d93248db822a52f4f3f21d7b152e765643bbf50d0295cc0e7850fc71a7",
+    "raw_text": "くず(名)【國栖】大和、吉野郡、國栖ノ人、(應神帝以來)諸ノ節會ニ參リテ、贄ヲ獻ジ、歌笛ヲ奏スルヿ、コレヲーノ奏トイフ。",
+    "source_segments": [
+      {
+        "char_end": 25,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+        "image_region": [
+          670,
+          2083,
+          66,
+          824
+        ],
+        "ocr_ranges": [
+          {
+            "box": 241,
+            "char_start": 2262,
+            "char_end": 2284
+          }
+        ],
+        "page": 209,
+        "page_id": "992954_209_fragment_570fc215a31546b08c388ce6121a7a8ee4aa3632dc9073d618aa2f1e47b528e0",
+        "raw_text": "くず(名)【國栖】大和、吉野郡、國栖ノ人、(應神帝",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 35,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/210",
+        "image_region": [
+          3942,
+          455,
+          117,
+          774
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 25
+          },
+          {
+            "box": 1,
+            "char_start": 25,
+            "char_end": 35
+          }
+        ],
+        "page": 210,
+        "page_id": "992954_210_fragment_fae5c4a41a30978ed89ab381a879c272e41ccff4a2ac53d50acfd4c01ca9fc12",
+        "raw_text": "以來)諸ノ節會ニ參リテ、贄ヲ獻ジ、歌笛ヲ奏スルヿ、コレヲーノ奏トイフ。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/210",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "大和、吉野郡、國栖ノ人、(應神帝以來)諸ノ節會ニ參リテ、贄ヲ獻ジ、歌笛ヲ奏スルヿ、コレヲーノ奏トイフ。",
+          "source_segments": [
+            {
+              "char_end": 25,
+              "char_start": 9,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+              "image_region": [
+                670,
+                2083,
+                66,
+                824
+              ],
+              "page": 209,
+              "page_id": "992954_209_fragment_570fc215a31546b08c388ce6121a7a8ee4aa3632dc9073d618aa2f1e47b528e0",
+              "raw_text": "大和、吉野郡、國栖ノ人、(應神帝",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 35,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/210",
+              "image_region": [
+                3942,
+                455,
+                117,
+                774
+              ],
+              "page": 210,
+              "page_id": "992954_210_fragment_fae5c4a41a30978ed89ab381a879c272e41ccff4a2ac53d50acfd4c01ca9fc12",
+              "raw_text": "以來)諸ノ節會ニ參リテ、贄ヲ獻ジ、歌笛ヲ奏スルヿ、コレヲーノ奏トイフ。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/210",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "國栖",
+          "source_segments": [
+            {
+              "char_end": 8,
+              "char_start": 6,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+              "image_region": [
+                670,
+                2083,
+                66,
+                824
+              ],
+              "page": 209,
+              "page_id": "992954_209_fragment_570fc215a31546b08c388ce6121a7a8ee4aa3632dc9073d618aa2f1e47b528e0",
+              "raw_text": "國栖",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "名",
+          "source_segments": [
+            {
+              "char_end": 4,
+              "char_start": 3,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+              "image_region": [
+                670,
+                2083,
+                66,
+                824
+              ],
+              "page": 209,
+              "page_id": "992954_209_fragment_570fc215a31546b08c388ce6121a7a8ee4aa3632dc9073d618aa2f1e47b528e0",
+              "raw_text": "名",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "くず",
+          "source_segments": [
+            {
+              "char_end": 2,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+              "image_region": [
+                670,
+                2083,
+                66,
+                824
+              ],
+              "page": 209,
+              "page_id": "992954_209_fragment_570fc215a31546b08c388ce6121a7a8ee4aa3632dc9073d618aa2f1e47b528e0",
+              "raw_text": "くず",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 209,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/209",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/209",
+          "image_sha256": "dc114b16e7fced0066d8d09d160d39477c8548a28e913358954c675c79b1c943",
+          "ocr_sha256": "10dad75bd9cb914b2a56f317b56750411534028c28f03edb3e5a11aaa841c5de",
+          "xyxy": [
+            670,
+            2083,
+            736,
+            2907
+          ],
+          "ocr_ranges": [
+            {
+              "box": 241,
+              "char_start": 2262,
+              "char_end": 2284
+            }
+          ],
+          "ocr": "{くず(名)國栖〓和和郡、國栖ノ人、(應神帝",
+          "text": "くず(名)【國栖】大和、吉野郡、國栖ノ人、(應神帝",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "page": 210,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/210",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/210",
+          "image_sha256": "cd2fa16bd97dc7dd9d6b05830c572a8740e0a7b456232789fe2f94009456adef",
+          "ocr_sha256": "5f993990fb25417519a0dab143562cad822acd700df98d0b5b6a0f20a6634f52",
+          "xyxy": [
+            3942,
+            455,
+            4059,
+            1229
+          ],
+          "ocr_ranges": [
+            {
+              "box": 0,
+              "char_start": 0,
+              "char_end": 25
+            },
+            {
+              "box": 1,
+              "char_start": 25,
+              "char_end": 35
+            }
+          ],
+          "ocr": "以來)諸ノ節會ニ參リテ、寶ヲ献ジ、歌笛ヲ奏スル〓、コレヲーノ奏トイフ。",
+          "text": "以來)諸ノ節會ニ參リテ、贄ヲ獻ジ、歌笛ヲ奏スルヿ、コレヲーノ奏トイフ。",
+          "start": 25,
+          "end": 60
+        }
+      ],
+      "index_id": "GENKAI:010197",
+      "transcription_sha256": "c9b42fa7a9bb50168f3d1d15435a280ee44a99dcd00eec5ba94bbadf685da97d",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "f9941e4a627950d2a8d2729d9eea9fb28afa5833c216e86e7b174296050fb9e6"
+  },
+  "usage": {
+    "run_id": "e605e4bfa1e7f314b75b81c9d30c54e748e522c07bfeee8842f2045543fd71a7",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 24.002755042165518,
+    "invocation_wall_seconds_measured": 24.015895041869953,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 2.4983453623275085,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "801829207320653907"
+    ],
+    "errors": [],
+    "import_id": "d05a25f20692d26a474753cae71bc6d8fa5fe938ee0e2aaba6ce9d4739d9f248",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "d825707ba0f1a9162bc1d17879eae04b19a75a66a735f255290254d0cb2780eb",
+    "redirects": {
+      "1057806141023202784": "801829207320653907"
+    },
+    "review_status": "provisional",
+    "run_id": "e605e4bfa1e7f314b75b81c9d30c54e748e522c07bfeee8842f2045543fd71a7",
+    "status": "published"
+  }
+}

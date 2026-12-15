@@ -1,0 +1,197 @@
+{
+  "machine": "Apple M6",
+  "measured": "2026-12-15",
+  "fresh_lite": {
+    "engine": "lite",
+    "settings": {
+      "cli": "339d8e458774f8f63b833135df16ccae500eb04a",
+      "recognizer": "PARSeq",
+      "weights_sha256": {
+        "parseq-ndl-24x256-30-tiny-499epoch-261124.onnx": "063ec5b3201bce79d56c3ad73b5726cf76ec6a82f42e11a89466ae683755296c",
+        "parseq-ndl-24x384-50-tiny-278epoch-261124.onnx": "d3dd9e7733aeff5c9f50687c7da6e8d01915a0bf07cfbefe1d9ac58241c61471",
+        "parseq-ndl-24x768-100-tiny-153epoch-261124.onnx": "06462b0dbd5b0b8508545c8c3d485cf20dbf4ffa652fe145e69c9e7457080602"
+      },
+      "device": "cpu"
+    },
+    "setup_seconds": 0.04670833400450647,
+    "first_seconds": 4.483701332937926,
+    "mean_seconds": 3.071235871873796,
+    "median_seconds": 2.941810084041208,
+    "repeats": 1,
+    "numbers": [
+      354,
+      366,
+      378,
+      390,
+      402,
+      415,
+      427,
+      439,
+      451,
+      463,
+      475,
+      487,
+      499
+    ],
+    "metrics": {
+      "lines": 4634,
+      "pages": 13,
+      "characters": 29485,
+      "entries": 892,
+      "errors": 3234,
+      "held": 40
+    },
+    "cer": 0.10968288960488384,
+    "seconds": [
+      4.483701332937926,
+      2.7899440829642117,
+      2.8476907501462847,
+      2.9246537920553237,
+      3.0692272500600666,
+      3.033556500216946,
+      2.695851417025551,
+      3.3505767500028014,
+      2.9162175829987973,
+      2.8480402920395136,
+      2.941810084041208,
+      3.031484207836911,
+      2.9933122920338064
+    ]
+  },
+  "fresh_metal": {
+    "engine": "metal",
+    "settings": {
+      "cli": "339d8e458774f8f63b833135df16ccae500eb04a",
+      "recognizer": "PARSeq-MLX",
+      "weights_sha256": {
+        "parseq-ndl-24x256-30-tiny-499epoch-261124.onnx": "063ec5b3201bce79d56c3ad73b5726cf76ec6a82f42e11a89466ae683755296c",
+        "parseq-ndl-24x384-50-tiny-278epoch-261124.onnx": "d3dd9e7733aeff5c9f50687c7da6e8d01915a0bf07cfbefe1d9ac58241c61471",
+        "parseq-ndl-24x768-100-tiny-153epoch-261124.onnx": "06462b0dbd5b0b8508545c8c3d485cf20dbf4ffa652fe145e69c9e7457080602"
+      },
+      "device": "mps",
+      "inset_ratio": 0.1,
+      "decoder": "greedy-refine1-fp16-v1",
+      "bias_sha256": "edb6d6559660aa8d5e54c0d8f79461533e5906f3fba25fa88da4baa3baa92097"
+    },
+    "setup_seconds": 0.18267249991185963,
+    "first_seconds": 0.3268905410077423,
+    "mean_seconds": 0.2848702660546853,
+    "median_seconds": 0.2778212500270456,
+    "repeats": 1,
+    "numbers": [
+      354,
+      366,
+      378,
+      390,
+      402,
+      415,
+      427,
+      439,
+      451,
+      463,
+      475,
+      487,
+      499
+    ],
+    "metrics": {
+      "lines": 4634,
+      "pages": 13,
+      "characters": 29485,
+      "entries": 892,
+      "errors": 2761,
+      "held": 40
+    },
+    "cer": 0.09364083432253688,
+    "seconds": [
+      0.3268905410077423,
+      0.2586592910811305,
+      0.27624133392237127,
+      0.3010110829491168,
+      0.3243787919636816,
+      0.2825374170206487,
+      0.25692699989303946,
+      0.29653920885175467,
+      0.2961432079318911,
+      0.2778212500270456,
+      0.2758315000683069,
+      0.25299820909276605,
+      0.2773346249014139
+    ]
+  },
+  "earlier_cpu_run": {
+    "engine": "lite",
+    "settings": {
+      "cli": "339d8e458774f8f63b833135df16ccae500eb04a",
+      "recognizer": "PARSeq",
+      "weights_sha256": {
+        "parseq-ndl-24x256-30-tiny-499epoch-261124.onnx": "063ec5b3201bce79d56c3ad73b5726cf76ec6a82f42e11a89466ae683755296c",
+        "parseq-ndl-24x384-50-tiny-278epoch-261124.onnx": "d3dd9e7733aeff5c9f50687c7da6e8d01915a0bf07cfbefe1d9ac58241c61471",
+        "parseq-ndl-24x768-100-tiny-153epoch-261124.onnx": "06462b0dbd5b0b8508545c8c3d485cf20dbf4ffa652fe145e69c9e7457080602"
+      },
+      "device": "cpu"
+    },
+    "setup_seconds": 0.09398899995721877,
+    "first_seconds": 7.690952084027231,
+    "mean_seconds": 4.371126759707784,
+    "median_seconds": 3.8725837501697242,
+    "repeats": 1,
+    "numbers": [
+      354,
+      366,
+      378,
+      390,
+      402,
+      415,
+      427,
+      439,
+      451,
+      463,
+      475,
+      487,
+      499
+    ],
+    "metrics": {
+      "lines": 4634,
+      "pages": 13,
+      "characters": 29485,
+      "entries": 892,
+      "errors": 3234,
+      "held": 40
+    },
+    "cer": 0.10968288960488384,
+    "seconds": [
+      7.690952084027231,
+      3.8725837501697242,
+      4.155767458025366,
+      4.665509416954592,
+      4.303423541132361,
+      3.603741332888603,
+      3.231396917020902,
+      7.088569624815136,
+      3.8155494581442326,
+      4.371518959058449,
+      3.3829357500653714,
+      2.8846252087969333,
+      3.7580743751022965
+    ]
+  },
+  "median_ratio": 10.588859145061171,
+  "held_out_genkai": {
+    "better": 2881,
+    "characters": 331479,
+    "combined": 28125,
+    "combined_vs_metal_better": 2939,
+    "combined_vs_metal_equal": 5469,
+    "combined_vs_metal_worse": 1251,
+    "combined_wins_over_metal": 138,
+    "entries": 9659,
+    "equal": 6524,
+    "held": 403,
+    "lines": 52401,
+    "ndlocr": 31010,
+    "original": 48127,
+    "pages": 146,
+    "proposal": 44064,
+    "worse": 254
+  }
+}

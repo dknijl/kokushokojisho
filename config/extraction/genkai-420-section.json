@@ -1,0 +1,3200 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 420,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-420-1",
+    "image_sha256": "fbb80b8fb9b60cda9ba4d7d59c923525f48f5038301bee6bd0bd70e730af01cc",
+    "ocr_sha256": "62f12f4b454ed41ae2003ece178fb3c4d717b4d4333b4e6cd64399c7900a26b3",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "てい-ばう(名)【堤防】堤ヲ築キテ水ヲフセグヿ。",
+        "ranges": [
+          [
+            0,
+            23
+          ]
+        ],
+        "xyxy": [
+          4112,
+          458,
+          4205,
+          1168
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025091",
+        "fields": {
+          "headword": [
+            "堤防"
+          ],
+          "reading": [
+            "てい-ばう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "堤ヲ築キテ水ヲフセグヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てい-はく(名)【碇泊】船ノ碇ヲオロシテ泊ルヿ。",
+        "ranges": [
+          [
+            23,
+            43
+          ]
+        ],
+        "xyxy": [
+          4051,
+          458,
+          4125,
+          1165
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025092",
+        "fields": {
+          "headword": [
+            "碇泊"
+          ],
+          "reading": [
+            "てい-はく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "船ノ碇ヲオロシテ泊ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てい-はつ(名)【剃髮】髮ヲ悉ク剃リ去ルヿ、多クハ、僧トナルニイフ。",
+        "ranges": [
+          [
+            43,
+            75
+          ]
+        ],
+        "xyxy": [
+          3945,
+          455,
+          4068,
+          1272
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025093",
+        "fields": {
+          "headword": [
+            "剃髮"
+          ],
+          "reading": [
+            "てい-はつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "髮ヲ悉ク剃リ去ルヿ、多クハ、僧トナルニイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てい-ふつ(名)【鼎沸】鼎ノ沸キ立ツ如ク騷ギ立ツヿ。",
+        "ranges": [
+          [
+            75,
+            100
+          ]
+        ],
+        "xyxy": [
+          3873,
+          456,
+          3940,
+          1251
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025094",
+        "fields": {
+          "headword": [
+            "鼎沸"
+          ],
+          "reading": [
+            "てい-ふつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鼎ノ沸キ立ツ如ク騷ギ立ツヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てい-めい(名)【締盟】盟ヲ結ビテ相交ルヿ。",
+        "ranges": [
+          [
+            100,
+            119
+          ]
+        ],
+        "xyxy": [
+          3806,
+          456,
+          3889,
+          1134
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025095",
+        "fields": {
+          "headword": [
+            "締盟"
+          ],
+          "reading": [
+            "てい-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "盟ヲ結ビテ相交ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-いらず(名)【手不入】(一)手ノカカラヌヿ。爲ルニ及バヌヿ。(二)未ダ一度モ用ヰタルヿナキヿ。",
+        "ranges": [
+          [
+            119,
+            164
+          ]
+        ],
+        "xyxy": [
+          3687,
+          457,
+          3806,
+          1269
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025096",
+        "fields": {
+          "headword": [
+            "手不入"
+          ],
+          "reading": [
+            "て-いらず"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手ノカカラヌヿ。爲ルニ及バヌヿ。",
+            "未ダ一度モ用ヰタルヿナキヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てい-らん(名)【提籃】手籠。",
+        "ranges": [
+          [
+            164,
+            176
+          ]
+        ],
+        "xyxy": [
+          3616,
+          453,
+          3677,
+          897
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025097",
+        "fields": {
+          "headword": [
+            "提籃"
+          ],
+          "reading": [
+            "てい-らん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手籠。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "で-いり(名)【出入】(一)いづるトいるト。デハイリ。出入(二)ウツタヘ。訴訟。公事。（法律ニ違ヒテ出入アル意カ）(三)常ニ親ミテ其家ニ出入スルヿ。(四)常ニ買付ケラレテ、主顧トシ出入スル家。（商人ヨリイフ）",
+        "ranges": [
+          [
+            176,
+            283
+          ]
+        ],
+        "xyxy": [
+          3377,
+          458,
+          3636,
+          1280
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025098",
+        "fields": {
+          "headword": [
+            "出入"
+          ],
+          "reading": [
+            "で-いり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いづるトいるト。デハイリ。出入",
+            "ウツタヘ。訴訟。公事。（法律ニ違ヒテ出入アル意カ）",
+            "常ニ親ミテ其家ニ出入スルヿ。",
+            "常ニ買付ケラレテ、主顧トシ出入スル家。（商人ヨリイフ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てい-りう(名)【檉柳】御柳。",
+        "ranges": [
+          [
+            283,
+            294
+          ]
+        ],
+        "xyxy": [
+          3308,
+          456,
+          3374,
+          897
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025099",
+        "fields": {
+          "headword": [
+            "檉柳"
+          ],
+          "reading": [
+            "てい-りう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "御柳。"
+          ]
+        }
+      },
+      {
+        "quote": "でいり-こ(名)【出入子】鮫ノ子ノ稱、胎生ニシテ、驚ク時ハ、母魚ノ腹ニ出入スト云。",
+        "ranges": [
+          [
+            294,
+            331
+          ]
+        ],
+        "xyxy": [
+          3188,
+          458,
+          3308,
+          1269
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025100",
+        "fields": {
+          "headword": [
+            "出入子"
+          ],
+          "reading": [
+            "でいり-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鮫ノ子ノ稱、胎生ニシテ、驚ク時ハ、母魚ノ腹ニ出入スト云。"
+          ]
+        }
+      },
+      {
+        "quote": "てい-りつ(名)【鼎立】鼎足ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            331,
+            349
+          ]
+        ],
+        "xyxy": [
+          3121,
+          455,
+          3191,
+          1060
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025101",
+        "fields": {
+          "headword": [
+            "鼎立"
+          ],
+          "reading": [
+            "てい-りつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鼎足ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-いれ(名)【手入】ツクロヒ。ナホシ。修補",
+        "ranges": [
+          [
+            349,
+            368
+          ]
+        ],
+        "xyxy": [
+          3061,
+          456,
+          3122,
+          1075
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025102",
+        "fields": {
+          "headword": [
+            "手入"
+          ],
+          "reading": [
+            "て-いれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツクロヒ。ナホシ。修補"
+          ]
+        }
+      },
+      {
+        "quote": "てい-ゐ(名)【廷尉】檢非違使佐ノ唐名。",
+        "ranges": [
+          [
+            368,
+            385
+          ]
+        ],
+        "xyxy": [
+          2994,
+          452,
+          3065,
+          1097
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025103",
+        "fields": {
+          "headword": [
+            "廷尉"
+          ],
+          "reading": [
+            "てい-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "檢非違使佐ノ唐名。"
+          ]
+        }
+      },
+      {
+        "quote": "てい-ゐん(名)【定員】定マリタル人數。",
+        "ranges": [
+          [
+            385,
+            402
+          ]
+        ],
+        "xyxy": [
+          2930,
+          450,
+          2999,
+          1041
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025104",
+        "fields": {
+          "headword": [
+            "定員"
+          ],
+          "reading": [
+            "てい-ゐん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "定マリタル人數。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう(名)【朝】(一)朝廷。「ーニ立ツ」(二)御代。御宇。「奈良ノー」",
+        "ranges": [
+          [
+            402,
+            437
+          ]
+        ],
+        "xyxy": [
+          2809,
+          450,
+          2944,
+          1274
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025105",
+        "fields": {
+          "headword": [
+            "朝"
+          ],
+          "reading": [
+            "てう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝廷。「ーニ立ツ」",
+            "御代。御宇。「奈良ノー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう(名)【調】(一)ツキ。古ヘ、諸國ノ土產ノ布帛等ヲ定規ニ因テ、官ニ納メシムルモノ。（租ノ條ヲ見ヨ）(二)音樂ノ調子。",
+        "ranges": [
+          [
+            437,
+            502
+          ]
+        ],
+        "xyxy": [
+          2623,
+          453,
+          2819,
+          1266
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025106",
+        "fields": {
+          "headword": [
+            "調"
+          ],
+          "reading": [
+            "てう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツキ。古ヘ、諸國ノ土產ノ布帛等ヲ定規ニ因テ、官ニ納メシムルモノ。（租ノ條ヲ見ヨ）",
+            "音樂ノ調子。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう(名)【兆】キザシ。シルシ。前表。「豐年ノー」",
+        "ranges": [
+          [
+            502,
+            527
+          ]
+        ],
+        "xyxy": [
+          2575,
+          461,
+          2630,
+          1160
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025107",
+        "fields": {
+          "headword": [
+            "兆"
+          ],
+          "reading": [
+            "てう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キザシ。シルシ。前表。「豐年ノー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう(數)【兆】(一)數ノ名、十億。(二)或ハ、億億。",
+        "ranges": [
+          [
+            528,
+            552
+          ]
+        ],
+        "xyxy": [
+          4128,
+          1313,
+          4205,
+          2033
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025108",
+        "fields": {
+          "headword": [
+            "兆"
+          ],
+          "reading": [
+            "てう"
+          ],
+          "part_of_speech": [
+            "數"
+          ],
+          "definition": [
+            "數ノ名、十億。",
+            "或ハ、億億。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でう(名)【條】スヂ。クダリ。段。「右ノー」",
+        "ranges": [
+          [
+            552,
+            571
+          ]
+        ],
+        "xyxy": [
+          4072,
+          1308,
+          4141,
+          1911
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025109",
+        "fields": {
+          "headword": [
+            "條"
+          ],
+          "reading": [
+            "でう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スヂ。クダリ。段。「右ノー」"
+          ]
+        }
+      },
+      {
+        "quote": "でう(接)【條】ニ就キテ。間。（手紙ノ文ニ）「到着候ー、差出申候」",
+        "ranges": [
+          [
+            571,
+            603
+          ]
+        ],
+        "xyxy": [
+          3942,
+          1310,
+          4080,
+          2129
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025110",
+        "fields": {
+          "headword": [
+            "條"
+          ],
+          "reading": [
+            "でう"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "ニ就キテ。間。（手紙ノ文ニ）「到着候ー、差出申候」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でう(接尾)【條】事柄ノ廉、或ハ絲、帶、繩、又ハ路、川、ナド、スベテ、長ク連リタルモノヲ數フルニイフ語。「規則、三ー」帶、一ー」數ーノ路」",
+        "ranges": [
+          [
+            603,
+            673
+          ]
+        ],
+        "xyxy": [
+          3751,
+          1310,
+          3955,
+          2116
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025111",
+        "fields": {
+          "headword": [
+            "條"
+          ],
+          "reading": [
+            "でう"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "事柄ノ廉、或ハ絲、帶、繩、又ハ路、川、ナド、スベテ、長ク連リタルモノヲ數フルニイフ語。「規則、三ー」帶、一ー」數ーノ路」"
+          ]
+        }
+      },
+      {
+        "quote": "てう-いん(名)【調印】印ヲ押スヿ。（證書ナドニ）捺印",
+        "ranges": [
+          [
+            673,
+            698
+          ]
+        ],
+        "xyxy": [
+          3685,
+          1308,
+          3762,
+          2116
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025112",
+        "fields": {
+          "headword": [
+            "調印"
+          ],
+          "reading": [
+            "てう-いん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "印ヲ押スヿ。（證書ナドニ）捺印"
+          ]
+        }
+      },
+      {
+        "quote": "てう-おん(名)【朝恩】天朝ノ恩。",
+        "ranges": [
+          [
+            698,
+            712
+          ]
+        ],
+        "xyxy": [
+          3620,
+          1310,
+          3678,
+          1810
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025113",
+        "fields": {
+          "headword": [
+            "朝恩"
+          ],
+          "reading": [
+            "てう-おん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天朝ノ恩。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-か(名)【朝家】帝王ノ御家。",
+        "ranges": [
+          [
+            712,
+            729
+          ]
+        ],
+        "xyxy": [
+          3560,
+          1308,
+          3634,
+          1818
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025114",
+        "fields": {
+          "headword": [
+            "朝家"
+          ],
+          "reading": [
+            "てう-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ御家。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-が(名)【朝賀】天皇元日、辰ノ刻ニ、大極殿ニ出御アリテ行ハルル儀、群臣禮服シテ位ニ列シ、主上、高御座ニ就キ給ヒ、群臣再拜ス、次ニ舞蹈スレバ、武官、萬歲ノ旗ヲ揮フ。又、朝拜。",
+        "ranges": [
+          [
+            729,
+            821
+          ]
+        ],
+        "xyxy": [
+          3308,
+          1306,
+          3564,
+          2116
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025115",
+        "fields": {
+          "headword": [
+            "朝賀"
+          ],
+          "reading": [
+            "てう-が"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天皇元日、辰ノ刻ニ、大極殿ニ出御アリテ行ハルル儀、群臣禮服シテ位ニ列シ、主上、高御座ニ就キ給ヒ、群臣再拜ス、次ニ舞蹈スレバ、武官、萬歲ノ旗ヲ揮フ。又、朝拜。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-がふ(名)【調合】種種ノ藥ヲ、分量ニ合ハセテ盛ルヿ。調劑",
+        "ranges": [
+          [
+            821,
+            852
+          ]
+        ],
+        "xyxy": [
+          3188,
+          1308,
+          3321,
+          2116
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025116",
+        "fields": {
+          "headword": [
+            "調合"
+          ],
+          "reading": [
+            "てう-がふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "種種ノ藥ヲ、分量ニ合ハセテ盛ルヿ。調劑"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ぎ(名)【朝儀】朝廷ノ儀式。",
+        "ranges": [
+          [
+            852,
+            867
+          ]
+        ],
+        "xyxy": [
+          3125,
+          1308,
+          3199,
+          1820
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025117",
+        "fields": {
+          "headword": [
+            "朝儀"
+          ],
+          "reading": [
+            "てう-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝廷ノ儀式。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ぎ(名)【朝議】朝廷ノ評議。廷議。",
+        "ranges": [
+          [
+            867,
+            886
+          ]
+        ],
+        "xyxy": [
+          3064,
+          1308,
+          3135,
+          1919
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025118",
+        "fields": {
+          "headword": [
+            "朝議"
+          ],
+          "reading": [
+            "てう-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝廷ノ評議。廷議。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-きん(名)【朝覲】(一)諸侯ノ天子ニ見ユルヿ。(二)ーノ行幸トイフハ、主上、年ノ初（正月二日）ニ、上皇、國母、等ノ宮ニ行幸アルヿ、東宮モ成人ノ時ニハ、此儀アリ。（或ハ、年始ナラヌニモ申ス）",
+        "ranges": [
+          [
+            886,
+            981
+          ]
+        ],
+        "xyxy": [
+          2809,
+          1304,
+          3074,
+          2122
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025119",
+        "fields": {
+          "headword": [
+            "朝覲"
+          ],
+          "reading": [
+            "てう-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "諸侯ノ天子ニ見ユルヿ。",
+            "ーノ行幸トイフハ、主上、年ノ初（正月二日）ニ、上皇、國母、等ノ宮ニ行幸アルヿ、東宮モ成人ノ時ニハ、此儀アリ。（或ハ、年始ナラヌニモ申ス）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-くわ(名)【超過】(一)他ニ越ユルヿ。勝ルルヿ。(二)餘ルヿ。程ニ過グルヿ。",
+        "ranges": [
+          [
+            981,
+            1023
+          ]
+        ],
+        "xyxy": [
+          2684,
+          1305,
+          2821,
+          2118
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025120",
+        "fields": {
+          "headword": [
+            "超過"
+          ],
+          "reading": [
+            "てう-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ニ越ユルヿ。勝ルルヿ。",
+            "餘ルヿ。程ニ過グルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-くわ(名)【調和】トトノヘヤハラグルヿ。程好ク和ゼ合ハスルヿ。",
+        "ranges": [
+          [
+            1023,
+            1058
+          ]
+        ],
+        "xyxy": [
+          2572,
+          1305,
+          2692,
+          2110
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025121",
+        "fields": {
+          "headword": [
+            "調和"
+          ],
+          "reading": [
+            "てう-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トトノヘヤハラグルヿ。程好ク和ゼ合ハスルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でう-くわん(名)【條款】箇條。事ノ廉廉。",
+        "ranges": [
+          [
+            1059,
+            1079
+          ]
+        ],
+        "xyxy": [
+          4128,
+          2157,
+          4210,
+          2787
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025122",
+        "fields": {
+          "headword": [
+            "條款"
+          ],
+          "reading": [
+            "でう-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "箇條。事ノ廉廉。"
+          ]
+        }
+      },
+      {
+        "quote": "でう-けん(名)【條件】クダリ。事柄ノ廉。",
+        "ranges": [
+          [
+            1079,
+            1100
+          ]
+        ],
+        "xyxy": [
+          4051,
+          2157,
+          4141,
+          2753
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025123",
+        "fields": {
+          "headword": [
+            "條件"
+          ],
+          "reading": [
+            "でう-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クダリ。事柄ノ廉。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-こう(名)【朝貢】來朝シテ貢物ヲ獻ルヿ。",
+        "ranges": [
+          [
+            1100,
+            1120
+          ]
+        ],
+        "xyxy": [
+          4003,
+          2157,
+          4070,
+          2893
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025124",
+        "fields": {
+          "headword": [
+            "朝貢"
+          ],
+          "reading": [
+            "てう-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "來朝シテ貢物ヲ獻ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-こく(名)【彫刻】文ヲ刻リキザムヿ。",
+        "ranges": [
+          [
+            1120,
+            1140
+          ]
+        ],
+        "xyxy": [
+          3940,
+          2156,
+          4022,
+          2785
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025125",
+        "fields": {
+          "headword": [
+            "彫刻"
+          ],
+          "reading": [
+            "てう-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文ヲ刻リキザムヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-さ(名)【調査】取調ブルヿ。",
+        "ranges": [
+          [
+            1140,
+            1155
+          ]
+        ],
+        "xyxy": [
+          3881,
+          2157,
+          3940,
+          2641
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025126",
+        "fields": {
+          "headword": [
+            "調査"
+          ],
+          "reading": [
+            "てう-さ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "取調ブルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-さい(名)【超歲】年ヲコユルヿ。越年。（新年ノ祝詞ニ）",
+        "ranges": [
+          [
+            1155,
+            1187
+          ]
+        ],
+        "xyxy": [
+          3754,
+          2155,
+          3891,
+          2964
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025127",
+        "fields": {
+          "headword": [
+            "超歲"
+          ],
+          "reading": [
+            "てう-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "年ヲコユルヿ。越年。（新年ノ祝詞ニ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-ざい(名)【調劑】藥ヲ調合スルヿ。",
+        "ranges": [
+          [
+            1187,
+            1207
+          ]
+        ],
+        "xyxy": [
+          3685,
+          2155,
+          3762,
+          2748
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025128",
+        "fields": {
+          "headword": [
+            "調劑"
+          ],
+          "reading": [
+            "てう-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "藥ヲ調合スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-さん(名)【朝參】官人ノ朝廷ヘマヰルヿ。",
+        "ranges": [
+          [
+            1207,
+            1228
+          ]
+        ],
+        "xyxy": [
+          3618,
+          2157,
+          3677,
+          2828
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025129",
+        "fields": {
+          "headword": [
+            "朝參"
+          ],
+          "reading": [
+            "てう-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "官人ノ朝廷ヘマヰルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てうさん-だいぶ(名)【朝散大夫】從五位下ノ唐名。",
+        "ranges": [
+          [
+            1228,
+            1252
+          ]
+        ],
+        "xyxy": [
+          3538,
+          2153,
+          3634,
+          2973
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025130",
+        "fields": {
+          "headword": [
+            "朝散大夫"
+          ],
+          "reading": [
+            "てうさん-だいぶ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "從五位下ノ唐名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-し(名)【調子】(一)樂器ノ音ノシラベ。即チ、其高低長短ノ程。(二)轉ジテ、事ノホドラヒ。工合。程度",
+        "ranges": [
+          [
+            1252,
+            1306
+          ]
+        ],
+        "xyxy": [
+          3434,
+          2156,
+          3557,
+          2963
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025131",
+        "fields": {
+          "headword": [
+            "調子"
+          ],
+          "reading": [
+            "てう-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "樂器ノ音ノシラベ。即チ、其高低長短ノ程。",
+            "轉ジテ、事ノホドラヒ。工合。程度"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-し(名)【銚子】(一)酒ヲ盛リテ盃ニ注グ器、金類ニテ作ル、長キ柄アレバ、柄ナキ提子ニ對シテ、長柄ノートモイフ、注口ノ兩方ニアルヲ兩口トイヒ、一方ナルヲ片口トイフ。(二)轉ジテ、泛ク、酒瓶ノ稱。",
+        "ranges": [
+          [
+            1306,
+            1407
+          ]
+        ],
+        "xyxy": [
+          3188,
+          2155,
+          3446,
+          2968
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025132",
+        "fields": {
+          "headword": [
+            "銚子"
+          ],
+          "reading": [
+            "てう-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒ヲ盛リテ盃ニ注グ器、金類ニテ作ル、長キ柄アレバ、柄ナキ提子ニ對シテ、長柄ノートモイフ、注口ノ兩方ニアルヲ兩口トイヒ、一方ナルヲ片口トイフ。",
+            "轉ジテ、泛ク、酒瓶ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうし-ちぢみ(名)【銚子縮】木綿縮ノ一種、常陸、鹿島郡、波崎ニ產シ、對岸ナル下總ノ銚子湊ヨリ諸方ヘ出ス、經ヲ二絲ニス、强シトテ名アリ。",
+        "ranges": [
+          [
+            1407,
+            1473
+          ]
+        ],
+        "xyxy": [
+          3000,
+          2156,
+          3199,
+          2964
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025133",
+        "fields": {
+          "headword": [
+            "銚子縮"
+          ],
+          "reading": [
+            "てうし-ちぢみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "木綿縮ノ一種、常陸、鹿島郡、波崎ニ產シ、對岸ナル下總ノ銚子湊ヨリ諸方ヘ出ス、經ヲ二絲ニス、强シトテ名アリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうし-ぶえ(名)【調子笛】長短十二ノ細管ニ、各、機アリテ、十二律ノ音ヲ發スルモノ、樂器ノ調子ヲ合ハスル時、吹キテ其調ヲ定ムル用トス。律管",
+        "ranges": [
+          [
+            1473,
+            1540
+          ]
+        ],
+        "xyxy": [
+          2786,
+          2152,
+          2997,
+          2965
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025134",
+        "fields": {
+          "headword": [
+            "調子笛"
+          ],
+          "reading": [
+            "てうし-ぶえ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "長短十二ノ細管ニ、各、機アリテ、十二律ノ音ヲ發スルモノ、樂器ノ調子ヲ合ハスル時、吹キテ其調ヲ定ムル用トス。律管"
+          ]
+        }
+      },
+      {
+        "quote": "てう-しん(名)【調進】トトノヘテマヰラスルヿ。調達",
+        "ranges": [
+          [
+            1540,
+            1563
+          ]
+        ],
+        "xyxy": [
+          2740,
+          2155,
+          2803,
+          2894
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025135",
+        "fields": {
+          "headword": [
+            "調進"
+          ],
+          "reading": [
+            "てう-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トトノヘテマヰラスルヿ。調達"
+          ]
+        }
+      },
+      {
+        "quote": "てう-じゆう(名)【鳥銃】鐵砲ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1563,
+            1582
+          ]
+        ],
+        "xyxy": [
+          2673,
+          2152,
+          2742,
+          2785
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025136",
+        "fields": {
+          "headword": [
+            "鳥銃"
+          ],
+          "reading": [
+            "てう-じゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鐵砲ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-す(自動・不規・二)【朝】朝廷ヘマヰル。朝參ス。",
+        "ranges": [
+          [
+            1582,
+            1623
+          ]
+        ],
+        "xyxy": [
+          2567,
+          2155,
+          2692,
+          2955
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025137",
+        "fields": {
+          "headword": [
+            "朝"
+          ],
+          "reading": [
+            "てう-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "朝廷ヘマヰル。朝參ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-す(他動・不規・二)【吊】トブラフ。トムラフ。",
+        "ranges": [
+          [
+            1624,
+            1662
+          ]
+        ],
+        "xyxy": [
+          2251,
+          448,
+          2365,
+          1245
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025138",
+        "fields": {
+          "headword": [
+            "吊"
+          ],
+          "reading": [
+            "てう-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "トブラフ。トムラフ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ず(他動・不規・二)【調】物ヲ調ヘテ其用ヰニ供フ。",
+        "ranges": [
+          [
+            1662,
+            1703
+          ]
+        ],
+        "xyxy": [
+          2126,
+          442,
+          2259,
+          1248
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025139",
+        "fields": {
+          "headword": [
+            "調"
+          ],
+          "reading": [
+            "てう-ず"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "物ヲ調ヘテ其用ヰニ供フ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "デウス(名)【天主】〔又、でうす。羅甸語、神ノ義ナルDeus.（又、Deitas.英、Deity.〕常ニ、天主。耶蘇敎ニテ尊奉スル神ノ稱、造物者ナリト云。",
+        "ranges": [
+          [
+            1703,
+            1780
+          ]
+        ],
+        "xyxy": [
+          1934,
+          440,
+          2124,
+          1241
+        ],
+        "location": "左頁上段",
+        "hold": "異読と欧文注の括弧を再確認。",
+        "index_id": "GENKAI:025140",
+        "fields": {
+          "headword": [
+            "天主"
+          ],
+          "reading": [
+            "デウス"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔又、でうす。羅甸語、神ノ義ナルDeus.（又、Deitas.英、Deity.〕常ニ、天主。耶蘇敎ニテ尊奉スル神ノ稱、造物者ナリト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-せき(名)【朝夕】あさトゆふト。アケクレ。",
+        "ranges": [
+          [
+            1780,
+            1800
+          ]
+        ],
+        "xyxy": [
+          1874,
+          437,
+          1933,
+          1099
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025141",
+        "fields": {
+          "headword": [
+            "朝夕"
+          ],
+          "reading": [
+            "てう-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "あさトゆふト。アケクレ。"
+          ]
+        }
+      },
+      {
+        "quote": "てうせん-あさがほ(名)【朝鮮朝顔】まんだらげニ同ジ。",
+        "ranges": [
+          [
+            1800,
+            1824
+          ]
+        ],
+        "xyxy": [
+          1810,
+          434,
+          1885,
+          1261
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025142",
+        "fields": {
+          "headword": [
+            "朝鮮朝顔"
+          ],
+          "reading": [
+            "てうせん-あさがほ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "まんだらげニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てうせん-あめ(名)【朝鮮飴】牛肥飴ノ類。",
+        "ranges": [
+          [
+            1824,
+            1841
+          ]
+        ],
+        "xyxy": [
+          1741,
+          437,
+          1805,
+          1091
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025143",
+        "fields": {
+          "headword": [
+            "朝鮮飴"
+          ],
+          "reading": [
+            "てうせん-あめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "牛肥飴ノ類。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうせん-うぐひす(名)【朝鮮鶯】かうらいうぐひすニ同ジ。",
+        "ranges": [
+          [
+            1841,
+            1868
+          ]
+        ],
+        "xyxy": [
+          1615,
+          439,
+          1752,
+          1250
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025144",
+        "fields": {
+          "headword": [
+            "朝鮮鶯"
+          ],
+          "reading": [
+            "てうせん-うぐひす"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "かうらいうぐひすニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てうせん-ぎぼしゆ(名)草ノ名、ぎばうしゆノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1868,
+            1893
+          ]
+        ],
+        "xyxy": [
+          1533,
+          435,
+          1617,
+          1251
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025145",
+        "fields": {
+          "headword": [
+            "てうせん-ぎぼしゆ"
+          ],
+          "reading": [
+            "てうせん-ぎぼしゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草ノ名、ぎばうしゆノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "てうせん-ごま(名)【朝鮮駒】小鳥ノ名、形、こまどりニ似テ、頭ト脊トハ赤ク、咽ハ黑ク、胸ト腹トハ白シ。一名、リウキウゴマ。アカヒゲ。",
+        "ranges": [
+          [
+            1893,
+            1956
+          ]
+        ],
+        "xyxy": [
+          1372,
+          440,
+          1553,
+          1248
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025146",
+        "fields": {
+          "headword": [
+            "朝鮮駒"
+          ],
+          "reading": [
+            "てうせん-ごま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "小鳥ノ名、形、こまどりニ似テ、頭ト脊トハ赤ク、咽ハ黑ク、胸ト腹トハ白シ。一名、リウキウゴマ。アカヒゲ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうせん-ざくろ(名)【朝鮮石榴】石榴ノ一種、高サ尺ニ滿タズシテ花實アリ、肥地ナレバ丈許ニ至ルモアリ、花ノ色殊ニ赤シ、不時花アリテ、花、實、常ニアリ、形、共ニ、小シ。一名、ナンキンザクロ。火石榴",
+        "ranges": [
+          [
+            1956,
+            2050
+          ]
+        ],
+        "xyxy": [
+          1123,
+          436,
+          1378,
+          1254
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025147",
+        "fields": {
+          "headword": [
+            "朝鮮石榴"
+          ],
+          "reading": [
+            "てうせん-ざくろ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "石榴ノ一種、高サ尺ニ滿タズシテ花實アリ、肥地ナレバ丈許ニ至ルモアリ、花ノ色殊ニ赤シ、不時花アリテ、花、實、常ニアリ、形、共ニ、小シ。一名、ナンキンザクロ。火石榴"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうせん-はまぐり(名)【朝鮮蛤】蛤ノ一種、殼、大クシテ、三四寸ニ過ギ、唇厚ク、色白ク、斑アリ、肉美ナリ、殼ヲ貝合ニ用ヰ、又、碁ノ白石ニ作ル、故ニ、碁石貝、又碁石蛤、ノ名モアリ、多ク、九州、南海ニ產ス。蛤蜊",
+        "ranges": [
+          [
+            2050,
+            2150
+          ]
+        ],
+        "xyxy": [
+          812,
+          442,
+          1134,
+          1267
+        ],
+        "location": "左頁上段",
+        "hold": "末尾の漢字二字を再確認。",
+        "index_id": "GENKAI:025148",
+        "fields": {
+          "headword": [
+            "朝鮮蛤"
+          ],
+          "reading": [
+            "てうせん-はまぐり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "蛤ノ一種、殼、大クシテ、三四寸ニ過ギ、唇厚ク、色白ク、斑アリ、肉美ナリ、殼ヲ貝合ニ用ヰ、又、碁ノ白石ニ作ル、故ニ、碁石貝、又碁石蛤、ノ名モアリ、多ク、九州、南海ニ產ス。蛤蜊"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうせん-べつかふ(名)【朝鮮鼈甲】擬製ノ玳瑁ノ稱、うみがめノ甲ノ斑アル處ニ、水牛角ニテ黑キ斑ヲ入レ作ル。或ハ牛角、又ハ馬爪ヲ用ヰルモアリ。",
+        "ranges": [
+          [
+            2150,
+            2177
+          ],
+          [
+            2178,
+            2224
+          ]
+        ],
+        "xyxy": [
+          749,
+          440,
+          2369,
+          2090
+        ],
+        "location": "左頁上段",
+        "hold": "玳瑁と製法の冒頭を再確認。",
+        "index_id": "GENKAI:025149",
+        "fields": {
+          "headword": [
+            "朝鮮鼈甲"
+          ],
+          "reading": [
+            "てうせん-べつかふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "擬製ノ玳瑁ノ稱、うみがめノ甲ノ斑アル處ニ、水牛角ニテ黑キ斑ヲ入レ作ル。或ハ牛角、又ハ馬爪ヲ用ヰルモアリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうせん-まつ(名)【朝鮮松】からまつニ同ジ。",
+        "ranges": [
+          [
+            2224,
+            2243
+          ]
+        ],
+        "xyxy": [
+          2195,
+          1289,
+          2267,
+          1972
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025150",
+        "fields": {
+          "headword": [
+            "朝鮮松"
+          ],
+          "reading": [
+            "てうせん-まつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "からまつニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-だつ(名)【調達】トトノヘトドクルヿ。金子、品物ナド、取リソロヘテ送ルヿ。",
+        "ranges": [
+          [
+            2243,
+            2279
+          ]
+        ],
+        "xyxy": [
+          2073,
+          1287,
+          2203,
+          2097
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025151",
+        "fields": {
+          "headword": [
+            "調達"
+          ],
+          "reading": [
+            "てう-だつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トトノヘトドクルヿ。金子、品物ナド、取リソロヘテ送ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-うち(名)【手打】(一)空手ニテ搏チテ殺スヿ。「祖楊暴虎」手搏暴(二)手ヅカラ人ヲ斬ルヿ。（貴人ニイフ、手討ナド記ス）手刃(三)掌ヲ打合ハセテ、音ヲセサスルヿ、市人ノ賣買又ハ和睦ナドニ、約束ヲカタムル證トス。拍手(四)手ヅカラ作ルヿ。（蕎麥切ナド）",
+        "ranges": [
+          [
+            2279,
+            2399
+          ]
+        ],
+        "xyxy": [
+          1694,
+          1289,
+          2069,
+          2100
+        ],
+        "location": "左頁中段",
+        "hold": "第一義の例と漢語の区切りを再確認。",
+        "index_id": "GENKAI:025152",
+        "fields": {
+          "headword": [
+            "手打"
+          ],
+          "reading": [
+            "て-うち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "空手ニテ搏チテ殺スヿ。「祖楊暴虎」手搏暴",
+            "手ヅカラ人ヲ斬ルヿ。（貴人ニイフ、手討ナド記ス）手刃",
+            "掌ヲ打合ハセテ、音ヲセサスルヿ、市人ノ賣買又ハ和睦ナドニ、約束ヲカタムル證トス。拍手",
+            "手ヅカラ作ルヿ。（蕎麥切ナド）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうち-てうち(名)〔手打ノ音便〕兩ノ掌ヲ打合スルヿ、小兒ヲ弄スルニイフヿナリ。",
+        "ranges": [
+          [
+            2399,
+            2442
+          ]
+        ],
+        "xyxy": [
+          1566,
+          1292,
+          1699,
+          2103
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025153",
+        "fields": {
+          "headword": [
+            "てうち-てうち"
+          ],
+          "reading": [
+            "てうち-てうち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔手打ノ音便〕兩ノ掌ヲ打合スルヿ、小兒ヲ弄スルニイフヿナリ。"
+          ]
+        }
+      },
+      {
+        "quote": "テウ-チン(名)【挑燈】〔唐音〕提燈ニ同ジ。",
+        "ranges": [
+          [
+            2442,
+            2463
+          ]
+        ],
+        "xyxy": [
+          1500,
+          1292,
+          1573,
+          1966
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025154",
+        "fields": {
+          "headword": [
+            "挑燈"
+          ],
+          "reading": [
+            "テウ-チン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔唐音〕提燈ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-ちゆう(名)【條蟲】サナダムシ。",
+        "ranges": [
+          [
+            2463,
+            2480
+          ]
+        ],
+        "xyxy": [
+          1436,
+          1292,
+          1511,
+          1814
+        ],
+        "location": "左頁中段",
+        "hold": "索引の「たうちゆう」と原画像の初字、絛と條の相違を再確認。",
+        "index_id": "GENKAI:025155",
+        "fields": {
+          "headword": [
+            "條蟲"
+          ],
+          "reading": [
+            "てう-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サナダムシ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうづ(名)【手水】〔てみづノ音便〕(一)テミヅ。手又ハ顏ヲ洗ヒ淨ムル水。（神佛ノ拜ニ、朝起ニ、厠ニ）(二)厠ニ行クヿヲ憚リテ稱スル語。更ニ轉ジテ、尿ノ稱。（婦人ノ語）",
+        "ranges": [
+          [
+            2480,
+            2566
+          ]
+        ],
+        "xyxy": [
+          1192,
+          1292,
+          1447,
+          2108
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025156",
+        "fields": {
+          "headword": [
+            "手水"
+          ],
+          "reading": [
+            "てうづ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "テミヅ。手又ハ顏ヲ洗ヒ淨ムル水。（神佛ノ拜ニ、朝起ニ、厠ニ）",
+            "厠ニ行クヿヲ憚リテ稱スル語。更ニ轉ジテ、尿ノ稱。（婦人ノ語）"
+          ],
+          "annotations": [
+            "〔てみづノ音便〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうづ-だらひ(名)【手水盥】手水ヲ盛ル盥。洗手盤",
+        "ranges": [
+          [
+            2566,
+            2590
+          ]
+        ],
+        "xyxy": [
+          1127,
+          1294,
+          1200,
+          2108
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025157",
+        "fields": {
+          "headword": [
+            "手水盥"
+          ],
+          "reading": [
+            "てうづ-だらひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手水ヲ盛ル盥。洗手盤"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうづ-ば(名)【手水場】(一)厠ノ傍ナドニテ、手水ヲツカフ所。(二)轉ジテ、厠。（婦人ノ語）",
+        "ranges": [
+          [
+            2590,
+            2633
+          ]
+        ],
+        "xyxy": [
+          1003,
+          1294,
+          1139,
+          2103
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025158",
+        "fields": {
+          "headword": [
+            "手水場"
+          ],
+          "reading": [
+            "てうづ-ば"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "厠ノ傍ナドニテ、手水ヲツカフ所。",
+            "轉ジテ、厠。（婦人ノ語）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうづ-バチ(名)【手水鉢】手水ヲ湛ヘ置ク鉢。",
+        "ranges": [
+          [
+            2633,
+            2654
+          ]
+        ],
+        "xyxy": [
+          947,
+          1294,
+          1006,
+          2002
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025159",
+        "fields": {
+          "headword": [
+            "手水鉢"
+          ],
+          "reading": [
+            "てうづ-バチ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手水ヲ湛ヘ置ク鉢。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-てい(名)【朝廷】帝王百官ノ行政ノ所。一國ノ政府。",
+        "ranges": [
+          [
+            2654,
+            2681
+          ]
+        ],
+        "xyxy": [
+          815,
+          1294,
+          956,
+          2105
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025160",
+        "fields": {
+          "headword": [
+            "朝廷"
+          ],
+          "reading": [
+            "てう-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王百官ノ行政ノ所。一國ノ政府。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-てい(名)【調停】仲裁ノ扱ヒ。",
+        "ranges": [
+          [
+            2681,
+            2698
+          ]
+        ],
+        "xyxy": [
+          759,
+          1297,
+          831,
+          1821
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025161",
+        "fields": {
+          "headword": [
+            "調停"
+          ],
+          "reading": [
+            "てう-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仲裁ノ扱ヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-てき(名)【朝敵】朝家ニ叛ク敵。官ニ叛キテ軍ヲ起ス者。謀反人。反賊",
+        "ranges": [
+          [
+            2699,
+            2735
+          ]
+        ],
+        "xyxy": [
+          2264,
+          2133,
+          2389,
+          2937
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025162",
+        "fields": {
+          "headword": [
+            "朝敵"
+          ],
+          "reading": [
+            "てう-てき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝家ニ叛ク敵。官ニ叛キテ軍ヲ起ス者。謀反人。反賊"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-ど(名)【調度】(一)手廻ノ所用ノ具。什器。道具。「旅ノー」衣類ー」(二)武家ニ、專ラ、弓矢ノ稱。（武道第一ノ具ナレバイフ）",
+        "ranges": [
+          [
+            2735,
+            2796
+          ]
+        ],
+        "xyxy": [
+          2079,
+          2136,
+          2268,
+          2945
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025163",
+        "fields": {
+          "headword": [
+            "調度"
+          ],
+          "reading": [
+            "てう-ど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手廻ノ所用ノ具。什器。道具。「旅ノー」衣類ー」",
+            "武家ニ、專ラ、弓矢ノ稱。（武道第一ノ具ナレバイフ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうど-がけ(名)【調度懸】(一)弓矢ヲ懸ケ飾ル具。(二)主君ノ弓矢ヲ持チテ從フ役。",
+        "ranges": [
+          [
+            2796,
+            2834
+          ]
+        ],
+        "xyxy": [
+          1950,
+          2136,
+          2078,
+          2947
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025164",
+        "fields": {
+          "headword": [
+            "調度懸"
+          ],
+          "reading": [
+            "てうど-がけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "弓矢ヲ懸ケ飾ル具。",
+            "主君ノ弓矢ヲ持チテ從フ役。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てうな(名)【手斧】〔てをのノ音便〕テヲノ。工匠ノ具、斧ニテ削リタル後ヲ平ニスルニ用ヰル。今ノ製ナルハ、刃ノ徑、三寸許、木柄、長サ二尺餘、頭、內ヘ曲リ、刃ヲ內ヘ向ケテ用ヰル。釿",
+        "ranges": [
+          [
+            2834,
+            2923
+          ]
+        ],
+        "xyxy": [
+          1693,
+          2139,
+          1962,
+          2947
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025165",
+        "fields": {
+          "headword": [
+            "手斧"
+          ],
+          "reading": [
+            "てうな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔てをのノ音便〕テヲノ。工匠ノ具、斧ニテ削リタル後ヲ平ニスルニ用ヰル。今ノ製ナルハ、刃ノ徑、三寸許、木柄、長サ二尺餘、頭、內ヘ曲リ、刃ヲ內ヘ向ケテ用ヰル。釿"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ば(名)【調馬】馬ヲ乘リ馴ラスヿ。",
+        "ranges": [
+          [
+            2923,
+            2940
+          ]
+        ],
+        "xyxy": [
+          1607,
+          2137,
+          1695,
+          2734
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025166",
+        "fields": {
+          "headword": [
+            "調馬"
+          ],
+          "reading": [
+            "てう-ば"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "馬ヲ乘リ馴ラスヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-はい(名)【朝拜】朝賀ニ同ジ。",
+        "ranges": [
+          [
+            2940,
+            2954
+          ]
+        ],
+        "xyxy": [
+          1569,
+          2141,
+          1642,
+          2677
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025167",
+        "fields": {
+          "headword": [
+            "朝拜"
+          ],
+          "reading": [
+            "てう-はい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝賀ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ばう(名)【眺望】ナガメノゾムヿ。景色ヲ見渡スヿ。",
+        "ranges": [
+          [
+            2954,
+            2981
+          ]
+        ],
+        "xyxy": [
+          1503,
+          2141,
+          1573,
+          2937
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025168",
+        "fields": {
+          "headword": [
+            "眺望"
+          ],
+          "reading": [
+            "てう-ばう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ナガメノゾムヿ。景色ヲ見渡スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ふ(名)【調布】ツキヌノ。",
+        "ranges": [
+          [
+            2981,
+            2997
+          ]
+        ],
+        "xyxy": [
+          1423,
+          2141,
+          1500,
+          2580
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025169",
+        "fields": {
+          "headword": [
+            "調布"
+          ],
+          "reading": [
+            "てう-ふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツキヌノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-ぶく(名)【調伏】(一)佛力ヲ賴ミ、禱リテ、怨敵邪祟ナドヲ降伏セシムルヿ。（眞言、天台ニ）(二)人ヲ呪咀シテ殺スヿ。",
+        "ranges": [
+          [
+            2997,
+            3057
+          ]
+        ],
+        "xyxy": [
+          1259,
+          2144,
+          1455,
+          2952
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025170",
+        "fields": {
+          "headword": [
+            "調伏"
+          ],
+          "reading": [
+            "てう-ぶく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛力ヲ賴ミ、禱リテ、怨敵邪祟ナドヲ降伏セシムルヿ。（眞言、天台ニ）",
+            "人ヲ呪咀シテ殺スヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-ほふ(名)【調法】用ヰテ甚ダ便利ナルヿ。用ノ足ルヿ。",
+        "ranges": [
+          [
+            3057,
+            3084
+          ]
+        ],
+        "xyxy": [
+          1142,
+          2141,
+          1269,
+          2949
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025171",
+        "fields": {
+          "headword": [
+            "調法"
+          ],
+          "reading": [
+            "てう-ほふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "用ヰテ甚ダ便利ナルヿ。用ノ足ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てうま(名)【鳥馬】〔和名抄ニ、都久美馬鳥トアリ、其轉倒カトモイフ、イカガ〕鳥ノ名、つぐみニ同ジ。",
+        "ranges": [
+          [
+            3084,
+            3132
+          ]
+        ],
+        "xyxy": [
+          1011,
+          2144,
+          1131,
+          2947
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025172",
+        "fields": {
+          "headword": [
+            "鳥馬"
+          ],
+          "reading": [
+            "てうま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔和名抄ニ、都久美馬鳥トアリ、其轉倒カトモイフ、イカガ〕鳥ノ名、つぐみニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-み(名)【調味】食物ニ味ヲツクルヿ。",
+        "ranges": [
+          [
+            3132,
+            3154
+          ]
+        ],
+        "xyxy": [
+          953,
+          2141,
+          1025,
+          2740
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025173",
+        "fields": {
+          "headword": [
+            "調味"
+          ],
+          "reading": [
+            "てう-み"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "食物ニ味ヲツクルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-めい(名)【朝命】朝廷ノ命令。",
+        "ranges": [
+          [
+            3154,
+            3170
+          ]
+        ],
+        "xyxy": [
+          889,
+          2144,
+          964,
+          2689
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025174",
+        "fields": {
+          "headword": [
+            "朝命"
+          ],
+          "reading": [
+            "てう-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝廷ノ命令。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-もく(名)【鳥目】〔鵝眼錢ノ條ヲ見ヨ〕錢ノ異名。",
+        "ranges": [
+          [
+            3170,
+            3201
+          ]
+        ],
+        "xyxy": [
+          767,
+          2144,
+          908,
+          2952
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025175",
+        "fields": {
+          "headword": [
+            "鳥目"
+          ],
+          "reading": [
+            "てう-もく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔鵝眼錢ノ條ヲ見ヨ〕錢ノ異名。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "てい-ばう(名)【堤防】堤ヲ築キテ水ヲフセグヿ。てい-はく(名)【碇泊】船ノ碇ヲオロシテ泊ルヿ。てい-はつ(名)【剃髮】髮ヲ悉ク剃リ去ルヿ、多クハ、僧トナルニイフ。",
+    "てい-ふつ(名)【鼎沸】鼎ノ沸キ立ツ如ク騷ギ立ツヿ。てい-めい(名)【締盟】盟ヲ結ビテ相交ルヿ。",
+    "て-いらず(名)【手不入】(一)手ノカカラヌヿ。爲ルニ及バヌヿ。(二)未ダ一度モ用ヰタルヿナキヿ。",
+    "てい-らん(名)【提籃】手籠。",
+    "で-いり(名)【出入】(一)いづるトいるト。デハイリ。出入(二)ウツタヘ。訴訟。公事。（法律ニ違ヒテ出入アル意カ）(三)常ニ親ミテ其家ニ出入スルヿ。(四)常ニ買付ケラレテ、主顧トシ出入スル家。（商人ヨリイフ）",
+    "てい-りう(名)【檉柳】御柳。でいり-こ(名)【出入子】鮫ノ子ノ稱、胎生ニシテ、驚ク時ハ、母魚ノ腹ニ出入スト云。てい-りつ(名)【鼎立】鼎足ノ條ヲ見ヨ。",
+    "て-いれ(名)【手入】ツクロヒ。ナホシ。修補てい-ゐ(名)【廷尉】檢非違使佐ノ唐名。てい-ゐん(名)【定員】定マリタル人數。",
+    "てう(名)【朝】(一)朝廷。「ーニ立ツ」(二)御代。御宇。「奈良ノー」",
+    "てう(名)【調】(一)ツキ。古ヘ、諸國ノ土產ノ布帛等ヲ定規ニ因テ、官ニ納メシムルモノ。（租ノ條ヲ見ヨ）(二)音樂ノ調子。",
+    "てう(名)【兆】キザシ。シルシ。前表。「豐年ノー」",
+    "てう(數)【兆】(一)數ノ名、十億。(二)或ハ、億億。",
+    "でう(名)【條】スヂ。クダリ。段。「右ノー」でう(接)【條】ニ就キテ。間。（手紙ノ文ニ）「到着候ー、差出申候」",
+    "でう(接尾)【條】事柄ノ廉、或ハ絲、帶、繩、又ハ路、川、ナド、スベテ、長ク連リタルモノヲ數フルニイフ語。「規則、三ー」帶、一ー」數ーノ路」てう-いん(名)【調印】印ヲ押スヿ。（證書ナドニ）捺印てう-おん(名)【朝恩】天朝ノ恩。",
+    "てう-か(名)【朝家】帝王ノ御家。てう-が(名)【朝賀】天皇元日、辰ノ刻ニ、大極殿ニ出御アリテ行ハルル儀、群臣禮服シテ位ニ列シ、主上、高御座ニ就キ給ヒ、群臣再拜ス、次ニ舞蹈スレバ、武官、萬歲ノ旗ヲ揮フ。又、朝拜。",
+    "てう-がふ(名)【調合】種種ノ藥ヲ、分量ニ合ハセテ盛ルヿ。調劑てう-ぎ(名)【朝儀】朝廷ノ儀式。てう-ぎ(名)【朝議】朝廷ノ評議。廷議。",
+    "てう-きん(名)【朝覲】(一)諸侯ノ天子ニ見ユルヿ。(二)ーノ行幸トイフハ、主上、年ノ初（正月二日）ニ、上皇、國母、等ノ宮ニ行幸アルヿ、東宮モ成人ノ時ニハ、此儀アリ。（或ハ、年始ナラヌニモ申ス）",
+    "てう-くわ(名)【超過】(一)他ニ越ユルヿ。勝ルルヿ。(二)餘ルヿ。程ニ過グルヿ。",
+    "てう-くわ(名)【調和】トトノヘヤハラグルヿ。程好ク和ゼ合ハスルヿ。",
+    "でう-くわん(名)【條款】箇條。事ノ廉廉。でう-けん(名)【條件】クダリ。事柄ノ廉。てう-こう(名)【朝貢】來朝シテ貢物ヲ獻ルヿ。",
+    "てう-こく(名)【彫刻】文ヲ刻リキザムヿ。てう-さ(名)【調査】取調ブルヿ。てう-さい(名)【超歲】年ヲコユルヿ。越年。（新年ノ祝詞ニ）",
+    "てう-ざい(名)【調劑】藥ヲ調合スルヿ。てう-さん(名)【朝參】官人ノ朝廷ヘマヰルヿ。てうさん-だいぶ(名)【朝散大夫】從五位下ノ唐名。",
+    "てう-し(名)【調子】(一)樂器ノ音ノシラベ。即チ、其高低長短ノ程。(二)轉ジテ、事ノホドラヒ。工合。程度",
+    "てう-し(名)【銚子】(一)酒ヲ盛リテ盃ニ注グ器、金類ニテ作ル、長キ柄アレバ、柄ナキ提子ニ對シテ、長柄ノートモイフ、注口ノ兩方ニアルヲ兩口トイヒ、一方ナルヲ片口トイフ。(二)轉ジテ、泛ク、酒瓶ノ稱。",
+    "てうし-ちぢみ(名)【銚子縮】木綿縮ノ一種、常陸、鹿島郡、波崎ニ產シ、對岸ナル下總ノ銚子湊ヨリ諸方ヘ出ス、經ヲ二絲ニス、强シトテ名アリ。",
+    "てうし-ぶえ(名)【調子笛】長短十二ノ細管ニ、各、機アリテ、十二律ノ音ヲ發スルモノ、樂器ノ調子ヲ合ハスル時、吹キテ其調ヲ定ムル用トス。律管てう-しん(名)【調進】トトノヘテマヰラスルヿ。調達てう-じゆう(名)【鳥銃】鐵砲ノ條ヲ見ヨ。",
+    "てう-す(自動・不規・二)【朝】朝廷ヘマヰル。朝參ス。",
+    "てう-す(他動・不規・二)【吊】トブラフ。トムラフ。てう-ず(他動・不規・二)【調】物ヲ調ヘテ其用ヰニ供フ。",
+    "デウス(名)【天主】〔又、でうす。羅甸語、神ノ義ナルDeus.（又、Deitas.英、Deity.〕常ニ、天主。耶蘇敎ニテ尊奉スル神ノ稱、造物者ナリト云。",
+    "てう-せき(名)【朝夕】あさトゆふト。アケクレ。てうせん-あさがほ(名)【朝鮮朝顔】まんだらげニ同ジ。てうせん-あめ(名)【朝鮮飴】牛肥飴ノ類。",
+    "てうせん-うぐひす(名)【朝鮮鶯】かうらいうぐひすニ同ジ。てうせん-ぎぼしゆ(名)草ノ名、ぎばうしゆノ條ヲ見ヨ。てうせん-ごま(名)【朝鮮駒】小鳥ノ名、形、こまどりニ似テ、頭ト脊トハ赤ク、咽ハ黑ク、胸ト腹トハ白シ。一名、リウキウゴマ。アカヒゲ。",
+    "てうせん-ざくろ(名)【朝鮮石榴】石榴ノ一種、高サ尺ニ滿タズシテ花實アリ、肥地ナレバ丈許ニ至ルモアリ、花ノ色殊ニ赤シ、不時花アリテ、花、實、常ニアリ、形、共ニ、小シ。一名、ナンキンザクロ。火石榴",
+    "てうせん-はまぐり(名)【朝鮮蛤】蛤ノ一種、殼、大クシテ、三四寸ニ過ギ、唇厚ク、色白ク、斑アリ、肉美ナリ、殼ヲ貝合ニ用ヰ、又、碁ノ白石ニ作ル、故ニ、碁石貝、又碁石蛤、ノ名モアリ、多ク、九州、南海ニ產ス。蛤蜊",
+    "てうせん-べつかふ(名)【朝鮮鼈甲】擬製ノ玳瑁ノ稱、うみがめノ甲ノ斑アル處ニ、水牛角ニテ黑キ斑ヲ入レ作ル。或ハ牛角、又ハ馬爪ヲ用ヰルモアリ。",
+    "てうせん-まつ(名)【朝鮮松】からまつニ同ジ。てう-だつ(名)【調達】トトノヘトドクルヿ。金子、品物ナド、取リソロヘテ送ルヿ。",
+    "て-うち(名)【手打】(一)空手ニテ搏チテ殺スヿ。「祖楊暴虎」手搏暴(二)手ヅカラ人ヲ斬ルヿ。（貴人ニイフ、手討ナド記ス）手刃(三)掌ヲ打合ハセテ、音ヲセサスルヿ、市人ノ賣買又ハ和睦ナドニ、約束ヲカタムル證トス。拍手(四)手ヅカラ作ルヿ。（蕎麥切ナド）",
+    "てうち-てうち(名)〔手打ノ音便〕兩ノ掌ヲ打合スルヿ、小兒ヲ弄スルニイフヿナリ。テウ-チン(名)【挑燈】〔唐音〕提燈ニ同ジ。",
+    "てう-ちゆう(名)【條蟲】サナダムシ。",
+    "てうづ(名)【手水】〔てみづノ音便〕(一)テミヅ。手又ハ顏ヲ洗ヒ淨ムル水。（神佛ノ拜ニ、朝起ニ、厠ニ）(二)厠ニ行クヿヲ憚リテ稱スル語。更ニ轉ジテ、尿ノ稱。（婦人ノ語）",
+    "てうづ-だらひ(名)【手水盥】手水ヲ盛ル盥。洗手盤",
+    "てうづ-ば(名)【手水場】(一)厠ノ傍ナドニテ、手水ヲツカフ所。(二)轉ジテ、厠。（婦人ノ語）",
+    "てうづ-バチ(名)【手水鉢】手水ヲ湛ヘ置ク鉢。てう-てい(名)【朝廷】帝王百官ノ行政ノ所。一國ノ政府。てう-てい(名)【調停】仲裁ノ扱ヒ。",
+    "てう-てき(名)【朝敵】朝家ニ叛ク敵。官ニ叛キテ軍ヲ起ス者。謀反人。反賊",
+    "てう-ど(名)【調度】(一)手廻ノ所用ノ具。什器。道具。「旅ノー」衣類ー」(二)武家ニ、專ラ、弓矢ノ稱。（武道第一ノ具ナレバイフ）",
+    "てうど-がけ(名)【調度懸】(一)弓矢ヲ懸ケ飾ル具。(二)主君ノ弓矢ヲ持チテ從フ役。",
+    "てうな(名)【手斧】〔てをのノ音便〕テヲノ。工匠ノ具、斧ニテ削リタル後ヲ平ニスルニ用ヰル。今ノ製ナルハ、刃ノ徑、三寸許、木柄、長サ二尺餘、頭、內ヘ曲リ、刃ヲ內ヘ向ケテ用ヰル。釿てう-ば(名)【調馬】馬ヲ乘リ馴ラスヿ。",
+    "てう-はい(名)【朝拜】朝賀ニ同ジ。てう-ばう(名)【眺望】ナガメノゾムヿ。景色ヲ見渡スヿ。てう-ふ(名)【調布】ツキヌノ。",
+    "てう-ぶく(名)【調伏】(一)佛力ヲ賴ミ、禱リテ、怨敵邪祟ナドヲ降伏セシムルヿ。（眞言、天台ニ）(二)人ヲ呪咀シテ殺スヿ。",
+    "てう-ほふ(名)【調法】用ヰテ甚ダ便利ナルヿ。用ノ足ルヿ。てうま(名)【鳥馬】〔和名抄ニ、都久美馬鳥トアリ、其轉倒カトモイフ、イカガ〕鳥ノ名、つぐみニ同ジ。てう-み(名)【調味】食物ニ味ヲツクルヿ。",
+    "てう-めい(名)【朝命】朝廷ノ命令。てう-もく(名)【鳥目】〔鵝眼錢ノ條ヲ見ヨ〕錢ノ異名。"
+  ],
+  "sheet_sha256": "a65ac9035dafea394f7d5eaa437e15ebcf878bc445ee48ea64dd85c3a82271b8",
+  "index_rows": 85,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

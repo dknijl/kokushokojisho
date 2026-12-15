@@ -1,0 +1,38 @@
+{
+  "page": 126,
+  "source_id": "992954",
+  "image_sha256": "dcbff32415761abd4e94be7d067039fb68705afd79d0262a5726a8f7e345a35d",
+  "status": "ai_unreviewed",
+  "run_id": "ba689d04e3840a234c1c4a22e952d666c466da8180797595accd3c06e949ebd4",
+  "checks": {},
+  "misbindings": [
+    {
+      "indexed_split": true,
+      "previous_id": "190506325263410811",
+      "previous_sha256": "145001331f82df1733e72a98293c217deb5c9df546c12aae2cd95db22413b125",
+      "assigned": {
+        "index_id": "GENKAI:004169",
+        "boxes": [
+          352
+        ],
+        "headword": "うに",
+        "record_sha256": "426dd2ae2657f021dac6af2932f94e3bee763cfd06685aa55d55316b6295dd1a",
+        "quote_sha256": "aaa317dfbf8f48b77f78cb7f092634059251abf9140a0efb87eb27c4e5f7d5e6"
+      },
+      "actual": {
+        "index_id": "GENKAI:004170",
+        "boxes": [
+          353,
+          354,
+          355,
+          356
+        ],
+        "headword": "ウニウ",
+        "record_sha256": "d2f9d4e3650006369317eb83aaa62929c86dfd3c38cdcf786d204ea85a7175f4",
+        "quote_sha256": "fc049d0d8f28d7bb0dd7beee6357f05d85c4672f0fa4780e409449d56b9b3f88"
+      },
+      "note": "伊勢・伊賀の注までが「うに」。左隣の「ウニウ」はをつとせいの項を指す。原画像とNDL OCRの「泥炭、ノ」の読点が補正翻刻では省かれている。原OCRと推論時の翻刻をそれぞれ保持。",
+      "additional_boxes": []
+    }
+  ]
+}

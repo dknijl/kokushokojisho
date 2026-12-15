@@ -1,0 +1,55 @@
+{
+    "audit": {
+        "field_values": 759,
+        "issues": [],
+        "predictions": 746,
+        "unlocated_fields": 0,
+        "unlocated_headwords": 0
+    },
+    "batch_id": "d7a7d2ef47cd0279575c778349127e5604adb2e244fe351636b0aba311122561",
+    "counts": {
+        "body_pages_with_entries": 103,
+        "characters": 30341,
+        "entries": 746,
+        "held_markers": 7752,
+        "images": 105,
+        "markers": 8498,
+        "multi_character_proposals": 3356,
+        "pages": 115,
+        "reasons": {
+            "competing_ocr_boxes": 16,
+            "glyph_or_boundary_unconfirmed": 2593,
+            "no_aligned_kanji_span": 2926,
+            "single_character_boundary_unverified": 2217
+        },
+        "scopes": {
+            "already_published_page": 1,
+            "body": 103,
+            "outside_body": 7,
+            "supplement_held": 4
+        },
+        "text_pages": 113,
+        "with_definition": 6,
+        "with_reading": 7
+    },
+    "editions": {
+        "excluded_original_page": 101,
+        "existing_entries": 15,
+        "existing_held": 46,
+        "held_rows": 1,
+        "located_rows": 6244,
+        "public_edition": "文明本節用集",
+        "public_pids": [
+            "1286982"
+        ],
+        "public_table_sha256": "a0aa2a35da210eab6966abac260212f8b00f0a25239fa88fa304872d7dec7484"
+    },
+    "parser": "setsuyo-original-1937-v1",
+    "review_sha256": "b276a22dc9ddb64cb4efa846a6223de5cd5412c2f813aa6928ada09a2d43e780",
+    "sha256": {
+        "entries": "823c5d1a13fecc6c8d45e913b31b98fd20a67ca090b90d63e9adc8dc3c53f7b8",
+        "held": "781a8ade3d676a35adea08f704728ec4c3e08f427b026f283f564a9d2fda8fc3",
+        "pages": "5944ebf6feab3d23648512d7aa592a1473a0b391f33a83b696e0c0518ceb0c15"
+    },
+    "source_id": "3439535"
+}

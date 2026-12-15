@@ -1,0 +1,79 @@
+{
+  "page": 512,
+  "scope": "lookup_text with up to five candidates. Test strings in mixed script, not quotations or sense disambiguation.",
+  "role": "kokusho_anon",
+  "checks": [
+    {
+      "text": "雪、少しひまあり、夜は深けぬらむ。",
+      "word": "ひま",
+      "matched": {
+        "GENKAI:031338": {
+          "id": "285204792891436025",
+          "start": 4,
+          "end": 6,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 7
+        },
+        "GENKAI:031339": {
+          "id": "825691693747462492",
+          "start": 4,
+          "end": 6,
+          "rank": 2,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "馬の頭、ひびらき居たり。",
+      "word": "ひびらき",
+      "matched": {
+        "GENKAI:031308": {
+          "id": "1094136386064795819",
+          "start": 4,
+          "end": 8,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 2
+        }
+      }
+    },
+    {
+      "text": "袋にひめおく。",
+      "word": "ひめ",
+      "matched": {
+        "GENKAI:031355": {
+          "id": "579164020188282028",
+          "start": 2,
+          "end": 4,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "ひまはりの花。",
+      "word": "ひまはり",
+      "matched": {
+        "GENKAI:031346": {
+          "id": "849326882321788398",
+          "start": 0,
+          "end": 4,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        },
+        "GENKAI:031347": {
+          "id": "1049536564017406101",
+          "start": 0,
+          "end": 4,
+          "rank": 2,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    }
+  ]
+}

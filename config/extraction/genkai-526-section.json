@@ -1,0 +1,3065 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 526,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-526-1",
+    "image_sha256": "48cd2ec147cd00bc0c32c67eef2142cce36b0b76ecad52752d954730f5313911",
+    "ocr_sha256": "4b0fef2dc9c6b90dde169ed0f216a934654f8315ae8713187e0b435c2415073c",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true,
+    "printed_variants": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "ブツ-かく(名)【佛閣】寺ノ建物。佛堂。「神社ー」",
+        "ranges": [
+          [
+            0,
+            20
+          ]
+        ],
+        "xyxy": [
+          4216,
+          410,
+          4279,
+          1182
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032258",
+        "fields": {
+          "headword": [
+            "佛閣"
+          ],
+          "reading": [
+            "ブツ-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "寺ノ建物。佛堂。「神社ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふ-つがふ(名)【不都合】(一)都合ノ惡シキヿ。便利ワロキヿ。不便不利(二)不埒。フトドキ。不當",
+        "ranges": [
+          [
+            20,
+            65
+          ]
+        ],
+        "xyxy": [
+          4088,
+          412,
+          4214,
+          1234
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032259",
+        "fields": {
+          "headword": [
+            "不都合"
+          ],
+          "reading": [
+            "ふ-つがふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "都合ノ惡シキヿ。便利ワロキヿ。不便不利",
+            "不埒。フトドキ。不當"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-かふさう(名)【佛甲草】イハレンゲ。",
+        "ranges": [
+          [
+            65,
+            86
+          ]
+        ],
+        "xyxy": [
+          4025,
+          408,
+          4099,
+          1005
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032260",
+        "fields": {
+          "headword": [
+            "佛甲草"
+          ],
+          "reading": [
+            "ブツ-かふさう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イハレンゲ。"
+          ]
+        }
+      },
+      {
+        "quote": "ふつか-よひ(名)【二日醉】次次條ノ語ニ同ジ。",
+        "ranges": [
+          [
+            86,
+            106
+          ]
+        ],
+        "xyxy": [
+          3961,
+          410,
+          4019,
+          1136
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032261",
+        "fields": {
+          "headword": [
+            "二日醉"
+          ],
+          "reading": [
+            "ふつか-よひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "次次條ノ語ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぶつか-る(自動・規・一)打チ當ル。衝突",
+        "ranges": [
+          [
+            106,
+            134
+          ]
+        ],
+        "xyxy": [
+          3902,
+          389,
+          3961,
+          1213
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032262",
+        "fields": {
+          "headword": [
+            "ぶつか-る"
+          ],
+          "reading": [
+            "ぶつか-る"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "打チ當ル。衝突"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつか-ゑひ(名)【二日醉】酒ノ醉ヒノ、翌日マデ醒メズシテアルヿ。フツカヨヒ。宿醒宿醉",
+        "ranges": [
+          [
+            134,
+            175
+          ]
+        ],
+        "xyxy": [
+          3775,
+          410,
+          3894,
+          1232
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032263",
+        "fields": {
+          "headword": [
+            "二日醉"
+          ],
+          "reading": [
+            "ふつか-ゑひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒ノ醉ヒノ、翌日マデ醒メズシテアルヿ。フツカヨヒ。宿醒宿醉"
+          ]
+        }
+      },
+      {
+        "quote": "ふつき(名)【富貴】富貴ノ音便。「ー長命」",
+        "ranges": [
+          [
+            175,
+            191
+          ]
+        ],
+        "xyxy": [
+          3711,
+          405,
+          3788,
+          1105
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032264",
+        "fields": {
+          "headword": [
+            "富貴"
+          ],
+          "reading": [
+            "ふつき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "富貴ノ音便。「ー長命」"
+          ]
+        }
+      },
+      {
+        "quote": "ふづき(名)【文月】ふみづきニ同ジ。",
+        "ranges": [
+          [
+            191,
+            207
+          ]
+        ],
+        "xyxy": [
+          3648,
+          408,
+          3709,
+          963
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032265",
+        "fields": {
+          "headword": [
+            "文月"
+          ],
+          "reading": [
+            "ふづき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ふみづきニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-き(名)【佛器】(一)佛事ニ用ヰル一切ノ器。(二)佛ヘノ供物ヲ盛ル器。",
+        "ranges": [
+          [
+            207,
+            243
+          ]
+        ],
+        "xyxy": [
+          3528,
+          407,
+          3645,
+          1229
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032266",
+        "fields": {
+          "headword": [
+            "佛器"
+          ],
+          "reading": [
+            "ブツ-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛事ニ用ヰル一切ノ器。",
+            "佛ヘノ供物ヲ盛ル器。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつ-ぎ(名)【物議】世ノ取沙汰。世人ノ批評。",
+        "ranges": [
+          [
+            243,
+            266
+          ]
+        ],
+        "xyxy": [
+          3462,
+          405,
+          3523,
+          1155
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032267",
+        "fields": {
+          "headword": [
+            "物議"
+          ],
+          "reading": [
+            "ぶつ-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "世ノ取沙汰。世人ノ批評。"
+          ]
+        }
+      },
+      {
+        "quote": "ぶつきり-あめ(名)【打切飴】飴ヲ引延バシテ、七八分ニ切リタルモノ。",
+        "ranges": [
+          [
+            266,
+            295
+          ]
+        ],
+        "xyxy": [
+          3340,
+          408,
+          3456,
+          1226
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032268",
+        "fields": {
+          "headword": [
+            "打切飴"
+          ],
+          "reading": [
+            "ぶつきり-あめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "飴ヲ引延バシテ、七八分ニ切リタルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "ふづ-く(自動・規・一)【憤】イキドホル。フヅクム。神代紀「啼泣悲恨」",
+        "ranges": [
+          [
+            295,
+            331
+          ]
+        ],
+        "xyxy": [
+          3212,
+          393,
+          3340,
+          1234
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032269",
+        "fields": {
+          "headword": [
+            "憤"
+          ],
+          "reading": [
+            "ふづ-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "イキドホル。フヅクム。神代紀「啼泣悲恨」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふづく-む(自動・規・一)【憤】イキドホル。フヅク。",
+        "ranges": [
+          [
+            331,
+            369
+          ]
+        ],
+        "xyxy": [
+          3093,
+          393,
+          3212,
+          1229
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032270",
+        "fields": {
+          "headword": [
+            "憤"
+          ],
+          "reading": [
+            "ふづく-む"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "イキドホル。フヅク。"
+          ]
+        }
+      },
+      {
+        "quote": "ふつくり(副)脹ラカナル狀ニイフ語。豐肥",
+        "ranges": [
+          [
+            369,
+            388
+          ]
+        ],
+        "xyxy": [
+          3020,
+          408,
+          3093,
+          1065
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032271",
+        "fields": {
+          "headword": [
+            "ふつくり"
+          ],
+          "reading": [
+            "ふつくり"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "脹ラカナル狀ニイフ語。豐肥"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-くわ(名)【佛果】成佛ノ果。（因果ノ條ヲ見ヨ）",
+        "ranges": [
+          [
+            388,
+            414
+          ]
+        ],
+        "xyxy": [
+          2955,
+          405,
+          3032,
+          1176
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032272",
+        "fields": {
+          "headword": [
+            "佛果"
+          ],
+          "reading": [
+            "ブツ-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "成佛ノ果。（因果ノ條ヲ見ヨ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふづくゑ(名)【文机】ふみづくゑノ略。",
+        "ranges": [
+          [
+            414,
+            432
+          ]
+        ],
+        "xyxy": [
+          2889,
+          406,
+          2949,
+          990
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032273",
+        "fields": {
+          "headword": [
+            "文机"
+          ],
+          "reading": [
+            "ふづくゑ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ふみづくゑノ略。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-け(名)【佛家】僧ノ家。寺。",
+        "ranges": [
+          [
+            432,
+            447
+          ]
+        ],
+        "xyxy": [
+          2833,
+          405,
+          2891,
+          887
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032274",
+        "fields": {
+          "headword": [
+            "佛家"
+          ],
+          "reading": [
+            "ブツ-け"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ノ家。寺。"
+          ]
+        }
+      },
+      {
+        "quote": "ふつ-けう(名)【拂曉】朝ニ早ク起キ出ヅルヿ。",
+        "ranges": [
+          [
+            447,
+            468
+          ]
+        ],
+        "xyxy": [
+          2743,
+          404,
+          2835,
+          1112
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032275",
+        "fields": {
+          "headword": [
+            "拂曉"
+          ],
+          "reading": [
+            "ふつ-けう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝ニ早ク起キ出ヅルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-けう(名)【佛敎】ホトケノヲシヘ。佛法。",
+        "ranges": [
+          [
+            468,
+            487
+          ]
+        ],
+        "xyxy": [
+          2708,
+          408,
+          2761,
+          1046
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032276",
+        "fields": {
+          "headword": [
+            "佛敎"
+          ],
+          "reading": [
+            "ブツ-けう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホトケノヲシヘ。佛法。"
+          ]
+        }
+      },
+      {
+        "quote": "ふつこ(名)魚ノ名、すずきノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            487,
+            505
+          ]
+        ],
+        "xyxy": [
+          2659,
+          416,
+          2705,
+          1003
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032277",
+        "fields": {
+          "headword": [
+            "ふつこ"
+          ],
+          "reading": [
+            "ふつこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "魚ノ名、すずきノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつ-こ(名)【物故】〔言其同於鬼物而已〕死ヌルヿ。",
+        "ranges": [
+          [
+            506,
+            530
+          ]
+        ],
+        "xyxy": [
+          4163,
+          1269,
+          4282,
+          2092
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032278",
+        "fields": {
+          "headword": [
+            "物故"
+          ],
+          "reading": [
+            "ぶつ-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔言其同於鬼物而已〕死ヌルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-こう(名)【佛工】佛師ニ同ジ。",
+        "ranges": [
+          [
+            530,
+            544
+          ]
+        ],
+        "xyxy": [
+          4093,
+          1272,
+          4152,
+          1805
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032279",
+        "fields": {
+          "headword": [
+            "佛工"
+          ],
+          "reading": [
+            "ブツ-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛師ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぶつ-さう(名)【物騷】モノサワガシキヿ。世上ニ穩ナラヌ事アルヿ。",
+        "ranges": [
+          [
+            544,
+            573
+          ]
+        ],
+        "xyxy": [
+          3969,
+          1274,
+          4088,
+          2098
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032280",
+        "fields": {
+          "headword": [
+            "物騷"
+          ],
+          "reading": [
+            "ぶつ-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モノサワガシキヿ。世上ニ穩ナラヌ事アルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-さう(名)【佛葬】佛道ノ式ニテ、死者ヲ葬ルヿ。",
+        "ranges": [
+          [
+            573,
+            597
+          ]
+        ],
+        "xyxy": [
+          3908,
+          1272,
+          3961,
+          2047
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032281",
+        "fields": {
+          "headword": [
+            "佛葬"
+          ],
+          "reading": [
+            "ブツ-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛道ノ式ニテ、死者ヲ葬ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつ-さうげ(名)【佛桑花】一名、扶桑。灌木、暖地ノ產、琉球ヨリ渡リタレバ、琉球木槿ノ名モアリ、葉ハ、桑ニ似テ、ザラザラセズ、深綠ニシテ互生ス、常ニ靑キト紫ナルトアリ、夏ノ末、花ヲ開ク、暖國ニテハ、仲春ヨリ開キテ仲冬ニ至ル、單瓣、五出ニシテ、むくげノ花ノ如ク、大サ三寸許、蒂、長ク、瓣、深紅ニシテ光ル、長キ一紅藥ヲ出シテ、黃粉多シ、朝ニ開キ、夕ニ萎ム、後ニ實ヲ結ブ。又、千瓣ナルアリ、黃色ナルアリ。",
+        "ranges": [
+          [
+            597,
+            794
+          ]
+        ],
+        "xyxy": [
+          3406,
+          1272,
+          3900,
+          2099
+        ],
+        "location": "右頁中段",
+        "hold": "花の中央の描写と葉色の記述を再確認",
+        "index_id": "GENKAI:032282",
+        "fields": {
+          "headword": [
+            "佛桑花"
+          ],
+          "reading": [
+            "ぶつ-さうげ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "一名、扶桑。灌木、暖地ノ產、琉球ヨリ渡リタレバ、琉球木槿ノ名モアリ、葉ハ、桑ニ似テ、ザラザラセズ、深綠ニシテ互生ス、常ニ靑キト紫ナルトアリ、夏ノ末、花ヲ開ク、暖國ニテハ、仲春ヨリ開キテ仲冬ニ至ル、單瓣、五出ニシテ、むくげノ花ノ如ク、大サ三寸許、蒂、長ク、瓣、深紅ニシテ光ル、長キ一紅藥ヲ出シテ、黃粉多シ、朝ニ開キ、夕ニ萎ム、後ニ實ヲ結ブ。又、千瓣ナルアリ、黃色ナルアリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつさき-ばおり(名)【打裂羽織】せざきばおりニ同ジ。",
+        "ranges": [
+          [
+            794,
+            818
+          ]
+        ],
+        "xyxy": [
+          3344,
+          1271,
+          3401,
+          2099
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032283",
+        "fields": {
+          "headword": [
+            "打裂羽織"
+          ],
+          "reading": [
+            "ぶつさき-ばおり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "せざきばおりニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぶつ-さん(名)【物產】產物ニ同ジ。",
+        "ranges": [
+          [
+            818,
+            833
+          ]
+        ],
+        "xyxy": [
+          3274,
+          1268,
+          3342,
+          1826
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032284",
+        "fields": {
+          "headword": [
+            "物產"
+          ],
+          "reading": [
+            "ぶつ-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "產物ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-さん(名)【佛參】テラマヰリ。寺ニ詣デ、佛、又、墓ヲ拜スルヿ。",
+        "ranges": [
+          [
+            833,
+            865
+          ]
+        ],
+        "xyxy": [
+          3154,
+          1269,
+          3271,
+          2089
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032285",
+        "fields": {
+          "headword": [
+            "佛參"
+          ],
+          "reading": [
+            "ブツ-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "テラマヰリ。寺ニ詣デ、佛、又、墓ヲ拜スルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-し(名)【佛師】佛像ヲ刻ミ作ル工人。佛工",
+        "ranges": [
+          [
+            865,
+            884
+          ]
+        ],
+        "xyxy": [
+          3087,
+          1269,
+          3146,
+          2035
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032286",
+        "fields": {
+          "headword": [
+            "佛師"
+          ],
+          "reading": [
+            "ブツ-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛像ヲ刻ミ作ル工人。佛工"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-じ(名)【佛事】佛法ノ祭。法會。法事。",
+        "ranges": [
+          [
+            884,
+            904
+          ]
+        ],
+        "xyxy": [
+          3022,
+          1269,
+          3082,
+          1941
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032287",
+        "fields": {
+          "headword": [
+            "佛事"
+          ],
+          "reading": [
+            "ブツ-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛法ノ祭。法會。法事。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-しやう(名)【佛餉】佛ニ米飯ヲ供フルヿ。",
+        "ranges": [
+          [
+            904,
+            926
+          ]
+        ],
+        "xyxy": [
+          2956,
+          1268,
+          3029,
+          1951
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032288",
+        "fields": {
+          "headword": [
+            "佛餉"
+          ],
+          "reading": [
+            "ブツ-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛ニ米飯ヲ供フルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-しやうしよ(名)【佛掌薯】ツクネイモ。",
+        "ranges": [
+          [
+            926,
+            945
+          ]
+        ],
+        "xyxy": [
+          2892,
+          1268,
+          2948,
+          1887
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032289",
+        "fields": {
+          "headword": [
+            "佛掌薯"
+          ],
+          "reading": [
+            "ブツ-しやうしよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツクネイモ。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-しやう-ゑ(名)【佛生會】灌佛會ニ同ジ。",
+        "ranges": [
+          [
+            945,
+            965
+          ]
+        ],
+        "xyxy": [
+          2835,
+          1272,
+          2888,
+          1968
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032290",
+        "fields": {
+          "headword": [
+            "佛生會"
+          ],
+          "reading": [
+            "ブツ-しやう-ゑ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "灌佛會ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-しゆ-かん(名)【佛手柑】ぶしゆかんニ同ジ。",
+        "ranges": [
+          [
+            965,
+            988
+          ]
+        ],
+        "xyxy": [
+          2765,
+          1271,
+          2829,
+          1986
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032291",
+        "fields": {
+          "headword": [
+            "佛手柑"
+          ],
+          "reading": [
+            "ブツ-しゆ-かん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ぶしゆかんニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつ-しよく(名)【物色】(一)モノノイロ。(二)形ト色トヲ當テニシテ搜スヿ。",
+        "ranges": [
+          [
+            988,
+            1025
+          ]
+        ],
+        "xyxy": [
+          2663,
+          1272,
+          2766,
+          2087
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032292",
+        "fields": {
+          "headword": [
+            "物色"
+          ],
+          "reading": [
+            "ぶつ-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モノノイロ。",
+            "形ト色トヲ當テニシテ搜スヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツダ(名)【佛陀】梵語、卽チ、佛ノ原語。浮屠。",
+        "ranges": [
+          [
+            1026,
+            1048
+          ]
+        ],
+        "xyxy": [
+          4224,
+          2133,
+          4278,
+          2871
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032293",
+        "fields": {
+          "headword": [
+            "佛陀"
+          ],
+          "reading": [
+            "ブツダ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "梵語、卽チ、佛ノ原語。浮屠。"
+          ]
+        }
+      },
+      {
+        "quote": "ふつ-たう(名)【沸湯】ニエユ。",
+        "ranges": [
+          [
+            1048,
+            1064
+          ]
+        ],
+        "xyxy": [
+          4155,
+          2135,
+          4216,
+          2554
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032294",
+        "fields": {
+          "headword": [
+            "沸湯"
+          ],
+          "reading": [
+            "ふつ-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ニエユ。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-だう(名)【佛堂】佛ノ像ヲ安置スル堂。佛閣。",
+        "ranges": [
+          [
+            1064,
+            1087
+          ]
+        ],
+        "xyxy": [
+          4092,
+          2131,
+          4150,
+          2894
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032295",
+        "fields": {
+          "headword": [
+            "佛堂"
+          ],
+          "reading": [
+            "ブツ-だう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛ノ像ヲ安置スル堂。佛閣。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-だう(名)【佛道】ホトケノミチ。佛ノ敎ヘ。",
+        "ranges": [
+          [
+            1087,
+            1109
+          ]
+        ],
+        "xyxy": [
+          4027,
+          2133,
+          4086,
+          2795
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032296",
+        "fields": {
+          "headword": [
+            "佛道"
+          ],
+          "reading": [
+            "ブツ-だう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホトケノミチ。佛ノ敎ヘ。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-だん(名)【佛壇】佛ノ像ヲ安置スル壇。",
+        "ranges": [
+          [
+            1109,
+            1129
+          ]
+        ],
+        "xyxy": [
+          3966,
+          2133,
+          4022,
+          2797
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032297",
+        "fields": {
+          "headword": [
+            "佛壇"
+          ],
+          "reading": [
+            "ブツ-だん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛ノ像ヲ安置スル壇。"
+          ]
+        }
+      },
+      {
+        "quote": "ぶつ-ちがひ(名)【打違】うちちがひノ訛。交叉",
+        "ranges": [
+          [
+            1129,
+            1150
+          ]
+        ],
+        "xyxy": [
+          3902,
+          2133,
+          3961,
+          2854
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032298",
+        "fields": {
+          "headword": [
+            "打違"
+          ],
+          "reading": [
+            "ぶつ-ちがひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "うちちがひノ訛。交叉"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつちようづら(名)〔不承面ノ音便訛カ、佛頂面ナド記スハ、イカガ〕不承知ナル顏色。愛相ナキ顏色。",
+        "ranges": [
+          [
+            1150,
+            1200
+          ]
+        ],
+        "xyxy": [
+          3780,
+          2114,
+          3896,
+          2949
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032299",
+        "fields": {
+          "headword": [
+            "ぶつちようづら"
+          ],
+          "reading": [
+            "ぶつちようづら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔不承面ノ音便訛カ、佛頂面ナド記スハ、イカガ〕不承知ナル顏色。愛相ナキ顏色。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつつかに(副)〔太キ意ト云、太束ノ意ニヤ〕(一)太ク丈夫ニ。「イト大キヤカニ、ー肥エ給ヘルガ」御聲、面白ク、少シー、モノモノシゲ添ヒテ」(二)轉ジテ、大キク、賤シゲニ。「聲ー、コチゴチシク覺エ」家鳩ノー鳴クヲ聞キ給ヒテ」",
+        "ranges": [
+          [
+            1200,
+            1310
+          ]
+        ],
+        "xyxy": [
+          3470,
+          2122,
+          3778,
+          2952
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032300",
+        "fields": {
+          "headword": [
+            "ふつつかに"
+          ],
+          "reading": [
+            "ふつつかに"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "太ク丈夫ニ。「イト大キヤカニ、ー肥エ給ヘルガ」御聲、面白ク、少シー、モノモノシゲ添ヒテ」",
+            "轉ジテ、大キク、賤シゲニ。「聲ー、コチゴチシク覺エ」家鳩ノー鳴クヲ聞キ給ヒテ」"
+          ],
+          "annotations": [
+            "〔太キ意ト云、太束ノ意ニヤ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつつかに(副)【不束】〔前條ノ語ノ轉〕無骨ニ。才能足ラズ。",
+        "ranges": [
+          [
+            1310,
+            1336
+          ]
+        ],
+        "xyxy": [
+          3345,
+          2135,
+          3462,
+          2932
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032301",
+        "fields": {
+          "headword": [
+            "不束"
+          ],
+          "reading": [
+            "ふつつかに"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔前條ノ語ノ轉〕無骨ニ。才能足ラズ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつつり(副)〔ふつに、ふつと、ノ轉〕(一)物ヲ斷ツ音ニイフ語。「ー切ルル」(二)コレヲ限リトシテ。コレギリ。「ー思切ル」斷然",
+        "ranges": [
+          [
+            1336,
+            1397
+          ]
+        ],
+        "xyxy": [
+          3150,
+          2137,
+          3334,
+          2949
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032302",
+        "fields": {
+          "headword": [
+            "ふつつり"
+          ],
+          "reading": [
+            "ふつつり"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "物ヲ斷ツ音ニイフ語。「ー切ルル」",
+            "コレヲ限リトシテ。コレギリ。「ー思切ル」斷然"
+          ],
+          "annotations": [
+            "〔ふつに、ふつと、ノ轉〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつ-てい(名)【拂底】底ヲ拂ヒテ無キヿ。物ノ甚ダ乏シキヿ。闕乏",
+        "ranges": [
+          [
+            1397,
+            1425
+          ]
+        ],
+        "xyxy": [
+          3026,
+          2133,
+          3147,
+          2950
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032303",
+        "fields": {
+          "headword": [
+            "拂底"
+          ],
+          "reading": [
+            "ふつ-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "底ヲ拂ヒテ無キヿ。物ノ甚ダ乏シキヿ。闕乏"
+          ]
+        }
+      },
+      {
+        "quote": "ふつと(副)斷エテ。フツニ。フツフツ。フツツリ。「ー思ヒ寄ラズ」淚ノー出デ來ヌ」ー應ヘモセズ」",
+        "ranges": [
+          [
+            1425,
+            1470
+          ]
+        ],
+        "xyxy": [
+          2893,
+          2129,
+          3016,
+          2949
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032304",
+        "fields": {
+          "headword": [
+            "ふつと"
+          ],
+          "reading": [
+            "ふつと"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "斷エテ。フツニ。フツフツ。フツツリ。「ー思ヒ寄ラズ」淚ノー出デ來ヌ」ー應ヘモセズ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつ-とう(名)【沸騰】(一)沸キアガルヿ。(二)高ク起リ立ツヿ。「物價ー」議論ー」",
+        "ranges": [
+          [
+            1470,
+            1512
+          ]
+        ],
+        "xyxy": [
+          2770,
+          2135,
+          2893,
+          2949
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032305",
+        "fields": {
+          "headword": [
+            "沸騰"
+          ],
+          "reading": [
+            "ふつ-とう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "沸キアガルヿ。",
+            "高ク起リ立ツヿ。「物價ー」議論ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつとう-さん(名)【沸騰散】飮物、炭酸曹達ト酒石酸トヲ水ニ攪セタルモノ、泡立チテ沸騰ス。",
+        "ranges": [
+          [
+            1512,
+            1556
+          ]
+        ],
+        "xyxy": [
+          2660,
+          2131,
+          2766,
+          2940
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032306",
+        "fields": {
+          "headword": [
+            "沸騰散"
+          ],
+          "reading": [
+            "ふつとう-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "飮物、炭酸曹達ト酒石酸トヲ水ニ攪セタルモノ、泡立チテ沸騰ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつに(副)絕エテ。フツト。フツフツ。フツツリ。「種種災、皆悉〓消亡給比」求レ之都無レ所レ見」ー思ヒ捨テニケルハ」",
+        "ranges": [
+          [
+            1557,
+            1611
+          ]
+        ],
+        "xyxy": [
+          2263,
+          412,
+          2438,
+          1237
+        ],
+        "location": "左頁上段",
+        "hold": "引用の悉の次の一字を再確認",
+        "index_id": "GENKAI:032307",
+        "fields": {
+          "headword": [
+            "ふつに"
+          ],
+          "reading": [
+            "ふつに"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "絕エテ。フツト。フツフツ。フツツリ。「種種災、皆悉〓消亡給比」求レ之都無レ所レ見」ー思ヒ捨テニケルハ」"
+          ]
+        }
+      },
+      {
+        "quote": "ふつのみたま(名)【韴靈】〓",
+        "ranges": [
+          [
+            1611,
+            1647
+          ]
+        ],
+        "xyxy": [
+          2134,
+          403,
+          2256,
+          1237
+        ],
+        "location": "左頁上段",
+        "hold": "本文保留",
+        "index_id": "GENKAI:032308",
+        "fields": {
+          "headword": [
+            "韴靈"
+          ],
+          "reading": [
+            "ふつのみたま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふつふつ(副)斷チ切リテ。フツツリ。斷然",
+        "ranges": [
+          [
+            1647,
+            1665
+          ]
+        ],
+        "xyxy": [
+          2068,
+          416,
+          2126,
+          1065
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032309",
+        "fields": {
+          "headword": [
+            "ふつふつ"
+          ],
+          "reading": [
+            "ふつふつ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "斷チ切リテ。フツツリ。斷然"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-ぽう(名)【佛法】ホトケノノリ。佛ノ敎ヘ。佛道。佛敎。",
+        "ranges": [
+          [
+            1665,
+            1694
+          ]
+        ],
+        "xyxy": [
+          1941,
+          414,
+          2064,
+          1235
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032310",
+        "fields": {
+          "headword": [
+            "佛法"
+          ],
+          "reading": [
+            "ブツ-ぽう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホトケノノリ。佛ノ敎ヘ。佛道。佛敎。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-ぽふ-ソウ(名)【佛法僧】(一)三寶ノ條ヲ見ヨ。(二)又、鳥ノ名、深山ニ棲ム、雄ハ鳩ニ似テ小ク、頭薄黑ク、羽、綠ニシテ、腹、背、碧綠交リ、喉、碧ニ、翼尾ノ端、黑ク、觜、細ク、觜、脚、赤シ、夜鳴ク、其聲、ぶつぽうそうト聞ユト云。三寶鳥。",
+        "ranges": [
+          [
+            1694,
+            1813
+          ]
+        ],
+        "xyxy": [
+          1633,
+          416,
+          1938,
+          1246
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032311",
+        "fields": {
+          "headword": [
+            "佛法僧"
+          ],
+          "reading": [
+            "ブツ-ぽふ-ソウ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "三寶ノ條ヲ見ヨ。",
+            "又、鳥ノ名、深山ニ棲ム、雄ハ鳩ニ似テ小ク、頭薄黑ク、羽、綠ニシテ、腹、背、碧綠交リ、喉、碧ニ、翼尾ノ端、黑ク、觜、細ク、觜、脚、赤シ、夜鳴ク、其聲、ぶつぽうそうト聞ユト云。三寶鳥。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-ま(名)【佛間】佛壇ノアル室。",
+        "ranges": [
+          [
+            1813,
+            1829
+          ]
+        ],
+        "xyxy": [
+          1572,
+          414,
+          1643,
+          932
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032312",
+        "fields": {
+          "headword": [
+            "佛間"
+          ],
+          "reading": [
+            "ブツ-ま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛壇ノアル室。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-みやう(名)【佛名】(一)ホトケノ名。(二)御佛名トイフハ、禁中ノ公事ナリ、陰曆、十二月十九日ヨリ三日間、淸凉殿ニテ、僧ニ、佛名經ヲ誦ミ三世ノ諸佛ノ名號ヲ唱ヘシメラル、六根ノ罪ヲ滅スト云。",
+        "ranges": [
+          [
+            1829,
+            1920
+          ]
+        ],
+        "xyxy": [
+          1319,
+          414,
+          1569,
+          1240
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032313",
+        "fields": {
+          "headword": [
+            "佛名"
+          ],
+          "reading": [
+            "ブツ-みやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホトケノ名。",
+            "御佛名トイフハ、禁中ノ公事ナリ、陰曆、十二月十九日ヨリ三日間、淸凉殿ニテ、僧ニ、佛名經ヲ誦ミ三世ノ諸佛ノ名號ヲ唱ヘシメラル、六根ノ罪ヲ滅スト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ブツ-もん(名)【佛門】ホトケノミチ、佛道。僧ノ境涯。",
+        "ranges": [
+          [
+            1920,
+            1942
+          ]
+        ],
+        "xyxy": [
+          1237,
+          418,
+          1335,
+          1208
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:032314",
+        "fields": {
+          "headword": [
+            "佛門"
+          ],
+          "reading": [
+            "ブツ-もん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホトケノミチ、佛道。僧ノ境涯。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "フツラウ-き(名)【佛狼機】〓",
+        "ranges": [
+          [
+            1942,
+            2091
+          ]
+        ],
+        "xyxy": [
+          810,
+          418,
+          1250,
+          1240
+        ],
+        "location": "左頁上段",
+        "hold": "本文保留",
+        "index_id": "GENKAI:032315",
+        "fields": {
+          "headword": [
+            "佛狼機"
+          ],
+          "reading": [
+            "フツラウ-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶつり-がく(名)【物理學】理學ノ一部、萬物ノ形體現象ノ性質作用ヲ知ル學。窮理學。",
+        "ranges": [
+          [
+            2092,
+            2129
+          ]
+        ],
+        "xyxy": [
+          2330,
+          1282,
+          2442,
+          2095
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032316",
+        "fields": {
+          "headword": [
+            "物理學"
+          ],
+          "reading": [
+            "ぶつり-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "理學ノ一部、萬物ノ形體現象ノ性質作用ヲ知ル學。窮理學。"
+          ]
+        }
+      },
+      {
+        "quote": "ブツ-りき(名)【佛力】佛ノ通力。",
+        "ranges": [
+          [
+            2129,
+            2143
+          ]
+        ],
+        "xyxy": [
+          2269,
+          1278,
+          2326,
+          1783
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032317",
+        "fields": {
+          "headword": [
+            "佛力"
+          ],
+          "reading": [
+            "ブツ-りき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛ノ通力。"
+          ]
+        }
+      },
+      {
+        "quote": "ふづゑ(名)【文杖】文挾ノ類。",
+        "ranges": [
+          [
+            2143,
+            2157
+          ]
+        ],
+        "xyxy": [
+          2206,
+          1261,
+          2264,
+          1768
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032318",
+        "fields": {
+          "headword": [
+            "文杖"
+          ],
+          "reading": [
+            "ふづゑ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文挾ノ類。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふて(動)棄ツ、ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2157,
+            2170
+          ]
+        ],
+        "xyxy": [
+          2140,
+          1261,
+          2202,
+          1708
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032319",
+        "fields": {
+          "headword": [
+            "ふて"
+          ],
+          "reading": [
+            "ふて"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "棄ツ、ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで(名)【筆】〔書手ノ略〕(一)古言、フミテ。音便ニ、フンデ。文字ヲ書クニ用ヰル具、羊、狸、兎、鹿、馬、等ノ毛ヲ束ネ結ヒテ、細ソキ竹管ヲ柄ニ添ヘタルモノ、毛ニ墨汁ヲ染メテ書ク。柄ヲ束又軸トイフ、コレヲ造ルヲ「結フ」トイフ。(二)文字書クヿ。記シタルモノ。手。「ーノ跡」ー消ユ」ーヲ試ム」何某ノーナリ」書○ーヲ入ル。ーヲ加フ。他ノ文ヲ正ス。添刪○ーヲ染ム。字ヲ書ク。染筆○ーヲ取ル。物書ク。執筆○ーヲ下ス。書ク。記ス。下筆○ーノ跡。書キタル字。筆蹟○ーノ海。硯。",
+        "ranges": [
+          [
+            2170,
+            2400
+          ]
+        ],
+        "xyxy": [
+          1513,
+          1277,
+          2150,
+          2108
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032320",
+        "fields": {
+          "headword": [
+            "筆"
+          ],
+          "reading": [
+            "ふで"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古言、フミテ。音便ニ、フンデ。文字ヲ書クニ用ヰル具、羊、狸、兎、鹿、馬、等ノ毛ヲ束ネ結ヒテ、細ソキ竹管ヲ柄ニ添ヘタルモノ、毛ニ墨汁ヲ染メテ書ク。柄ヲ束又軸トイフ、コレヲ造ルヲ「結フ」トイフ。",
+            "文字書クヿ。記シタルモノ。手。「ーノ跡」ー消ユ」ーヲ試ム」何某ノーナリ」書○ーヲ入ル。ーヲ加フ。他ノ文ヲ正ス。添刪○ーヲ染ム。字ヲ書ク。染筆○ーヲ取ル。物書ク。執筆○ーヲ下ス。書ク。記ス。下筆○ーノ跡。書キタル字。筆蹟○ーノ海。硯。"
+          ],
+          "annotations": [
+            "〔書手ノ略〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで-あらひ(名)【筆洗】筆ノ墨ヲ洗フベキ水ヲ盛ル器。ヒツセン。",
+        "ranges": [
+          [
+            2400,
+            2430
+          ]
+        ],
+        "xyxy": [
+          1387,
+          1285,
+          1508,
+          2100
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032321",
+        "fields": {
+          "headword": [
+            "筆洗"
+          ],
+          "reading": [
+            "ふで-あらひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "筆ノ墨ヲ洗フベキ水ヲ盛ル器。ヒツセン。"
+          ]
+        }
+      },
+      {
+        "quote": "ふ-てう(名)【不調】トトノハヌヿ。「談判ー」",
+        "ranges": [
+          [
+            2430,
+            2449
+          ]
+        ],
+        "xyxy": [
+          1319,
+          1282,
+          1396,
+          1929
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032322",
+        "fields": {
+          "headword": [
+            "不調"
+          ],
+          "reading": [
+            "ふ-てう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トトノハヌヿ。「談判ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぶ-てうほふ(名)【不調法】(一)爲ル事ノ行キ屆カヌヿ。物事ニフツツカナルヿ。(二)アヤマチ。疎忽。",
+        "ranges": [
+          [
+            2449,
+            2496
+          ]
+        ],
+        "xyxy": [
+          1190,
+          1282,
+          1333,
+          2103
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032323",
+        "fields": {
+          "headword": [
+            "不調法"
+          ],
+          "reading": [
+            "ぶ-てうほふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "爲ル事ノ行キ屆カヌヿ。物事ニフツツカナルヿ。",
+            "アヤマチ。疎忽。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで-がき(名)【筆柹】柹ノ一種、きざはしノ類ニテ、靑キ時ヨリ澁味無ク、食フベシ、長サ二寸半許、廣二寸弱、頭尖リテ、筆ノ頭ニ似タリ、冬初ニ出ヅ。牛心柹",
+        "ranges": [
+          [
+            2496,
+            2569
+          ]
+        ],
+        "xyxy": [
+          942,
+          1285,
+          1184,
+          2097
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032324",
+        "fields": {
+          "headword": [
+            "筆柹"
+          ],
+          "reading": [
+            "ふで-がき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "柹ノ一種、きざはしノ類ニテ、靑キ時ヨリ澁味無ク、食フベシ、長サ二寸半許、廣二寸弱、頭尖リテ、筆ノ頭ニ似タリ、冬初ニ出ヅ。牛心柹"
+          ]
+        }
+      },
+      {
+        "quote": "ふで-かけ(名)【筆掛】筆ヲ倒シ掛ケテ置ク具、多ク峯巒ノ形ヲ作ル。筆架",
+        "ranges": [
+          [
+            2569,
+            2604
+          ]
+        ],
+        "xyxy": [
+          808,
+          1282,
+          937,
+          2103
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:032325",
+        "fields": {
+          "headword": [
+            "筆掛"
+          ],
+          "reading": [
+            "ふで-かけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "筆ヲ倒シ掛ケテ置ク具、多ク峯巒ノ形ヲ作ル。筆架"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで-がしら(名)【筆頭】(一)筆ノ頭。(二)記スニ第一ナルヿ。筆頭。（連名ナドニ）班頭",
+        "ranges": [
+          [
+            2605,
+            2647
+          ]
+        ],
+        "xyxy": [
+          2333,
+          2143,
+          2458,
+          2955
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032326",
+        "fields": {
+          "headword": [
+            "筆頭"
+          ],
+          "reading": [
+            "ふで-がしら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "筆ノ頭。",
+            "記スニ第一ナルヿ。筆頭。（連名ナドニ）班頭"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふ-てき(名)【不敵】勢ノ當リ難キヿ。肝太ク物ヲ畏レヌヿ。「大膽ー」",
+        "ranges": [
+          [
+            2647,
+            2677
+          ]
+        ],
+        "xyxy": [
+          2209,
+          2141,
+          2328,
+          2957
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032327",
+        "fields": {
+          "headword": [
+            "不敵"
+          ],
+          "reading": [
+            "ふ-てき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "勢ノ當リ難キヿ。肝太ク物ヲ畏レヌヿ。「大膽ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで-たて(名)【筆立】(一)筆ヲ以テ書初ムルヿ。筆ノタチド。「新玉ノ、年ノ初ノ、ーニ」(二)筆ヲ竪ニ刺シ置ク具、竹又ハ陶製ノ筒ナドヲ用ヰル。筆筒。",
+        "ranges": [
+          [
+            2677,
+            2749
+          ]
+        ],
+        "xyxy": [
+          2015,
+          2141,
+          2203,
+          2960
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032328",
+        "fields": {
+          "headword": [
+            "筆立"
+          ],
+          "reading": [
+            "ふで-たて"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "筆ヲ以テ書初ムルヿ。筆ノタチド。「新玉ノ、年ノ初ノ、ーニ」",
+            "筆ヲ竪ニ刺シ置ク具、竹又ハ陶製ノ筒ナドヲ用ヰル。筆筒。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで-づか(名)【筆柄】筆ノ軸。筆管",
+        "ranges": [
+          [
+            2749,
+            2763
+          ]
+        ],
+        "xyxy": [
+          1951,
+          2141,
+          2010,
+          2726
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032329",
+        "fields": {
+          "headword": [
+            "筆柄"
+          ],
+          "reading": [
+            "ふで-づか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "筆ノ軸。筆管"
+          ]
+        }
+      },
+      {
+        "quote": "ふで-づか(名)【筆塚】敗筆ヲ集メテ、地ニ埋メ、塚ニ築キタルモノ、其用ヲ辨ジタル功ニ報ユル意ト云。退筆塚",
+        "ranges": [
+          [
+            2763,
+            2811
+          ]
+        ],
+        "xyxy": [
+          1765,
+          2143,
+          1949,
+          2973
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032330",
+        "fields": {
+          "headword": [
+            "筆塚"
+          ],
+          "reading": [
+            "ふで-づか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "敗筆ヲ集メテ、地ニ埋メ、塚ニ築キタルモノ、其用ヲ辨ジタル功ニ報ユル意ト云。退筆塚"
+          ]
+        }
+      },
+      {
+        "quote": "ふで-づかひ(名)【筆遣】文字書クニ筆ヲモチヰル方法。書キタル文字ノ趣キ。運筆筆意",
+        "ranges": [
+          [
+            2811,
+            2848
+          ]
+        ],
+        "xyxy": [
+          1638,
+          2143,
+          1759,
+          2968
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032331",
+        "fields": {
+          "headword": [
+            "筆遣"
+          ],
+          "reading": [
+            "ふで-づかひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文字書クニ筆ヲモチヰル方法。書キタル文字ノ趣キ。運筆筆意"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふで-ばうふう(名)【筆防風】(一)イブキバウフウ。(二)藥舖ニ、防風ノ根ノ、筆頭ノ如キモノノ稱。",
+        "ranges": [
+          [
+            2848,
+            2896
+          ]
+        ],
+        "xyxy": [
+          1515,
+          2146,
+          1635,
+          2957
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032332",
+        "fields": {
+          "headword": [
+            "筆防風"
+          ],
+          "reading": [
+            "ふで-ばうふう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イブキバウフウ。",
+            "藥舖ニ、防風ノ根ノ、筆頭ノ如キモノノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふ-てふ(名)【符牒】符帳ニ同ジ。",
+        "ranges": [
+          [
+            2896,
+            2917
+          ]
+        ],
+        "xyxy": [
+          1447,
+          2141,
+          1527,
+          2663
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032333",
+        "fields": {
+          "headword": [
+            "符牒"
+          ],
+          "reading": [
+            "ふ-てふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "符帳ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ふてん-の-もと(名)【普天之下】アメガシタ。天下。「ー、莫レ非二王土一」",
+        "ranges": [
+          [
+            2917,
+            2948
+          ]
+        ],
+        "xyxy": [
+          1311,
+          2143,
+          1444,
+          2960
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032334",
+        "fields": {
+          "headword": [
+            "普天之下"
+          ],
+          "reading": [
+            "ふてん-の-もと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アメガシタ。天下。「ー、莫レ非二王土一」"
+          ]
+        }
+      },
+      {
+        "quote": "ふで-ゆひ(名)【筆結】筆ヲ作ルヲ業トスル工人。筆匠",
+        "ranges": [
+          [
+            2948,
+            2972
+          ]
+        ],
+        "xyxy": [
+          1195,
+          2146,
+          1319,
+          2928
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032335",
+        "fields": {
+          "headword": [
+            "筆結"
+          ],
+          "reading": [
+            "ふで-ゆひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "筆ヲ作ルヲ業トスル工人。筆匠"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ふ-てる(自動・規・四・變)〔心太ル意カ〕憤リテ命ヲ聽カズ。恨ミ逆フ。很",
+        "ranges": [
+          [
+            2972,
+            3025
+          ]
+        ],
+        "xyxy": [
+          1078,
+          2126,
+          1205,
+          2960
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032336",
+        "fields": {
+          "headword": [
+            "ふ-てる"
+          ],
+          "reading": [
+            "ふ-てる"
+          ],
+          "part_of_speech": [
+            "自動・規・四・變"
+          ],
+          "definition": [
+            "〔心太ル意カ〕憤リテ命ヲ聽カズ。恨ミ逆フ。很"
+          ]
+        }
+      },
+      {
+        "quote": "ふ-と(名)【餢飳】〔又、伏兎〕食物、餅ノ類、油ニテ煎タルモノト云。",
+        "ranges": [
+          [
+            3025,
+            3057
+          ]
+        ],
+        "xyxy": [
+          948,
+          2126,
+          1070,
+          2960
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032337",
+        "fields": {
+          "headword": [
+            "餢飳"
+          ],
+          "reading": [
+            "ふ-と"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔又、伏兎〕食物、餅ノ類、油ニテ煎タルモノト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "フト(名)【浮圖】〈浮屠〉(一)佛陀ト同ジ語ニテ、卽チ、佛。(二)僧。(三)塔。",
+        "ranges": [
+          [
+            3057,
+            3097
+          ]
+        ],
+        "xyxy": [
+          812,
+          2143,
+          960,
+          2960
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:032338",
+        "fields": {
+          "headword": [
+            "浮圖"
+          ],
+          "reading": [
+            "フト"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛陀ト同ジ語ニテ、卽チ、佛。",
+            "僧。",
+            "塔。"
+          ],
+          "variants": [
+            "浮屠"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "ブツ-かく(名)【佛閣】寺ノ建物。佛堂。「神社ー」",
+    "ふ-つがふ(名)【不都合】(一)都合ノ惡シキヿ。便利ワロキヿ。不便不利(二)不埒。フトドキ。不當",
+    "ブツ-かふさう(名)【佛甲草】イハレンゲ。ふつか-よひ(名)【二日醉】次次條ノ語ニ同ジ。ぶつか-る(自動・規・一)打チ當ル。衝突",
+    "ふつか-ゑひ(名)【二日醉】酒ノ醉ヒノ、翌日マデ醒メズシテアルヿ。フツカヨヒ。宿醒宿醉ふつき(名)【富貴】富貴ノ音便。「ー長命」ふづき(名)【文月】ふみづきニ同ジ。",
+    "ブツ-き(名)【佛器】(一)佛事ニ用ヰル一切ノ器。(二)佛ヘノ供物ヲ盛ル器。",
+    "ぶつ-ぎ(名)【物議】世ノ取沙汰。世人ノ批評。ぶつきり-あめ(名)【打切飴】飴ヲ引延バシテ、七八分ニ切リタルモノ。ふづ-く(自動・規・一)【憤】イキドホル。フヅクム。神代紀「啼泣悲恨」",
+    "ふづく-む(自動・規・一)【憤】イキドホル。フヅク。ふつくり(副)脹ラカナル狀ニイフ語。豐肥ブツ-くわ(名)【佛果】成佛ノ果。（因果ノ條ヲ見ヨ）",
+    "ふづくゑ(名)【文机】ふみづくゑノ略。ブツ-け(名)【佛家】僧ノ家。寺。ふつ-けう(名)【拂曉】朝ニ早ク起キ出ヅルヿ。",
+    "ブツ-けう(名)【佛敎】ホトケノヲシヘ。佛法。ふつこ(名)魚ノ名、すずきノ條ヲ見ヨ。",
+    "ぶつ-こ(名)【物故】〔言其同於鬼物而已〕死ヌルヿ。ブツ-こう(名)【佛工】佛師ニ同ジ。ぶつ-さう(名)【物騷】モノサワガシキヿ。世上ニ穩ナラヌ事アルヿ。",
+    "ブツ-さう(名)【佛葬】佛道ノ式ニテ、死者ヲ葬ルヿ。",
+    "ぶつ-さうげ(名)【佛桑花】一名、扶桑。灌木、暖地ノ產、琉球ヨリ渡リタレバ、琉球木槿ノ名モアリ、葉ハ、桑ニ似テ、ザラザラセズ、深綠ニシテ互生ス、常ニ靑キト紫ナルトアリ、夏ノ末、花ヲ開ク、暖國ニテハ、仲春ヨリ開キテ仲冬ニ至ル、單瓣、五出ニシテ、むくげノ花ノ如ク、大サ三寸許、蒂、長ク、瓣、深紅ニシテ光ル、長キ一紅藥ヲ出シテ、黃粉多シ、朝ニ開キ、夕ニ萎ム、後ニ實ヲ結ブ。又、千瓣ナルアリ、黃色ナルアリ。",
+    "ぶつさき-ばおり(名)【打裂羽織】せざきばおりニ同ジ。ぶつ-さん(名)【物產】產物ニ同ジ。ブツ-さん(名)【佛參】テラマヰリ。寺ニ詣デ、佛、又、墓ヲ拜スルヿ。",
+    "ブツ-し(名)【佛師】佛像ヲ刻ミ作ル工人。佛工ブツ-じ(名)【佛事】佛法ノ祭。法會。法事。ブツ-しやう(名)【佛餉】佛ニ米飯ヲ供フルヿ。",
+    "ブツ-しやうしよ(名)【佛掌薯】ツクネイモ。ブツ-しやう-ゑ(名)【佛生會】灌佛會ニ同ジ。ブツ-しゆ-かん(名)【佛手柑】ぶしゆかんニ同ジ。",
+    "ぶつ-しよく(名)【物色】(一)モノノイロ。(二)形ト色トヲ當テニシテ搜スヿ。",
+    "ブツダ(名)【佛陀】梵語、卽チ、佛ノ原語。浮屠。ふつ-たう(名)【沸湯】ニエユ。ブツ-だう(名)【佛堂】佛ノ像ヲ安置スル堂。佛閣。",
+    "ブツ-だう(名)【佛道】ホトケノミチ。佛ノ敎ヘ。ブツ-だん(名)【佛壇】佛ノ像ヲ安置スル壇。ぶつ-ちがひ(名)【打違】うちちがひノ訛。交叉",
+    "ぶつちようづら(名)〔不承面ノ音便訛カ、佛頂面ナド記スハ、イカガ〕不承知ナル顏色。愛相ナキ顏色。",
+    "ふつつかに(副)〔太キ意ト云、太束ノ意ニヤ〕(一)太ク丈夫ニ。「イト大キヤカニ、ー肥エ給ヘルガ」御聲、面白ク、少シー、モノモノシゲ添ヒテ」(二)轉ジテ、大キク、賤シゲニ。「聲ー、コチゴチシク覺エ」家鳩ノー鳴クヲ聞キ給ヒテ」",
+    "ふつつかに(副)【不束】〔前條ノ語ノ轉〕無骨ニ。才能足ラズ。",
+    "ふつつり(副)〔ふつに、ふつと、ノ轉〕(一)物ヲ斷ツ音ニイフ語。「ー切ルル」(二)コレヲ限リトシテ。コレギリ。「ー思切ル」斷然",
+    "ふつ-てい(名)【拂底】底ヲ拂ヒテ無キヿ。物ノ甚ダ乏シキヿ。闕乏ふつと(副)斷エテ。フツニ。フツフツ。フツツリ。「ー思ヒ寄ラズ」淚ノー出デ來ヌ」ー應ヘモセズ」",
+    "ふつ-とう(名)【沸騰】(一)沸キアガルヿ。(二)高ク起リ立ツヿ。「物價ー」議論ー」",
+    "ふつとう-さん(名)【沸騰散】飮物、炭酸曹達ト酒石酸トヲ水ニ攪セタルモノ、泡立チテ沸騰ス。",
+    "ふつに(副)絕エテ。フツト。フツフツ。フツツリ。「種種災、皆悉〓消亡給比」求レ之都無レ所レ見」ー思ヒ捨テニケルハ」ふつのみたま(名)【韴靈】〓",
+    "ふつふつ(副)斷チ切リテ。フツツリ。斷然ブツ-ぽう(名)【佛法】ホトケノノリ。佛ノ敎ヘ。佛道。佛敎。",
+    "ブツ-ぽふ-ソウ(名)【佛法僧】(一)三寶ノ條ヲ見ヨ。(二)又、鳥ノ名、深山ニ棲ム、雄ハ鳩ニ似テ小ク、頭薄黑ク、羽、綠ニシテ、腹、背、碧綠交リ、喉、碧ニ、翼尾ノ端、黑ク、觜、細ク、觜、脚、赤シ、夜鳴ク、其聲、ぶつぽうそうト聞ユト云。三寶鳥。",
+    "ブツ-ま(名)【佛間】佛壇ノアル室。",
+    "ブツ-みやう(名)【佛名】(一)ホトケノ名。(二)御佛名トイフハ、禁中ノ公事ナリ、陰曆、十二月十九日ヨリ三日間、淸凉殿ニテ、僧ニ、佛名經ヲ誦ミ三世ノ諸佛ノ名號ヲ唱ヘシメラル、六根ノ罪ヲ滅スト云。",
+    "ブツ-もん(名)【佛門】ホトケノミチ、佛道。僧ノ境涯。",
+    "フツラウ-き(名)【佛狼機】〓",
+    "ぶつり-がく(名)【物理學】理學ノ一部、萬物ノ形體現象ノ性質作用ヲ知ル學。窮理學。ブツ-りき(名)【佛力】佛ノ通力。ふづゑ(名)【文杖】文挾ノ類。",
+    "ふて(動)棄ツ、ノ條ヲ見ヨ。",
+    "ふで(名)【筆】〔書手ノ略〕(一)古言、フミテ。音便ニ、フンデ。文字ヲ書クニ用ヰル具、羊、狸、兎、鹿、馬、等ノ毛ヲ束ネ結ヒテ、細ソキ竹管ヲ柄ニ添ヘタルモノ、毛ニ墨汁ヲ染メテ書ク。柄ヲ束又軸トイフ、コレヲ造ルヲ「結フ」トイフ。(二)文字書クヿ。記シタルモノ。手。「ーノ跡」ー消ユ」ーヲ試ム」何某ノーナリ」書○ーヲ入ル。ーヲ加フ。他ノ文ヲ正ス。添刪○ーヲ染ム。字ヲ書ク。染筆○ーヲ取ル。物書ク。執筆○ーヲ下ス。書ク。記ス。下筆○ーノ跡。書キタル字。筆蹟○ーノ海。硯。",
+    "ふで-あらひ(名)【筆洗】筆ノ墨ヲ洗フベキ水ヲ盛ル器。ヒツセン。ふ-てう(名)【不調】トトノハヌヿ。「談判ー」",
+    "ぶ-てうほふ(名)【不調法】(一)爲ル事ノ行キ屆カヌヿ。物事ニフツツカナルヿ。(二)アヤマチ。疎忽。",
+    "ふで-がき(名)【筆柹】柹ノ一種、きざはしノ類ニテ、靑キ時ヨリ澁味無ク、食フベシ、長サ二寸半許、廣二寸弱、頭尖リテ、筆ノ頭ニ似タリ、冬初ニ出ヅ。牛心柹ふで-かけ(名)【筆掛】筆ヲ倒シ掛ケテ置ク具、多ク峯巒ノ形ヲ作ル。筆架",
+    "ふで-がしら(名)【筆頭】(一)筆ノ頭。(二)記スニ第一ナルヿ。筆頭。（連名ナドニ）班頭",
+    "ふ-てき(名)【不敵】勢ノ當リ難キヿ。肝太ク物ヲ畏レヌヿ。「大膽ー」",
+    "ふで-たて(名)【筆立】(一)筆ヲ以テ書初ムルヿ。筆ノタチド。「新玉ノ、年ノ初ノ、ーニ」(二)筆ヲ竪ニ刺シ置ク具、竹又ハ陶製ノ筒ナドヲ用ヰル。筆筒。",
+    "ふで-づか(名)【筆柄】筆ノ軸。筆管ふで-づか(名)【筆塚】敗筆ヲ集メテ、地ニ埋メ、塚ニ築キタルモノ、其用ヲ辨ジタル功ニ報ユル意ト云。退筆塚ふで-づかひ(名)【筆遣】文字書クニ筆ヲモチヰル方法。書キタル文字ノ趣キ。運筆筆意",
+    "ふで-ばうふう(名)【筆防風】(一)イブキバウフウ。(二)藥舖ニ、防風ノ根ノ、筆頭ノ如キモノノ稱。",
+    "ふ-てふ(名)【符牒】符帳ニ同ジ。ふてん-の-もと(名)【普天之下】アメガシタ。天下。「ー、莫レ非二王土一」ふで-ゆひ(名)【筆結】筆ヲ作ルヲ業トスル工人。筆匠",
+    "ふ-てる(自動・規・四・變)〔心太ル意カ〕憤リテ命ヲ聽カズ。恨ミ逆フ。很ふ-と(名)【餢飳】〔又、伏兎〕食物、餅ノ類、油ニテ煎タルモノト云。",
+    "フト(名)【浮圖】〈浮屠〉(一)佛陀ト同ジ語ニテ、卽チ、佛。(二)僧。(三)塔。"
+  ],
+  "sheet_sha256": "67a91ea35668f117ff34fcf86aa47e74016deab8ff255cab18ee842f76e2bc06",
+  "index_rows": 81,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

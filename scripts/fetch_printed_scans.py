@@ -30,8 +30,9 @@ class ScanRedirect(SourceRedirect):
 def image_url(canvas, page):
     pid, n = page['source_id'], page['page']
     base = f'https://dl.ndl.go.jp/api/iiif/{pid}'
-    if (canvas['@id'] != page['iiif_canvas_id'] or canvas['@id'] != f'{base}/canvas/{n}'
-            or int(canvas['label']) != n or not page['line_regions']):
+    if (type(n) is not int or n < 1 or str(canvas['label']) != str(n)
+            or canvas['@id'] != page['iiif_canvas_id'] or canvas['@id'] != f'{base}/canvas/{n}'
+            or not page['line_regions']):
         raise ValueError('Image and OCR canvas differ or OCR coordinates are missing')
     painting, = canvas['images']
     resource = painting['resource']

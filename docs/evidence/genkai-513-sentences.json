@@ -1,0 +1,71 @@
+{
+  "page": 513,
+  "scope": "lookup_text with up to five candidates. Test strings in mixed script, not quotations or sense disambiguation.",
+  "role": "kokusho_anon",
+  "checks": [
+    {
+      "text": "ひめぎみの御前に。",
+      "word": "ひめぎみ",
+      "matched": {
+        "GENKAI:031419": {
+          "id": "1007665858999904358",
+          "start": 0,
+          "end": 4,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 2
+        }
+      }
+    },
+    {
+      "text": "ひもかがみ、能登香の山は。",
+      "word": "ひもかがみ",
+      "matched": {
+        "GENKAI:031439": {
+          "id": "518306182513543247",
+          "start": 0,
+          "end": 5,
+          "rank": 2,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        },
+        "GENKAI:031440": {
+          "id": "282116881374145498",
+          "start": 0,
+          "end": 5,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "ひめのりを使ふ。",
+      "word": "ひめのり",
+      "matched": {
+        "GENKAI:031428": {
+          "id": "1125165733242711440",
+          "start": 0,
+          "end": 4,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "ひめもす雪降る。",
+      "word": "ひめもす",
+      "matched": {
+        "GENKAI:031434": {
+          "id": "1102434806679280044",
+          "start": 0,
+          "end": 4,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    }
+  ]
+}

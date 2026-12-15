@@ -5,9 +5,9 @@ from pathlib import Path
 
 from kokusho_etl.langextract.runtime import ROOT,read_run,statistics
 from kokusho_etl.langextract.image_page import verify_responses
-from kokusho_etl.langextract.image_report import genkai_ledger
+from kokusho_etl.langextract.image_report import genkai_ledger, report as image_report
 from kokusho_etl.langextract.recovery import interrupted_windows
-from kokusho_etl.langextract.genkai_binding import image_spellings,load_catalog,record_match_key
+from kokusho_etl.langextract.genkai_binding import printed_pos,printed_reading,image_spellings,load_catalog,record_match_key
 from kokusho_etl.storage import digest,canonical
 from kokusho_etl.langextract.genkai_continuation import continuation
 
@@ -55,6 +55,23 @@ def interrupted_trial(identity, plan, root=ROOT):
                 reused=0,interrupted=True)
 
 
+def load_comparison(run):
+    """A box-only retry can finish validation without rendering a comparison."""
+    folder = Path('data/processed/genkai-992954') / run
+    snapshots = list(folder.glob('comparison-*.json'))
+    if not snapshots:
+        image_report(run)
+        snapshots = list(folder.glob('comparison-*.json'))
+    if not snapshots:
+        raise ValueError(f'No image comparison produced for {run}')
+    snapshot = max(snapshots, key=lambda path: path.stat().st_mtime_ns)
+    payload = snapshot.read_bytes()
+    result = json.loads(payload)
+    if snapshot.stem != 'comparison-' + digest(payload) or result.get('run_id') != run:
+        raise ValueError(f'Invalid image comparison for {run}')
+    return result
+
+
 def make_report(run, interrupted=()):
     plan=read_run(run)['plan']
     page,=plan['pages']
@@ -85,8 +102,7 @@ def make_report(run, interrupted=()):
         assert record['record_sha256']==digest(canonical({k:v for k,v in record.items() if k!='record_sha256'}))
         span,=record['source_segments']
         by_interval[span['char_start'],span['char_end']]=record
-    folder=Path('data/processed/genkai-992954')/run
-    result=json.loads(max(folder.glob('comparison-*.json'),key=lambda f:f.stat().st_mtime).read_bytes())
+    result=load_comparison(run)
     assert result['run_id']==run and result['lineage']==page['lineage']
     rows=[]
     ids=iter(pub['entry_ids'])
@@ -111,8 +127,14 @@ def make_report(run, interrupted=()):
                 row['reasons']=[row['publication_hold']['reason']]
             else:
                 heads=image_spellings(index,page['lineage']['image_sha256'])
+                reading = printed_reading(index,page['lineage']['image_sha256'])
+                if reading != index['reading']:
+                    row['printed_reading'] = reading
+                pos = printed_pos(index,page['lineage']['image_sha256'])
+                if pos != index['part_of_speech']:
+                    row['printed_part_of_speech'] = pos
                 assert record_match_key(record) in [
-                    (index['page'],index['reading'],head,index['part_of_speech']) for head in heads]
+                    (index['page'],reading,head,pos) for head in heads]
                 if heads!=index['headwords']:
                     row.update(printed_spelling=slot['headword'])
                 row.update(status='provisional',entry_id=next(ids),senses=len(record['fields']['definition']))
@@ -146,8 +168,7 @@ def make_report(run, interrupted=()):
                                 reused=len(kept)))
             continue
         verify_responses(original,ROOT/parent)
-        prev=folder.parent/parent
-        older=json.loads(max(prev.glob('comparison-*.json'),key=lambda f:f.stat().st_mtime).read_bytes())
+        older=load_comparison(parent)
         parents.append(dict(run_id=parent,usage=statistics(parent),metrics=older['metrics']))
     trials=[interrupted_trial(identity,plan) for identity in dict.fromkeys(interrupted)]
     cumulative={k:sum(u[k] for u in [stats]+[r['usage'] for r in parents+trials]) for k in
@@ -171,6 +192,8 @@ def make_report(run, interrupted=()):
             note='対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。')
     if focus:
         data['parent_interval']=focus
+        if 'reread' in target:
+            data['reread']=target['reread']
     elif joined:=continuation(page):
         data['continuation']=joined
     genkai_ledger(page).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

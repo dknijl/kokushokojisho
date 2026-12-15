@@ -1,0 +1,154 @@
+{
+  "run_id": "9685509829db369d0ec2edff69938d12cef2ac9cb427ed48a131653d65c93ff7",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/140",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 1
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "c01f6367f6e5fb4808a946243feac6b5888c0b0dd5ba8a7cf5de0fcadc126798",
+    "run_id": "9685509829db369d0ec2edff69938d12cef2ac9cb427ed48a131653d65c93ff7",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "300279627884818644"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "300279627884818644": {
+        "draft_sha256": "0534ad09d12a2c959d99354844f2b9cfaaad3196047a7c3518f0a97038826d5c",
+        "image_sha256": "322e8745aac2f7c573adc9c834be7eb887a72d829337e753f9b8485db3ef2a5b",
+        "index_id": "GENKAI:005257",
+        "ocr_boxes": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "page": 140,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "b28db0c8537bffbb8126d3b4507e392e6044c1dea1171663987740a32fee6dc7",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "0787dd84ca9840369c82efa31fccf202ad26dec3294c99a45b0d00f33344eb7d",
+    "review_status": "provisional",
+    "run_id": "9685509829db369d0ec2edff69938d12cef2ac9cb427ed48a131653d65c93ff7",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "9685509829db369d0ec2edff69938d12cef2ac9cb427ed48a131653d65c93ff7",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 8.638563958927989,
+    "invocation_wall_seconds_measured": 8.651591750094667,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 4.161083999323718,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 1,
+    "request_seconds": 8.638563958927989,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "17aa40b00252bec536b6a2cc68a868fd88d9ca1ac2ff15e954aabc892d7fe5dd",
+  "rows": [
+    {
+      "index_id": "GENKAI:005257",
+      "location": "右頁下段",
+      "index_reading": "おし",
+      "index_spellings": [
+        "おし"
+      ],
+      "transcription": "おし(名)〔壓ノ義カ〕ねずみおとしノ類。「ーアユガスナ、鼠捕ルベク」鼠弩",
+      "start": 0,
+      "end": 36,
+      "boxes": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f5645b2defac01a9660b948e8e7df16f5402f734f55da1dea5abb71d0de6fe9c",
+      "entry_id": "300279627884818644",
+      "senses": 1
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 1,
+    "wall_seconds": 8.651591750094667,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  },
+  "parent_interval": {
+    "end": 1601,
+    "sha256": "e14fdae25fbb47d880b44a4572c3e8e70cb9dec8cf9d44b5c016f16bd176ef90",
+    "start": 1565,
+    "version": "genkai-spread-140-1"
+  },
+  "reread": {
+    "boxes": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "definition": "〔壓ノ義カ〕ねずみおとしノ類。「ーアユガスナ、鼠捕ルベク」鼠弩",
+    "image_sha256": "322e8745aac2f7c573adc9c834be7eb887a72d829337e753f9b8485db3ef2a5b",
+    "note": "領域203の用例末尾にアユガスナ、左の204へ続く。205の傍線付き鼠弩は索引の同義字と一致。",
+    "parent_sha256": "e14fdae25fbb47d880b44a4572c3e8e70cb9dec8cf9d44b5c016f16bd176ef90",
+    "reason": "用例の仮名と末字を再確認",
+    "status": "ai_unreviewed"
+  }
+}

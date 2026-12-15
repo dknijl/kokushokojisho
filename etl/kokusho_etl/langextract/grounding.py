@@ -10,13 +10,23 @@ FIELDS = frozenset(('headword','reading','historical_reading','definition',
                     'citations','category','annotations'))
 
 
-def numbered_offsets(raw, values):
+def numbered_offsets(raw, values, annotations=None):
     """Accept repeated text only within an exact, complete list in print order."""
     from .genkai_numbers import SENSE_NUMBERS
     if not 2<=len(values)<=len(SENSE_NUMBERS) or raw.count('【')!=1 or raw.count('】')!=1:
         return None
     body=raw.partition('】')[2]
     cursor=len(raw)-len(body)
+    if annotations is not None:
+        if not isinstance(annotations, list) or len(annotations) != 1:
+            return None
+        note = annotations[0]
+        if (not isinstance(note, str) or len(note) <= 2 or not body.startswith(note)
+                or not note.startswith('〔') or not note.endswith('〕')
+                or note.count('〔') != 1 or note.count('〕') != 1
+                or any('('+n+')' in note for n in SENSE_NUMBERS)):
+            return None
+        cursor += len(note)
     offsets=[]
     for number,value in zip(SENSE_NUMBERS,values):
         marker='('+number+')'
@@ -25,6 +35,40 @@ def numbered_offsets(raw, values):
         offsets.append(cursor+len(marker))
         cursor+=len(marker)+len(value)
     return offsets if cursor==len(raw) else None
+
+
+def kana_explanation(kana, gloss):
+    """Genkai's entries explaining a kana have no parenthesized POS."""
+    # Scan 532 adds pronunciation examples after the reference. Keep the
+    # voice, reference, and final example together, including their limits.
+    if kana in ('べ', 'ぺ'):
+        if kana == 'べ':
+            return gloss == ('へノ濁音ノ假名。（ばノ條ヲ見ヨ）此音ハ、うニ連ナルトキ、'
+                             'びよノ如ク呼ブヿアリ、べう（可）べう（廟）ノ如シ。')
+        return gloss == ('へノ半濁音ノ假名。（ぱノ條ヲ見ヨ）此音ハ、うニ連リテ、'
+                         'ぴよノ如クヒビクヿアリ、いつぺう（一俵）ノ如シ。')
+    # In the 波 row (474) the head is the first of the five kana.
+    # Keep the two sequences and the corresponding voice labels paired.
+    if kana in ('ば', 'ぱ') and gloss.startswith(('び、', 'ぴ、')):
+        row = 'び、ぶ、べ、ぼ' if kana == 'ば' else 'ぴ、ぷ、ぺ、ぽ'
+        voice = '濁音' if kana == 'ば' else '半濁音'
+        return (gloss.startswith(f'{row}、ト共ニ、五十音圖、波行ノ{voice}ノ假名。此五音ハ')
+                and gloss.endswith('ノ如シ。') and '【' not in gloss)
+    # Scans 500, 518 and 536 refer back to ば or ぱ.
+    if kana in ('び', 'ぴ', 'ぶ', 'ぷ', 'ぼ', 'ぽ'):
+        base = {'び':'ひ', 'ぴ':'ひ', 'ぶ':'ふ', 'ぷ':'ふ', 'ぼ':'ほ', 'ぽ':'ほ'}[kana]
+        voice, reference = ('濁音', 'ば') if kana in ('び', 'ぶ', 'ぼ') else ('半濁音', 'ぱ')
+        return gloss == f'{base}ノ{voice}ノ假名、{reference}ノ條ヲ見ヨ。'
+    return (len(kana)==1 and 'ぁ' <= kana <= 'ゖ' and
+            (gloss.startswith('五十音圖、') or
+             # 第365コマ「だ」は濁音の行を列挙してから説明する。
+             (kana == 'だ' and gloss.startswith('ぢ、づ、で、どト共ニ、五十音圖、多行ノ濁音ノ假名。')) or
+             # 391 and 405 join the voiced-kana explanation to its reference with 、.
+             (kana in 'ぢづ' and gloss == ('ち' if kana == 'ぢ' else 'つ') + 'ノ濁音ノ假名、だノ條ヲ見ヨ。') or
+             # 405 has a second つ for the sokuon, separate from the 五十音圖 entry.
+             (kana == 'つ' and gloss.startswith('五十音ノ外ノ一種ノ假名。此假名ノ聲ハ、')
+              and gloss.endswith('（法度）ノはつとトナルガ如シ。') and '【' not in gloss) or
+             (len(gloss)>1 and 'ぁ'<=gloss[0]<='ゖ' and gloss[1:].startswith('ノ濁音ノ假名。'))))
 
 
 def validate_extraction(extraction, text, *, clipped_left=False, clipped_right=False, framed=False,
@@ -73,7 +117,7 @@ def validate_extraction(extraction, text, *, clipped_left=False, clipped_right=F
                     # Bind only the complete, ordered list adjacent to the head.
                     offset = raw.index('】〈')+2+sum(len(item)+1 for item in values[:position])
                 elif (framed and name=='definition' and numbered_alignment
-                      and (offsets:=numbered_offsets(raw,values)) is not None):
+                      and (offsets:=numbered_offsets(raw,values,attributes.get('annotations'))) is not None):
                     offset=offsets[position]
                 elif (framed and name=='definition' and not numbered_alignment and len(values)==2
                       and raw.count('】')==raw.count('(一)')==raw.count('(二)')==1
@@ -82,6 +126,11 @@ def validate_extraction(extraction, text, *, clipped_left=False, clipped_right=F
                     # In 巖, 岩。 ends sense one and is also the entire second
                     # sense. Require the model's complete list, in print order.
                     offset = raw.index(('(一)','(二)')[position])+3
+                elif (framed and name in ('reading','headword') and raw.startswith(v)
+                      and kana_explanation(v,raw[1:]) and not attributes.get('part_of_speech')
+                      and attributes.get('headword') in (v,[v]) and attributes.get('reading')==[v]
+                      and attributes.get('definition')==[raw[1:]]):
+                    offset = 0
                 elif framed and name in ('reading','headword') and raw.startswith(v+'(') and (
                         name=='reading' or '【' not in raw):
                     offset = 0

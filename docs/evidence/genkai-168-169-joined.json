@@ -1,0 +1,487 @@
+{
+  "run_id": "fd9c3e360cca4c514cb057121e82e9eb824efd35d2ab0b5e2e17b211825a7f45",
+  "joined": {
+    "index_id": "GENKAI:007231",
+    "following_id": "GENKAI:007232",
+    "status": "provisional",
+    "headword": "片付",
+    "parts": [
+      {
+        "page": 168,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+        "image_sha256": "11bad45dd6a05ed6c378994ab7faaa79f1df1c68fa5144ede48dfba56d88a66d",
+        "ocr_sha256": "2d1e70e0713b5e83e67335c90dfa822a9ad3f3d582d42c7caf280133b3acb7c1",
+        "xyxy": [
+          752,
+          2112,
+          816,
+          2928
+        ],
+        "ocr_ranges": [
+          {
+            "box": 383,
+            "char_start": 3344,
+            "char_end": 3359
+          },
+          {
+            "box": 384,
+            "char_start": 3359,
+            "char_end": 3363
+          },
+          {
+            "box": 385,
+            "char_start": 3364,
+            "char_end": 3371
+          },
+          {
+            "box": 386,
+            "char_start": 3371,
+            "char_end": 3376
+          }
+        ],
+        "ocr": "かたづ·く·クーケ·カ·キ·ケ(自動)(規、二)付付(一)亂レ",
+        "text": "かたづ-く(自動・規・一)【片付】(一)亂レ",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "page": 169,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/169",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/169",
+        "image_sha256": "a1a5dea21c53ccf2c2808d47bde83fcbfd27c20f8e7fdffc108702eb3628c2ec",
+        "ocr_sha256": "9edc117e41fe5b5fca0dd2ceab2b166478d8f745344a5050bda0e890ea3691be",
+        "xyxy": [
+          4096,
+          450,
+          4229,
+          1224
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 22
+          },
+          {
+            "box": 2,
+            "char_start": 22,
+            "char_end": 32
+          },
+          {
+            "box": 3,
+            "char_start": 32,
+            "char_end": 33
+          },
+          {
+            "box": 4,
+            "char_start": 33,
+            "char_end": 38
+          }
+        ],
+        "ocr": "タルガ定マル。期フ。治マル。オチツク。整頓(二)〓嫁ク。ヨソメイル。矧",
+        "text": "タルガ定マル。調フ。治マル。オチツク。整頓(二)嫁ク。ヨメイル。嫁",
+        "start": 22,
+        "end": 55
+      }
+    ],
+    "note": "168コマ左頁末尾の自動詞「片付」の第一義「亂レ」に169コマ右頁上段の「タルガ」をつなぐ。二列目末尾の嫁まで。次列の他動詞は別項。",
+    "reading_sha256": "cc30d7cb13a5c489e27c6be865ddc4ff0322d21bed33b34d2e2477c125749e86"
+  },
+  "audit": {
+    "index_id": "GENKAI:007231",
+    "following_id": "GENKAI:007232",
+    "record_sha256": "71a1c09967adb1f78c619ba41dcd28ddc9ba8cfcd7cbd9382f4ca05b496a236c",
+    "boxes": [
+      [
+        383,
+        384,
+        385,
+        386
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "note": "168コマ左頁末尾の自動詞「片付」の第一義「亂レ」に169コマ右頁上段の「タルガ」をつなぐ。二列目末尾の嫁まで。次列の他動詞は別項。 旧OCRの「おちび」は枠外の柱「かたつ」。",
+    "previous_id": "73448745758390707",
+    "previous_sha256": "a0816b03ec9f31f564fd6622e47c8e0d35852fecd1a75bbb7f1ab69676e4573d",
+    "redirect_unindexed": true,
+    "margin": [
+      388
+    ],
+    "following_boxes": [],
+    "trailing_margin": [
+      {
+        "box": 388,
+        "xyxy": [
+          649.0,
+          2132.0,
+          710.0,
+          2246.0
+        ],
+        "quote": "おちび"
+      }
+    ],
+    "missing_tail": {
+      "page": 169,
+      "sha256": "2ef1662dac0bfbd034d673af8bc51965be3c996658d4d6b2bd12fcbde086d7e5"
+    }
+  },
+  "extraction": {
+    "source_entry_key": "lx:6cc125214581219d8c7a55aa8916e584b28dcb455db2b8e9a86f8a35a2b72d32",
+    "raw_text": "かたづ-く(自動・規・一)【片付】(一)亂レタルガ定マル。調フ。治マル。オチツク。整頓(二)嫁ク。ヨメイル。嫁",
+    "source_segments": [
+      {
+        "char_end": 22,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+        "image_region": [
+          752,
+          2112,
+          64,
+          816
+        ],
+        "ocr_ranges": [
+          {
+            "box": 383,
+            "char_end": 3359,
+            "char_start": 3344
+          },
+          {
+            "box": 384,
+            "char_end": 3363,
+            "char_start": 3359
+          },
+          {
+            "box": 385,
+            "char_end": 3371,
+            "char_start": 3364
+          },
+          {
+            "box": 386,
+            "char_end": 3376,
+            "char_start": 3371
+          }
+        ],
+        "page": 168,
+        "page_id": "992954_168_fragment_6ce3fc9003d4c6d3bf7322a6c15727070418ebcbe2f5bf2ed4b67394da31890a",
+        "raw_text": "かたづ-く(自動・規・一)【片付】(一)亂レ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 33,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/169",
+        "image_region": [
+          4096,
+          450,
+          133,
+          774
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 22,
+            "char_start": 3
+          },
+          {
+            "box": 2,
+            "char_end": 32,
+            "char_start": 22
+          },
+          {
+            "box": 3,
+            "char_end": 33,
+            "char_start": 32
+          },
+          {
+            "box": 4,
+            "char_end": 38,
+            "char_start": 33
+          }
+        ],
+        "page": 169,
+        "page_id": "992954_169_fragment_7eda32d45296959ba83344ec2458e89369f3372a6d664e904debb77942d0ed33",
+        "raw_text": "タルガ定マル。調フ。治マル。オチツク。整頓(二)嫁ク。ヨメイル。嫁",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/169",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "亂レタルガ定マル。調フ。治マル。オチツク。整頓",
+          "source_segments": [
+            {
+              "char_end": 22,
+              "char_start": 20,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+              "image_region": [
+                752,
+                2112,
+                64,
+                816
+              ],
+              "page": 168,
+              "page_id": "992954_168_fragment_6ce3fc9003d4c6d3bf7322a6c15727070418ebcbe2f5bf2ed4b67394da31890a",
+              "raw_text": "亂レ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 21,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/169",
+              "image_region": [
+                4096,
+                450,
+                133,
+                774
+              ],
+              "page": 169,
+              "page_id": "992954_169_fragment_7eda32d45296959ba83344ec2458e89369f3372a6d664e904debb77942d0ed33",
+              "raw_text": "タルガ定マル。調フ。治マル。オチツク。整頓",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/169",
+              "volume": "1-4"
+            }
+          ]
+        },
+        {
+          "text": "嫁ク。ヨメイル。嫁",
+          "source_segments": [
+            {
+              "char_end": 33,
+              "char_start": 24,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/169",
+              "image_region": [
+                4096,
+                450,
+                133,
+                774
+              ],
+              "page": 169,
+              "page_id": "992954_169_fragment_7eda32d45296959ba83344ec2458e89369f3372a6d664e904debb77942d0ed33",
+              "raw_text": "嫁ク。ヨメイル。嫁",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/169",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "片付",
+          "source_segments": [
+            {
+              "char_end": 16,
+              "char_start": 14,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+              "image_region": [
+                752,
+                2112,
+                64,
+                816
+              ],
+              "page": 168,
+              "page_id": "992954_168_fragment_6ce3fc9003d4c6d3bf7322a6c15727070418ebcbe2f5bf2ed4b67394da31890a",
+              "raw_text": "片付",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "自動・規・一",
+          "source_segments": [
+            {
+              "char_end": 12,
+              "char_start": 6,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+              "image_region": [
+                752,
+                2112,
+                64,
+                816
+              ],
+              "page": 168,
+              "page_id": "992954_168_fragment_6ce3fc9003d4c6d3bf7322a6c15727070418ebcbe2f5bf2ed4b67394da31890a",
+              "raw_text": "自動・規・一",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "かたづ-く",
+          "source_segments": [
+            {
+              "char_end": 5,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+              "image_region": [
+                752,
+                2112,
+                64,
+                816
+              ],
+              "page": 168,
+              "page_id": "992954_168_fragment_6ce3fc9003d4c6d3bf7322a6c15727070418ebcbe2f5bf2ed4b67394da31890a",
+              "raw_text": "かたづ-く",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "index_id": "GENKAI:007231",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/168",
+          "end": 22,
+          "image_sha256": "11bad45dd6a05ed6c378994ab7faaa79f1df1c68fa5144ede48dfba56d88a66d",
+          "ocr": "かたづ·く·クーケ·カ·キ·ケ(自動)(規、二)付付(一)亂レ",
+          "ocr_ranges": [
+            {
+              "box": 383,
+              "char_end": 3359,
+              "char_start": 3344
+            },
+            {
+              "box": 384,
+              "char_end": 3363,
+              "char_start": 3359
+            },
+            {
+              "box": 385,
+              "char_end": 3371,
+              "char_start": 3364
+            },
+            {
+              "box": 386,
+              "char_end": 3376,
+              "char_start": 3371
+            }
+          ],
+          "ocr_sha256": "2d1e70e0713b5e83e67335c90dfa822a9ad3f3d582d42c7caf280133b3acb7c1",
+          "page": 168,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/168",
+          "start": 0,
+          "text": "かたづ-く(自動・規・一)【片付】(一)亂レ",
+          "xyxy": [
+            752,
+            2112,
+            816,
+            2928
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/169",
+          "end": 55,
+          "image_sha256": "a1a5dea21c53ccf2c2808d47bde83fcbfd27c20f8e7fdffc108702eb3628c2ec",
+          "ocr": "タルガ定マル。期フ。治マル。オチツク。整頓(二)〓嫁ク。ヨソメイル。矧",
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_end": 22,
+              "char_start": 3
+            },
+            {
+              "box": 2,
+              "char_end": 32,
+              "char_start": 22
+            },
+            {
+              "box": 3,
+              "char_end": 33,
+              "char_start": 32
+            },
+            {
+              "box": 4,
+              "char_end": 38,
+              "char_start": 33
+            }
+          ],
+          "ocr_sha256": "9edc117e41fe5b5fca0dd2ceab2b166478d8f745344a5050bda0e890ea3691be",
+          "page": 169,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/169",
+          "start": 22,
+          "text": "タルガ定マル。調フ。治マル。オチツク。整頓(二)嫁ク。ヨメイル。嫁",
+          "xyxy": [
+            4096,
+            450,
+            4229,
+            1224
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "cc30d7cb13a5c489e27c6be865ddc4ff0322d21bed33b34d2e2477c125749e86"
+    },
+    "record_sha256": "71a1c09967adb1f78c619ba41dcd28ddc9ba8cfcd7cbd9382f4ca05b496a236c"
+  },
+  "usage": {
+    "run_id": "fd9c3e360cca4c514cb057121e82e9eb824efd35d2ab0b5e2e17b211825a7f45",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 3.8644382499624044,
+    "invocation_wall_seconds_measured": 3.8743216670118272,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 14.196033454914495,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "8710ae9873933ed8273104f30704049eb1bf3d81f306fe83ed604108ca190ca9",
+    "run_id": "fd9c3e360cca4c514cb057121e82e9eb824efd35d2ab0b5e2e17b211825a7f45",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "735580536699453159"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "redirects": {
+      "73448745758390707": "735580536699453159"
+    },
+    "preview_sha256": "466d43c1b4a131510fa3d1dca032f514cdfb9e7d635d17f8d93044c37e55e5f6"
+  }
+}

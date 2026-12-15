@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="国書古辞書の検索リンク、縦書き対応のウィジェット、JavaScript SDKの使い方を紹介します。">
+    <title>外部サイトへの組み込み — 国書古辞書</title>
+    <link rel="stylesheet" href="./docs.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="国書古辞書 ホーム">
+        <span class="seal" aria-hidden="true">文</span>
+        <span>国書古辞書<small>KOKUSHO KOJISHO</small></span>
+      </a>
+      <nav aria-label="利用ガイド">
+        <a href="./api.html">API仕様</a>
+        <a href="./integration.html" aria-current="page">外部サイトへの組み込み</a>
+        <a href="./privacy.html">翻刻の送信とログ</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <nav class="contents" aria-label="このページの目次">
+        <a href="/about">← この辞書について</a>
+        <a href="#links">検索結果へのリンク</a>
+        <a href="#widget">ウィジェット</a>
+        <a href="#sdk">JavaScript SDK</a>
+        <a href="#offsets">文字位置の変換</a>
+        <a href="#errors">エラーとキャッシュ</a>
+        <a href="#hosting">配布と自己ホスト</a>
+      </nav>
+      <article>
+        <h1>外部サイトへの組み込み</h1>
+        <p class="intro">本文から辞書を引くにはウィジェットを、検索結果を独自の画面に表示するにはJavaScript SDKを使います。以下の例は国書古辞書のサーバーに接続できるLAN内で動作します。</p>
+
+        <h2 id="links">検索結果へのリンク</h2>
+        <p>組み込み先にスクリプトを追加せずに、<a href="/search?q=をかしき&amp;mode=literal">「をかしき」の検索結果</a>へ直接リンクできます。項目の詳細には <code>/entries/&lt;安定ID&gt;</code> を使います。</p>
+        <pre tabindex="0" aria-label="検索リンクのHTML例"><code>&lt;a href="http://192.168.0.200:9090/search?q=をかしき&amp;amp;mode=literal"&gt;
+  「をかしき」を国書古辞書で引く
+&lt;/a&gt;</code></pre>
+
+        <h2 id="widget">ウィジェット</h2>
+        <p>本文にIDを付け、<code>target</code> にその要素のセレクターを指定します。辞書を引けるのは指定した範囲だけです。本文のDOMは書き換えません。</p>
+        <pre tabindex="0" aria-label="縦書き本文に組み込むHTML例"><code>&lt;script type="module"
+  src="http://192.168.0.200:9090/sdk/v1/kokusho-dictionary.js"&gt;&lt;/script&gt;
+&lt;div id="text" tabindex="0" style="writing-mode:vertical-rl"&gt;いとをかしきものなり&lt;/div&gt;
+&lt;kokusho-dictionary
+  target="#text"
+  api-base="http://192.168.0.200:9090/api/v1"
+  mode="selection click"&gt;
+&lt;/kokusho-dictionary&gt;</code></pre>
+        <ul>
+          <li>通常の本文では、語を選択するか文字をクリックします。ブラウザがクリック位置を取得できないときは、範囲選択か辞書ボタンを使います。</li>
+          <li><code>textarea</code> や <code>input</code> では語を選択して辞書ボタンを押します。本文でも入力欄でも <kbd>Alt</kbd> + <kbd>Enter</kbd> で辞書を引けます。</li>
+          <li>縦書きの本文でも候補は横書きで表示します。<kbd>Esc</kbd> で閉じると、元の操作位置に戻ります。</li>
+        </ul>
+        <p>翻刻を扱う場合は、<a href="./privacy.html#scope">操作ごとに送信する範囲</a>を利用者に案内してください。</p>
+
+        <h2 id="sdk">JavaScript SDK</h2>
+        <p>次の例をブラウザのモジュールスクリプトに記述します。SDKは特定のフレームワークに依存せず、<code>fetch</code> が使えるNode.jsでも、ファイルを手元に置いて利用できます。</p>
+        <pre tabindex="0" aria-label="辞書クライアントのJavaScript例"><code>import { createDictionaryClient } from
+  'http://192.168.0.200:9090/sdk/v1/dictionary-client.js';
+
+const dictionary = createDictionaryClient({
+  baseUrl: 'http://192.168.0.200:9090/api/v1'
+});
+const result = await dictionary.lookupWord('をかしき');
+const at = await dictionary.lookupAt('いとをかしきものなり', 3);
+const text = await dictionary.lookupText('いとあはれなり。');</code></pre>
+        <p>一括検索は <code>lookupBatch</code>、見出し語の検索は <code>searchEntries</code>、項目の詳細は <code>getEntry</code>、データの版の確認は <code>getReleaseInfo</code> を使います。</p>
+        <p>最後の引数で <code>signal</code> を指定できます。辞書引きでは <code>maxCandidates</code> で候補数を、見出し語の検索では <code>queryMode</code>、<code>pageSize</code>、<code>pageOffset</code>、<code>sourceIds</code> で検索条件を指定します。<a href="./api.html#lookup">各操作の入力と上限</a>もご覧ください。</p>
+
+        <h2 id="offsets">文字位置の変換</h2>
+        <p>APIの位置はUnicodeコードポイントで数えます。異体字セレクタなどを含む文字は、画面上の1文字が複数のコードポイントに分かれます。</p>
+        <dl>
+          <dt><code>codePointOffset(text, utf16)</code></dt>
+          <dd>UTF-16の位置をコードポイントに変換します。サロゲートペアの途中を指定すると <code>RangeError</code> が発生します。</dd>
+          <dt><code>utf16Offset(text, position)</code></dt>
+          <dd>コードポイントの位置をUTF-16に戻します。</dd>
+          <dt><code>lookupWindow(text, position)</code></dt>
+          <dd>対象文字とその前後各31文字までを切り出し、最大63コードポイントの本文とその中での位置、元の本文での開始位置を返します。</dd>
+        </dl>
+
+        <h2 id="errors">エラーとキャッシュ</h2>
+        <p>候補が空でも検索は成功です。失敗した場合は <code>DictionaryError.kind</code> で原因を判別します。入力は <code>input</code>、通信は <code>network</code>、時間切れは <code>timeout</code>、アクセス制限は <code>rate_limit</code>、サーバー障害は <code>server</code>、応答形式の不一致は <code>contract</code> です。HTTP 429では <code>retryAfter</code> の秒数だけ待ちます。</p>
+        <p>選択範囲や本文が変わったら、<code>AbortController</code> で前のリクエストを中止し、古い応答が表示されないようにします。</p>
+        <p>単語と位置の検索結果はメモリ内に最大64件、最長15秒保持します。検索応答や <code>getReleaseInfo</code> で版の変更を検出すると破棄します。変更の即時通知はありません。文章抽出と一括検索はキャッシュしません。</p>
+
+        <h2 id="hosting">配布と自己ホスト</h2>
+        <p>現在はLAN内の配布のみで、公開用のHTTPSドメインとnpmパッケージはありません。HTTPSサイトからHTTPのAPIへの接続は混在コンテンツとして制限されます。本番用にはHTTPSで配信できる環境を用意してください。</p>
+        <p><code>/sdk/v1/</code> のファイル一式を自分のサーバーに置けます。型宣言は <code>types/</code> にあります。v1には互換性を保った更新が入るため、版を固定する場合は一式をコピーし、<a href="/sdk/v1/SHA256SUMS" download>SHA256SUMS</a> で検証します。</p>
+        <p>コンテンツセキュリティポリシー（CSP）では配布元を <code>script-src</code>、APIを <code>connect-src</code> に指定します。ウィジェットを使う場合はShadow DOM内のスタイルにも対応してください。</p>
+        <p>リポジトリ内の <code>examples/vanilla/index.html</code> を別のポートで配信すると、異なるオリジンから動作を確認できます。例のURLは環境に合わせて変更してください。Svelteの実装例は <code>frontend/src/Reader.svelte</code> にあります。</p>
+        <a class="back" href="#main">ページの先頭へ ↑</a>
+      </article>
+    </main>
+  </body>
+</html>

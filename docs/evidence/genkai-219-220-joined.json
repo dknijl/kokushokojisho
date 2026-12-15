@@ -1,0 +1,408 @@
+{
+  "run_id": "af39125e277d44bda9c0b5557cd89fdf58fbcf89b8440cf3f2e9ec2010055b55",
+  "joined": {
+    "following_id": "GENKAI:010910",
+    "headword": "くれ-ぐれ-と",
+    "index_id": "GENKAI:010909",
+    "note": "219コマ末尾「ツネ」から220コマ右端の「シラヌ」へ続く二例。OCRのシラスを画像でシラヌに訂正。ホリに続く閉じ括弧で終わり、次は呉竹。",
+    "parts": [
+      {
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+        "end": 28,
+        "image_sha256": "73d6e91e72c6c0c772c75716edf0490c76380a76192c5d29a4a09d65cbfc1453",
+        "ocr": "{くれ-ぐれ-と御心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネ",
+        "ocr_ranges": [
+          {
+            "box": 396,
+            "char_end": 3308,
+            "char_start": 3300
+          },
+          {
+            "box": 397,
+            "char_end": 3309,
+            "char_start": 3308
+          },
+          {
+            "box": 398,
+            "char_end": 3327,
+            "char_start": 3309
+          }
+        ],
+        "ocr_sha256": "9043ba96cffe0af7740636d0a78b874c0d2f2ade9dd7a0c7b6028355c03db68c",
+        "page": 219,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+        "start": 0,
+        "text": "くれ-ぐれ-と(副)心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネ",
+        "xyxy": [
+          634,
+          2072,
+          693,
+          2907
+        ]
+      },
+      {
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/220",
+        "end": 85,
+        "image_sha256": "65951bc5a062a84f5f8db69d611a22eb0fb28d1c1c5fe2fb12465c9f7cbf04a8",
+        "ocr": "シラス、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ",
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 31,
+            "char_start": 3
+          },
+          {
+            "box": 2,
+            "char_end": 57,
+            "char_start": 31
+          },
+          {
+            "box": 3,
+            "char_end": 59,
+            "char_start": 57
+          }
+        ],
+        "ocr_sha256": "5e1e37f389caeb53d5b5b1b8b3355159ba7d1d07aaf52c27b3c737eda3996338",
+        "page": 220,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/220",
+        "start": 28,
+        "text": "シラヌ、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ」",
+        "xyxy": [
+          3905,
+          371,
+          4078,
+          1179
+        ]
+      }
+    ],
+    "reading_sha256": "cd03bd73848d3d8f3c8f77fe04060ea4c2b750896356c748c59d7bf158c03ab0",
+    "status": "provisional"
+  },
+  "audit": {
+    "index_only_id": "109667817431522019",
+    "index_id": "GENKAI:010909",
+    "following_id": "GENKAI:010910",
+    "record_sha256": "1b779b0e8d8931558a6f0722686a95fac844656c882079464714901fe4c1fbd5",
+    "boxes": [
+      [
+        396,
+        397,
+        398
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "note": "219コマ左頁下段末の「ツネ」から220コマ右頁上段冒頭の「シラヌ、道ノ長手ヲ」へ続く。二例目の「ホリ」で終わり、次の呉竹を除外。"
+  },
+  "extraction": {
+    "boundary_status": "machine_unreviewed",
+    "fields": {
+      "definition": [
+        {
+          "source_segments": [
+            {
+              "char_end": 28,
+              "char_start": 10,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+              "image_region": [
+                634,
+                2072,
+                59,
+                835
+              ],
+              "page": 219,
+              "page_id": "992954_219_fragment_641c1888a5fad30e8bee31dcfde112b5d0e8e04d34149ee0c7fefa66dc8ecf72",
+              "raw_text": "心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 57,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/220",
+              "image_region": [
+                3905,
+                371,
+                173,
+                808
+              ],
+              "page": 220,
+              "page_id": "992954_220_fragment_8796de5fb463d471ffb28a8548028148863f6e9f3e1e5ec2549fe1fa44cd798f",
+              "raw_text": "シラヌ、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ」",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/220",
+              "volume": "1-4"
+            }
+          ],
+          "text": "心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネシラヌ、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ」"
+        }
+      ],
+      "headword": [
+        {
+          "source_segments": [
+            {
+              "char_end": 7,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+              "image_region": [
+                634,
+                2072,
+                59,
+                835
+              ],
+              "page": 219,
+              "page_id": "992954_219_fragment_641c1888a5fad30e8bee31dcfde112b5d0e8e04d34149ee0c7fefa66dc8ecf72",
+              "raw_text": "くれ-ぐれ-と",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+              "volume": "1-4"
+            }
+          ],
+          "text": "くれ-ぐれ-と"
+        }
+      ],
+      "part_of_speech": [
+        {
+          "source_segments": [
+            {
+              "char_end": 9,
+              "char_start": 8,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+              "image_region": [
+                634,
+                2072,
+                59,
+                835
+              ],
+              "page": 219,
+              "page_id": "992954_219_fragment_641c1888a5fad30e8bee31dcfde112b5d0e8e04d34149ee0c7fefa66dc8ecf72",
+              "raw_text": "副",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+              "volume": "1-4"
+            }
+          ],
+          "text": "副"
+        }
+      ],
+      "reading": [
+        {
+          "source_segments": [
+            {
+              "char_end": 7,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+              "image_region": [
+                634,
+                2072,
+                59,
+                835
+              ],
+              "page": 219,
+              "page_id": "992954_219_fragment_641c1888a5fad30e8bee31dcfde112b5d0e8e04d34149ee0c7fefa66dc8ecf72",
+              "raw_text": "くれ-ぐれ-と",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+              "volume": "1-4"
+            }
+          ],
+          "text": "くれ-ぐれ-と"
+        }
+      ]
+    },
+    "image_reference": {
+      "index_id": "GENKAI:010909",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+          "end": 28,
+          "image_sha256": "73d6e91e72c6c0c772c75716edf0490c76380a76192c5d29a4a09d65cbfc1453",
+          "ocr": "{くれ-ぐれ-と御心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネ",
+          "ocr_ranges": [
+            {
+              "box": 396,
+              "char_end": 3308,
+              "char_start": 3300
+            },
+            {
+              "box": 397,
+              "char_end": 3309,
+              "char_start": 3308
+            },
+            {
+              "box": 398,
+              "char_end": 3327,
+              "char_start": 3309
+            }
+          ],
+          "ocr_sha256": "9043ba96cffe0af7740636d0a78b874c0d2f2ade9dd7a0c7b6028355c03db68c",
+          "page": 219,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+          "start": 0,
+          "text": "くれ-ぐれ-と(副)心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネ",
+          "xyxy": [
+            634,
+            2072,
+            693,
+            2907
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/220",
+          "end": 85,
+          "image_sha256": "65951bc5a062a84f5f8db69d611a22eb0fb28d1c1c5fe2fb12465c9f7cbf04a8",
+          "ocr": "シラス、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ",
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_end": 31,
+              "char_start": 3
+            },
+            {
+              "box": 2,
+              "char_end": 57,
+              "char_start": 31
+            },
+            {
+              "box": 3,
+              "char_end": 59,
+              "char_start": 57
+            }
+          ],
+          "ocr_sha256": "5e1e37f389caeb53d5b5b1b8b3355159ba7d1d07aaf52c27b3c737eda3996338",
+          "page": 220,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/220",
+          "start": 28,
+          "text": "シラヌ、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ」",
+          "xyxy": [
+            3905,
+            371,
+            4078,
+            1179
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "cd03bd73848d3d8f3c8f77fe04060ea4c2b750896356c748c59d7bf158c03ab0"
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "raw_text": "くれ-ぐれ-と(副)心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネシラヌ、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ」",
+    "record_sha256": "1b779b0e8d8931558a6f0722686a95fac844656c882079464714901fe4c1fbd5",
+    "source_entry_key": "lx:829d3786a8b6aed07bd8226057d88095d441838f0414a79d676eaff34dba4251",
+    "source_segments": [
+      {
+        "char_end": 28,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/219",
+        "image_region": [
+          634,
+          2072,
+          59,
+          835
+        ],
+        "ocr_ranges": [
+          {
+            "box": 396,
+            "char_end": 3308,
+            "char_start": 3300
+          },
+          {
+            "box": 397,
+            "char_end": 3309,
+            "char_start": 3308
+          },
+          {
+            "box": 398,
+            "char_end": 3327,
+            "char_start": 3309
+          }
+        ],
+        "page": 219,
+        "page_id": "992954_219_fragment_641c1888a5fad30e8bee31dcfde112b5d0e8e04d34149ee0c7fefa66dc8ecf72",
+        "raw_text": "くれ-ぐれ-と(副)心ノ思ヒニ暮ルル狀ニイフ語カ。「ツネ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/219",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 57,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/220",
+        "image_region": [
+          3905,
+          371,
+          173,
+          808
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 31,
+            "char_start": 3
+          },
+          {
+            "box": 2,
+            "char_end": 57,
+            "char_start": 31
+          },
+          {
+            "box": 3,
+            "char_end": 59,
+            "char_start": 57
+          }
+        ],
+        "page": 220,
+        "page_id": "992954_220_fragment_8796de5fb463d471ffb28a8548028148863f6e9f3e1e5ec2549fe1fa44cd798f",
+        "raw_text": "シラヌ、道ノ長手ヲ、ー、イカニカユカム、カリテハナシニ」沖津浪、來ヨル濱邊ヲ、ー、ヒトリゾワガコシ、妹ガメヲホリ」",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/220",
+        "volume": "1-4"
+      }
+    ]
+  },
+  "usage": {
+    "run_id": "af39125e277d44bda9c0b5557cd89fdf58fbcf89b8440cf3f2e9ec2010055b55",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 14.226735834032297,
+    "invocation_wall_seconds_measured": 14.239712209207937,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 5.969221761731657,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "4518342a85719bc6f051e5b21792243996457cd477b5ebb691cd84a39f4ddd28",
+    "run_id": "af39125e277d44bda9c0b5557cd89fdf58fbcf89b8440cf3f2e9ec2010055b55",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "109667817431522019"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "preview_sha256": "d2085b8f277b8310339c42a1ee6f25940d7d102dc770b5a731822f28e5881bd6",
+    "report_path": "data/processed/langextract/af39125e277d44bda9c0b5557cd89fdf58fbcf89b8440cf3f2e9ec2010055b55/publication/5ae5663836b391e7f7e8d03494144de80464e2b0099a500363d7a50d99865c16.json"
+  }
+}

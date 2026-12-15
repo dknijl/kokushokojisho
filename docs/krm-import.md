@@ -14,6 +14,16 @@
 
 引用：Ikeda, Shoju. *KRM: Database of the Kanchi-in Manuscript of Ruiju Myōgishō*. v1.2.7. Zenodo. https://doi.org/10.5281/zenodo.22164768
 
+## 原本のコマへの対応
+
+Zenodo 22164768 の配布版は `v1.2.7`。同じZIPにある `krm_main.tsv` と `krm_ndl.tsv` のファイル内の版はそれぞれ `1.2.22` と `1.1.5` である。[Glyph Atlasの固定リビジョン](https://github.com/mkpoli/glyph-atlas/blob/c371f1a799cf0e4a0cb0550762ba9f474abe49a4/data/sources/hdic-krm.yaml)が示す `1.2.24` とは区別する。DOIだけで版の一致を判定しない。
+
+取り込み時に `krm_main.tsv` の `entry_id` をキーに、[HDICの対応表](https://shikeda.github.io/docs/krm/02-data-overview/02-07-ndl/)の `Book` と `Kazama` を引く。たとえば `K01001310` の `K01` は仏上、続く `001` は風間版1ページ。1,322行を巻と風間版ページでまとめると1,244組になり、各組のURLは一意だった。天理版では法上37ページが19コマ（風間版31ページ）と22コマ（風間版37ページ）に分かれるため、天理版ページは照合に使わない。
+
+上流IDは `dict.source_entries.source_entry_key`、公開項目の `transcription.entry_id`、典拠の `transcription_location.entry_id` に残る。[移行045](../db/migrations/045_krm_ndl_page.sql) は[全件照合済みの取り込み](evidence/krm-full-comparison.json)の典拠を使う。両TSVのハッシュを含む固定情報と取り込みコードから算出した `artifact_id`、版、ID、原典位置、コマの照合に失敗した場合や、同じ巻・風間版ページに異なるURLがある場合は、検索結果の `ndl_page_url` を空にする。見出しからの推定は行わない。別の取り込みに切り替える際は再照合し、許可する `artifact_id` を更新する。
+
+既存の公開データには移行045だけで反映できる。次の操作にある再取り込みや再公開は不要。
+
 ## 操作
 
 ```sh

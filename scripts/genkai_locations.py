@@ -19,6 +19,15 @@ def tier(entry):
     return int(locator[:-1])%2*3+'abc'.index(locator[-1])
 
 
+def first_tier(leaves, order):
+    """A volume opening may have only the odd-numbered (left) page."""
+    if (order or {}).get('single_leaf') == 'left':
+        if len(leaves) != 1:
+            raise ValueError('Left-only layout requires one printed leaf')
+        return 3
+    return 0
+
+
 def outer_column(regions, starts, edge, direction):
     """Recover one short column when it recurs in all three tiers."""
     # Scan 135 ends with えばり, the end of 海老色 and えびすね. No
@@ -87,6 +96,22 @@ def score(entry,candidate):
                        and all('ぁ'<=c<='ゖ' or 'ァ'<=c<='ヶ' for c in candidate['key'])
                        and before.translate(str.maketrans('', '', '-ー·・{、'))==candidate['key'])
     kana=similarity(form,candidate['key'],whole=closed_noun)
+    # 158: both dakuten dropped in ががいも. Require the repeated
+    # kana, the entire suffix, and a closed heading before scoring it
+    # above a shorter prefix such as かかい.
+    key=candidate['key']
+    # 164: かさ(名)風一風ノ轉 is かざ, following six nouns read かさ.
+    # Require the framed spelling and the repeated etymon before allowing
+    # a missing final dakuten in a short noun. Keep the OCR quote intact.
+    if (closed_noun and marker=='名' and len(key)==len(form)==2
+            and unicodedata.normalize('NFC',key+'\u3099')==form
+            and any(len(h)==1 and '一'<=h<='鿿' and body.startswith(h+'一'+h+'ノ轉')
+                    for h in entry['headwords'])):
+        kana=max(kana,0.9)
+    if (closed_noun and len(form)>=4 and len(key)==len(form) and form[0]==form[1]
+            and key[0]==key[1] and key[2:]==form[2:]
+            and unicodedata.normalize('NFC',key[0]+'\u3099')==form[0]):
+        kana=max(kana,0.9)
     # In 123 an OCR divider appears as 」 inside the kana of 内藏寮.
     # Require the entire heading up to 名 to agree, and never join a quote.
     if entry.get('part_of_speech')=='名' and candidate['key'] and '」' in candidate['text']:
@@ -110,10 +135,35 @@ def score(entry,candidate):
     heads=[h for h in entry['headwords'] if h!=form and h in after
            and not (closed_noun and body.startswith((h+'ニ同ジ',h+'ノ條ヲ見ヨ')))]
     written=max(map(len,heads),default=0)
+    # On 471, the noun のき appears as のさ, while the next column
+    # starts with のきを. Both ends of the four-character heading survive.
+    # Require their printed order, the complete frame width, and the
+    # opening annotation. This only scores a location, never a new reading.
+    variants = entry['headwords']
+    if (closed_noun and marker == '名' and len(form) == len(key) == 2
+            and form[0] == key[0] and len(variants) >= 3
+            and all(len(h) == 1 and '一' <= h <= '鿿' for h in variants)
+            and body.startswith(variants[0]) and body[len(variants)-1:].startswith(variants[-1]+'〔')):
+        kana = max(kana, 0.7)
+        written = max(written, 2)
+    # 156: あつらく(名)香具. A clear compound after the printed noun
+    # marker is stronger than a short, partial kana match one column away.
+    # Keep this below an exact kana match and exclude cross-references.
+    if (closed_noun and marker=='名' and kana<0.6 and len(candidate['key'])>=2
+            and any(len(h)>=2 and body.startswith(h) and all('一'<=c<='鿿' for c in h)
+                    for h in heads)):
+        kana=max(kana,0.3)
+    # A damaged noun marker can still be followed by the complete
+    # printed compound. Compare the strong-form glyph in the key only.
+    if (entry.get('part_of_speech')=='名' and end and marker.isdigit()
+            and len(marker)<=2 and len(key)>=3 and before==key and kana>=0.45
+            and any('強' in h and body.startswith(h.replace('強','强'))
+                    and len(h)>=2 and not body[len(h):].startswith(('ニ同ジ','ノ條ヲ見ヨ'))
+                    for h in entry['headwords'])):
+        written=max(written,2)
     # 129: うままれら〓右馬〓. The POS and final kanji are illegible.
     # Require the two intact leading kanji immediately after the marker
     # and compare the entire kana, not the prefix shared with うまれ.
-    key=candidate['key']
     if (not written and entry.get('part_of_speech')=='名'
             and len(key)==len(form)+1 and all('ぁ'<=c<='ゖ' for c in key)
             and candidate['text'].startswith(key+'〓')
@@ -135,6 +185,14 @@ def score(entry,candidate):
             marker=marker.partition(separator)[0]
         if pos and marker in ('副','名','形','自動','他動','代','接','感') and marker!=pos:
             return 0
+    # A one-kana particle often also starts a column of examples. On 470
+    # the two POS marks are misread as ひ and 番, but the grammatical
+    # classification directly follows the mark and optional framed head.
+    if (pos == '辭' and len(form) == 1 and candidate['text'].startswith(form)
+            and any(candidate['text'][2:].startswith(('' if h == form else h) + '第一類ノ天爾波')
+                    for h in entry['headwords'])):
+        # Outrank even an exact key with two matching kanji (17 + 6).
+        return 24
     # A complete kana sequence beats a shorter prefix of the next entry.
     return round(kana*10)+min(written,2)*3+int(kana==1)*2+int(candidate['key']==form)*5
 
@@ -156,10 +214,37 @@ def align(entries,candidates):
             heading,_,rest=c['text'].partition('(')
             kana=heading.translate(str.maketrans('', '', '-ー·・{、'))
             marker,closed,body=rest.partition(')')
+            # 193: きおりうな / そ / 鯛ニ似テ... is the fish entry,
+            # not 樵. The isolated corrupt POS must not make the short
+            # prefix win over a complete, separately boxed compound.
+            if (short.get('part_of_speech')==long.get('part_of_speech')=='名'
+                    and len(prefix)>=3 and len(word)>=len(prefix)+2
+                    and long['headwords']==[word] and prefix not in short['headwords']
+                    and len(c['key'])==len(word)+1 and c.get('heading_box')==c['key'][:-1]
+                    and c['key'][0]==word[0] and not c['key'].startswith(prefix)
+                    and c['key'][len(prefix)]==word[len(prefix)]
+                    and similarity(word,c['heading_box'],whole=True)>=0.6):
+                scores[i][j]=0
+                continue
+            # 150: および·おし(イ〓及腰. The OCR lost the closing
+            # bracket as well as the POS. Require the full compound
+            # spelling immediately after the damaged marker.
+            if not closed and len(rest)>2 and 'ァ'<=rest[0]<='ヶ' and rest[1]=='〓':
+                body=rest[2:]
+                closed=True
             # In 121 the provider prints {うすべ-とり〓 for うすべどり.
             # The explicit divider, loss of a single dakuten immediately
             # after it, and the end of the kana distinguish it from うすべ.
             suffix = c['key'][len(prefix):]
+            # 157: {かうべ-なめぐらす-うた(45. The first divider
+            # follows the shorter head, but the OCR also captured the
+            # remainder of a longer reading and a damaged POS marker.
+            if (not closed and rest[:2].isascii() and rest[:2].isdigit()
+                    and len(suffix)>=4 and heading.lstrip('{').startswith(prefix+'-')
+                    and kana==c['key'] and len(kana)==len(word)
+                    and sum(a!=b for a,b in zip(kana,word))==1):
+                scores[i][j]=0
+                continue
             if (suffix and len(c['key'])==len(word)
                     and heading.lstrip('{').startswith(prefix+'-'+suffix+'〓')
                     and unicodedata.normalize('NFC', suffix[0]+'\u3099')+suffix[1:]==word[len(prefix):]):
@@ -178,7 +263,12 @@ def align(entries,candidates):
                     and any(len(h)>=2 and h!=word and body.startswith(h)
                             and not body.startswith((h+'ニ同ジ',h+'ノ條ヲ見ヨ'))
                             for h in long['headwords'])):
-                scores[i][j]=0
+                # Exclude all adjacent homonyms of the prefix. Otherwise
+                # another および can still claim the same compound.
+                k=i
+                while k>=0 and entries[k]['reading']==prefix:
+                    scores[k][j]=0
+                    k-=1
     def matrix(rows):
         dp=[[0]*(m+1)]
         for row in rows:
@@ -206,9 +296,12 @@ def locate(page,entries,leaves,order=None):
     regions=page['line_regions']
     text=page['raw_text']
     bands,_=reviewed_boxes(page,leaves,order)
+    offset=first_tier(leaves,order)
+    if len(leaves)==1 and any(tier(e)//3 != offset//3 for e in entries):
+        raise ValueError('Index references a different printed leaf')
     for band,boxes in enumerate(bands):
         base=leaves[band//3][2+band%3]
-        group=[e for e in entries if tier(e)==band]
+        group=[e for e in entries if tier(e)==band+offset]
         seen=set()
         candidates=[]
         for i,k in enumerate(boxes):
@@ -221,6 +314,11 @@ def locate(page,entries,leaves,order=None):
             parts=[]
             for z in boxes[i:i+6]:
                 s,t,l,top,right,_=regions[z]
+                # Short ruby to the right of the heading can interrupt
+                # the column before its POS (e.g. ゴ and コ in 158).
+                if (parts and right-l<32 and l>=r-12 and l<=r+12
+                        and top>=y and t-s==1 and 'ァ'<=text[s:t]<='ヶ'):
+                    continue
                 if abs((l+right)-(x+r))>58 or top<y-10:
                     break
                 parts.append(text[s:t])
@@ -232,13 +330,17 @@ def locate(page,entries,leaves,order=None):
                 elif char not in '-ー·・{(、':
                     break
             if key or any(pos in sample[:10] for pos in ('名','形','動','副','代')):
-                candidates.append(dict(box=k,start=a,end=b,xyxy=[x,y,r,bottom],key=key,text=sample))
+                candidate=dict(box=k,start=a,end=b,xyxy=[x,y,r,bottom],key=key,text=sample)
+                if (len(parts)>=3 and len(parts[1])==1 and 'ぁ'<=parts[1]<='ゖ'
+                        and '一'<=parts[2][0]<='鿿' and key==parts[0]+parts[1]):
+                    candidate['heading_box']=parts[0]
+                candidates.append(candidate)
         for entry,(c,status) in zip(group,align(group,candidates),strict=True):
             result=dict(index_id=entry['key'],tier=band,status=status)
             if 'index_page' in entry:
                 result['index_page']=entry['index_page']
             if c:
-                result.update({k:v for k,v in c.items() if k not in ('key','text')})
+                result.update({k:c[k] for k in ('box','start','end','xyxy')})
                 result['quote']=text[c['start']:c['end']]
             yield result
 

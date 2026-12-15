@@ -1,0 +1,3385 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 261,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-261-1",
+    "image_sha256": "e5d10bb95da7d755fc9cca58c572dc448a2add9822720f0929b409c1a1d7526e",
+    "ocr_sha256": "fd5f6f8a47a4a95d3b7b213b492a58f6acffd94445e5ac4eaa467bd557645916",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "さいぐう-れう(名)【齋宮寮】イツキノミヤノツカサ。齋宮ノ事ヲ掌ル寮。",
+        "ranges": [
+          [
+            98,
+            134
+          ]
+        ],
+        "xyxy": [
+          3687,
+          403,
+          3823,
+          1219
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014060",
+        "fields": {
+          "headword": [
+            "齋宮寮"
+          ],
+          "reading": [
+            "さいぐう-れう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イツキノミヤノツカサ。齋宮ノ事ヲ掌ル寮。"
+          ]
+        }
+      },
+      {
+        "quote": "さいぐさまつり(名)【三枝祭】大和ノ率川ノ社ノ孟夏ノ祭事、三枝ノ葉ヲ以テ酒樽ヲ飾リテ祭ル。(さきくさノ條、見合ハスベシ)",
+        "ranges": [
+          [
+            134,
+            198
+          ]
+        ],
+        "xyxy": [
+          3497,
+          389,
+          3701,
+          1222
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014061",
+        "fields": {
+          "headword": [
+            "三枝祭"
+          ],
+          "reading": [
+            "さいぐさまつり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "大和ノ率川ノ社ノ孟夏ノ祭事、三枝ノ葉ヲ以テ酒樽ヲ飾リテ祭ル。(さきくさノ條、見合ハスベシ)"
+          ]
+        }
+      },
+      {
+        "quote": "さい-くつ(名)【採掘】地ヲ堀リ起シテ、物ヲ採ルヿ。",
+        "ranges": [
+          [
+            198,
+            221
+          ]
+        ],
+        "xyxy": [
+          3416,
+          397,
+          3494,
+          1192
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014062",
+        "fields": {
+          "headword": [
+            "採掘"
+          ],
+          "reading": [
+            "さい-くつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "地ヲ堀リ起シテ、物ヲ採ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さいく-にん(名)【細工人】細工ヲスル工。",
+        "ranges": [
+          [
+            221,
+            241
+          ]
+        ],
+        "xyxy": [
+          3369,
+          397,
+          3433,
+          1043
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014063",
+        "fields": {
+          "headword": [
+            "細工人"
+          ],
+          "reading": [
+            "さいく-にん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "細工ヲスル工。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-くん(名)【細君】(一)他人ニ對シテ己ガ妻ヲ呼ブ語。(二)誤リテ、他人ノ妻ノ敬稱。令閨",
+        "ranges": [
+          [
+            241,
+            286
+          ]
+        ],
+        "xyxy": [
+          3249,
+          397,
+          3371,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014064",
+        "fields": {
+          "headword": [
+            "細君"
+          ],
+          "reading": [
+            "さい-くん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他人ニ對シテ己ガ妻ヲ呼ブ語。",
+            "誤リテ、他人ノ妻ノ敬稱。令閨"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-くわ(名)【罪科】罪ノ科。咎。「ーニ處ス」",
+        "ranges": [
+          [
+            286,
+            310
+          ]
+        ],
+        "xyxy": [
+          3188,
+          397,
+          3260,
+          1076
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014065",
+        "fields": {
+          "headword": [
+            "罪科"
+          ],
+          "reading": [
+            "ざい-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "罪ノ科。咎。「ーニ處ス」"
+          ]
+        }
+      },
+      {
+        "quote": "さい-くわい(名)【再會】再ビ出會フヿ。",
+        "ranges": [
+          [
+            310,
+            328
+          ]
+        ],
+        "xyxy": [
+          3109,
+          397,
+          3202,
+          993
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014066",
+        "fields": {
+          "headword": [
+            "再會"
+          ],
+          "reading": [
+            "さい-くわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "再ビ出會フヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-くわい(名)【際會】出會フヿ。デクハスヿ。「君臣ノー」風雲ー」",
+        "ranges": [
+          [
+            328,
+            356
+          ]
+        ],
+        "xyxy": [
+          3000,
+          392,
+          3124,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014067",
+        "fields": {
+          "headword": [
+            "際會"
+          ],
+          "reading": [
+            "さい-くわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "出會フヿ。デクハスヿ。「君臣ノー」風雲ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-くわい(副)【崔嵬】山ナドノ、高大ニ峙テル狀ニイフ語。",
+        "ranges": [
+          [
+            356,
+            381
+          ]
+        ],
+        "xyxy": [
+          2877,
+          397,
+          3032,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014068",
+        "fields": {
+          "headword": [
+            "崔嵬"
+          ],
+          "reading": [
+            "さい-くわい"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "山ナドノ、高大ニ峙テル狀ニイフ語。"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-くわい(名)【罪魁】罪ヲ犯セルモノドモノ張本人。",
+        "ranges": [
+          [
+            381,
+            405
+          ]
+        ],
+        "xyxy": [
+          2809,
+          395,
+          2867,
+          1183
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014069",
+        "fields": {
+          "headword": [
+            "罪魁"
+          ],
+          "reading": [
+            "ざい-くわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "罪ヲ犯セルモノドモノ張本人。"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-くわん(名)【在官】官ヲ勤メテアルヿ。在勤。",
+        "ranges": [
+          [
+            405,
+            427
+          ]
+        ],
+        "xyxy": [
+          2745,
+          392,
+          2810,
+          1142
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014070",
+        "fields": {
+          "headword": [
+            "在官"
+          ],
+          "reading": [
+            "ざい-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "官ヲ勤メテアルヿ。在勤。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-け(名)【在家】(一)在俗ノ人ノ家。(出家ノ僧家ヨリイフ語)(二)在鄕ノ家。ヰナカヤ。村家",
+        "ranges": [
+          [
+            427,
+            477
+          ]
+        ],
+        "xyxy": [
+          2612,
+          389,
+          2743,
+          1205
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014071",
+        "fields": {
+          "headword": [
+            "在家"
+          ],
+          "reading": [
+            "ざい-け"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "在俗ノ人ノ家。(出家ノ僧家ヨリイフ語)",
+            "在鄕ノ家。ヰナカヤ。村家"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-け(名)【濟家】臨濟宗ノ寺。",
+        "ranges": [
+          [
+            477,
+            498
+          ]
+        ],
+        "xyxy": [
+          2551,
+          389,
+          2630,
+          911
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014072",
+        "fields": {
+          "headword": [
+            "濟家"
+          ],
+          "reading": [
+            "ざい-け"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "臨濟宗ノ寺。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-げい(名)【才藝】才ト藝ト。",
+        "ranges": [
+          [
+            498,
+            513
+          ]
+        ],
+        "xyxy": [
+          2490,
+          392,
+          2546,
+          896
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014073",
+        "fields": {
+          "headword": [
+            "才藝"
+          ],
+          "reading": [
+            "さい-げい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "才ト藝ト。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-けう(名)歲刑ノ誤。",
+        "ranges": [
+          [
+            513,
+            528
+          ]
+        ],
+        "xyxy": [
+          2437,
+          376,
+          2501,
+          788
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014074",
+        "fields": {
+          "headword": [
+            "さい-けう"
+          ],
+          "reading": [
+            "さい-けう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "歲刑ノ誤。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-けつ(名)【裁決】裁判シテ決定スルヿ。",
+        "ranges": [
+          [
+            529,
+            548
+          ]
+        ],
+        "xyxy": [
+          3990,
+          1263,
+          4057,
+          1927
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014075",
+        "fields": {
+          "headword": [
+            "裁決"
+          ],
+          "reading": [
+            "さい-けつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "裁判シテ決定スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-げつ(名)【歲月】トシツキ。",
+        "ranges": [
+          [
+            548,
+            563
+          ]
+        ],
+        "xyxy": [
+          3937,
+          1260,
+          3995,
+          1731
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014076",
+        "fields": {
+          "headword": [
+            "歲月"
+          ],
+          "reading": [
+            "さい-げつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トシツキ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-けん(名)【細見】精細シク見ルベク作レルモノ。(多ク地圖ノ製ナドニイフ)「京都ノー繪圖」",
+        "ranges": [
+          [
+            563,
+            609
+          ]
+        ],
+        "xyxy": [
+          3806,
+          1260,
+          3950,
+          2076
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014077",
+        "fields": {
+          "headword": [
+            "細見"
+          ],
+          "reading": [
+            "さい-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "精細シク見ルベク作レルモノ。(多ク地圖ノ製ナドニイフ)「京都ノー繪圖」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-げん(名)【際限】カギリ。ハテ。「ーナシ」ーアルベカラズ」盡期",
+        "ranges": [
+          [
+            609,
+            639
+          ]
+        ],
+        "xyxy": [
+          3682,
+          1263,
+          3802,
+          2071
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014078",
+        "fields": {
+          "headword": [
+            "際限"
+          ],
+          "reading": [
+            "さい-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カギリ。ハテ。「ーナシ」ーアルベカラズ」盡期"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-こ(名)【柴胡】古名ノゼリ。草ノ名、春、地ニ就キテ叢生ス、葉、細長シ、後ニ莖ヲ立ツレバ、其葉短シ、秋、梢ノ葉ノ間ニ枝ヲ分チテ、小黃花、聚リ開ク、花、實、茴香ニ似タリ、根ヲ藥トス。",
+        "ranges": [
+          [
+            639,
+            732
+          ]
+        ],
+        "xyxy": [
+          3429,
+          1257,
+          3682,
+          2082
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014079",
+        "fields": {
+          "headword": [
+            "柴胡"
+          ],
+          "reading": [
+            "さい-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古名ノゼリ。草ノ名、春、地ニ就キテ叢生ス、葉、細長シ、後ニ莖ヲ立ツレバ、其葉短シ、秋、梢ノ葉ノ間ニ枝ヲ分チテ、小黃花、聚リ開ク、花、實、茴香ニ似タリ、根ヲ藥トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-ご(名)【最期】命ノ果ツル時。今際ノ時。シニギハ。臨終。末後。臨死",
+        "ranges": [
+          [
+            732,
+            766
+          ]
+        ],
+        "xyxy": [
+          3302,
+          1255,
+          3440,
+          2081
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014080",
+        "fields": {
+          "headword": [
+            "最期"
+          ],
+          "reading": [
+            "さい-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "命ノ果ツル時。今際ノ時。シニギハ。臨終。末後。臨死"
+          ]
+        }
+      },
+      {
+        "quote": "さい-ご(名)【最後】最モ後ナルヿ。イチアト。",
+        "ranges": [
+          [
+            766,
+            786
+          ]
+        ],
+        "xyxy": [
+          3247,
+          1257,
+          3299,
+          1898
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014081",
+        "fields": {
+          "headword": [
+            "最後"
+          ],
+          "reading": [
+            "さい-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モ後ナルヿ。イチアト。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-こう(名)【再興】再ビ興スヿ。復タ興ルヿ。「家名ー」",
+        "ranges": [
+          [
+            786,
+            812
+          ]
+        ],
+        "xyxy": [
+          3180,
+          1254,
+          3252,
+          2066
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014082",
+        "fields": {
+          "headword": [
+            "再興"
+          ],
+          "reading": [
+            "さい-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "再ビ興スヿ。復タ興ルヿ。「家名ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-こく(名)【西國】(一)西ノ方ノ國。(二)九州ノ一名。",
+        "ranges": [
+          [
+            812,
+            840
+          ]
+        ],
+        "xyxy": [
+          2997,
+          1252,
+          3117,
+          2050
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014083",
+        "fields": {
+          "headword": [
+            "西國"
+          ],
+          "reading": [
+            "さい-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "西ノ方ノ國。",
+            "九州ノ一名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-こく(名)【在國】國許ニ居ルヿ。",
+        "ranges": [
+          [
+            840,
+            854
+          ]
+        ],
+        "xyxy": [
+          2928,
+          1251,
+          2988,
+          1810
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014084",
+        "fields": {
+          "headword": [
+            "在國"
+          ],
+          "reading": [
+            "ざい-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "國許ニ居ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-ごふ(名)【罪業】罪トナル業。「ー深シ」",
+        "ranges": [
+          [
+            854,
+            876
+          ]
+        ],
+        "xyxy": [
+          2867,
+          1252,
+          2947,
+          1927
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014085",
+        "fields": {
+          "headword": [
+            "罪業"
+          ],
+          "reading": [
+            "ざい-ごふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "罪トナル業。「ー深シ」"
+          ]
+        }
+      },
+      {
+        "quote": "さい-こん(名)【再建】再ビ建ツルヿ。「本堂ー」",
+        "ranges": [
+          [
+            876,
+            895
+          ]
+        ],
+        "xyxy": [
+          2800,
+          1252,
+          2867,
+          1945
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014086",
+        "fields": {
+          "headword": [
+            "再建"
+          ],
+          "reading": [
+            "さい-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "再ビ建ツルヿ。「本堂ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-さい(副)【再再】タビタビ。シバシバ。度度。「ー起ル」",
+        "ranges": [
+          [
+            895,
+            920
+          ]
+        ],
+        "xyxy": [
+          2740,
+          1249,
+          2798,
+          2075
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014087",
+        "fields": {
+          "headword": [
+            "再再"
+          ],
+          "reading": [
+            "さい-さい"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "タビタビ。シバシバ。度度。「ー起ル」"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-ざい(名)【在在】ココカシコノ在鄕。村落",
+        "ranges": [
+          [
+            920,
+            943
+          ]
+        ],
+        "xyxy": [
+          2671,
+          1247,
+          2754,
+          1945
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014088",
+        "fields": {
+          "headword": [
+            "在在"
+          ],
+          "reading": [
+            "ざい-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココカシコノ在鄕。村落"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-ざい-しよ-しよ(名)【在在處處】ココカシコ。ソコココ。",
+        "ranges": [
+          [
+            943,
+            971
+          ]
+        ],
+        "xyxy": [
+          2605,
+          1246,
+          2667,
+          2059
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014089",
+        "fields": {
+          "headword": [
+            "在在處處"
+          ],
+          "reading": [
+            "ざい-ざい-しよ-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココカシコ。ソコココ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-さう(名)【洒掃】塵ヲ掃ヒ、水ヲ洒グヿ。フキサウヂ。",
+        "ranges": [
+          [
+            971,
+            1000
+          ]
+        ],
+        "xyxy": [
+          2490,
+          1247,
+          2620,
+          2061
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014090",
+        "fields": {
+          "headword": [
+            "洒掃"
+          ],
+          "reading": [
+            "さい-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "塵ヲ掃ヒ、水ヲ洒グヿ。フキサウヂ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-さう-らう(名)【採桑老】舞樂ノ曲ノ名。",
+        "ranges": [
+          [
+            1000,
+            1023
+          ]
+        ],
+        "xyxy": [
+          2434,
+          1228,
+          2495,
+          1927
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014091",
+        "fields": {
+          "headword": [
+            "採桑老"
+          ],
+          "reading": [
+            "さい-さう-らう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "舞樂ノ曲ノ名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さいさき(名)〔幸先ノ音便〕(一)吉キ前表。吉兆(二)自然銅ノ異名。(飛彈ノ金山)",
+        "ranges": [
+          [
+            1024,
+            1067
+          ]
+        ],
+        "xyxy": [
+          3930,
+          2117,
+          4059,
+          2936
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014092",
+        "fields": {
+          "headword": [
+            "さいさき"
+          ],
+          "reading": [
+            "さいさき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "吉キ前表。吉兆",
+            "自然銅ノ異名。(飛彈ノ金山)"
+          ],
+          "annotations": [
+            "〔幸先ノ音便〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-さく(名)【細作】間者ニ同ジ。",
+        "ranges": [
+          [
+            1067,
+            1080
+          ]
+        ],
+        "xyxy": [
+          3860,
+          2114,
+          3925,
+          2655
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014093",
+        "fields": {
+          "headword": [
+            "細作"
+          ],
+          "reading": [
+            "さい-さく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "間者ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-さん(副)【再三】フタタビ。ミタビ。二度三度。シバシバ。タビタビ。「ー再四」",
+        "ranges": [
+          [
+            1080,
+            1118
+          ]
+        ],
+        "xyxy": [
+          3740,
+          2115,
+          3860,
+          2926
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014094",
+        "fields": {
+          "headword": [
+            "再三"
+          ],
+          "reading": [
+            "さい-さん"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "フタタビ。ミタビ。二度三度。シバシバ。タビタビ。「ー再四」"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-さん(名)【財產】人ノ所有ノ動產、不動產。身代。身上。",
+        "ranges": [
+          [
+            1118,
+            1145
+          ]
+        ],
+        "xyxy": [
+          3607,
+          2114,
+          3735,
+          2928
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014095",
+        "fields": {
+          "headword": [
+            "財產"
+          ],
+          "reading": [
+            "ざい-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ノ所有ノ動產、不動產。身代。身上。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-し(名)【妻子】(一)妻ト子ト。「ー眷屬」(二)單ニ、妻。「ナツカシキさいしト打頷マムニ、イカナル人ノさいしナラムト、行末見タク思ヒケレバ」",
+        "ranges": [
+          [
+            1145,
+            1219
+          ]
+        ],
+        "xyxy": [
+          3425,
+          2109,
+          3621,
+          2934
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014096",
+        "fields": {
+          "headword": [
+            "妻子"
+          ],
+          "reading": [
+            "さい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妻ト子ト。「ー眷屬」",
+            "單ニ、妻。「ナツカシキさいしト打頷マムニ、イカナル人ノさいしナラムト、行末見タク思ヒケレバ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-し(名)【才子】才アル人。サイブツ。",
+        "ranges": [
+          [
+            1219,
+            1237
+          ]
+        ],
+        "xyxy": [
+          3356,
+          2107,
+          3425,
+          2695
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014097",
+        "fields": {
+          "headword": [
+            "才子"
+          ],
+          "reading": [
+            "さい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "才アル人。サイブツ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-し(名)【祭祀】マツリ。",
+        "ranges": [
+          [
+            1237,
+            1249
+          ]
+        ],
+        "xyxy": [
+          3297,
+          2109,
+          3356,
+          2506
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014098",
+        "fields": {
+          "headword": [
+            "祭祀"
+          ],
+          "reading": [
+            "さい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マツリ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-し(名)【祭資】祭ノ供物ノ資金。",
+        "ranges": [
+          [
+            1249,
+            1270
+          ]
+        ],
+        "xyxy": [
+          3236,
+          2110,
+          3302,
+          2687
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014099",
+        "fields": {
+          "headword": [
+            "祭資"
+          ],
+          "reading": [
+            "さい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "祭ノ供物ノ資金。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じ(名)【細字】細カニ書キタル文字。",
+        "ranges": [
+          [
+            1270,
+            1289
+          ]
+        ],
+        "xyxy": [
+          3178,
+          2112,
+          3233,
+          2740
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014100",
+        "fields": {
+          "headword": [
+            "細字"
+          ],
+          "reading": [
+            "さい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "細カニ書キタル文字。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-じ(名)【細事】小事トイフニ同ジ。",
+        "ranges": [
+          [
+            1289,
+            1307
+          ]
+        ],
+        "xyxy": [
+          3111,
+          2104,
+          3191,
+          2697
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014101",
+        "fields": {
+          "headword": [
+            "細事"
+          ],
+          "reading": [
+            "さい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "小事トイフニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じ(名)【歲次】深キ意義ナク、年ヲ記セル後ニ添フル語。支那ノ天文學ニ、二十八宿ヲ分チテ、十二次トシ、歲星(木星)ハ、十二年ニシテ天ヲ周ル、即チ年ニ一次ヲ行クナリ。「明治元年ー戊辰」",
+        "ranges": [
+          [
+            1307,
+            1396
+          ]
+        ],
+        "xyxy": [
+          2859,
+          2109,
+          3124,
+          2921
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014102",
+        "fields": {
+          "headword": [
+            "歲次"
+          ],
+          "reading": [
+            "さい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "深キ意義ナク、年ヲ記セル後ニ添フル語。支那ノ天文學ニ、二十八宿ヲ分チテ、十二次トシ、歲星(木星)ハ、十二年ニシテ天ヲ周ル、即チ年ニ一次ヲ行クナリ。「明治元年ー戊辰」"
+          ]
+        }
+      },
+      {
+        "quote": "さい-じ(名)【祭事】マツリノコト。マツリ。",
+        "ranges": [
+          [
+            1396,
+            1416
+          ]
+        ],
+        "xyxy": [
+          2795,
+          2104,
+          2855,
+          2663
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014103",
+        "fields": {
+          "headword": [
+            "祭事"
+          ],
+          "reading": [
+            "さい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マツリノコト。マツリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じ(副)【際次】時。ヲリ。「御ヒタヒ、アゲサセ給ヘルさいじ、御ワケメノ御グシノ、イササカ、ヨリテ、シルク見エサセ給フナド」",
+        "ranges": [
+          [
+            1416,
+            1478
+          ]
+        ],
+        "xyxy": [
+          2607,
+          2086,
+          2809,
+          2918
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014104",
+        "fields": {
+          "headword": [
+            "際次"
+          ],
+          "reading": [
+            "さい-じ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "時。ヲリ。「御ヒタヒ、アゲサセ給ヘルさいじ、御ワケメノ御グシノ、イササカ、ヨリテ、シルク見エサセ給フナド」"
+          ]
+        }
+      },
+      {
+        "quote": "さい-しう(名)【最終】最モ終ナルヿ。イチアト。",
+        "ranges": [
+          [
+            1478,
+            1503
+          ]
+        ],
+        "xyxy": [
+          2541,
+          2099,
+          2612,
+          2771
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014105",
+        "fields": {
+          "headword": [
+            "最終"
+          ],
+          "reading": [
+            "さい-しう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モ終ナルヿ。イチアト。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-しき(名)【彩色】イロドリ。ヱドリ。",
+        "ranges": [
+          [
+            1503,
+            1520
+          ]
+        ],
+        "xyxy": [
+          2478,
+          2100,
+          2537,
+          2666
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014106",
+        "fields": {
+          "headword": [
+            "彩色"
+          ],
+          "reading": [
+            "さい-しき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イロドリ。ヱドリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さいし-く(他動・規・一)〔彩色ノ音ヲハタラカス〕彩色ヲナス。イロドル。エドル。「御顏ハ、色色ニ、さいしき給ヒテ、鏡ニ映レル影ヲ見給テ」",
+        "ranges": [
+          [
+            1520,
+            1552
+          ],
+          [
+            1553,
+            1600
+          ]
+        ],
+        "xyxy": [
+          2134,
+          421,
+          2475,
+          2902
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014107",
+        "fields": {
+          "headword": [
+            "さいし-く"
+          ],
+          "reading": [
+            "さいし-く"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "〔彩色ノ音ヲハタラカス〕彩色ヲナス。イロドル。エドル。「御顏ハ、色色ニ、さいしき給ヒテ、鏡ニ映レル影ヲ見給テ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じつ(名)【祭日】マツリビ。",
+        "ranges": [
+          [
+            1600,
+            1614
+          ]
+        ],
+        "xyxy": [
+          2073,
+          389,
+          2129,
+          843
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014108",
+        "fields": {
+          "headword": [
+            "祭日"
+          ],
+          "reading": [
+            "さい-じつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マツリビ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-しん(名)【細辛】古名、ヒキノヒタヒグサ。草ノ名、葉ハ、かもあふひニ似テ、長ミアリテ、毛ナシ、春、新葉ノ生ズレバ、根ノ上ニ三瓣紫黑ノ小花ヲ開ク、根ヲ藥用トス。",
+        "ranges": [
+          [
+            1614,
+            1696
+          ]
+        ],
+        "xyxy": [
+          1831,
+          387,
+          2071,
+          1203
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014109",
+        "fields": {
+          "headword": [
+            "細辛"
+          ],
+          "reading": [
+            "さい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古名、ヒキノヒタヒグサ。草ノ名、葉ハ、かもあふひニ似テ、長ミアリテ、毛ナシ、春、新葉ノ生ズレバ、根ノ上ニ三瓣紫黑ノ小花ヲ開ク、根ヲ藥用トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じん(名)【才人】(一)才アル人。(二)詩文ナドニ堪能ナル人。「亦果テテ退出スル博士さいじんドモ召シテ、マタマタ文作ラセ給フ」",
+        "ranges": [
+          [
+            1696,
+            1761
+          ]
+        ],
+        "xyxy": [
+          1646,
+          384,
+          1840,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014110",
+        "fields": {
+          "headword": [
+            "才人"
+          ],
+          "reading": [
+            "さい-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "才アル人。",
+            "詩文ナドニ堪能ナル人。「亦果テテ退出スル博士さいじんドモ召シテ、マタマタ文作ラセ給フ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-しやう(名)【宰相】(一)政府ノ大政ヲ總理スル官、即チ、執政大臣ノ通稱。(二)參議ノ異稱。",
+        "ranges": [
+          [
+            1761,
+            1808
+          ]
+        ],
+        "xyxy": [
+          1521,
+          384,
+          1644,
+          1201
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014111",
+        "fields": {
+          "headword": [
+            "宰相"
+          ],
+          "reading": [
+            "さい-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政府ノ大政ヲ總理スル官、即チ、執政大臣ノ通稱。",
+            "參議ノ異稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じやう(名)【最上】最モ上ナルヿ。第一ニ勝レタルヿ。",
+        "ranges": [
+          [
+            1808,
+            1834
+          ]
+        ],
+        "xyxy": [
+          1402,
+          381,
+          1529,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014112",
+        "fields": {
+          "headword": [
+            "最上"
+          ],
+          "reading": [
+            "さい-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モ上ナルヿ。第一ニ勝レタルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-しやう(名)【罪障】佛說ニ、罪業ノ、往生ノ障トナルヿ。「ー消滅」",
+        "ranges": [
+          [
+            1834,
+            1866
+          ]
+        ],
+        "xyxy": [
+          1267,
+          381,
+          1402,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014113",
+        "fields": {
+          "headword": [
+            "罪障"
+          ],
+          "reading": [
+            "ざい-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛說ニ、罪業ノ、往生ノ障トナルヿ。「ー消滅」"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-じやう(名)【罪狀】罪ノ事柄。「ー明白ナリ」",
+        "ranges": [
+          [
+            1866,
+            1887
+          ]
+        ],
+        "xyxy": [
+          1205,
+          384,
+          1269,
+          1136
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014114",
+        "fields": {
+          "headword": [
+            "罪狀"
+          ],
+          "reading": [
+            "ざい-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "罪ノ事柄。「ー明白ナリ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-じやう(名)【在城】城ニ住ミテ居ルヿ。",
+        "ranges": [
+          [
+            1887,
+            1907
+          ]
+        ],
+        "xyxy": [
+          1135,
+          381,
+          1201,
+          1041
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014115",
+        "fields": {
+          "headword": [
+            "在城"
+          ],
+          "reading": [
+            "ざい-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "城ニ住ミテ居ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-しゆ(名)【祭主】(一)伊勢神宮ノ神人ノ長、祭事ヲ總判ス。次ニ宮司アリ、祭祀ニモ奉仕シ、專ラ〓務ヲ統ブ。其下ニ禰宜アリ、神膳ヲ供撤シ、殿內一切ノ事ヲ管シ、臨時、祈禱、祓除ヲ爲シ、廟務ヲモ處辨ス。巫女ハ神樂等ノ事ヲ掌ル。(二)祭祀、神葬祭、等ヲ行フ主。",
+        "ranges": [
+          [
+            1907,
+            2032
+          ]
+        ],
+        "xyxy": [
+          774,
+          387,
+          1136,
+          1205
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014116",
+        "fields": {
+          "headword": [
+            "祭主"
+          ],
+          "reading": [
+            "さい-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "伊勢神宮ノ神人ノ長、祭事ヲ總判ス。次ニ宮司アリ、祭祀ニモ奉仕シ、專ラ〓務ヲ統ブ。其下ニ禰宜アリ、神膳ヲ供撤シ、殿內一切ノ事ヲ管シ、臨時、祈禱、祓除ヲ爲シ、廟務ヲモ處辨ス。巫女ハ神樂等ノ事ヲ掌ル。",
+            "祭祀、神葬祭、等ヲ行フ主。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-しゆ(名)【祭酒】大學頭ノ唐名。",
+        "ranges": [
+          [
+            2032,
+            2047
+          ]
+        ],
+        "xyxy": [
+          706,
+          381,
+          767,
+          984
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014117",
+        "fields": {
+          "headword": [
+            "祭酒"
+          ],
+          "reading": [
+            "さい-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "大學頭ノ唐名。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-しゆ(名)【債主】貸主。カシテ。",
+        "ranges": [
+          [
+            2047,
+            2064
+          ]
+        ],
+        "xyxy": [
+          645,
+          381,
+          706,
+          934
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:014118",
+        "fields": {
+          "headword": [
+            "債主"
+          ],
+          "reading": [
+            "さい-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "貸主。カシテ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-じゆうけい(名)【再從兄】年上ノイヤイトコ。",
+        "ranges": [
+          [
+            2065,
+            2088
+          ]
+        ],
+        "xyxy": [
+          2187,
+          1247,
+          2241,
+          1980
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014119",
+        "fields": {
+          "headword": [
+            "再從兄"
+          ],
+          "reading": [
+            "さい-じゆうけい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "年上ノイヤイトコ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-じゆうてい(名)【再從弟】年下ノイヤイトコ。",
+        "ranges": [
+          [
+            2088,
+            2109
+          ]
+        ],
+        "xyxy": [
+          2132,
+          1247,
+          2191,
+          1980
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014120",
+        "fields": {
+          "headword": [
+            "再從弟"
+          ],
+          "reading": [
+            "さい-じゆうてい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "年下ノイヤイトコ。"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-しゆく(名)【在宿】他出セズシテ家ニ居ルヿ。在宅。",
+        "ranges": [
+          [
+            2109,
+            2135
+          ]
+        ],
+        "xyxy": [
+          2015,
+          1244,
+          2129,
+          2055
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014121",
+        "fields": {
+          "headword": [
+            "在宿"
+          ],
+          "reading": [
+            "ざい-しゆく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他出セズシテ家ニ居ルヿ。在宅。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-しゆつ(名)【歲出】歲入ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2135,
+            2155
+          ]
+        ],
+        "xyxy": [
+          1951,
+          1244,
+          2007,
+          1874
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014122",
+        "fields": {
+          "headword": [
+            "歲出"
+          ],
+          "reading": [
+            "さい-しゆつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "歲入ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-しよ(名)【最初】最モ初メナルヿ。第一ニ先ナルヿ。初手。最始",
+        "ranges": [
+          [
+            2155,
+            2189
+          ]
+        ],
+        "xyxy": [
+          1834,
+          1241,
+          1959,
+          2065
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014123",
+        "fields": {
+          "headword": [
+            "最初"
+          ],
+          "reading": [
+            "さい-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モ初メナルヿ。第一ニ先ナルヿ。初手。最始"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-しよ(名)【在所】(一)アルトコロ。アリカ。所在(二)田舍ニアル己ガ住家。故鄕。鄕里(三)知行所。采邑",
+        "ranges": [
+          [
+            2189,
+            2242
+          ]
+        ],
+        "xyxy": [
+          1646,
+          1241,
+          1832,
+          2071
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014124",
+        "fields": {
+          "headword": [
+            "在所"
+          ],
+          "reading": [
+            "ざい-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アルトコロ。アリカ。所在",
+            "田舍ニアル己ガ住家。故鄕。鄕里",
+            "知行所。采邑"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-しよく(名)彩色ニ同ジ。",
+        "ranges": [
+          [
+            2242,
+            2258
+          ]
+        ],
+        "xyxy": [
+          1579,
+          1241,
+          1635,
+          1705
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014125",
+        "fields": {
+          "headword": [
+            "さい-しよく"
+          ],
+          "reading": [
+            "さい-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "彩色ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-しよく(名)【在職】役ヲ勤メテ居ルヿ。",
+        "ranges": [
+          [
+            2258,
+            2280
+          ]
+        ],
+        "xyxy": [
+          1514,
+          1240,
+          1577,
+          1906
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014126",
+        "fields": {
+          "headword": [
+            "在職"
+          ],
+          "reading": [
+            "ざい-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "役ヲ勤メテ居ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "さいす(名)祭主ニ同ジ。「破子ヲ、さいす輔近、カリテ返ストテ、カリノコヲ入レテ」",
+        "ranges": [
+          [
+            2280,
+            2325
+          ]
+        ],
+        "xyxy": [
+          1394,
+          1224,
+          1528,
+          2052
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014127",
+        "fields": {
+          "headword": [
+            "さいす"
+          ],
+          "reading": [
+            "さいす"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "祭主ニ同ジ。「破子ヲ、さいす輔近、カリテ返ストテ、カリノコヲ入レテ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-せ(名)【在世】世ニ生キテアル間。ナガラヘ居ル時。存命。",
+        "ranges": [
+          [
+            2325,
+            2355
+          ]
+        ],
+        "xyxy": [
+          1266,
+          1239,
+          1382,
+          2065
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014128",
+        "fields": {
+          "headword": [
+            "在世"
+          ],
+          "reading": [
+            "ざい-せ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "世ニ生キテアル間。ナガラヘ居ル時。存命。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-せい(名)【再生】死ヌベカリシガ再ビ生クルヿ。ヨミガヘルヿ。イキガヘルヿ。「ーノ思ヒ」ーノ恩」",
+        "ranges": [
+          [
+            2355,
+            2399
+          ]
+        ],
+        "xyxy": [
+          1143,
+          1241,
+          1264,
+          2052
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014129",
+        "fields": {
+          "headword": [
+            "再生"
+          ],
+          "reading": [
+            "さい-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "死ヌベカリシガ再ビ生クルヿ。ヨミガヘルヿ。イキガヘルヿ。「ーノ思ヒ」ーノ恩」"
+          ]
+        }
+      },
+      {
+        "quote": "さい-せい(名)【歲星】木星ノ一名。",
+        "ranges": [
+          [
+            2399,
+            2416
+          ]
+        ],
+        "xyxy": [
+          1078,
+          1239,
+          1138,
+          1787
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014130",
+        "fields": {
+          "headword": [
+            "歲星"
+          ],
+          "reading": [
+            "さい-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "木星ノ一名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-せい(名)【財政】金錢ノ出ヅルヲ計リテ出スヲナスヿ。",
+        "ranges": [
+          [
+            2416,
+            2441
+          ]
+        ],
+        "xyxy": [
+          964,
+          1236,
+          1072,
+          2052
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014131",
+        "fields": {
+          "headword": [
+            "財政"
+          ],
+          "reading": [
+            "ざい-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "金錢ノ出ヅルヲ計リテ出スヲナスヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-せう(名)【最小】最モチヒサキヿ。",
+        "ranges": [
+          [
+            2441,
+            2460
+          ]
+        ],
+        "xyxy": [
+          895,
+          1239,
+          969,
+          1810
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014132",
+        "fields": {
+          "headword": [
+            "最小"
+          ],
+          "reading": [
+            "さい-せう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モチヒサキヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-せう(名)【最少】最モスクナキヿ。",
+        "ranges": [
+          [
+            2460,
+            2480
+          ]
+        ],
+        "xyxy": [
+          834,
+          1239,
+          905,
+          1784
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014133",
+        "fields": {
+          "headword": [
+            "最少"
+          ],
+          "reading": [
+            "さい-せう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モスクナキヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ざい-せき(副)【在昔】ムカシ。",
+        "ranges": [
+          [
+            2480,
+            2493
+          ]
+        ],
+        "xyxy": [
+          773,
+          1239,
+          839,
+          1678
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014134",
+        "fields": {
+          "headword": [
+            "在昔"
+          ],
+          "reading": [
+            "ざい-せき"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "ムカシ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-せつ(名)【歲殺】八將神ノ一、其年ノ此方角ニ向ヒテ、嫁取ラズ、又、藝始メヲ忌ムトス。",
+        "ranges": [
+          [
+            2493,
+            2537
+          ]
+        ],
+        "xyxy": [
+          648,
+          1220,
+          765,
+          2049
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:014135",
+        "fields": {
+          "headword": [
+            "歲殺"
+          ],
+          "reading": [
+            "さい-せつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "八將神ノ一、其年ノ此方角ニ向ヒテ、嫁取ラズ、又、藝始メヲ忌ムトス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-せふ(名)【妻妾】妻ト妾ト。",
+        "ranges": [
+          [
+            2538,
+            2554
+          ]
+        ],
+        "xyxy": [
+          2187,
+          2096,
+          2251,
+          2594
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014136",
+        "fields": {
+          "headword": [
+            "妻妾"
+          ],
+          "reading": [
+            "さい-せふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妻ト妾ト。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-せん(名)【賽錢】神佛ノ報賽ニ奉ツル錢。香火錢",
+        "ranges": [
+          [
+            2554,
+            2577
+          ]
+        ],
+        "xyxy": [
+          2071,
+          2099,
+          2185,
+          2841
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014137",
+        "fields": {
+          "headword": [
+            "賽錢"
+          ],
+          "reading": [
+            "さい-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神佛ノ報賽ニ奉ツル錢。香火錢"
+          ]
+        }
+      },
+      {
+        "quote": "さい-ぜん(副)【最前】最モ前ニ。初ニ。",
+        "ranges": [
+          [
+            2577,
+            2592
+          ]
+        ],
+        "xyxy": [
+          2007,
+          2096,
+          2065,
+          2657
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014138",
+        "fields": {
+          "headword": [
+            "最前"
+          ],
+          "reading": [
+            "さい-ぜん"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "最モ前ニ。初ニ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さいそ(名)最初ニ同ジ。「說經ストイフ所ニ、さいそニ行キヌル人コソ」正月一日ノ早朝、さいそニ鼻ヒタル人」",
+        "ranges": [
+          [
+            2592,
+            2644
+          ]
+        ],
+        "xyxy": [
+          1834,
+          2080,
+          2004,
+          2907
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014139",
+        "fields": {
+          "headword": [
+            "さいそ"
+          ],
+          "reading": [
+            "さいそ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最初ニ同ジ。「說經ストイフ所ニ、さいそニ行キヌル人コソ」正月一日ノ早朝、さいそニ鼻ヒタル人」"
+          ]
+        }
+      },
+      {
+        "quote": "さい-そく(名)【催促】モヨホシウナガスヿ。ハタルヿ。セツクヿ。督促",
+        "ranges": [
+          [
+            2644,
+            2676
+          ]
+        ],
+        "xyxy": [
+          1699,
+          2094,
+          1824,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014140",
+        "fields": {
+          "headword": [
+            "催促"
+          ],
+          "reading": [
+            "さい-そく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モヨホシウナガスヿ。ハタルヿ。セツクヿ。督促"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-ぞく(名)【在俗】俗體ニテアルヿ、僧トナラズシテアルヿ。",
+        "ranges": [
+          [
+            2676,
+            2706
+          ]
+        ],
+        "xyxy": [
+          1585,
+          2095,
+          1697,
+          2907
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014141",
+        "fields": {
+          "headword": [
+            "在俗"
+          ],
+          "reading": [
+            "ざい-ぞく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "俗體ニテアルヿ、僧トナラズシテアルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-たい(名)【妻帶】妻ヲモテルヿ。",
+        "ranges": [
+          [
+            2706,
+            2725
+          ]
+        ],
+        "xyxy": [
+          1513,
+          2094,
+          1589,
+          2632
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014142",
+        "fields": {
+          "headword": [
+            "妻帶"
+          ],
+          "reading": [
+            "さい-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妻ヲモテルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-だい(名)【菜代】飯ノ菜ノ料。",
+        "ranges": [
+          [
+            2725,
+            2740
+          ]
+        ],
+        "xyxy": [
+          1448,
+          2094,
+          1511,
+          2623
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014143",
+        "fields": {
+          "headword": [
+            "菜代"
+          ],
+          "reading": [
+            "さい-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "飯ノ菜ノ料。"
+          ]
+        }
+      },
+      {
+        "quote": "さい-だい(名)【最大】最モオホイナルヿ。",
+        "ranges": [
+          [
+            2740,
+            2759
+          ]
+        ],
+        "xyxy": [
+          1386,
+          2094,
+          1447,
+          2687
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014144",
+        "fields": {
+          "headword": [
+            "最大"
+          ],
+          "reading": [
+            "さい-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モオホイナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さい-だい(名)【細大】コマカナルト、オホイナルト。巨細。「ー遺サズ」",
+        "ranges": [
+          [
+            2759,
+            2792
+          ]
+        ],
+        "xyxy": [
+          1262,
+          2094,
+          1386,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014145",
+        "fields": {
+          "headword": [
+            "細大"
+          ],
+          "reading": [
+            "さい-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "コマカナルト、オホイナルト。巨細。「ー遺サズ」"
+          ]
+        }
+      },
+      {
+        "quote": "ざい-たく(名)【在宅】他行セズシテ、己ガ家ニアルヿ。在宿。在家",
+        "ranges": [
+          [
+            2792,
+            2821
+          ]
+        ],
+        "xyxy": [
+          1136,
+          2096,
+          1260,
+          2918
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014146",
+        "fields": {
+          "headword": [
+            "在宅"
+          ],
+          "reading": [
+            "ざい-たく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他行セズシテ、己ガ家ニアルヿ。在宿。在家"
+          ]
+        }
+      },
+      {
+        "quote": "さいだ-じほ(名)【齋田鹽】阿州、板野郡、齋田、撫養ノ諸村ニ產スル鹽。",
+        "ranges": [
+          [
+            2821,
+            2856
+          ]
+        ],
+        "xyxy": [
+          1019,
+          2094,
+          1134,
+          2902
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014147",
+        "fields": {
+          "headword": [
+            "齋田鹽"
+          ],
+          "reading": [
+            "さいだ-じほ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "阿州、板野郡、齋田、撫養ノ諸村ニ產スル鹽。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さいたづま(名)〔さいたハ割出ノ音便轉、づまハ芽ノ相對ヘル義ト云〕春ノ若草ノ稱ナリトイフ。「ウラワカキ、彌生ノ野ノさいたづま、春ハ末葉ニナリニケル哉」さいたづま、マダウラワカシ、三吉野ノ、霞隱レニ、雉子鳴クナリ」或云、虎杖ノ一名ナリト。",
+        "ranges": [
+          [
+            2856,
+            2976
+          ]
+        ],
+        "xyxy": [
+          706,
+          2075,
+          1014,
+          2905
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:014148",
+        "fields": {
+          "headword": [
+            "さいたづま"
+          ],
+          "reading": [
+            "さいたづま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔さいたハ割出ノ音便轉、づまハ芽ノ相對ヘル義ト云〕春ノ若草ノ稱ナリトイフ。「ウラワカキ、彌生ノ野ノさいたづま、春ハ末葉ニナリニケル哉」さいたづま、マダウラワカシ、三吉野ノ、霞隱レニ、雉子鳴クナリ」或云、虎杖ノ一名ナリト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "さいだて(名)【戲射】〔小射楯ノ義カト云〕射ヲ習フ",
+        "ranges": [
+          [
+            2976,
+            3001
+          ]
+        ],
+        "xyxy": [
+          640,
+          2075,
+          705,
+          2904
+        ],
+        "location": "左頁下段",
+        "hold": "次コマへ続く",
+        "index_id": "GENKAI:014149",
+        "fields": {
+          "headword": [
+            "戲射"
+          ],
+          "reading": [
+            "さいだて"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔小射楯ノ義カト云〕射ヲ習フ"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "さいぐう-れう(名)【齋宮寮】イツキノミヤノツカサ。齋宮ノ事ヲ掌ル寮。さいぐさまつり(名)【三枝祭】大和ノ率川ノ社ノ孟夏ノ祭事、三枝ノ葉ヲ以テ酒樽ヲ飾リテ祭ル。(さきくさノ條、見合ハスベシ)さい-くつ(名)【採掘】地ヲ堀リ起シテ、物ヲ採ルヿ。",
+    "さいく-にん(名)【細工人】細工ヲスル工。",
+    "さい-くん(名)【細君】(一)他人ニ對シテ己ガ妻ヲ呼ブ語。(二)誤リテ、他人ノ妻ノ敬稱。令閨",
+    "ざい-くわ(名)【罪科】罪ノ科。咎。「ーニ處ス」さい-くわい(名)【再會】再ビ出會フヿ。さい-くわい(名)【際會】出會フヿ。デクハスヿ。「君臣ノー」風雲ー」",
+    "さい-くわい(副)【崔嵬】山ナドノ、高大ニ峙テル狀ニイフ語。ざい-くわい(名)【罪魁】罪ヲ犯セルモノドモノ張本人。ざい-くわん(名)【在官】官ヲ勤メテアルヿ。在勤。",
+    "ざい-け(名)【在家】(一)在俗ノ人ノ家。(出家ノ僧家ヨリイフ語)(二)在鄕ノ家。ヰナカヤ。村家",
+    "ざい-け(名)【濟家】臨濟宗ノ寺。さい-げい(名)【才藝】才ト藝ト。さい-けう(名)歲刑ノ誤。",
+    "さい-けつ(名)【裁決】裁判シテ決定スルヿ。さい-げつ(名)【歲月】トシツキ。さい-けん(名)【細見】精細シク見ルベク作レルモノ。(多ク地圖ノ製ナドニイフ)「京都ノー繪圖」",
+    "さい-げん(名)【際限】カギリ。ハテ。「ーナシ」ーアルベカラズ」盡期",
+    "さい-こ(名)【柴胡】古名ノゼリ。草ノ名、春、地ニ就キテ叢生ス、葉、細長シ、後ニ莖ヲ立ツレバ、其葉短シ、秋、梢ノ葉ノ間ニ枝ヲ分チテ、小黃花、聚リ開ク、花、實、茴香ニ似タリ、根ヲ藥トス。",
+    "さい-ご(名)【最期】命ノ果ツル時。今際ノ時。シニギハ。臨終。末後。臨死さい-ご(名)【最後】最モ後ナルヿ。イチアト。さい-こう(名)【再興】再ビ興スヿ。復タ興ルヿ。「家名ー」",
+    "さい-こく(名)【西國】(一)西ノ方ノ國。(二)九州ノ一名。",
+    "ざい-こく(名)【在國】國許ニ居ルヿ。ざい-ごふ(名)【罪業】罪トナル業。「ー深シ」さい-こん(名)【再建】再ビ建ツルヿ。「本堂ー」",
+    "さい-さい(副)【再再】タビタビ。シバシバ。度度。「ー起ル」ざい-ざい(名)【在在】ココカシコノ在鄕。村落ざい-ざい-しよ-しよ(名)【在在處處】ココカシコ。ソコココ。",
+    "さい-さう(名)【洒掃】塵ヲ掃ヒ、水ヲ洒グヿ。フキサウヂ。さい-さう-らう(名)【採桑老】舞樂ノ曲ノ名。",
+    "さいさき(名)〔幸先ノ音便〕(一)吉キ前表。吉兆(二)自然銅ノ異名。(飛彈ノ金山)",
+    "さい-さく(名)【細作】間者ニ同ジ。さい-さん(副)【再三】フタタビ。ミタビ。二度三度。シバシバ。タビタビ。「ー再四」ざい-さん(名)【財產】人ノ所有ノ動產、不動產。身代。身上。",
+    "さい-し(名)【妻子】(一)妻ト子ト。「ー眷屬」(二)單ニ、妻。「ナツカシキさいしト打頷マムニ、イカナル人ノさいしナラムト、行末見タク思ヒケレバ」",
+    "さい-し(名)【才子】才アル人。サイブツ。さい-し(名)【祭祀】マツリ。さい-し(名)【祭資】祭ノ供物ノ資金。",
+    "さい-じ(名)【細字】細カニ書キタル文字。さい-じ(名)【細事】小事トイフニ同ジ。",
+    "さい-じ(名)【歲次】深キ意義ナク、年ヲ記セル後ニ添フル語。支那ノ天文學ニ、二十八宿ヲ分チテ、十二次トシ、歲星(木星)ハ、十二年ニシテ天ヲ周ル、即チ年ニ一次ヲ行クナリ。「明治元年ー戊辰」さい-じ(名)【祭事】マツリノコト。マツリ。",
+    "さい-じ(副)【際次】時。ヲリ。「御ヒタヒ、アゲサセ給ヘルさいじ、御ワケメノ御グシノ、イササカ、ヨリテ、シルク見エサセ給フナド」さい-しう(名)【最終】最モ終ナルヿ。イチアト。さい-しき(名)【彩色】イロドリ。ヱドリ。",
+    "さいし-く(他動・規・一)〔彩色ノ音ヲハタラカス〕彩色ヲナス。イロドル。エドル。「御顏ハ、色色ニ、さいしき給ヒテ、鏡ニ映レル影ヲ見給テ」",
+    "さい-じつ(名)【祭日】マツリビ。さい-しん(名)【細辛】古名、ヒキノヒタヒグサ。草ノ名、葉ハ、かもあふひニ似テ、長ミアリテ、毛ナシ、春、新葉ノ生ズレバ、根ノ上ニ三瓣紫黑ノ小花ヲ開ク、根ヲ藥用トス。",
+    "さい-じん(名)【才人】(一)才アル人。(二)詩文ナドニ堪能ナル人。「亦果テテ退出スル博士さいじんドモ召シテ、マタマタ文作ラセ給フ」",
+    "さい-しやう(名)【宰相】(一)政府ノ大政ヲ總理スル官、即チ、執政大臣ノ通稱。(二)參議ノ異稱。",
+    "さい-じやう(名)【最上】最モ上ナルヿ。第一ニ勝レタルヿ。ざい-しやう(名)【罪障】佛說ニ、罪業ノ、往生ノ障トナルヿ。「ー消滅」ざい-じやう(名)【罪狀】罪ノ事柄。「ー明白ナリ」",
+    "ざい-じやう(名)【在城】城ニ住ミテ居ルヿ。",
+    "さい-しゆ(名)【祭主】(一)伊勢神宮ノ神人ノ長、祭事ヲ總判ス。次ニ宮司アリ、祭祀ニモ奉仕シ、專ラ〓務ヲ統ブ。其下ニ禰宜アリ、神膳ヲ供撤シ、殿內一切ノ事ヲ管シ、臨時、祈禱、祓除ヲ爲シ、廟務ヲモ處辨ス。巫女ハ神樂等ノ事ヲ掌ル。(二)祭祀、神葬祭、等ヲ行フ主。",
+    "さい-しゆ(名)【祭酒】大學頭ノ唐名。さい-しゆ(名)【債主】貸主。カシテ。",
+    "さい-じゆうけい(名)【再從兄】年上ノイヤイトコ。さい-じゆうてい(名)【再從弟】年下ノイヤイトコ。ざい-しゆく(名)【在宿】他出セズシテ家ニ居ルヿ。在宅。",
+    "さい-しゆつ(名)【歲出】歲入ノ條ヲ見ヨ。さい-しよ(名)【最初】最モ初メナルヿ。第一ニ先ナルヿ。初手。最始",
+    "ざい-しよ(名)【在所】(一)アルトコロ。アリカ。所在(二)田舍ニアル己ガ住家。故鄕。鄕里(三)知行所。采邑",
+    "さい-しよく(名)彩色ニ同ジ。ざい-しよく(名)【在職】役ヲ勤メテ居ルヿ。さいす(名)祭主ニ同ジ。「破子ヲ、さいす輔近、カリテ返ストテ、カリノコヲ入レテ」",
+    "ざい-せ(名)【在世】世ニ生キテアル間。ナガラヘ居ル時。存命。さい-せい(名)【再生】死ヌベカリシガ再ビ生クルヿ。ヨミガヘルヿ。イキガヘルヿ。「ーノ思ヒ」ーノ恩」さい-せい(名)【歲星】木星ノ一名。",
+    "ざい-せい(名)【財政】金錢ノ出ヅルヲ計リテ出スヲナスヿ。さい-せう(名)【最小】最モチヒサキヿ。さい-せう(名)【最少】最モスクナキヿ。",
+    "ざい-せき(副)【在昔】ムカシ。さい-せつ(名)【歲殺】八將神ノ一、其年ノ此方角ニ向ヒテ、嫁取ラズ、又、藝始メヲ忌ムトス。",
+    "さい-せふ(名)【妻妾】妻ト妾ト。さい-せん(名)【賽錢】神佛ノ報賽ニ奉ツル錢。香火錢さい-ぜん(副)【最前】最モ前ニ。初ニ。",
+    "さいそ(名)最初ニ同ジ。「說經ストイフ所ニ、さいそニ行キヌル人コソ」正月一日ノ早朝、さいそニ鼻ヒタル人」さい-そく(名)【催促】モヨホシウナガスヿ。ハタルヿ。セツクヿ。督促ざい-ぞく(名)【在俗】俗體ニテアルヿ、僧トナラズシテアルヿ。",
+    "さい-たい(名)【妻帶】妻ヲモテルヿ。さい-だい(名)【菜代】飯ノ菜ノ料。さい-だい(名)【最大】最モオホイナルヿ。",
+    "さい-だい(名)【細大】コマカナルト、オホイナルト。巨細。「ー遺サズ」ざい-たく(名)【在宅】他行セズシテ、己ガ家ニアルヿ。在宿。在家さいだ-じほ(名)【齋田鹽】阿州、板野郡、齋田、撫養ノ諸村ニ產スル鹽。",
+    "さいたづま(名)〔さいたハ割出ノ音便轉、づまハ芽ノ相對ヘル義ト云〕春ノ若草ノ稱ナリトイフ。「ウラワカキ、彌生ノ野ノさいたづま、春ハ末葉ニナリニケル哉」さいたづま、マダウラワカシ、三吉野ノ、霞隱レニ、雉子鳴クナリ」或云、虎杖ノ一名ナリト。",
+    "さいだて(名)【戲射】〔小射楯ノ義カト云〕射ヲ習フ"
+  ],
+  "sheet_sha256": "3c4fb94007a3851aeafe8506d7113772166c4325b8b5beea6f000198ffdb7994",
+  "index_rows": 90,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「勢ノ神宮ト加茂神社(天子ノ御產土神)トニ奉ウブスナ13記セシメタマ、共ニコレヲ齋工トイヒ、其居所ヲ齋1宮トイヒ、而シテ伊勢ナルヲ齋宮トイセ、加茂ナルヲイツキノキンサイ井ン齋院、又ハ、齋院トイヘリ。」は前コマ末項の続きとして別に保存。",
+  "leading_fragment": {
+    "index_id": "GENKAI:014059",
+    "end": 98,
+    "text": "勢ノ神宮ト加茂神社(天子ノ御產土神)トニ奉ウブスナ13記セシメタマ、共ニコレヲ齋工トイヒ、其居所ヲ齋1宮トイヒ、而シテ伊勢ナルヲ齋宮トイセ、加茂ナルヲイツキノキンサイ井ン齋院、又ハ、齋院トイヘリ。",
+    "ocr_ranges": [
+      {
+        "box": 1,
+        "char_start": 4,
+        "char_end": 25
+      },
+      {
+        "box": 0,
+        "char_start": 0,
+        "char_end": 4
+      },
+      {
+        "box": 2,
+        "char_start": 25,
+        "char_end": 27
+      },
+      {
+        "box": 3,
+        "char_start": 27,
+        "char_end": 50
+      },
+      {
+        "box": 4,
+        "char_start": 50,
+        "char_end": 51
+      },
+      {
+        "box": 5,
+        "char_start": 51,
+        "char_end": 75
+      },
+      {
+        "box": 6,
+        "char_start": 75,
+        "char_end": 81
+      },
+      {
+        "box": 7,
+        "char_start": 81,
+        "char_end": 85
+      },
+      {
+        "box": 8,
+        "char_start": 85,
+        "char_end": 98
+      }
+    ]
+  }
+}

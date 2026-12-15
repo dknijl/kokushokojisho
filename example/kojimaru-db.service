@@ -1,0 +1,16 @@
+[Unit]
+Description=Kojimaru PostgreSQL 19 sample dictionary
+After=local-fs.target
+
+[Service]
+Type=notify
+User=postgres
+RuntimeDirectory=kojimaru-db
+ExecStart=/usr/lib/postgresql/19/bin/postgres -D /var/lib/kojimaru/collection/pgdata -c config_file=/etc/kojimaru/postgresql.conf
+KillSignal=SIGINT
+KillMode=mixed
+TimeoutSec=120
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

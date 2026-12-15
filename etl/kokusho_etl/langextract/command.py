@@ -31,7 +31,7 @@ def add_parser(commands, page_range):
     extract.add_argument('--retry-image',metavar='PARENT_RUN',
                          help='Retry incomplete passages in one audited Genkai spread')
     extract.add_argument('--rebind-boxes',action='store_true',
-                         help='Revalidate an unchanged Genkai transcription after OCR box corrections, with --retry-image')
+                         help='Revalidate unchanged Genkai responses after box corrections or numbered sense alignment, with --retry-image')
     extract.add_argument('--isolate-missing',action='store_true',
                          help='With --retry-image, submit unresolved image intervals separately')
     extract.add_argument('--resolve-image',action='store_true',

@@ -1,0 +1,66 @@
+{
+  "source_id": "992954",
+  "page": 161,
+  "image_sha256": "1fdde7b4ab32f836265dc8ea089bf0046d5079b89943b07813fc472fe3399aee",
+  "status": "ai_unreviewed",
+  "checks": {},
+  "run_id": "2e0666043585007d119a31bfc217ffa3f1bac9791afde1ce2bf06c5c735c456a",
+  "misbindings": [
+    {
+      "indexed_split": true,
+      "previous_id": "441213969270141759",
+      "previous_sha256": "5bc5722a54cfb8910d72e1c2d1bf6caa8de572606cee726a991aa09911ccb5c8",
+      "assigned": {
+        "index_id": "GENKAI:006740",
+        "boxes": [
+          373,
+          372,
+          374
+        ],
+        "quote_sha256": "ce1944fa64686b1b9644442f15a4817e3b1872a699c4b02bc931028106514e1a",
+        "headword": "かくぶつ",
+        "record_sha256": "d67b9c8207a148f74e41234e3ab6eceef00d797134d7e958dbaca7ef1c53dc86"
+      },
+      "actual": {
+        "index_id": "GENKAI:006741",
+        "boxes": [
+          375,
+          376,
+          377,
+          379,
+          378,
+          380,
+          381
+        ],
+        "quote_sha256": "ab8ae3c5931a523c6a1e088061537e3bc9f0c22f70f2a1dc39ec73c9d2194267",
+        "headword": "角兵衞獅子",
+        "record_sha256": "536a79b005ef345aba57fa1c6fe52fb166b4c45905b965f086ad3edc1a592554"
+      },
+      "note": "「かくぶつ」の魚の説明は（越前）で終わる。次の角兵衞獅子は獅子頭と越後獅子の二義。",
+      "additional_boxes": [
+        {
+          "box": 372,
+          "quote": "カ",
+          "xyxy": [
+            1702.0,
+            2453.0,
+            1736.0,
+            2485.0
+          ],
+          "note": "杜父魚の傍記。"
+        },
+        {
+          "box": 378,
+          "quote": "ド·",
+          "xyxy": [
+            1577.0,
+            2413.0,
+            1601.0,
+            2456.0
+          ],
+          "note": "越後獅子の傍訓。"
+        }
+      ]
+    }
+  ]
+}

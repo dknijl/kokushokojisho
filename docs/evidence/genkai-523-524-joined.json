@@ -1,0 +1,400 @@
+{
+  "run_id": "4dbc63085632c93620959ea984f442f65c1039c610bd383059b90e426816b0f6",
+  "joined": {
+    "index_id": "GENKAI:032125",
+    "following_id": "GENKAI:032126",
+    "status": "provisional",
+    "headword": "補",
+    "parts": [
+      {
+        "page": 523,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+        "image_sha256": "d2bb5502c9565bf872b63c25213eb22211a32c8997323c0ce9e1fdd8f0584f62",
+        "ocr_sha256": "231d963ca8a4c7da55a5428e41f0d3775b6a3bc16342c8a6179d90d0780c45c2",
+        "xyxy": [
+          818,
+          2136,
+          895,
+          2949
+        ],
+        "ocr_ranges": [
+          {
+            "box": 355,
+            "char_start": 3313,
+            "char_end": 3328
+          },
+          {
+            "box": 356,
+            "char_start": 3328,
+            "char_end": 3349
+          },
+          {
+            "box": 354,
+            "char_start": 3312,
+            "char_end": 3313
+          }
+        ],
+        "ocr": "ふす·スル·スレ·セ·シ·セヨ(他助)(不規、二) 〓〓職職任任ス。(任ン",
+        "text": "ふ-す(他動・不規・二)【補】職ニ任ズ。（任",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "page": 524,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/524",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/524",
+        "image_sha256": "89ba35e3cd80f3032b53ba012c89515342c4853bbad001bf55da40cbcd62a7a1",
+        "ocr_sha256": "ddd7cdfbf262196413d4f9441303726312af2eeb2867908723b1e76e2d23996f",
+        "xyxy": [
+          4211,
+          413,
+          4267,
+          635
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_start": 0,
+            "char_end": 8
+          }
+        ],
+        "ocr": "ズ、ノ條ヲ見ヨ)",
+        "text": "ズ、ノ條ヲ見ヨ）",
+        "start": 22,
+        "end": 30
+      }
+    ],
+    "note": "523コマの最後の補は職ニ任ズの後、括弧内の任に524冒頭のズが続いて参照が閉じる。次の同音の賦は別項。",
+    "reading_sha256": "8419d1efcacf1bc5d6b5460a8d84ffdafcfe4804f599d2965ff354749ec60cc2"
+  },
+  "audit": {
+    "index_id": "GENKAI:032125",
+    "following_id": "GENKAI:032126",
+    "record_sha256": "6ad5359fc6f783882492bf9e9e9f19876a809fe19068aba9fb56c568ae74cf2a",
+    "boxes": [
+      [
+        355,
+        356,
+        354
+      ],
+      [
+        0
+      ]
+    ],
+    "note": "523コマの最後の補は職ニ任ズの後、括弧内の任に524冒頭のズが続いて参照が閉じる。次の同音の賦は別項。",
+    "previous_id": "1008870566621179326",
+    "previous_sha256": "6ed4fc296c15b4b666f222d42befc606bce48141058ae9f39c2c8bc705da4416",
+    "margin": [],
+    "following_boxes": [],
+    "redirect_unindexed": true,
+    "missing_tail": {
+      "page": 524,
+      "sha256": "b53dbd755d2af79617eb9ee7c9fa1ac45e9d0edc7668c06bd7aaac52360bb2d3"
+    },
+    "opening_ruby": [
+      {
+        "box": 354,
+        "main_box": 356,
+        "xyxy": [
+          863,
+          2816,
+          895,
+          2866
+        ],
+        "quote": "ン",
+        "note": "職ニ任ズの任の横にあるニン。"
+      }
+    ]
+  },
+  "extraction": {
+    "source_entry_key": "lx:1676fa6d6eb45d595a23f9e0cb59793e04b9ea22c23d53ad43b49d5d91bc3dc4",
+    "raw_text": "ふ-す(他動・不規・二)【補】職ニ任ズ。（任ズ、ノ條ヲ見ヨ）",
+    "source_segments": [
+      {
+        "char_end": 22,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+        "image_region": [
+          818,
+          2136,
+          77,
+          813
+        ],
+        "ocr_ranges": [
+          {
+            "box": 355,
+            "char_end": 3328,
+            "char_start": 3313
+          },
+          {
+            "box": 356,
+            "char_end": 3349,
+            "char_start": 3328
+          },
+          {
+            "box": 354,
+            "char_end": 3313,
+            "char_start": 3312
+          }
+        ],
+        "page": 523,
+        "page_id": "992954_523_fragment_3ab07580621a2e5ddb33c72f74ae7f6e85c35812caedfe7b79e01dd2e97d440f",
+        "raw_text": "ふ-す(他動・不規・二)【補】職ニ任ズ。（任",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 8,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/524",
+        "image_region": [
+          4211,
+          413,
+          56,
+          222
+        ],
+        "ocr_ranges": [
+          {
+            "box": 0,
+            "char_end": 8,
+            "char_start": 0
+          }
+        ],
+        "page": 524,
+        "page_id": "992954_524_fragment_4bced1758c73da0b4afafd1107a44bf9ff462e1703f797c89f5e936f0f06b07f",
+        "raw_text": "ズ、ノ條ヲ見ヨ）",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/524",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "職ニ任ズ。（任ズ、ノ條ヲ見ヨ）",
+          "source_segments": [
+            {
+              "char_end": 22,
+              "char_start": 15,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+              "image_region": [
+                818,
+                2136,
+                77,
+                813
+              ],
+              "page": 523,
+              "page_id": "992954_523_fragment_3ab07580621a2e5ddb33c72f74ae7f6e85c35812caedfe7b79e01dd2e97d440f",
+              "raw_text": "職ニ任ズ。（任",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 8,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/524",
+              "image_region": [
+                4211,
+                413,
+                56,
+                222
+              ],
+              "page": 524,
+              "page_id": "992954_524_fragment_4bced1758c73da0b4afafd1107a44bf9ff462e1703f797c89f5e936f0f06b07f",
+              "raw_text": "ズ、ノ條ヲ見ヨ）",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/524",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "補",
+          "source_segments": [
+            {
+              "char_end": 14,
+              "char_start": 13,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+              "image_region": [
+                818,
+                2136,
+                77,
+                813
+              ],
+              "page": 523,
+              "page_id": "992954_523_fragment_3ab07580621a2e5ddb33c72f74ae7f6e85c35812caedfe7b79e01dd2e97d440f",
+              "raw_text": "補",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "他動・不規・二",
+          "source_segments": [
+            {
+              "char_end": 11,
+              "char_start": 4,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+              "image_region": [
+                818,
+                2136,
+                77,
+                813
+              ],
+              "page": 523,
+              "page_id": "992954_523_fragment_3ab07580621a2e5ddb33c72f74ae7f6e85c35812caedfe7b79e01dd2e97d440f",
+              "raw_text": "他動・不規・二",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "ふ-す",
+          "source_segments": [
+            {
+              "char_end": 3,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+              "image_region": [
+                818,
+                2136,
+                77,
+                813
+              ],
+              "page": 523,
+              "page_id": "992954_523_fragment_3ab07580621a2e5ddb33c72f74ae7f6e85c35812caedfe7b79e01dd2e97d440f",
+              "raw_text": "ふ-す",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "index_id": "GENKAI:032125",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/523",
+          "end": 22,
+          "image_sha256": "d2bb5502c9565bf872b63c25213eb22211a32c8997323c0ce9e1fdd8f0584f62",
+          "ocr": "ふす·スル·スレ·セ·シ·セヨ(他助)(不規、二) 〓〓職職任任ス。(任ン",
+          "ocr_ranges": [
+            {
+              "box": 355,
+              "char_end": 3328,
+              "char_start": 3313
+            },
+            {
+              "box": 356,
+              "char_end": 3349,
+              "char_start": 3328
+            },
+            {
+              "box": 354,
+              "char_end": 3313,
+              "char_start": 3312
+            }
+          ],
+          "ocr_sha256": "231d963ca8a4c7da55a5428e41f0d3775b6a3bc16342c8a6179d90d0780c45c2",
+          "page": 523,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/523",
+          "start": 0,
+          "text": "ふ-す(他動・不規・二)【補】職ニ任ズ。（任",
+          "xyxy": [
+            818,
+            2136,
+            895,
+            2949
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/524",
+          "end": 30,
+          "image_sha256": "89ba35e3cd80f3032b53ba012c89515342c4853bbad001bf55da40cbcd62a7a1",
+          "ocr": "ズ、ノ條ヲ見ヨ)",
+          "ocr_ranges": [
+            {
+              "box": 0,
+              "char_end": 8,
+              "char_start": 0
+            }
+          ],
+          "ocr_sha256": "ddd7cdfbf262196413d4f9441303726312af2eeb2867908723b1e76e2d23996f",
+          "page": 524,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/524",
+          "start": 22,
+          "text": "ズ、ノ條ヲ見ヨ）",
+          "xyxy": [
+            4211,
+            413,
+            4267,
+            635
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "8419d1efcacf1bc5d6b5460a8d84ffdafcfe4804f599d2965ff354749ec60cc2"
+    },
+    "record_sha256": "6ad5359fc6f783882492bf9e9e9f19876a809fe19068aba9fb56c568ae74cf2a"
+  },
+  "usage": {
+    "run_id": "4dbc63085632c93620959ea984f442f65c1039c610bd383059b90e426816b0f6",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 21.32571762497537,
+    "invocation_wall_seconds_measured": 21.33587779197842,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 1.406082294457039,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "ec1608528cbd1ed4a3c17c6332597416f937d021285ee32a9fab8647110dc483",
+    "run_id": "4dbc63085632c93620959ea984f442f65c1039c610bd383059b90e426816b0f6",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "442962345427280645"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "redirects": {
+      "1008870566621179326": "442962345427280645"
+    },
+    "preview_sha256": "7ac433edce5de4c48b77923f1fc96c7def8f6fd3ebcc4819cfcf95c26fa9a8f8"
+  }
+}

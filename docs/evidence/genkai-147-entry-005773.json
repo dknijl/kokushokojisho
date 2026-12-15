@@ -1,0 +1,159 @@
+{
+  "run_id": "67e4dc1709a0acf0395591aec2e60c518af51660bba7545fb0ce3da990187c30",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/147",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 1
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "ee7d13c26c3a861c332198be876f1e62ecbb60cc3954bea28d910f29e7f0bc54",
+    "run_id": "67e4dc1709a0acf0395591aec2e60c518af51660bba7545fb0ce3da990187c30",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "86933672140462391"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "86933672140462391": {
+        "draft_sha256": "9d8b94c5b8012faedf37187bc4142348bbc441b2e448f91d0a68fb9e42237c42",
+        "image_sha256": "cf6c5f76ebac78139411c67cc81c6424dc695cf7d3ae0c4b1e2449c2385590f6",
+        "index_id": "GENKAI:005773",
+        "ocr_boxes": [
+          104,
+          103,
+          105,
+          106
+        ],
+        "page": 147,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "f7de07b0d79ea4b8fcb65654bcb4dcba7f0dc6d7fdf1ffb2ecbbdac418511ef3",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "cdb6c192de98c7fb5ab78cfa783b50880358075e12dd28e9b3c3bdd25c56de0d",
+    "review_status": "provisional",
+    "run_id": "67e4dc1709a0acf0395591aec2e60c518af51660bba7545fb0ce3da990187c30",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "67e4dc1709a0acf0395591aec2e60c518af51660bba7545fb0ce3da990187c30",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 6.177992874989286,
+    "invocation_wall_seconds_measured": 6.1891371249221265,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 3.069894819988992,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 1,
+    "request_seconds": 6.177992874989286,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "0e25e8f87cd6b109efc4b6b130d8a0c72be9c228747f98e6037b30a3966b8e92",
+  "rows": [
+    {
+      "index_id": "GENKAI:005773",
+      "location": "右頁中段",
+      "index_reading": "おほばん",
+      "index_spellings": [
+        "おほばん"
+      ],
+      "transcription": "おほ-ばん(名)鳥ノ名、鷭ノ條ヲ見ヨ。",
+      "start": 0,
+      "end": 19,
+      "boxes": [
+        104,
+        103,
+        105,
+        106
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "69493afe5830e691a0152563920c34b4855408e548c114a5dd554b741d16c6d0",
+      "entry_id": "86933672140462391",
+      "senses": 1
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 1,
+    "wall_seconds": 6.1891371249221265,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  },
+  "parent_interval": {
+    "end": 904,
+    "sha256": "00e631fff80e3646cb6047ad5acde6aa461e84792bdaf79f2c359ac32122a46e",
+    "start": 885,
+    "version": "genkai-spread-147-1"
+  },
+  "reread": {
+    "boxes": [
+      104,
+      103,
+      105,
+      106
+    ],
+    "comparison": {
+      "image_sha256": "776c03328110209620ab81cda0b0a6892c93c22aba286670d03d8c74f6b1d5aa",
+      "index_id": "GENKAI:030186",
+      "url": "https://dl.ndl.go.jp/pid/992954/1/494",
+      "xyxy": [
+        1780,
+        2116,
+        2184,
+        2987
+      ]
+    },
+    "definition": "鳥ノ名、鷭ノ條ヲ見ヨ。",
+    "image_sha256": "cf6c5f76ebac78139411c67cc81c6424dc695cf7d3ae0c4b1e2449c2385590f6",
+    "note": "右頁中段で鳥ノ名の直後の字の傍訓はバン。494コマ左頁下段の枠字「鷭」と字形を比較し、同項に水鳥の大小二種の記述と「大ーハ」があることを確認。記述は転記しない。",
+    "parent_sha256": "00e631fff80e3646cb6047ad5acde6aa461e84792bdaf79f2c359ac32122a46e",
+    "reason": "バンの参照字",
+    "status": "ai_unreviewed"
+  }
+}

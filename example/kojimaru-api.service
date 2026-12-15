@@ -1,0 +1,17 @@
+[Unit]
+Description=Kojimaru PostgREST API
+Requires=kojimaru-db.service
+After=kojimaru-db.service
+
+[Service]
+User=kokusho_authenticator
+Group=www-data
+RuntimeDirectory=kojimaru-api
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/lib/kojimaru/postgrest /etc/kojimaru/postgrest.conf
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,9 +1,13 @@
 /** Public v1 client. Text is kept in memory only; no telemetry or persistence. */
 export interface Citation { title: string; edition_label?: string; page: number; source_url: string; rights: {label:string;url:string}; quote?:string; attribution?:{credit:string;changes:string;url:string} }
 export interface HeadwordIndex {entry_id:string;version:string;definition_status:'linked_ocr'|'unlinked';credit:string;changes:string;url:string;license:{label:string;url:string};citations:Citation[]}
-export interface SourceTranscription {entry_id:string;dataset:'jiruisho'|'bunmei';title:string;version:string;note_status:'present'|'not_in_dataset';credit:string;changes:string;url:string;entry_url:string;license:{label:string;url:string};citations:Citation[]}
+export interface SourceTranscription {entry_id:string;dataset:'jiruisho'|'bunmei'|'kwrs';derived_headword?:boolean;title:string;version:string;note_status:'present'|'not_in_dataset';credit:string;changes:string;url:string;entry_url:string;license:{label:string;url:string};citations:Citation[]}
 export interface MachineExtraction {definition_status:'extracted'|'not_extracted';review_status:'provisional';citations:Citation[]}
+export interface SearchRow {
+ id:string; headword:string; summary:string; ndl_page_url?:string|null;
+}
 export interface Candidate {
+ ndl_page_url?:string|null;
  machine_extraction?:MachineExtraction|null;
  source_transcription?:SourceTranscription|null;
  headword_index?:HeadwordIndex|null;
@@ -47,11 +51,15 @@ function validIndex(value:unknown):value is HeadwordIndex {
  return object(value)&&typeof value.entry_id==='string'&&typeof value.credit==='string'&&typeof value.changes==='string'&&typeof value.url==='string'&&/^https:\/\//.test(value.url)&&['linked_ocr','unlinked'].includes(value.definition_status as string)&&object(value.license)&&typeof value.license.label==='string'&&typeof value.license.url==='string'&&Array.isArray(value.citations)&&value.citations.length>0&&value.citations.every(c=>object(c)&&typeof c.source_url==='string'&&typeof c.title==='string'&&Number.isInteger(c.page));
 }
 function validTranscription(value:unknown):value is SourceTranscription {
- return object(value)&&typeof value.entry_id==='string'&&typeof value.title==='string'&&typeof value.credit==='string'&&typeof value.changes==='string'&&typeof value.url==='string'&&typeof value.entry_url==='string'&&['jiruisho','bunmei'].includes(value.dataset as string)&&['present','not_in_dataset'].includes(value.note_status as string)&&object(value.license)&&typeof value.license.label==='string'&&typeof value.license.url==='string'&&Array.isArray(value.citations)&&value.citations.length>0&&value.citations.every(c=>object(c)&&typeof c.title==='string'&&typeof c.edition_label==='string'&&typeof c.source_url==='string'&&Number.isInteger(c.page));
+ return object(value)&&typeof value.entry_id==='string'&&typeof value.title==='string'&&typeof value.credit==='string'&&typeof value.changes==='string'&&typeof value.url==='string'&&typeof value.entry_url==='string'&&['jiruisho','bunmei','kwrs'].includes(value.dataset as string)&&['present','not_in_dataset'].includes(value.note_status as string)&&object(value.license)&&typeof value.license.label==='string'&&typeof value.license.url==='string'&&Array.isArray(value.citations)&&value.citations.length>0&&value.citations.every(c=>object(c)&&typeof c.title==='string'&&typeof c.edition_label==='string'&&typeof c.source_url==='string'&&Number.isInteger(c.page));
+}
+function validNdlPage(value:unknown):boolean {
+ return value==null || (typeof value==='string' && /^https:\/\/dl\.ndl\.go\.jp\/pid\/[1-9]\d*\/1\/[1-9]\d*$/.test(value));
 }
 function validCandidate(value:unknown):value is Candidate{
  if(!object(value)||typeof value.entry_id!=="string"||typeof value.surface!=="string"||typeof value.headword!=="string"||!Number.isInteger(value.start)||!Number.isInteger(value.end)||typeof value.entry_url!=="string"||!Array.isArray(value.senses)) return false;
  if(!/^\/entries\/[0-9]+$/.test(value.entry_url as string)) return false;
+ if(!validNdlPage(value.ndl_page_url))return false;
  if(value.headword_index!=null&&!validIndex(value.headword_index))return false;
  if(value.source_transcription!=null&&!validTranscription(value.source_transcription))return false;
  if(value.machine_extraction!=null&&!validMachineExtraction(value.machine_extraction))return false;
@@ -91,7 +99,7 @@ export function createDictionaryClient(config:{baseUrl:string;timeoutMs?:number;
   catch(error){if(options.signal?.aborted)throw error;throw new DictionaryError(timeout.aborted?"timeout":"network",timeout.aborted?"検索が時間切れになりました。":"接続できません。再試行してください。");}
   if(!response.ok){const retry=response.headers.get("Retry-After");throw new DictionaryError(response.status===429?"rate_limit":response.status===400?"input":"server",response.status===429?"アクセスが集中しています。少し待って再試行してください。":response.status===400?"入力の長さ・文字位置を確認してください。":"辞書を読み込めませんでした。",retry?Number(retry)||Math.max(0,(Date.parse(retry)-Date.now())/1000):null);}
   let value:unknown;try{value=await response.json();}catch{throw new DictionaryError("contract","Invalid JSON");}
-  if(name==="search_entries"){if(!Array.isArray(value)||!value.every(row=>object(row)&&typeof row.id==="string"&&typeof row.headword==="string"&&typeof row.summary==="string"))throw new DictionaryError("contract","Invalid results");}
+  if(name==="search_entries"){if(!Array.isArray(value)||!value.every(row=>object(row)&&typeof row.id==="string"&&typeof row.headword==="string"&&typeof row.summary==="string"&&validNdlPage(row.ndl_page_url)))throw new DictionaryError("contract","Invalid results");}
   else if(value===null){if(name!=="get_entry")throw new DictionaryError("contract","Unexpected null response");}
   else validate(value,name);
   if(object(value)){
@@ -106,7 +114,7 @@ export function createDictionaryClient(config:{baseUrl:string;timeoutMs?:number;
   lookupAt:(q:string,position:number,o:Options={})=>call<Lookup>("lookup_at",{q,position,max_candidates:o.maxCandidates??10},o,true),
   lookupText:(q:string,o:Options={})=>call<TextLookup>("lookup_text",{q,max_candidates:o.maxCandidates??3},o),
   lookupBatch:(items:BatchItem[],o:Options={})=>call<BatchLookup>("lookup_batch",{items,max_candidates:o.maxCandidates??5},o),
-  searchEntries:(q:string,o:Options&{queryMode?:"literal"|"query";pageSize?:number;pageOffset?:number;sourceIds?:string[]}={})=>call<unknown[]>("search_entries",{q,query_mode:o.queryMode??"literal",page_size:o.pageSize??50,page_offset:o.pageOffset??0,source_ids:o.sourceIds},o),
+  searchEntries:(q:string,o:Options&{queryMode?:"literal"|"query";pageSize?:number;pageOffset?:number;sourceIds?:string[]}={})=>call<SearchRow[]>("search_entries",{q,query_mode:o.queryMode??"literal",page_size:o.pageSize??50,page_offset:o.pageOffset??0,source_ids:o.sourceIds},o),
   getEntry:<T=unknown>(id:string,o:Options={})=>call<T|null>("get_entry",{entry_id:id},o),
   getReleaseInfo:(o:Options={})=>call<Record<string,unknown>>("get_release_info",{},o),
   clearCache:()=>cache.clear(),

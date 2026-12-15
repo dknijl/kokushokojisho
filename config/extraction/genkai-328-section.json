@@ -1,0 +1,3502 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 328,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-328-1",
+    "image_sha256": "dc3704df2981560b1802c628fe0b12dd94aef80e50a19430450558d63ccc5747",
+    "ocr_sha256": "9e81f6f0f076bebc164cb12d56130258ffaf9fee7b04590a32acbd9658f88515",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "じよ-じ(名)【助辭】漢語ノ他ノ語ニ附キテ、其意味ヲ助ケ補フモノ、即チ焉、哉、乎、耶ナドノ類。助語。",
+        "ranges": [
+          [
+            0,
+            50
+          ]
+        ],
+        "xyxy": [
+          3952,
+          410,
+          4091,
+          1235
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018746",
+        "fields": {
+          "headword": [
+            "助辭"
+          ],
+          "reading": [
+            "じよ-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "漢語ノ他ノ語ニ附キテ、其意味ヲ助ケ補フモノ、即チ焉、哉、乎、耶ナドノ類。助語。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-じ(名)【叙事】文ニ、事柄ヲアリノママニ記シツクルヿ。",
+        "ranges": [
+          [
+            50,
+            80
+          ]
+        ],
+        "xyxy": [
+          3841,
+          413,
+          3959,
+          1235
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018747",
+        "fields": {
+          "headword": [
+            "叙事"
+          ],
+          "reading": [
+            "じよ-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文ニ、事柄ヲアリノママニ記シツクルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-しう(名)【初秋】(一)秋ノ初メ。(二)陰曆、七月ノ稱。",
+        "ranges": [
+          [
+            80,
+            110
+          ]
+        ],
+        "xyxy": [
+          3709,
+          410,
+          3829,
+          1236
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018748",
+        "fields": {
+          "headword": [
+            "初秋"
+          ],
+          "reading": [
+            "しよ-しう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秋ノ初メ。",
+            "陰曆、七月ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-しき(名)【諸式】〔諸色ナルベキカ〕モロモロノ物品。品ノモノ。「ー高直」",
+        "ranges": [
+          [
+            110,
+            147
+          ]
+        ],
+        "xyxy": [
+          3577,
+          404,
+          3699,
+          1232
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018749",
+        "fields": {
+          "headword": [
+            "諸式"
+          ],
+          "reading": [
+            "しよ-しき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔諸色ナルベキカ〕モロモロノ物品。品ノモノ。「ー高直」"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-しき(名)【書式】願書、證文ナドニ、制ノアル文體。",
+        "ranges": [
+          [
+            147,
+            174
+          ]
+        ],
+        "xyxy": [
+          3462,
+          407,
+          3584,
+          1230
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018750",
+        "fields": {
+          "headword": [
+            "書式"
+          ],
+          "reading": [
+            "しよ-しき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "願書、證文ナドニ、制ノアル文體。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-しだい(名)【所司代】(一)室町政府ノ頃、侍所ノ所司ノ、其家人ヲシテ代理セシムル職名。（侍所ノ條見合ハスベシ）(二)織田氏、豐臣氏、德川氏ニ至リテハ、其任ズル人、陪臣ナラネドモ其稱ヲ改メズシテ、京都ニ置キテ、禁裏ニ係ル一切ノ事、及ビ、近畿ノ民政ヲモ掌ラシムル職ノ稱トセリ。",
+        "ranges": [
+          [
+            174,
+            313
+          ]
+        ],
+        "xyxy": [
+          3077,
+          403,
+          3456,
+          1225
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018751",
+        "fields": {
+          "headword": [
+            "所司代"
+          ],
+          "reading": [
+            "しよ-しだい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "室町政府ノ頃、侍所ノ所司ノ、其家人ヲシテ代理セシムル職名。（侍所ノ條見合ハスベシ）",
+            "織田氏、豐臣氏、德川氏ニ至リテハ、其任ズル人、陪臣ナラネドモ其稱ヲ改メズシテ、京都ニ置キテ、禁裏ニ係ル一切ノ事、及ビ、近畿ノ民政ヲモ掌ラシムル職ノ稱トセリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-しちにち(名)【初七日】しよなのかノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            313,
+            335
+          ]
+        ],
+        "xyxy": [
+          3010,
+          392,
+          3074,
+          1195
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018752",
+        "fields": {
+          "headword": [
+            "初七日"
+          ],
+          "reading": [
+            "しよ-しちにち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "しよなのかノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-しん(名)【初心】學術ノ學ビ始メタルヿ。初學",
+        "ranges": [
+          [
+            335,
+            357
+          ]
+        ],
+        "xyxy": [
+          2941,
+          389,
+          3012,
+          1181
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018753",
+        "fields": {
+          "headword": [
+            "初心"
+          ],
+          "reading": [
+            "しよ-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "學術ノ學ビ始メタルヿ。初學"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-しん(名)【書信】手紙ノオトヅレ。",
+        "ranges": [
+          [
+            357,
+            375
+          ]
+        ],
+        "xyxy": [
+          2886,
+          389,
+          2948,
+          964
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018754",
+        "fields": {
+          "headword": [
+            "書信"
+          ],
+          "reading": [
+            "しよ-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手紙ノオトヅレ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-じん(名)【庶人】身分ナキ人。庶民。平民。",
+        "ranges": [
+          [
+            375,
+            397
+          ]
+        ],
+        "xyxy": [
+          2812,
+          389,
+          2884,
+          1124
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018755",
+        "fields": {
+          "headword": [
+            "庶人"
+          ],
+          "reading": [
+            "しよ-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "身分ナキ人。庶民。平民。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-しや(名)【書寫】書キ寫スヿ。",
+        "ranges": [
+          [
+            397,
+            414
+          ]
+        ],
+        "xyxy": [
+          2750,
+          387,
+          2833,
+          923
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018756",
+        "fields": {
+          "headword": [
+            "書寫"
+          ],
+          "reading": [
+            "しよ-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書キ寫スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-じやう(名)【書状】テガミ。フミ。書翰",
+        "ranges": [
+          [
+            414,
+            433
+          ]
+        ],
+        "xyxy": [
+          2695,
+          384,
+          2758,
+          1049
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018757",
+        "fields": {
+          "headword": [
+            "書状"
+          ],
+          "reading": [
+            "しよ-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "テガミ。フミ。書翰"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-じやく(名)【書籍】書物ニ同ジ。",
+        "ranges": [
+          [
+            433,
+            453
+          ]
+        ],
+        "xyxy": [
+          2633,
+          383,
+          2710,
+          960
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018758",
+        "fields": {
+          "headword": [
+            "書籍"
+          ],
+          "reading": [
+            "しよ-じやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書物ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-しやく(名)【叙爵】始メテ從五位下ニ叙セラルルヿノ稱、五位ヨリ以上ハ、位田ヲモ賜ヒ、大ニ規模トスル所ナレバ、殊ニ稱ス。",
+        "ranges": [
+          [
+            453,
+            516
+          ]
+        ],
+        "xyxy": [
+          2461,
+          384,
+          2630,
+          1209
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018759",
+        "fields": {
+          "headword": [
+            "叙爵"
+          ],
+          "reading": [
+            "じよ-しやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "始メテ從五位下ニ叙セラルルヿノ稱、五位ヨリ以上ハ、位田ヲモ賜ヒ、大ニ規模トスル所ナレバ、殊ニ稱ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-しゆつ(名)【庶出】庶腹ニ生レ出デタルヿ。",
+        "ranges": [
+          [
+            517,
+            541
+          ]
+        ],
+        "xyxy": [
+          4006,
+          1278,
+          4077,
+          2002
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018760",
+        "fields": {
+          "headword": [
+            "庶出"
+          ],
+          "reading": [
+            "しよ-しゆつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "庶腹ニ生レ出デタルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-しゆん(名)【初春】(一)春ノ初メ。初春。(二)陰曆、正月ノ稱。",
+        "ranges": [
+          [
+            541,
+            574
+          ]
+        ],
+        "xyxy": [
+          3882,
+          1276,
+          4014,
+          2103
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018761",
+        "fields": {
+          "headword": [
+            "初春"
+          ],
+          "reading": [
+            "しよ-しゆん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "春ノ初メ。初春。",
+            "陰曆、正月ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-じゆん(名)【初旬】上旬ニ同ジ。",
+        "ranges": [
+          [
+            574,
+            595
+          ]
+        ],
+        "xyxy": [
+          3817,
+          1273,
+          3892,
+          1880
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018762",
+        "fields": {
+          "headword": [
+            "初旬"
+          ],
+          "reading": [
+            "しよ-じゆん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "上旬ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-しよ(名)【處暑】二十四氣ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            595,
+            617
+          ]
+        ],
+        "xyxy": [
+          3754,
+          1274,
+          3833,
+          1963
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018763",
+        "fields": {
+          "headword": [
+            "處暑"
+          ],
+          "reading": [
+            "しよ-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "二十四氣ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-しよ(名)【處處】トコロドコロ。ココカシコ。ソコラココラ。",
+        "ranges": [
+          [
+            617,
+            647
+          ]
+        ],
+        "xyxy": [
+          3687,
+          1273,
+          3746,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018764",
+        "fields": {
+          "headword": [
+            "處處"
+          ],
+          "reading": [
+            "しよ-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トコロドコロ。ココカシコ。ソコラココラ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-じよ-と(副)【徐徐】シヅシヅト。ソロソロト。",
+        "ranges": [
+          [
+            647,
+            668
+          ]
+        ],
+        "xyxy": [
+          3622,
+          1269,
+          3686,
+          1941
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018765",
+        "fields": {
+          "headword": [
+            "徐徐"
+          ],
+          "reading": [
+            "じよ-じよ-と"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "シヅシヅト。ソロソロト。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-す(他動・不規・二)【書】カク。シルス。",
+        "ranges": [
+          [
+            668,
+            702
+          ]
+        ],
+        "xyxy": [
+          3560,
+          1276,
+          3624,
+          2090
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018766",
+        "fields": {
+          "headword": [
+            "書"
+          ],
+          "reading": [
+            "しよ-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "カク。シルス。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-す(他動・不規・二)【處】サダメオコナフ。取リ計ラフ。取リサバク。「事ヲー」「死刑ニー」",
+        "ranges": [
+          [
+            702,
+            760
+          ]
+        ],
+        "xyxy": [
+          3437,
+          1273,
+          3563,
+          2089
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018767",
+        "fields": {
+          "headword": [
+            "處"
+          ],
+          "reading": [
+            "しよ-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "サダメオコナフ。取リ計ラフ。取リサバク。「事ヲー」「死刑ニー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-す(他動・不規・二)【恕】思ヒ遣リテ免ス。",
+        "ranges": [
+          [
+            760,
+            796
+          ]
+        ],
+        "xyxy": [
+          3324,
+          1271,
+          3443,
+          2088
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018768",
+        "fields": {
+          "headword": [
+            "恕"
+          ],
+          "reading": [
+            "じよ-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "思ヒ遣リテ免ス。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-す(他動・不規・二)【叙】〔位階ニ叙ツル意〕位ヲ進メ賜フ。新ニ賜フニハ、授クトイフ。",
+        "ranges": [
+          [
+            796,
+            856
+          ]
+        ],
+        "xyxy": [
+          3186,
+          1267,
+          3321,
+          2090
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018769",
+        "fields": {
+          "headword": [
+            "叙"
+          ],
+          "reading": [
+            "じよ-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "〔位階ニ叙ツル意〕位ヲ進メ賜フ。新ニ賜フニハ、授クトイフ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-せい(名)【書生】書ヲ讀ミ學ブ人。學業ヲ習フ者。",
+        "ranges": [
+          [
+            856,
+            880
+          ]
+        ],
+        "xyxy": [
+          3071,
+          1263,
+          3188,
+          2085
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018770",
+        "fields": {
+          "headword": [
+            "書生"
+          ],
+          "reading": [
+            "しよ-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書ヲ讀ミ學ブ人。學業ヲ習フ者。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-せい(名)【所生】(一)生ノ子。「之ヲ視ルーーノ如シ」(二)生ノ親。「ーノ恩」之ニ事フル「ーーノ如シ」",
+        "ranges": [
+          [
+            880,
+            932
+          ]
+        ],
+        "xyxy": [
+          2936,
+          1260,
+          3066,
+          2076
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018771",
+        "fields": {
+          "headword": [
+            "所生"
+          ],
+          "reading": [
+            "しよ-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "生ノ子。「之ヲ視ルーーノ如シ」",
+            "生ノ親。「ーノ恩」之ニ事フル「ーーノ如シ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-せい(名)【助勢】助力ニ同ジ。",
+        "ranges": [
+          [
+            932,
+            948
+          ]
+        ],
+        "xyxy": [
+          2873,
+          1255,
+          2939,
+          1803
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018772",
+        "fields": {
+          "headword": [
+            "助勢"
+          ],
+          "reading": [
+            "じよ-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "助力ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-せん(副)【所詮】詮ズルトコロ。理ノツマル所。究竟",
+        "ranges": [
+          [
+            948,
+            974
+          ]
+        ],
+        "xyxy": [
+          2809,
+          1255,
+          2886,
+          2065
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018773",
+        "fields": {
+          "headword": [
+            "所詮"
+          ],
+          "reading": [
+            "しよ-せん"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "詮ズルトコロ。理ノツマル所。究竟"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-せん(名)【如船】うきぶくろ、うきぐつ、ニ同ジ。",
+        "ranges": [
+          [
+            974,
+            999
+          ]
+        ],
+        "xyxy": [
+          2742,
+          1255,
+          2806,
+          2021
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018774",
+        "fields": {
+          "headword": [
+            "如船"
+          ],
+          "reading": [
+            "じよ-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "うきぶくろ、うきぐつ、ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-ぞく(名)【所屬】屬キ從ヒテアルモノ。",
+        "ranges": [
+          [
+            999,
+            1019
+          ]
+        ],
+        "xyxy": [
+          2687,
+          1252,
+          2748,
+          1880
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018775",
+        "fields": {
+          "headword": [
+            "所屬"
+          ],
+          "reading": [
+            "しよ-ぞく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "屬キ從ヒテアルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-そん(名)【書損】カキソコナヒ。",
+        "ranges": [
+          [
+            1019,
+            1037
+          ]
+        ],
+        "xyxy": [
+          2618,
+          1249,
+          2676,
+          1776
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018776",
+        "fields": {
+          "headword": [
+            "書損"
+          ],
+          "reading": [
+            "しよ-そん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カキソコナヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ぞん(名)【所存】心ニ存ズル所。カンガヘ。オモヒ。ミコミ。思慮",
+        "ranges": [
+          [
+            1037,
+            1069
+          ]
+        ],
+        "xyxy": [
+          2503,
+          1249,
+          2615,
+          2065
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018777",
+        "fields": {
+          "headword": [
+            "所存"
+          ],
+          "reading": [
+            "しよ-ぞん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心ニ存ズル所。カンガヘ。オモヒ。ミコミ。思慮"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-たい(名)【所帶】(一)身ニ帶ブル所ノモノ。財產。身代。身上。「ーヲ沒收ス」家產(二)家ヲ立テ、生業ヲ成スヿ。世帶。「ーヲ持ツ」「ーヲ潰ス」生計",
+        "ranges": [
+          [
+            1069,
+            1096
+          ],
+          [
+            1097,
+            1143
+          ]
+        ],
+        "xyxy": [
+          2446,
+          1247,
+          4080,
+          2964
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018778",
+        "fields": {
+          "headword": [
+            "所帶"
+          ],
+          "reading": [
+            "しよ-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "身ニ帶ブル所ノモノ。財產。身代。身上。「ーヲ沒收ス」家產",
+            "家ヲ立テ、生業ヲ成スヿ。世帶。「ーヲ持ツ」「ーヲ潰ス」生計"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-だいぶ(名)【諸大夫】五位ノ通稱。",
+        "ranges": [
+          [
+            1143,
+            1161
+          ]
+        ],
+        "xyxy": [
+          3865,
+          2137,
+          3935,
+          2764
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018779",
+        "fields": {
+          "headword": [
+            "諸大夫"
+          ],
+          "reading": [
+            "しよ-だいぶ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "五位ノ通稱。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-たいめん(名)【初對面】始メテノ對面。初會。生客",
+        "ranges": [
+          [
+            1161,
+            1186
+          ]
+        ],
+        "xyxy": [
+          3746,
+          2137,
+          3869,
+          2945
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018780",
+        "fields": {
+          "headword": [
+            "初對面"
+          ],
+          "reading": [
+            "しよ-たいめん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "始メテノ對面。初會。生客"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-だし(名)【序出】書キハジメ。發端。",
+        "ranges": [
+          [
+            1186,
+            1209
+          ]
+        ],
+        "xyxy": [
+          3675,
+          2111,
+          3753,
+          2750
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018781",
+        "fields": {
+          "headword": [
+            "序出"
+          ],
+          "reading": [
+            "じよ-だし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書キハジメ。發端。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-だな(名)【書棚】書籍ナド載セテオクニ用ヰル棚。書架",
+        "ranges": [
+          [
+            1209,
+            1235
+          ]
+        ],
+        "xyxy": [
+          3555,
+          2136,
+          3671,
+          2951
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018782",
+        "fields": {
+          "headword": [
+            "書棚"
+          ],
+          "reading": [
+            "しよ-だな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書籍ナド載セテオクニ用ヰル棚。書架"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-だん(名)【初段】段、及ビ、皆傳、ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1235,
+            1265
+          ]
+        ],
+        "xyxy": [
+          3467,
+          2133,
+          3568,
+          2920
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018783",
+        "fields": {
+          "headword": [
+            "初段"
+          ],
+          "reading": [
+            "しよ-だん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "段、及ビ、皆傳、ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-たん(名)【助炭】〔炭ノ費エヲ助クル意カ〕木匡ニ紙ヲ張リ、爐、箱火鉢ナドノ上ニ被フモノ、火氣ヲ散ラシメヌ用トス。覆罩",
+        "ranges": [
+          [
+            1265,
+            1324
+          ]
+        ],
+        "xyxy": [
+          3304,
+          2131,
+          3488,
+          2953
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018784",
+        "fields": {
+          "headword": [
+            "助炭"
+          ],
+          "reading": [
+            "じよ-たん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔炭ノ費エヲ助クル意カ〕木匡ニ紙ヲ張リ、爐、箱火鉢ナドノ上ニ被フモノ、火氣ヲ散ラシメヌ用トス。覆罩"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-ち(名)【處置】サダメオコナフヿ。アツカヒ。ハカラヒ。",
+        "ranges": [
+          [
+            1324,
+            1350
+          ]
+        ],
+        "xyxy": [
+          3238,
+          2125,
+          3297,
+          2915
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018785",
+        "fields": {
+          "headword": [
+            "處置"
+          ],
+          "reading": [
+            "しよ-ち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サダメオコナフヿ。アツカヒ。ハカラヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ち(名)【所知】知ルトコロ。所領。「家豐ニ、從者、多ク、ーヲモマウケテ」云云攝津國ノーヨリ」近江ノ國ノーノ券ニテ候フトテ」",
+        "ranges": [
+          [
+            1350,
+            1415
+          ]
+        ],
+        "xyxy": [
+          3056,
+          2109,
+          3234,
+          2942
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018786",
+        "fields": {
+          "headword": [
+            "所知"
+          ],
+          "reading": [
+            "しよ-ち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "知ルトコロ。所領。「家豐ニ、從者、多ク、ーヲモマウケテ」云云攝津國ノーヨリ」近江ノ國ノーノ券ニテ候フトテ」"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ぢ(名)【所持】持チテアルヿ。有チテ居ルヿ。",
+        "ranges": [
+          [
+            1415,
+            1438
+          ]
+        ],
+        "xyxy": [
+          2986,
+          2130,
+          3048,
+          2862
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018787",
+        "fields": {
+          "headword": [
+            "所持"
+          ],
+          "reading": [
+            "しよ-ぢ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "持チテアルヿ。有チテ居ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-ちゆう(名)【暑中】(一)夏ノ暑サノ間。(二)夏ノ土用十八日ノ間。（寒中ニ對ス、暑ノ條ヲ見ヨ）「ーノ見舞」",
+        "ranges": [
+          [
+            1438,
+            1493
+          ]
+        ],
+        "xyxy": [
+          2803,
+          2123,
+          3000,
+          2941
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018788",
+        "fields": {
+          "headword": [
+            "暑中"
+          ],
+          "reading": [
+            "しよ-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "夏ノ暑サノ間。",
+            "夏ノ土用十八日ノ間。（寒中ニ對ス、暑ノ條ヲ見ヨ）「ーノ見舞」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-ちゆう(名)【書中】文書、手紙ノ文言ノ中。",
+        "ranges": [
+          [
+            1493,
+            1515
+          ]
+        ],
+        "xyxy": [
+          2734,
+          2117,
+          2798,
+          2848
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018789",
+        "fields": {
+          "headword": [
+            "書中"
+          ],
+          "reading": [
+            "しよ-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文書、手紙ノ文言ノ中。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ぢよ(名)【處女】ムスメ。キムスメ。",
+        "ranges": [
+          [
+            1515,
+            1534
+          ]
+        ],
+        "xyxy": [
+          2671,
+          2115,
+          2729,
+          2671
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018790",
+        "fields": {
+          "headword": [
+            "處女"
+          ],
+          "reading": [
+            "しよ-ぢよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ムスメ。キムスメ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよつちゆう(副)〔初中終ノ略訛〕常ニ絕ユルヿナク。不斷。始終。（東京）",
+        "ranges": [
+          [
+            1534,
+            1568
+          ]
+        ],
+        "xyxy": [
+          2546,
+          2090,
+          2669,
+          2933
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018791",
+        "fields": {
+          "headword": [
+            "しよつちゆう"
+          ],
+          "reading": [
+            "しよつちゆう"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔初中終ノ略訛〕常ニ絕ユルヿナク。不斷。始終。（東京）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-て(名)【初手】初ニ手ヲ下スヿ。ハジメ。最初。當初",
+        "ranges": [
+          [
+            1568,
+            1591
+          ]
+        ],
+        "xyxy": [
+          2442,
+          2109,
+          2542,
+          2905
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018792",
+        "fields": {
+          "headword": [
+            "初手"
+          ],
+          "reading": [
+            "しよ-て"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "初ニ手ヲ下スヿ。ハジメ。最初。當初"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-てい(名)【書體】(一)書キタル文字ノ姿、書風。(二)漢字ノ種種ノ書方、即チ、楷書、行書、草書、篆書、隸書ナド。",
+        "ranges": [
+          [
+            1592,
+            1648
+          ]
+        ],
+        "xyxy": [
+          2118,
+          397,
+          2294,
+          1211
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018793",
+        "fields": {
+          "headword": [
+            "書體"
+          ],
+          "reading": [
+            "しよ-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書キタル文字ノ姿、書風。",
+            "漢字ノ種種ノ書方、即チ、楷書、行書、草書、篆書、隸書ナド。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-でん(名)【所傳】ツタフルトコロ。",
+        "ranges": [
+          [
+            1648,
+            1664
+          ]
+        ],
+        "xyxy": [
+          2052,
+          387,
+          2113,
+          918
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018794",
+        "fields": {
+          "headword": [
+            "所傳"
+          ],
+          "reading": [
+            "しよ-でん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツタフルトコロ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ど(名)【初度】ハジメノタビ。初手。初回",
+        "ranges": [
+          [
+            1664,
+            1685
+          ]
+        ],
+        "xyxy": [
+          1988,
+          387,
+          2052,
+          1078
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018795",
+        "fields": {
+          "headword": [
+            "初度"
+          ],
+          "reading": [
+            "しよ-ど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハジメノタビ。初手。初回"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-とう(名)【初冬】(一)冬ノ初メ。(二)陰曆、十月ノ稱。",
+        "ranges": [
+          [
+            1685,
+            1714
+          ]
+        ],
+        "xyxy": [
+          1861,
+          384,
+          2002,
+          1208
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018796",
+        "fields": {
+          "headword": [
+            "初冬"
+          ],
+          "reading": [
+            "しよ-とう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "冬ノ初メ。",
+            "陰曆、十月ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-どうし(名)【助動詞】語學ノ語、動詞、又ハ、他ノ助動詞ノ下ニ添ヒテ、其意ヲ述ベサスルヲ助クル語ニテ、語尾ニ變化アルモノ、例ヘバ、見ルなり、讀ミけり、受ケさす、取ラず、行カしめたりナドノなり、けり、さす、ず、しめ、たりノ如シ。（篇首ノ語法指南ノ助動詞ノ條ヲ見ヨ）",
+        "ranges": [
+          [
+            1714,
+            1843
+          ]
+        ],
+        "xyxy": [
+          1484,
+          379,
+          1850,
+          1210
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018797",
+        "fields": {
+          "headword": [
+            "助動詞"
+          ],
+          "reading": [
+            "じよ-どうし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "語學ノ語、動詞、又ハ、他ノ助動詞ノ下ニ添ヒテ、其意ヲ述ベサスルヲ助クル語ニテ、語尾ニ變化アルモノ、例ヘバ、見ルなり、讀ミけり、受ケさす、取ラず、行カしめたりナドノなり、けり、さす、ず、しめ、たりノ如シ。（篇首ノ語法指南ノ助動詞ノ條ヲ見ヨ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-とく(名)【所得】得ルトコロ。得テ所有スル利益。",
+        "ranges": [
+          [
+            1843,
+            1869
+          ]
+        ],
+        "xyxy": [
+          1412,
+          379,
+          1471,
+          1176
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018798",
+        "fields": {
+          "headword": [
+            "所得"
+          ],
+          "reading": [
+            "しよ-とく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "得ルトコロ。得テ所有スル利益。"
+          ]
+        }
+      },
+      {
+        "quote": "しよとく-ぜい(名)【所得税】人人ノ所得、即チ、商賣、財產等ノ收納ノ金高ニ應ジテ課セラルル稅。",
+        "ranges": [
+          [
+            1869,
+            1912
+          ]
+        ],
+        "xyxy": [
+          1278,
+          376,
+          1407,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018799",
+        "fields": {
+          "headword": [
+            "所得税"
+          ],
+          "reading": [
+            "しよとく-ぜい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人人ノ所得、即チ、商賣、財產等ノ收納ノ金高ニ應ジテ課セラルル稅。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-なのか(名)【初七日】人ノ死シテヨリ七日ニ當ル日ヲ、佛事ヲ修スルニ就キテイフ稱、初七日。",
+        "ranges": [
+          [
+            1912,
+            1954
+          ]
+        ],
+        "xyxy": [
+          1162,
+          379,
+          1280,
+          1197
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018800",
+        "fields": {
+          "headword": [
+            "初七日"
+          ],
+          "reading": [
+            "しよ-なのか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ノ死シテヨリ七日ニ當ル日ヲ、佛事ヲ修スルニ就キテイフ稱、初七日。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-にち(名)【初日】ハジメノヒ。物事ヲ始ムル日。",
+        "ranges": [
+          [
+            1954,
+            1977
+          ]
+        ],
+        "xyxy": [
+          1099,
+          373,
+          1163,
+          1120
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018801",
+        "fields": {
+          "headword": [
+            "初日"
+          ],
+          "reading": [
+            "しよ-にち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハジメノヒ。物事ヲ始ムル日。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-にん(名)【諸人】モロビト。衆人",
+        "ranges": [
+          [
+            1977,
+            1992
+          ]
+        ],
+        "xyxy": [
+          1035,
+          373,
+          1099,
+          937
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018802",
+        "fields": {
+          "headword": [
+            "諸人"
+          ],
+          "reading": [
+            "しよ-にん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モロビト。衆人"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-にん(名)【叙任】位ニ叙シ、官ニ任ズルヿ。",
+        "ranges": [
+          [
+            1992,
+            2014
+          ]
+        ],
+        "xyxy": [
+          953,
+          371,
+          1033,
+          1067
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018803",
+        "fields": {
+          "headword": [
+            "叙任"
+          ],
+          "reading": [
+            "じよ-にん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "位ニ叙シ、官ニ任ズルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-はう(名)【諸方】ココカシコ。アチラコチラ。各方",
+        "ranges": [
+          [
+            2014,
+            2038
+          ]
+        ],
+        "xyxy": [
+          905,
+          373,
+          966,
+          1160
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018804",
+        "fields": {
+          "headword": [
+            "諸方"
+          ],
+          "reading": [
+            "しよ-はう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココカシコ。アチラコチラ。各方"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-はう(名)【處方】病ニ應ジテ藥ヲ與フルヿ。",
+        "ranges": [
+          [
+            2038,
+            2061
+          ]
+        ],
+        "xyxy": [
+          842,
+          371,
+          921,
+          1102
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018805",
+        "fields": {
+          "headword": [
+            "處方"
+          ],
+          "reading": [
+            "しよ-はう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "病ニ應ジテ藥ヲ與フルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-はふ(名)【書法】文字ヲ書ク法。筆法",
+        "ranges": [
+          [
+            2061,
+            2080
+          ]
+        ],
+        "xyxy": [
+          774,
+          367,
+          842,
+          1051
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018806",
+        "fields": {
+          "headword": [
+            "書法"
+          ],
+          "reading": [
+            "しよ-はふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文字ヲ書ク法。筆法"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-はん(名)【諸般】種種、イロイロ。",
+        "ranges": [
+          [
+            2080,
+            2097
+          ]
+        ],
+        "xyxy": [
+          714,
+          371,
+          773,
+          937
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018807",
+        "fields": {
+          "headword": [
+            "諸般"
+          ],
+          "reading": [
+            "しよ-はん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "種種、イロイロ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-びやう(名)【諸病】モロモロノヤマヒ。",
+        "ranges": [
+          [
+            2097,
+            2118
+          ]
+        ],
+        "xyxy": [
+          649,
+          370,
+          717,
+          935
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018808",
+        "fields": {
+          "headword": [
+            "諸病"
+          ],
+          "reading": [
+            "しよ-びやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モロモロノヤマヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-ふ(他動・規・一)背負フ、ノ約。負擔",
+        "ranges": [
+          [
+            2119,
+            2144
+          ]
+        ],
+        "xyxy": [
+          2222,
+          1236,
+          2275,
+          2049
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018809",
+        "fields": {
+          "headword": [
+            "しよ-ふ"
+          ],
+          "reading": [
+            "しよ-ふ"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "背負フ、ノ約。負擔"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ふう(名)【書風】文字ノカキブリ。書體。",
+        "ranges": [
+          [
+            2144,
+            2165
+          ]
+        ],
+        "xyxy": [
+          2161,
+          1252,
+          2224,
+          1927
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018810",
+        "fields": {
+          "headword": [
+            "書風"
+          ],
+          "reading": [
+            "しよ-ふう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文字ノカキブリ。書體。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ぶん(名)【處分】取計ラヒ扱フヿ。",
+        "ranges": [
+          [
+            2165,
+            2181
+          ]
+        ],
+        "xyxy": [
+          2106,
+          1252,
+          2165,
+          1840
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018811",
+        "fields": {
+          "headword": [
+            "處分"
+          ],
+          "reading": [
+            "しよ-ぶん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "取計ラヒ扱フヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-ぶん(名)【序文】序ノ文章。ハシガキ。",
+        "ranges": [
+          [
+            2181,
+            2203
+          ]
+        ],
+        "xyxy": [
+          2044,
+          1248,
+          2118,
+          1887
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018812",
+        "fields": {
+          "headword": [
+            "序文"
+          ],
+          "reading": [
+            "じよ-ぶん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "序ノ文章。ハシガキ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ほ(名)【初歩】事ノ入口。手始メ。",
+        "ranges": [
+          [
+            2203,
+            2220
+          ]
+        ],
+        "xyxy": [
+          1983,
+          1249,
+          2041,
+          1858
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018813",
+        "fields": {
+          "headword": [
+            "初歩"
+          ],
+          "reading": [
+            "しよ-ほ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ノ入口。手始メ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-ぼ(名)【庶母】父ノ妾ナド。",
+        "ranges": [
+          [
+            2220,
+            2256
+          ]
+        ],
+        "xyxy": [
+          1918,
+          1249,
+          1981,
+          1736
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018814",
+        "fields": {
+          "headword": [
+            "庶母"
+          ],
+          "reading": [
+            "しよ-ぼ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "父ノ妾ナド。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよぼ-しよぼ(副)〔そぼノ轉カ〕(一)小雨ノフル狀ナドニイフ語。シボシボ。(二)目ノ淚濕リテアル狀ニイフ語。",
+        "ranges": [
+          [
+            2256,
+            2311
+          ]
+        ],
+        "xyxy": [
+          1728,
+          1228,
+          1914,
+          2068
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018815",
+        "fields": {
+          "headword": [
+            "しよぼ-しよぼ"
+          ],
+          "reading": [
+            "しよぼ-しよぼ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "小雨ノフル狀ナドニイフ語。シボシボ。",
+            "目ノ淚濕リテアル狀ニイフ語。"
+          ],
+          "annotations": [
+            "〔そぼノ轉カ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-ほつ(名)【初發】ハジメノオコリ。ハジマリ。",
+        "ranges": [
+          [
+            2311,
+            2331
+          ]
+        ],
+        "xyxy": [
+          1643,
+          1241,
+          1720,
+          1912
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018816",
+        "fields": {
+          "headword": [
+            "初發"
+          ],
+          "reading": [
+            "しよ-ほつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハジメノオコリ。ハジマリ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-まう(名)【所望】ノゾミ。コノミ。注文。囑望",
+        "ranges": [
+          [
+            2331,
+            2353
+          ]
+        ],
+        "xyxy": [
+          1598,
+          1240,
+          1659,
+          1967
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018817",
+        "fields": {
+          "headword": [
+            "所望"
+          ],
+          "reading": [
+            "しよ-まう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ノゾミ。コノミ。注文。囑望"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-みん(名)【庶民】(一)モロモロノ民。(二)平民。",
+        "ranges": [
+          [
+            2353,
+            2380
+          ]
+        ],
+        "xyxy": [
+          1529,
+          1239,
+          1606,
+          1975
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018818",
+        "fields": {
+          "headword": [
+            "庶民"
+          ],
+          "reading": [
+            "しよ-みん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モロモロノ民。",
+            "平民。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-む(名)【庶務】雜多ノ事務。",
+        "ranges": [
+          [
+            2380,
+            2393
+          ]
+        ],
+        "xyxy": [
+          1471,
+          1241,
+          1528,
+          1763
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018819",
+        "fields": {
+          "headword": [
+            "庶務"
+          ],
+          "reading": [
+            "しよ-む"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "雜多ノ事務。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-む(名)【所務】ツトムルトコロ。ツトメ。",
+        "ranges": [
+          [
+            2393,
+            2413
+          ]
+        ],
+        "xyxy": [
+          1407,
+          1241,
+          1468,
+          1837
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018820",
+        "fields": {
+          "headword": [
+            "所務"
+          ],
+          "reading": [
+            "しよ-む"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツトムルトコロ。ツトメ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヨンスヰ(名)【祥瑞】〔字ノ唐音〕磁器ノ製樣ノ名、伊勢ノ人、五郎太夫トイフ者、明國ニ渡リ、陶法ヲ學ビ、ート號ス、永正十年、歸朝シテ、其法ヲ肥前ノ有田唐津ノ人ニ傳フ、染付ノ甚ダ光澤アリテ、最モ良キモノニテ、質、甚ダ密ニ、釉甚ダ白シ。",
+        "ranges": [
+          [
+            2413,
+            2526
+          ]
+        ],
+        "xyxy": [
+          1094,
+          1241,
+          1408,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018821",
+        "fields": {
+          "headword": [
+            "祥瑞"
+          ],
+          "reading": [
+            "シヨンスヰ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔字ノ唐音〕磁器ノ製樣ノ名、伊勢ノ人、五郎太夫トイフ者、明國ニ渡リ、陶法ヲ學ビ、ート號ス、永正十年、歸朝シテ、其法ヲ肥前ノ有田唐津ノ人ニ傳フ、染付ノ甚ダ光澤アリテ、最モ良キモノニテ、質、甚ダ密ニ、釉甚ダ白シ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよんぼり(副)〔しよぼノ音便延〕獨リ居テ淋シク侘シキ狀ニイフ語。",
+        "ranges": [
+          [
+            2526,
+            2559
+          ]
+        ],
+        "xyxy": [
+          969,
+          1218,
+          1102,
+          2059
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018822",
+        "fields": {
+          "headword": [
+            "しよんぼり"
+          ],
+          "reading": [
+            "しよんぼり"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔しよぼノ音便延〕獨リ居テ淋シク侘シキ狀ニイフ語。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-めい(名)【署名】姓名ヲ記シツクルヿ。",
+        "ranges": [
+          [
+            2559,
+            2576
+          ]
+        ],
+        "xyxy": [
+          900,
+          1236,
+          964,
+          1890
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018823",
+        "fields": {
+          "headword": [
+            "署名"
+          ],
+          "reading": [
+            "しよ-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "姓名ヲ記シツクルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-めい(名)【助命】命ノ助カルヿ。殺スベキヲ免スヿ。",
+        "ranges": [
+          [
+            2576,
+            2602
+          ]
+        ],
+        "xyxy": [
+          833,
+          1233,
+          895,
+          2033
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018824",
+        "fields": {
+          "headword": [
+            "助命"
+          ],
+          "reading": [
+            "じよ-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "命ノ助カルヿ。殺スベキヲ免スヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-めん(名)【書面】カキモノノオモテ。文言ノ上。文面。",
+        "ranges": [
+          [
+            2602,
+            2628
+          ]
+        ],
+        "xyxy": [
+          771,
+          1236,
+          835,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018825",
+        "fields": {
+          "headword": [
+            "書面"
+          ],
+          "reading": [
+            "しよ-めん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カキモノノオモテ。文言ノ上。文面。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-もつ(名)【書物】フミ。文書ヲ綴ヂタル物、版本、寫本、共ニイフ。本。綴本。書籍書册",
+        "ranges": [
+          [
+            2628,
+            2673
+          ]
+        ],
+        "xyxy": [
+          640,
+          1239,
+          767,
+          2051
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018826",
+        "fields": {
+          "headword": [
+            "書物"
+          ],
+          "reading": [
+            "しよ-もつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "フミ。文書ヲ綴ヂタル物、版本、寫本、共ニイフ。本。綴本。書籍書册"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-や(名)【初夜】(一)古クハ、前夜ノ夜半ヨリ今朝マデノ稱、コレヲ今日ノートス。又、今日ノ夕ヨリ夜半マデヲ、今日ノ後夜トイフ。(二)今、常ニイフ所ハ、夕ヨリ夜半マデノ稱、夜半ヨリ朝マデヲ後夜トス。(三)又、漏刻ニテハ、亥ノ二刻ヨリ子ノ二刻マデノ稱、子ノ三刻ヨリ丑ノ四刻マデヲ後夜トス。（時及ビ、刻ノ條ヲ見ヨ）(四)又、或ハ戌ノ刻ノ稱。子ノ刻ヲ中夜トシ、寅ノ刻ヲ後夜トス。",
+        "ranges": [
+          [
+            2674,
+            2864
+          ]
+        ],
+        "xyxy": [
+          1783,
+          2109,
+          2275,
+          2934
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018827",
+        "fields": {
+          "headword": [
+            "初夜"
+          ],
+          "reading": [
+            "しよ-や"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古クハ、前夜ノ夜半ヨリ今朝マデノ稱、コレヲ今日ノートス。又、今日ノ夕ヨリ夜半マデヲ、今日ノ後夜トイフ。",
+            "今、常ニイフ所ハ、夕ヨリ夜半マデノ稱、夜半ヨリ朝マデヲ後夜トス。",
+            "又、漏刻ニテハ、亥ノ二刻ヨリ子ノ二刻マデノ稱、子ノ三刻ヨリ丑ノ四刻マデヲ後夜トス。（時及ビ、刻ノ條ヲ見ヨ）",
+            "又、或ハ戌ノ刻ノ稱。子ノ刻ヲ中夜トシ、寅ノ刻ヲ後夜トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-よう(名)【所用】モチヰルヿ。ツカフモノ。",
+        "ranges": [
+          [
+            2864,
+            2886
+          ]
+        ],
+        "xyxy": [
+          1712,
+          2109,
+          1776,
+          2737
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018828",
+        "fields": {
+          "headword": [
+            "所用"
+          ],
+          "reading": [
+            "しよ-よう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モチヰルヿ。ツカフモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-らう(名)【初老】齡ノ四十歲ニ及ビタルヿ。",
+        "ranges": [
+          [
+            2886,
+            2908
+          ]
+        ],
+        "xyxy": [
+          1651,
+          2107,
+          1726,
+          2830
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018829",
+        "fields": {
+          "headword": [
+            "初老"
+          ],
+          "reading": [
+            "しよ-らう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "齡ノ四十歲ニ及ビタルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-らう(名)【所勞】イタヅキ。ヤマヒ。ワヅラヒ。病患",
+        "ranges": [
+          [
+            2908,
+            2933
+          ]
+        ],
+        "xyxy": [
+          1590,
+          2107,
+          1660,
+          2875
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018830",
+        "fields": {
+          "headword": [
+            "所勞"
+          ],
+          "reading": [
+            "しよ-らう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イタヅキ。ヤマヒ。ワヅラヒ。病患"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-りき(名)【助力】助クル力。力ヲ添フルヿ。テツダヒ。ジヨリヨク。助勢。幇助",
+        "ranges": [
+          [
+            2933,
+            2971
+          ]
+        ],
+        "xyxy": [
+          1463,
+          2106,
+          1601,
+          2925
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018831",
+        "fields": {
+          "headword": [
+            "助力"
+          ],
+          "reading": [
+            "じよ-りき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "助クル力。力ヲ添フルヿ。テツダヒ。ジヨリヨク。助勢。幇助"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-りん(名)【書林】本屋ニ同ジ。",
+        "ranges": [
+          [
+            2971,
+            2988
+          ]
+        ],
+        "xyxy": [
+          1399,
+          2107,
+          1471,
+          2647
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018832",
+        "fields": {
+          "headword": [
+            "書林"
+          ],
+          "reading": [
+            "しよ-りん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "本屋ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-りん(名)【如鱗】〔魚鱗木ノ略訛カ〕木理ノ鱗ノ如キ文ヲナスモノ、くを、けやきノ材ナドニイフ。",
+        "ranges": [
+          [
+            2988,
+            3035
+          ]
+        ],
+        "xyxy": [
+          1268,
+          2103,
+          1397,
+          2920
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018833",
+        "fields": {
+          "headword": [
+            "如鱗"
+          ],
+          "reading": [
+            "じよ-りん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔魚鱗木ノ略訛カ〕木理ノ鱗ノ如キ文ヲナスモノ、くを、けやきノ材ナドニイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-りやう(名)【所領】領スル所。領分。領地",
+        "ranges": [
+          [
+            3035,
+            3054
+          ]
+        ],
+        "xyxy": [
+          1205,
+          2104,
+          1266,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018834",
+        "fields": {
+          "headword": [
+            "所領"
+          ],
+          "reading": [
+            "しよ-りやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "領スル所。領分。領地"
+          ]
+        }
+      },
+      {
+        "quote": "しよりよう-れう(名)【諸陵寮】ミササギノツカサ。古ヘ、治部省ニ屬セル寮、山陵ノ事ヲ掌ル。",
+        "ranges": [
+          [
+            3054,
+            3099
+          ]
+        ],
+        "xyxy": [
+          1087,
+          2104,
+          1205,
+          2920
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018835",
+        "fields": {
+          "headword": [
+            "諸陵寮"
+          ],
+          "reading": [
+            "しよりよう-れう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ミササギノツカサ。古ヘ、治部省ニ屬セル寮、山陵ノ事ヲ掌ル。"
+          ]
+        }
+      },
+      {
+        "quote": "じよりよく(名)助力ニ同ジ。",
+        "ranges": [
+          [
+            3099,
+            3114
+          ]
+        ],
+        "xyxy": [
+          1027,
+          2102,
+          1083,
+          2564
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018836",
+        "fields": {
+          "headword": [
+            "じよりよく"
+          ],
+          "reading": [
+            "じよりよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "助力ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しよ-るゐ(名)【書類】カキモノ。カキツケ。",
+        "ranges": [
+          [
+            3114,
+            3134
+          ]
+        ],
+        "xyxy": [
+          960,
+          2099,
+          1021,
+          2692
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018837",
+        "fields": {
+          "headword": [
+            "書類"
+          ],
+          "reading": [
+            "しよ-るゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カキモノ。カキツケ。"
+          ]
+        }
+      },
+      {
+        "quote": "しよ-れい(名)【諸禮】交際、諸儀式ニ、物事ノ扱ヒ、坐作進退等、一切ノ禮儀作法。シツケ。シツケカタ。",
+        "ranges": [
+          [
+            3134,
+            3179
+          ]
+        ],
+        "xyxy": [
+          823,
+          2096,
+          955,
+          2918
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018838",
+        "fields": {
+          "headword": [
+            "諸禮"
+          ],
+          "reading": [
+            "しよ-れい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "交際、諸儀式ニ、物事ノ扱ヒ、坐作進退等、一切ノ禮儀作法。シツケ。シツケカタ。"
+          ]
+        }
+      },
+      {
+        "quote": "じよ-れん(名)【如簾】蘆ノ莖ニテ編メル小キ簾ノ如キモノ、食器ノ上ヲ被フニ用ヰル。",
+        "ranges": [
+          [
+            3179,
+            3220
+          ]
+        ],
+        "xyxy": [
+          701,
+          2096,
+          838,
+          2921
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018839",
+        "fields": {
+          "headword": [
+            "如簾"
+          ],
+          "reading": [
+            "じよ-れん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "蘆ノ莖ニテ編メル小キ簾ノ如キモノ、食器ノ上ヲ被フニ用ヰル。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じよ-れん(名)【鋤簾】砂ヲ搔キ寄スル具。",
+        "ranges": [
+          [
+            3220,
+            3239
+          ]
+        ],
+        "xyxy": [
+          637,
+          2091,
+          701,
+          2734
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018840",
+        "fields": {
+          "headword": [
+            "鋤簾"
+          ],
+          "reading": [
+            "じよ-れん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "砂ヲ搔キ寄スル具。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "じよ-じ(名)【助辭】漢語ノ他ノ語ニ附キテ、其意味ヲ助ケ補フモノ、即チ焉、哉、乎、耶ナドノ類。助語。じよ-じ(名)【叙事】文ニ、事柄ヲアリノママニ記シツクルヿ。",
+    "しよ-しう(名)【初秋】(一)秋ノ初メ。(二)陰曆、七月ノ稱。",
+    "しよ-しき(名)【諸式】〔諸色ナルベキカ〕モロモロノ物品。品ノモノ。「ー高直」しよ-しき(名)【書式】願書、證文ナドニ、制ノアル文體。",
+    "しよ-しだい(名)【所司代】(一)室町政府ノ頃、侍所ノ所司ノ、其家人ヲシテ代理セシムル職名。（侍所ノ條見合ハスベシ）(二)織田氏、豐臣氏、德川氏ニ至リテハ、其任ズル人、陪臣ナラネドモ其稱ヲ改メズシテ、京都ニ置キテ、禁裏ニ係ル一切ノ事、及ビ、近畿ノ民政ヲモ掌ラシムル職ノ稱トセリ。",
+    "しよ-しちにち(名)【初七日】しよなのかノ條ヲ見ヨ。しよ-しん(名)【初心】學術ノ學ビ始メタルヿ。初學しよ-しん(名)【書信】手紙ノオトヅレ。",
+    "しよ-じん(名)【庶人】身分ナキ人。庶民。平民。しよ-しや(名)【書寫】書キ寫スヿ。しよ-じやう(名)【書状】テガミ。フミ。書翰",
+    "しよ-じやく(名)【書籍】書物ニ同ジ。じよ-しやく(名)【叙爵】始メテ從五位下ニ叙セラルルヿノ稱、五位ヨリ以上ハ、位田ヲモ賜ヒ、大ニ規模トスル所ナレバ、殊ニ稱ス。",
+    "しよ-しゆつ(名)【庶出】庶腹ニ生レ出デタルヿ。",
+    "しよ-しゆん(名)【初春】(一)春ノ初メ。初春。(二)陰曆、正月ノ稱。",
+    "しよ-じゆん(名)【初旬】上旬ニ同ジ。しよ-しよ(名)【處暑】二十四氣ノ條ヲ見ヨ。しよ-しよ(名)【處處】トコロドコロ。ココカシコ。ソコラココラ。",
+    "じよ-じよ-と(副)【徐徐】シヅシヅト。ソロソロト。しよ-す(他動・不規・二)【書】カク。シルス。しよ-す(他動・不規・二)【處】サダメオコナフ。取リ計ラフ。取リサバク。「事ヲー」「死刑ニー」",
+    "じよ-す(他動・不規・二)【恕】思ヒ遣リテ免ス。じよ-す(他動・不規・二)【叙】〔位階ニ叙ツル意〕位ヲ進メ賜フ。新ニ賜フニハ、授クトイフ。しよ-せい(名)【書生】書ヲ讀ミ學ブ人。學業ヲ習フ者。",
+    "しよ-せい(名)【所生】(一)生ノ子。「之ヲ視ルーーノ如シ」(二)生ノ親。「ーノ恩」之ニ事フル「ーーノ如シ」",
+    "じよ-せい(名)【助勢】助力ニ同ジ。しよ-せん(副)【所詮】詮ズルトコロ。理ノツマル所。究竟じよ-せん(名)【如船】うきぶくろ、うきぐつ、ニ同ジ。",
+    "しよ-ぞく(名)【所屬】屬キ從ヒテアルモノ。しよ-そん(名)【書損】カキソコナヒ。しよ-ぞん(名)【所存】心ニ存ズル所。カンガヘ。オモヒ。ミコミ。思慮",
+    "しよ-たい(名)【所帶】(一)身ニ帶ブル所ノモノ。財產。身代。身上。「ーヲ沒收ス」家產(二)家ヲ立テ、生業ヲ成スヿ。世帶。「ーヲ持ツ」「ーヲ潰ス」生計",
+    "しよ-だいぶ(名)【諸大夫】五位ノ通稱。しよ-たいめん(名)【初對面】始メテノ對面。初會。生客じよ-だし(名)【序出】書キハジメ。發端。",
+    "しよ-だな(名)【書棚】書籍ナド載セテオクニ用ヰル棚。書架しよ-だん(名)【初段】段、及ビ、皆傳、ノ條ヲ見ヨ。じよ-たん(名)【助炭】〔炭ノ費エヲ助クル意カ〕木匡ニ紙ヲ張リ、爐、箱火鉢ナドノ上ニ被フモノ、火氣ヲ散ラシメヌ用トス。覆罩",
+    "しよ-ち(名)【處置】サダメオコナフヿ。アツカヒ。ハカラヒ。しよ-ち(名)【所知】知ルトコロ。所領。「家豐ニ、從者、多ク、ーヲモマウケテ」云云攝津國ノーヨリ」近江ノ國ノーノ券ニテ候フトテ」しよ-ぢ(名)【所持】持チテアルヿ。有チテ居ルヿ。",
+    "しよ-ちゆう(名)【暑中】(一)夏ノ暑サノ間。(二)夏ノ土用十八日ノ間。（寒中ニ對ス、暑ノ條ヲ見ヨ）「ーノ見舞」",
+    "しよ-ちゆう(名)【書中】文書、手紙ノ文言ノ中。しよ-ぢよ(名)【處女】ムスメ。キムスメ。しよつちゆう(副)〔初中終ノ略訛〕常ニ絕ユルヿナク。不斷。始終。（東京）",
+    "しよ-て(名)【初手】初ニ手ヲ下スヿ。ハジメ。最初。當初",
+    "しよ-てい(名)【書體】(一)書キタル文字ノ姿、書風。(二)漢字ノ種種ノ書方、即チ、楷書、行書、草書、篆書、隸書ナド。",
+    "しよ-でん(名)【所傳】ツタフルトコロ。しよ-ど(名)【初度】ハジメノタビ。初手。初回",
+    "しよ-とう(名)【初冬】(一)冬ノ初メ。(二)陰曆、十月ノ稱。",
+    "じよ-どうし(名)【助動詞】語學ノ語、動詞、又ハ、他ノ助動詞ノ下ニ添ヒテ、其意ヲ述ベサスルヲ助クル語ニテ、語尾ニ變化アルモノ、例ヘバ、見ルなり、讀ミけり、受ケさす、取ラず、行カしめたりナドノなり、けり、さす、ず、しめ、たりノ如シ。（篇首ノ語法指南ノ助動詞ノ條ヲ見ヨ）",
+    "しよ-とく(名)【所得】得ルトコロ。得テ所有スル利益。しよとく-ぜい(名)【所得税】人人ノ所得、即チ、商賣、財產等ノ收納ノ金高ニ應ジテ課セラルル稅。しよ-なのか(名)【初七日】人ノ死シテヨリ七日ニ當ル日ヲ、佛事ヲ修スルニ就キテイフ稱、初七日。",
+    "しよ-にち(名)【初日】ハジメノヒ。物事ヲ始ムル日。しよ-にん(名)【諸人】モロビト。衆人じよ-にん(名)【叙任】位ニ叙シ、官ニ任ズルヿ。",
+    "しよ-はう(名)【諸方】ココカシコ。アチラコチラ。各方しよ-はう(名)【處方】病ニ應ジテ藥ヲ與フルヿ。しよ-はふ(名)【書法】文字ヲ書ク法。筆法",
+    "しよ-はん(名)【諸般】種種、イロイロ。しよ-びやう(名)【諸病】モロモロノヤマヒ。",
+    "しよ-ふ(他動・規・一)背負フ、ノ約。負擔しよ-ふう(名)【書風】文字ノカキブリ。書體。しよ-ぶん(名)【處分】取計ラヒ扱フヿ。",
+    "じよ-ぶん(名)【序文】序ノ文章。ハシガキ。しよ-ほ(名)【初歩】事ノ入口。手始メ。しよ-ぼ(名)【庶母】父ノ妾ナド。",
+    "しよぼ-しよぼ(副)〔そぼノ轉カ〕(一)小雨ノフル狀ナドニイフ語。シボシボ。(二)目ノ淚濕リテアル狀ニイフ語。",
+    "しよ-ほつ(名)【初發】ハジメノオコリ。ハジマリ。しよ-まう(名)【所望】ノゾミ。コノミ。注文。囑望",
+    "しよ-みん(名)【庶民】(一)モロモロノ民。(二)平民。",
+    "しよ-む(名)【庶務】雜多ノ事務。しよ-む(名)【所務】ツトムルトコロ。ツトメ。",
+    "シヨンスヰ(名)【祥瑞】〔字ノ唐音〕磁器ノ製樣ノ名、伊勢ノ人、五郎太夫トイフ者、明國ニ渡リ、陶法ヲ學ビ、ート號ス、永正十年、歸朝シテ、其法ヲ肥前ノ有田唐津ノ人ニ傳フ、染付ノ甚ダ光澤アリテ、最モ良キモノニテ、質、甚ダ密ニ、釉甚ダ白シ。",
+    "しよんぼり(副)〔しよぼノ音便延〕獨リ居テ淋シク侘シキ狀ニイフ語。しよ-めい(名)【署名】姓名ヲ記シツクルヿ。じよ-めい(名)【助命】命ノ助カルヿ。殺スベキヲ免スヿ。",
+    "しよ-めん(名)【書面】カキモノノオモテ。文言ノ上。文面。しよ-もつ(名)【書物】フミ。文書ヲ綴ヂタル物、版本、寫本、共ニイフ。本。綴本。書籍書册",
+    "しよ-や(名)【初夜】(一)古クハ、前夜ノ夜半ヨリ今朝マデノ稱、コレヲ今日ノートス。又、今日ノ夕ヨリ夜半マデヲ、今日ノ後夜トイフ。(二)今、常ニイフ所ハ、夕ヨリ夜半マデノ稱、夜半ヨリ朝マデヲ後夜トス。(三)又、漏刻ニテハ、亥ノ二刻ヨリ子ノ二刻マデノ稱、子ノ三刻ヨリ丑ノ四刻マデヲ後夜トス。（時及ビ、刻ノ條ヲ見ヨ）(四)又、或ハ戌ノ刻ノ稱。子ノ刻ヲ中夜トシ、寅ノ刻ヲ後夜トス。",
+    "しよ-よう(名)【所用】モチヰルヿ。ツカフモノ。しよ-らう(名)【初老】齡ノ四十歲ニ及ビタルヿ。しよ-らう(名)【所勞】イタヅキ。ヤマヒ。ワヅラヒ。病患",
+    "じよ-りき(名)【助力】助クル力。力ヲ添フルヿ。テツダヒ。ジヨリヨク。助勢。幇助しよ-りん(名)【書林】本屋ニ同ジ。じよ-りん(名)【如鱗】〔魚鱗木ノ略訛カ〕木理ノ鱗ノ如キ文ヲナスモノ、くを、けやきノ材ナドニイフ。",
+    "しよ-りやう(名)【所領】領スル所。領分。領地しよりよう-れう(名)【諸陵寮】ミササギノツカサ。古ヘ、治部省ニ屬セル寮、山陵ノ事ヲ掌ル。じよりよく(名)助力ニ同ジ。",
+    "しよ-るゐ(名)【書類】カキモノ。カキツケ。しよ-れい(名)【諸禮】交際、諸儀式ニ、物事ノ扱ヒ、坐作進退等、一切ノ禮儀作法。シツケ。シツケカタ。じよ-れん(名)【如簾】蘆ノ莖ニテ編メル小キ簾ノ如キモノ、食器ノ上ヲ被フニ用ヰル。",
+    "じよ-れん(名)【鋤簾】砂ヲ搔キ寄スル具。"
+  ],
+  "sheet_sha256": "8eec39a5eeea617facf1e0c34f9602563539d53d0fa665c0d9b7e5454b871dd6",
+  "index_rows": 95,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

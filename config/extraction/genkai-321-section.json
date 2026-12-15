@@ -1,0 +1,3218 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 321,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-321-1",
+    "image_sha256": "ec794bb6e465dc1c530499dd18c0a1a2a8769d3e0681e0f490c5ea4012b1da61",
+    "ocr_sha256": "e1dccdcaa3d0b050ac21053f56c23eec0aa1e623adf1a361ecef163a565fd672",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "しやつきり(副)確ト立チテ動カヌ狀ニイフ語。挺然",
+        "ranges": [
+          [
+            0,
+            24
+          ]
+        ],
+        "xyxy": [
+          3940,
+          413,
+          4052,
+          1200
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018083",
+        "fields": {
+          "headword": [
+            "しやつきり"
+          ],
+          "reading": [
+            "しやつきり"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "確ト立チテ動カヌ狀ニイフ語。挺然"
+          ]
+        }
+      },
+      {
+        "quote": "しやつくり(名)吃逆ノ訛。",
+        "ranges": [
+          [
+            24,
+            35
+          ]
+        ],
+        "xyxy": [
+          3873,
+          386,
+          3945,
+          834
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018084",
+        "fields": {
+          "headword": [
+            "しやつくり"
+          ],
+          "reading": [
+            "しやつくり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "吃逆ノ訛。"
+          ]
+        }
+      },
+      {
+        "quote": "しやつけう(名)石橋、或ハ、釋敎ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            35,
+            57
+          ]
+        ],
+        "xyxy": [
+          3812,
+          408,
+          3880,
+          1110
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018085",
+        "fields": {
+          "headword": [
+            "しやつけう"
+          ],
+          "reading": [
+            "しやつけう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "石橋、或ハ、釋敎ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤツプ(名)〔佛語、Chapeau.〕西洋製ノ帽子ノ名、羅紗、毛皮、ナドニテ造ル、形、種種ナリ。シヤツポ。",
+        "ranges": [
+          [
+            57,
+            111
+          ]
+        ],
+        "xyxy": [
+          3684,
+          410,
+          3803,
+          1240
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018086",
+        "fields": {
+          "headword": [
+            "シヤツプ"
+          ],
+          "reading": [
+            "シヤツプ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔佛語、Chapeau.〕西洋製ノ帽子ノ名、羅紗、毛皮、ナドニテ造ル、形、種種ナリ。シヤツポ。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-てい(名)【舍弟】家ノ弟。オトウト。家弟",
+        "ranges": [
+          [
+            111,
+            131
+          ]
+        ],
+        "xyxy": [
+          3618,
+          405,
+          3682,
+          1123
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018087",
+        "fields": {
+          "headword": [
+            "舍弟"
+          ],
+          "reading": [
+            "しや-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "家ノ弟。オトウト。家弟"
+          ]
+        }
+      },
+      {
+        "quote": "しや-てき(名)【射的】的ヲ立テテ、小銃ニテ打ツヿヲ習フヿ。",
+        "ranges": [
+          [
+            131,
+            158
+          ]
+        ],
+        "xyxy": [
+          3496,
+          403,
+          3621,
+          1230
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018088",
+        "fields": {
+          "headword": [
+            "射的"
+          ],
+          "reading": [
+            "しや-てき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "的ヲ立テテ、小銃ニテ打ツヿヲ習フヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-てつ(名)【車轍】ワダチ。車ノ過ギタル痕。",
+        "ranges": [
+          [
+            158,
+            179
+          ]
+        ],
+        "xyxy": [
+          3427,
+          403,
+          3488,
+          1102
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018089",
+        "fields": {
+          "headword": [
+            "車轍"
+          ],
+          "reading": [
+            "しや-てつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ワダチ。車ノ過ギタル痕。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-とう(名)【社頭】神社ノホトリ。",
+        "ranges": [
+          [
+            179,
+            195
+          ]
+        ],
+        "xyxy": [
+          3361,
+          397,
+          3425,
+          969
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018090",
+        "fields": {
+          "headword": [
+            "社頭"
+          ],
+          "reading": [
+            "しや-とう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神社ノホトリ。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-にち(名)【社日】春分、秋分、ノ前後ニ近キ戊ノ日ノ稱。春ノー（春社）ニハ種ヲ蒔キ、秋ノー（秋社）ニハ五穀ヲ刈リテ、田ノ神ヲ祭ルベキ日トス。",
+        "ranges": [
+          [
+            195,
+            267
+          ]
+        ],
+        "xyxy": [
+          3175,
+          399,
+          3374,
+          1224
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018091",
+        "fields": {
+          "headword": [
+            "社日"
+          ],
+          "reading": [
+            "しや-にち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "春分、秋分、ノ前後ニ近キ戊ノ日ノ稱。春ノー（春社）ニハ種ヲ蒔キ、秋ノー（秋社）ニハ五穀ヲ刈リテ、田ノ神ヲ祭ルベキ日トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-にん(名)【社人】神社ニ事フル人。カンヌシ。",
+        "ranges": [
+          [
+            267,
+            289
+          ]
+        ],
+        "xyxy": [
+          3111,
+          397,
+          3167,
+          1112
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018092",
+        "fields": {
+          "headword": [
+            "社人"
+          ],
+          "reading": [
+            "しや-にん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神社ニ事フル人。カンヌシ。"
+          ]
+        }
+      },
+      {
+        "quote": "じや-ねん(名)【邪念】不正ノ思ヒ立テ。惡念。",
+        "ranges": [
+          [
+            289,
+            307
+          ]
+        ],
+        "xyxy": [
+          3044,
+          392,
+          3109,
+          1102
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018093",
+        "fields": {
+          "headword": [
+            "邪念"
+          ],
+          "reading": [
+            "じや-ねん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "不正ノ思ヒ立テ。惡念。"
+          ]
+        }
+      },
+      {
+        "quote": "じや-のめ(名)【蛇目】紋所ノ名、太キ環ノ象ヲ圖ス。",
+        "ranges": [
+          [
+            307,
+            330
+          ]
+        ],
+        "xyxy": [
+          2981,
+          389,
+          3042,
+          1205
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018094",
+        "fields": {
+          "headword": [
+            "蛇目"
+          ],
+          "reading": [
+            "じや-のめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "紋所ノ名、太キ環ノ象ヲ圖ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤバ(名)【娑婆】〔梵語、忍界、忍土、ナドト譯ス、衆生ノ三毒諸煩惱ヲ忍受スルガ故ニイフトゾ〕又、娑婆。佛經ニ、三千大千國土ノ總名、卽チ、此ノ世。現世。",
+        "ranges": [
+          [
+            330,
+            402
+          ]
+        ],
+        "xyxy": [
+          2732,
+          391,
+          2982,
+          1224
+        ],
+        "location": "右頁上段",
+        "hold": "又に続く別表記",
+        "index_id": "GENKAI:018095",
+        "fields": {
+          "headword": [
+            "娑婆"
+          ],
+          "reading": [
+            "シヤバ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梵語、忍界、忍土、ナドト譯ス、衆生ノ三毒諸煩惱ヲ忍受スルガ故ニイフトゾ〕又、娑婆。佛經ニ、三千大千國土ノ總名、卽チ、此ノ世。現世。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-ばく(名)沙漠ニ同ジ。",
+        "ranges": [
+          [
+            402,
+            416
+          ]
+        ],
+        "xyxy": [
+          2665,
+          387,
+          2740,
+          826
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018096",
+        "fields": {
+          "headword": [
+            "しや-ばく"
+          ],
+          "reading": [
+            "しや-ばく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "沙漠ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "じや-はふ(名)【邪法】正シキ道ニ背ケル敎ヘ。",
+        "ranges": [
+          [
+            416,
+            436
+          ]
+        ],
+        "xyxy": [
+          2600,
+          384,
+          2663,
+          1081
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018097",
+        "fields": {
+          "headword": [
+            "邪法"
+          ],
+          "reading": [
+            "じや-はふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "正シキ道ニ背ケル敎ヘ。"
+          ]
+        }
+      },
+      {
+        "quote": "じや-ばら(名)【蛇腹】蛇腹伏ノ略、縫紋ナドノ緣ニ、左縒右縒ノ絲ヲ并ベ伏セテ、綴ヂツケタルモノ、古ヘノ伏組ナリ。",
+        "ranges": [
+          [
+            436,
+            495
+          ]
+        ],
+        "xyxy": [
+          2440,
+          382,
+          2622,
+          1208
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018098",
+        "fields": {
+          "headword": [
+            "蛇腹"
+          ],
+          "reading": [
+            "じや-ばら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "蛇腹伏ノ略、縫紋ナドノ緣ニ、左縒右縒ノ絲ヲ并ベ伏セテ、綴ヂツケタルモノ、古ヘノ伏組ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じやび-せん(名)【蛇皮線】琉球ノ樂器、三味線ニ似テ、胴ヲえらぶうなぎノ皮ニテ張ル。",
+        "ranges": [
+          [
+            496,
+            536
+          ]
+        ],
+        "xyxy": [
+          3928,
+          1279,
+          4045,
+          2106
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018099",
+        "fields": {
+          "headword": [
+            "蛇皮線"
+          ],
+          "reading": [
+            "じやび-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "琉球ノ樂器、三味線ニ似テ、胴ヲえらぶうなぎノ皮ニテ張ル。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-ふ(名)【車夫】クルマヒキ。シヤリキ。",
+        "ranges": [
+          [
+            536,
+            556
+          ]
+        ],
+        "xyxy": [
+          3855,
+          1276,
+          3933,
+          1857
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018100",
+        "fields": {
+          "headword": [
+            "車夫"
+          ],
+          "reading": [
+            "しや-ふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クルマヒキ。シヤリキ。"
+          ]
+        }
+      },
+      {
+        "quote": "しやぶ-る(他動・規・一)舐ル、ニ同ジ。",
+        "ranges": [
+          [
+            556,
+            587
+          ]
+        ],
+        "xyxy": [
+          3799,
+          1257,
+          3870,
+          2007
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018101",
+        "fields": {
+          "headword": [
+            "しやぶ-る"
+          ],
+          "reading": [
+            "しやぶ-る"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "舐ル、ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-べつ(名)【差別】ケヂメ。サベツ。區別。辨別",
+        "ranges": [
+          [
+            587,
+            610
+          ]
+        ],
+        "xyxy": [
+          3735,
+          1273,
+          3798,
+          2026
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018102",
+        "fields": {
+          "headword": [
+            "差別"
+          ],
+          "reading": [
+            "しや-べつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ケヂメ。サベツ。區別。辨別"
+          ]
+        }
+      },
+      {
+        "quote": "しやべ-る(自動・規・一)多ク煩ハシク物言フ。饒舌。多辨",
+        "ranges": [
+          [
+            610,
+            646
+          ]
+        ],
+        "xyxy": [
+          3618,
+          1257,
+          3732,
+          2098
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018103",
+        "fields": {
+          "headword": [
+            "しやべ-る"
+          ],
+          "reading": [
+            "しやべ-る"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "多ク煩ハシク物言フ。饒舌。多辨"
+          ]
+        }
+      },
+      {
+        "quote": "ジヤボ(名)朱欒ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            646,
+            660
+          ]
+        ],
+        "xyxy": [
+          3552,
+          1273,
+          3602,
+          1726
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018104",
+        "fields": {
+          "headword": [
+            "ジヤボ"
+          ],
+          "reading": [
+            "ジヤボ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朱欒ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤボテン(名)さぼてんニ同ジ。",
+        "ranges": [
+          [
+            660,
+            676
+          ]
+        ],
+        "xyxy": [
+          3486,
+          1271,
+          3541,
+          1765
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018105",
+        "fields": {
+          "headword": [
+            "シヤボテン"
+          ],
+          "reading": [
+            "シヤボテン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さぼてんニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-ほん(名)【寫本】書キ寫シタル書物。（版本ニ對ス）",
+        "ranges": [
+          [
+            676,
+            702
+          ]
+        ],
+        "xyxy": [
+          3363,
+          1268,
+          3496,
+          2092
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018106",
+        "fields": {
+          "headword": [
+            "寫本"
+          ],
+          "reading": [
+            "しや-ほん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書キ寫シタル書物。（版本ニ對ス）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤボン(名)【石鹼】〔西班牙語、Xabon.佛語、Savon.石鹼ハ其音譯字ナリ〕(一)物ヲ洗ヒテ、油、垢、ナドヲ脫スニ用ヰルモノ、亞爾加里ト膏油トニテ製シ、固マラセテ成ル、水ニ溶シテ用ヰル。(二)スベテ、油ヲ落スモノノ名、無患子ノ皮、白豆ナド、皆言フ。",
+        "ranges": [
+          [
+            702,
+            839
+          ]
+        ],
+        "xyxy": [
+          3033,
+          1265,
+          3349,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018107",
+        "fields": {
+          "headword": [
+            "石鹼"
+          ],
+          "reading": [
+            "シヤボン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物ヲ洗ヒテ、油、垢、ナドヲ脫スニ用ヰルモノ、亞爾加里ト膏油トニテ製シ、固マラセテ成ル、水ニ溶シテ用ヰル。",
+            "スベテ、油ヲ落スモノノ名、無患子ノ皮、白豆ナド、皆言フ。"
+          ],
+          "annotations": [
+            "〔西班牙語、Xabon.佛語、Savon.石鹼ハ其音譯字ナリ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ジヤボン(名)朱欒ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            839,
+            856
+          ]
+        ],
+        "xyxy": [
+          2973,
+          1260,
+          3048,
+          1740
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018108",
+        "fields": {
+          "headword": [
+            "ジヤボン"
+          ],
+          "reading": [
+            "ジヤボン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朱欒ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤボン-まめ(名)【石鹼豆】しろあづきノ一名、あらひ〓トシテ、油ヲ洗ヒ落スガ故ニ名トス。",
+        "ranges": [
+          [
+            856,
+            899
+          ]
+        ],
+        "xyxy": [
+          2841,
+          1256,
+          2970,
+          2075
+        ],
+        "location": "右頁中段",
+        "hold": "あらひの後の字",
+        "index_id": "GENKAI:018109",
+        "fields": {
+          "headword": [
+            "石鹼豆"
+          ],
+          "reading": [
+            "シヤボン-まめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "しろあづきノ一名、あらひ〓トシテ、油ヲ洗ヒ落スガ故ニ名トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じや-マ(名)【邪魔】(一)害ヲナス魔。惡魔。（魔ノ條ヲ見ヨ）(二)物事ノ妨ゲトナルモノ。ササハリ。コシヤウ。「ーニナル」「ーヲ拂フ」障礙",
+        "ranges": [
+          [
+            899,
+            962
+          ]
+        ],
+        "xyxy": [
+          2657,
+          1255,
+          2838,
+          2087
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018110",
+        "fields": {
+          "headword": [
+            "邪魔"
+          ],
+          "reading": [
+            "じや-マ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "害ヲナス魔。惡魔。（魔ノ條ヲ見ヨ）",
+            "物事ノ妨ゲトナルモノ。ササハリ。コシヤウ。「ーニナル」「ーヲ拂フ」障礙"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやみ(名)しやみせんノ略、さみせんノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            962,
+            986
+          ]
+        ],
+        "xyxy": [
+          2592,
+          1249,
+          2653,
+          1991
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018111",
+        "fields": {
+          "headword": [
+            "しやみ"
+          ],
+          "reading": [
+            "しやみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "しやみせんノ略、さみせんノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "シヤミ(名)【沙彌】〔梵語、息慈ト譯ス、息レ惡行レ慈ノ意〕始メテ佛門ニ入リ髮ヲ剃リシ男子ノ稱。女ナルヲー尼トイフ。",
+        "ranges": [
+          [
+            986,
+            1039
+          ]
+        ],
+        "xyxy": [
+          2428,
+          1252,
+          2596,
+          2074
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018112",
+        "fields": {
+          "headword": [
+            "沙彌"
+          ],
+          "reading": [
+            "シヤミ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梵語、息慈ト譯ス、息レ惡行レ慈ノ意〕始メテ佛門ニ入リ髮ヲ剃リシ男子ノ稱。女ナルヲー尼トイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやみせん(名)【三味線】さみせんノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1040,
+            1061
+          ]
+        ],
+        "xyxy": [
+          3970,
+          2147,
+          4037,
+          2862
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018113",
+        "fields": {
+          "headword": [
+            "三味線"
+          ],
+          "reading": [
+            "しやみせん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さみせんノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "しやみせん-ぐさ(名)さみせんぐさニ同ジ。",
+        "ranges": [
+          [
+            1061,
+            1080
+          ]
+        ],
+        "xyxy": [
+          3920,
+          2123,
+          3977,
+          2753
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018114",
+        "fields": {
+          "headword": [
+            "しやみせん-ぐさ"
+          ],
+          "reading": [
+            "しやみせん-ぐさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さみせんぐさニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "シヤミニ(名)【沙彌尼】沙彌ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1080,
+            1098
+          ]
+        ],
+        "xyxy": [
+          3855,
+          2147,
+          3929,
+          2779
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018115",
+        "fields": {
+          "headword": [
+            "沙彌尼"
+          ],
+          "reading": [
+            "シヤミニ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "沙彌ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤム(名)しやもノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1098,
+            1114
+          ]
+        ],
+        "xyxy": [
+          3796,
+          2142,
+          3848,
+          2591
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018116",
+        "fields": {
+          "headword": [
+            "シヤム"
+          ],
+          "reading": [
+            "シヤム"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "しやもノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "じやん-けん(名)〔兩拳ノ訛カ〕石拳ニ同ジ、東京兒童ノ語。",
+        "ranges": [
+          [
+            1114,
+            1143
+          ]
+        ],
+        "xyxy": [
+          3666,
+          2139,
+          3788,
+          2966
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018117",
+        "fields": {
+          "headword": [
+            "じやん-けん"
+          ],
+          "reading": [
+            "じやん-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔兩拳ノ訛カ〕石拳ニ同ジ、東京兒童ノ語。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-むしよ(名)【社務所】神社ノ事務ヲ執ル所。",
+        "ranges": [
+          [
+            1143,
+            1164
+          ]
+        ],
+        "xyxy": [
+          3594,
+          2138,
+          3660,
+          2918
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018118",
+        "fields": {
+          "headword": [
+            "社務所"
+          ],
+          "reading": [
+            "しや-むしよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神社ノ事務ヲ執ル所。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤンス(名)〔相思ノ唐音ト云〕情人。（九州）",
+        "ranges": [
+          [
+            1164,
+            1189
+          ]
+        ],
+        "xyxy": [
+          3533,
+          2117,
+          3592,
+          2872
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018119",
+        "fields": {
+          "headword": [
+            "シヤンス"
+          ],
+          "reading": [
+            "シヤンス"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔相思ノ唐音ト云〕情人。（九州）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやん-と(副)(一)正シク整ヒタル狀ニイフ語。「ーシテ置ク」整然(二)傾カヌ、項垂レズ、確立スル狀ニイフ語。「ーシテ居ル」挺然",
+        "ranges": [
+          [
+            1189,
+            1251
+          ]
+        ],
+        "xyxy": [
+          3341,
+          2139,
+          3530,
+          2963
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018120",
+        "fields": {
+          "headword": [
+            "しやん-と"
+          ],
+          "reading": [
+            "しやん-と"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "正シク整ヒタル狀ニイフ語。「ーシテ置ク」整然",
+            "傾カヌ、項垂レズ、確立スル狀ニイフ語。「ーシテ居ル」挺然"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤンパン(名)【三鞭酒】〔佛國ノChampagne.ノ地ヨリ製出ス〕佛蘭西ヨリ舶來スル一種ノ酒、烈シク揮發シ泡立チテ甘美ナルモノ。",
+        "ranges": [
+          [
+            1251,
+            1313
+          ]
+        ],
+        "xyxy": [
+          3152,
+          2133,
+          3337,
+          2963
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018121",
+        "fields": {
+          "headword": [
+            "三鞭酒"
+          ],
+          "reading": [
+            "シヤンパン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔佛國ノChampagne.ノ地ヨリ製出ス〕佛蘭西ヨリ舶來スル一種ノ酒、烈シク揮發シ泡立チテ甘美ナルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "シヤムロ-ぞめ(名)【暹羅染】更紗ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1313,
+            1334
+          ]
+        ],
+        "xyxy": [
+          3090,
+          2127,
+          3148,
+          2827
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018122",
+        "fields": {
+          "headword": [
+            "暹羅染"
+          ],
+          "reading": [
+            "シヤムロ-ぞめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "更紗ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-めん(名)【赦免】罪ヲ赦スヿ。",
+        "ranges": [
+          [
+            1334,
+            1349
+          ]
+        ],
+        "xyxy": [
+          3022,
+          2125,
+          3086,
+          2664
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018123",
+        "fields": {
+          "headword": [
+            "赦免"
+          ],
+          "reading": [
+            "しや-めん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "罪ヲ赦スヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤモ(名)〔暹羅鷄ノ轉略〕正シクハシヤム。鷄ノ一種、初メ暹羅ヨリ渡セリトイフ、形大ク、高サ一尺許、肩、張リ、冠、小シ、羽毛、多クハ禿ゲテ、尾、殊ニ短ク、脛、太ク、距尖リテ長ク、能ク鬪フ。鬪鷄。其小キモノヲ通事トイフ。",
+        "ranges": [
+          [
+            1349,
+            1463
+          ]
+        ],
+        "xyxy": [
+          2716,
+          2125,
+          3021,
+          2955
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018124",
+        "fields": {
+          "headword": [
+            "シヤモ"
+          ],
+          "reading": [
+            "シヤモ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔暹羅鷄ノ轉略〕正シクハシヤム。鷄ノ一種、初メ暹羅ヨリ渡セリトイフ、形大ク、高サ一尺許、肩、張リ、冠、小シ、羽毛、多クハ禿ゲテ、尾、殊ニ短ク、脛、太ク、距尖リテ長ク、能ク鬪フ。鬪鷄。其小キモノヲ通事トイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤモ(名)蝦夷ヨリ內地ノ人ヲ稱スル語。",
+        "ranges": [
+          [
+            1463,
+            1483
+          ]
+        ],
+        "xyxy": [
+          2645,
+          2120,
+          2705,
+          2764
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018125",
+        "fields": {
+          "headword": [
+            "シヤモ"
+          ],
+          "reading": [
+            "シヤモ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "蝦夷ヨリ內地ノ人ヲ稱スル語。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-もじ(名)【杓文字】飯杓子ニ同ジ。（女房詞）",
+        "ranges": [
+          [
+            1483,
+            1503
+          ]
+        ],
+        "xyxy": [
+          2580,
+          2116,
+          2645,
+          2901
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018126",
+        "fields": {
+          "headword": [
+            "杓文字"
+          ],
+          "reading": [
+            "しや-もじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "飯杓子ニ同ジ。（女房詞）"
+          ]
+        }
+      },
+      {
+        "quote": "しや-もつ(名)【謝物】謝禮ノ贈物。",
+        "ranges": [
+          [
+            1503,
+            1518
+          ]
+        ],
+        "xyxy": [
+          2522,
+          2115,
+          2582,
+          2668
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018127",
+        "fields": {
+          "headword": [
+            "謝物"
+          ],
+          "reading": [
+            "しや-もつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "謝禮ノ贈物。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤモン(名)【沙門】〔梵語、沙迦摩那ノ約、勤息ト譯ス〕善ヲ勤メ惡ヲ息ムル人、卽チ僧ノ泛稱。桑門。",
+        "ranges": [
+          [
+            1518,
+            1565
+          ]
+        ],
+        "xyxy": [
+          2406,
+          2115,
+          2528,
+          2942
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018128",
+        "fields": {
+          "headword": [
+            "沙門"
+          ],
+          "reading": [
+            "シヤモン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梵語、沙迦摩那ノ約、勤息ト譯ス〕善ヲ勤メ惡ヲ息ムル人、卽チ僧ノ泛稱。桑門。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやもん-す(他動・不規・二)【借問】〔借與レ假通〕假初ニ問フ。問フ。",
+        "ranges": [
+          [
+            1566,
+            1609
+          ]
+        ],
+        "xyxy": [
+          2168,
+          389,
+          2272,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018129",
+        "fields": {
+          "headword": [
+            "借問"
+          ],
+          "reading": [
+            "しやもん-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "〔借與レ假通〕假初ニ問フ。問フ。"
+          ]
+        }
+      },
+      {
+        "quote": "じやもん-せき(名)【蛇紋石】礦物、色、暗綠ニシテ美シ。",
+        "ranges": [
+          [
+            1609,
+            1634
+          ]
+        ],
+        "xyxy": [
+          2055,
+          376,
+          2169,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018130",
+        "fields": {
+          "headword": [
+            "蛇紋石"
+          ],
+          "reading": [
+            "じやもん-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "礦物、色、暗綠ニシテ美シ。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-やう(名)【斜陽】夕日。夕陽。",
+        "ranges": [
+          [
+            1634,
+            1650
+          ]
+        ],
+        "xyxy": [
+          1980,
+          376,
+          2041,
+          916
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018131",
+        "fields": {
+          "headword": [
+            "斜陽"
+          ],
+          "reading": [
+            "しや-やう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "夕日。夕陽。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-らく(名)【洒落】人ノ氣象ノ、嚴格ナラズシテ、打チ開ケタルヿ。「風流ー」",
+        "ranges": [
+          [
+            1650,
+            1690
+          ]
+        ],
+        "xyxy": [
+          1856,
+          371,
+          1994,
+          1195
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018132",
+        "fields": {
+          "headword": [
+            "洒落"
+          ],
+          "reading": [
+            "しや-らく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ノ氣象ノ、嚴格ナラズシテ、打チ開ケタルヿ。「風流ー」"
+          ]
+        }
+      },
+      {
+        "quote": "シヤラ-じゆ(名)【娑羅樹】さらじゆノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1690,
+            1712
+          ]
+        ],
+        "xyxy": [
+          1787,
+          373,
+          1848,
+          1091
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018133",
+        "fields": {
+          "headword": [
+            "娑羅樹"
+          ],
+          "reading": [
+            "シヤラ-じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さらじゆノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "じやら-す(他動・規・一)戲レルヤウニナス。「猫ヲー」",
+        "ranges": [
+          [
+            1712,
+            1750
+          ]
+        ],
+        "xyxy": [
+          1666,
+          371,
+          1800,
+          1192
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018134",
+        "fields": {
+          "headword": [
+            "じやら-す"
+          ],
+          "reading": [
+            "じやら-す"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "戲レルヤウニナス。「猫ヲー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤラ-そうじゆ(名)【娑羅雙樹】さらそうじゆノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1750,
+            1778
+          ]
+        ],
+        "xyxy": [
+          1540,
+          371,
+          1651,
+          1188
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018135",
+        "fields": {
+          "headword": [
+            "娑羅雙樹"
+          ],
+          "reading": [
+            "シヤラ-そうじゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さらそうじゆノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "しやり(名)錫ノ鉛ヲ雜ヘザル上品ナルモノ、鏡ナドニ作ル。唐錫。純錫",
+        "ranges": [
+          [
+            1778,
+            1811
+          ]
+        ],
+        "xyxy": [
+          1410,
+          365,
+          1545,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018136",
+        "fields": {
+          "headword": [
+            "しやり"
+          ],
+          "reading": [
+            "しやり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "錫ノ鉛ヲ雜ヘザル上品ナルモノ、鏡ナドニ作ル。唐錫。純錫"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤリ(名)【舍利】〔梵語、設利羅ノ略、元ハ、米粒ノ義、佛骨、相似タレバ、轉ジテ、骨身ナド譯ス〕(一)又、舍利。佛ノ火葬ノ骨。(二)白キ石ノ名、津輕ノ今別平舘ノ濱ニ生ズ。(三)蠶ノ病ノ名、十分ニ成長シテ、絲ヲ吐カズ、白ク乾固リテ死ス。オシヤリ。殭蠶",
+        "ranges": [
+          [
+            1811,
+            1933
+          ]
+        ],
+        "xyxy": [
+          1088,
+          365,
+          1413,
+          1188
+        ],
+        "location": "左頁上段",
+        "hold": "第二義の地名と第三義の末尾の漢名",
+        "index_id": "GENKAI:018137",
+        "fields": {
+          "headword": [
+            "舍利"
+          ],
+          "reading": [
+            "シヤリ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "又、舍利。佛ノ火葬ノ骨。",
+            "白キ石ノ名、津輕ノ今別平舘ノ濱ニ生ズ。",
+            "蠶ノ病ノ名、十分ニ成長シテ、絲ヲ吐カズ、白ク乾固リテ死ス。オシヤリ。殭蠶"
+          ],
+          "annotations": [
+            "〔梵語、設利羅ノ略、元ハ、米粒ノ義、佛骨、相似タレバ、轉ジテ、骨身ナド譯ス〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じやり(名)砂利ニ同ジ。",
+        "ranges": [
+          [
+            1933,
+            1943
+          ]
+        ],
+        "xyxy": [
+          1033,
+          360,
+          1086,
+          754
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018138",
+        "fields": {
+          "headword": [
+            "じやり"
+          ],
+          "reading": [
+            "じやり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "砂利ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しやり-えん(名)【瀉利鹽】硫酸マグネシア、製鹽ノカタマリ、卽チ、にがしほニテ、氷ヲ碎ケルガ如シ、下劑トス。",
+        "ranges": [
+          [
+            1943,
+            1994
+          ]
+        ],
+        "xyxy": [
+          852,
+          360,
+          1026,
+          1182
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018139",
+        "fields": {
+          "headword": [
+            "瀉利鹽"
+          ],
+          "reading": [
+            "しやり-えん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "硫酸マグネシア、製鹽ノカタマリ、卽チ、にがしほニテ、氷ヲ碎ケルガ如シ、下劑トス。"
+          ]
+        }
+      },
+      {
+        "quote": "しやり-かうべ(名)【髑髏】されかうべノ訛。",
+        "ranges": [
+          [
+            1994,
+            2010
+          ]
+        ],
+        "xyxy": [
+          775,
+          355,
+          839,
+          1006
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018140",
+        "fields": {
+          "headword": [
+            "髑髏"
+          ],
+          "reading": [
+            "しやり-かうべ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "されかうべノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-りき(名)【車力】車ニテ荷ヲ運送スルヲ業トスル者。車脚夫",
+        "ranges": [
+          [
+            2010,
+            2037
+          ]
+        ],
+        "xyxy": [
+          645,
+          352,
+          776,
+          1179
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018141",
+        "fields": {
+          "headword": [
+            "車力"
+          ],
+          "reading": [
+            "しや-りき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "車ニテ荷ヲ運送スルヲ業トスル者。車脚夫"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "シヤリベツ(名)【舍利別】〔Syrupus.〕砂糖ヲ、水ニテ煮テ、濃キ液トシタルモノ、藥ニ加ヘテ、飲ミ用ヰル。",
+        "ranges": [
+          [
+            2038,
+            2087
+          ]
+        ],
+        "xyxy": [
+          2151,
+          1244,
+          2264,
+          2057
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018142",
+        "fields": {
+          "headword": [
+            "舍利別"
+          ],
+          "reading": [
+            "シヤリベツ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔Syrupus.〕砂糖ヲ、水ニテ煮テ、濃キ液トシタルモノ、藥ニ加ヘテ、飲ミ用ヰル。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-りん(名)【車輪】クルマノワ。○ーニナル。奮ヒテ働ク。",
+        "ranges": [
+          [
+            2087,
+            2115
+          ]
+        ],
+        "xyxy": [
+          2032,
+          1241,
+          2158,
+          1710
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018143",
+        "fields": {
+          "headword": [
+            "車輪"
+          ],
+          "reading": [
+            "しや-りん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クルマノワ。○ーニナル。奮ヒテ働ク。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-りやう(名)【社領】神社ニ屬キタル領地。",
+        "ranges": [
+          [
+            2115,
+            2135
+          ]
+        ],
+        "xyxy": [
+          1964,
+          1239,
+          2029,
+          1954
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018144",
+        "fields": {
+          "headword": [
+            "社領"
+          ],
+          "reading": [
+            "しや-りやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神社ニ屬キタル領地。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやれ(名)〔洒落テイフ言葉ノ意ナラム、しやれるノ條ヲ見ヨ、或ハ、戲ノ轉カ〕地口ノ短キガ如キモノニテ、談話ノ間、座興ナドニ戲レテ言フモノ。",
+        "ranges": [
+          [
+            2135,
+            2206
+          ]
+        ],
+        "xyxy": [
+          1772,
+          1218,
+          1964,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018145",
+        "fields": {
+          "headword": [
+            "しやれ"
+          ],
+          "reading": [
+            "しやれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔洒落テイフ言葉ノ意ナラム、しやれるノ條ヲ見ヨ、或ハ、戲ノ轉カ〕地口ノ短キガ如キモノニテ、談話ノ間、座興ナドニ戲レテ言フモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "しや-れい(名)【謝禮】カタジケナシト禮スルヿ。",
+        "ranges": [
+          [
+            2206,
+            2228
+          ]
+        ],
+        "xyxy": [
+          1708,
+          1233,
+          1773,
+          1928
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018146",
+        "fields": {
+          "headword": [
+            "謝禮"
+          ],
+          "reading": [
+            "しや-れい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カタジケナシト禮スルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じや-れい(名)【射禮】禁中、正月ニ、弓ヲ射シメラルル公事、十五日ニ先ヅ、兵部省手番トイフヿアリテ、射手ヲ整ヘ定メ、十七日ニ建禮門ニテ行ハル。",
+        "ranges": [
+          [
+            2228,
+            2297
+          ]
+        ],
+        "xyxy": [
+          1515,
+          1231,
+          1708,
+          2058
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018147",
+        "fields": {
+          "headword": [
+            "射禮"
+          ],
+          "reading": [
+            "じや-れい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "禁中、正月ニ、弓ヲ射シメラルル公事、十五日ニ先ヅ、兵部省手番トイフヿアリテ、射手ヲ整ヘ定メ、十七日ニ建禮門ニテ行ハル。"
+          ]
+        }
+      },
+      {
+        "quote": "しやれ-かうべ(名)【髑髏】されかうべニ同ジ。",
+        "ranges": [
+          [
+            2297,
+            2318
+          ]
+        ],
+        "xyxy": [
+          1455,
+          1232,
+          1517,
+          1913
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018148",
+        "fields": {
+          "headword": [
+            "髑髏"
+          ],
+          "reading": [
+            "しやれ-かうべ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "されかうべニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しやれ-き(名)曝レタル材。",
+        "ranges": [
+          [
+            2318,
+            2331
+          ]
+        ],
+        "xyxy": [
+          1399,
+          1231,
+          1448,
+          1646
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018149",
+        "fields": {
+          "headword": [
+            "しやれ-き"
+          ],
+          "reading": [
+            "しやれ-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "曝レタル材。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやれ-もの(名)(一)洒落タル振舞ヲナス人。(二)華美ナル着飾ヲナス人。",
+        "ranges": [
+          [
+            2331,
+            2368
+          ]
+        ],
+        "xyxy": [
+          1277,
+          1210,
+          1407,
+          2050
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018150",
+        "fields": {
+          "headword": [
+            "しやれ-もの"
+          ],
+          "reading": [
+            "しやれ-もの"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "洒落タル振舞ヲナス人。",
+            "華美ナル着飾ヲナス人。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しやれる(動)曝ル、ノ訛。",
+        "ranges": [
+          [
+            2368,
+            2380
+          ]
+        ],
+        "xyxy": [
+          1211,
+          1207,
+          1269,
+          1611
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018151",
+        "fields": {
+          "headword": [
+            "しやれる"
+          ],
+          "reading": [
+            "しやれる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "曝ル、ノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しや-れる(自動・規・四・變)〔人情世態ニ曝レタル意ト云、或ハ、戲ルノ轉カ〕(一)世俗ヲ脫ケタル物言ヒ振舞ヲナス。洒落(二)轉ジテ、華美ニ着飾ル。色メカシク裝フ。矯飾",
+        "ranges": [
+          [
+            2380,
+            2477
+          ]
+        ],
+        "xyxy": [
+          953,
+          1207,
+          1203,
+          2047
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018152",
+        "fields": {
+          "headword": [
+            "しや-れる"
+          ],
+          "reading": [
+            "しや-れる"
+          ],
+          "part_of_speech": [
+            "自動・規・四・變"
+          ],
+          "definition": [
+            "世俗ヲ脫ケタル物言ヒ振舞ヲナス。洒落",
+            "轉ジテ、華美ニ着飾ル。色メカシク裝フ。矯飾"
+          ],
+          "annotations": [
+            "〔人情世態ニ曝レタル意ト云、或ハ、戲ルノ轉カ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じや-れる(自動・規・四・變)〔戲ルルノ轉訛〕狎レテ戲ル。（犬、猫、ナド）",
+        "ranges": [
+          [
+            2477,
+            2519
+          ]
+        ],
+        "xyxy": [
+          828,
+          1228,
+          946,
+          2044
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018153",
+        "fields": {
+          "headword": [
+            "じや-れる"
+          ],
+          "reading": [
+            "じや-れる"
+          ],
+          "part_of_speech": [
+            "自動・規・四・變"
+          ],
+          "definition": [
+            "〔戲ルルノ轉訛〕狎レテ戲ル。（犬、猫、ナド）"
+          ]
+        }
+      },
+      {
+        "quote": "しや-ゐん(名)【社員】同ジ社ノ人。",
+        "ranges": [
+          [
+            2519,
+            2536
+          ]
+        ],
+        "xyxy": [
+          765,
+          1223,
+          836,
+          1760
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018154",
+        "fields": {
+          "headword": [
+            "社員"
+          ],
+          "reading": [
+            "しや-ゐん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "同ジ社ノ人。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ(名)【朱】(一)辰砂。（支那ニ）(二)銀朱、其條ヲ見ヨ。(三)銖ノ略字、其條ヲ見ヨ。",
+        "ranges": [
+          [
+            2536,
+            2581
+          ]
+        ],
+        "xyxy": [
+          634,
+          1218,
+          779,
+          2045
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018155",
+        "fields": {
+          "headword": [
+            "朱"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "辰砂。（支那ニ）",
+            "銀朱、其條ヲ見ヨ。",
+            "銖ノ略字、其條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ(名)【銖】(一)秤目ノ名、兩ノ條ヲ見ヨ。(二)舊キ貨幣ニ、步ノ四分ノ一、或ハ、兩ノ十六分ノ一、卽チ、銀目ノ三匁七分五厘ナリ、常ニ略シテ朱ノ字ヲ書ス。",
+        "ranges": [
+          [
+            2582,
+            2655
+          ]
+        ],
+        "xyxy": [
+          2031,
+          2102,
+          2251,
+          2923
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018156",
+        "fields": {
+          "headword": [
+            "銖"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秤目ノ名、兩ノ條ヲ見ヨ。",
+            "舊キ貨幣ニ、步ノ四分ノ一、或ハ、兩ノ十六分ノ一、卽チ、銀目ノ三匁七分五厘ナリ、常ニ略シテ朱ノ字ヲ書ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ(名)【主】(一)ヌシ。アルジ。(二)キミ。シユウ。主君。(三)モト。オモタルモノ。ヲサ。「ートシテ」「ータルモノ」",
+        "ranges": [
+          [
+            2655,
+            2714
+          ]
+        ],
+        "xyxy": [
+          1887,
+          2102,
+          2020,
+          2921
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018157",
+        "fields": {
+          "headword": [
+            "主"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヌシ。アルジ。",
+            "キミ。シユウ。主君。",
+            "モト。オモタルモノ。ヲサ。「ートシテ」「ータルモノ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ(名)【首】(一)ハジメ。カシラ。「コレヲートス」(二)刑法ニ、罪ヲ犯シタル發頭人。（從ニ對ス）",
+        "ranges": [
+          [
+            2714,
+            2761
+          ]
+        ],
+        "xyxy": [
+          1758,
+          2104,
+          1895,
+          2923
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018158",
+        "fields": {
+          "headword": [
+            "首"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハジメ。カシラ。「コレヲートス」",
+            "刑法ニ、罪ヲ犯シタル發頭人。（從ニ對ス）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ(接尾)【首】詩歌ヲ數フルニイフ語。「歌十ー」「詩三ー」",
+        "ranges": [
+          [
+            2761,
+            2788
+          ]
+        ],
+        "xyxy": [
+          1638,
+          2099,
+          1763,
+          2923
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018159",
+        "fields": {
+          "headword": [
+            "首"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "詩歌ヲ數フルニイフ語。「歌十ー」「詩三ー」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ(接尾)【種】クサ。イロ。「肴一ー」「菜三ー」",
+        "ranges": [
+          [
+            2788,
+            2811
+          ]
+        ],
+        "xyxy": [
+          1564,
+          2099,
+          1631,
+          2804
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018160",
+        "fields": {
+          "headword": [
+            "種"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "クサ。イロ。「肴一ー」「菜三ー」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ(接尾)衆ノ條ヲ見ヨ。「女中ー」「子供ー」",
+        "ranges": [
+          [
+            2811,
+            2836
+          ]
+        ],
+        "xyxy": [
+          1501,
+          2096,
+          1582,
+          2836
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018161",
+        "fields": {
+          "headword": [
+            "しゆ"
+          ],
+          "reading": [
+            "しゆ"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "衆ノ條ヲ見ヨ。「女中ー」「子供ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆ(名)【儒】支那ノ古ヘノ聖人ノ道ヲ學ビ得テ、之ヲ守リ、之ヲ敎ヘナドスル人。儒者。",
+        "ranges": [
+          [
+            2836,
+            2876
+          ]
+        ],
+        "xyxy": [
+          1381,
+          2096,
+          1506,
+          2921
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018162",
+        "fields": {
+          "headword": [
+            "儒"
+          ],
+          "reading": [
+            "じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "支那ノ古ヘノ聖人ノ道ヲ學ビ得テ、之ヲ守リ、之ヲ敎ヘナドスル人。儒者。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆ(名)【壽】(一)コトホギ。イハヒ。(二)ヨハヒ。トシ。年齡。「ー百歲」",
+        "ranges": [
+          [
+            2876,
+            2912
+          ]
+        ],
+        "xyxy": [
+          1266,
+          2091,
+          1380,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018163",
+        "fields": {
+          "headword": [
+            "壽"
+          ],
+          "reading": [
+            "じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "コトホギ。イハヒ。",
+            "ヨハヒ。トシ。年齡。「ー百歲」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆ(名)【樹】木ニ同ジ。",
+        "ranges": [
+          [
+            2912,
+            2923
+          ]
+        ],
+        "xyxy": [
+          1196,
+          2088,
+          1261,
+          2478
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018164",
+        "fields": {
+          "headword": [
+            "樹"
+          ],
+          "reading": [
+            "じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "木ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ(接頭)【從】くらゐノ條ヲ見ヨ。「ー二位」「ー五位」",
+        "ranges": [
+          [
+            2923,
+            2947
+          ]
+        ],
+        "xyxy": [
+          1075,
+          2088,
+          1195,
+          2910
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018165",
+        "fields": {
+          "headword": [
+            "從"
+          ],
+          "reading": [
+            "じゆ"
+          ],
+          "part_of_speech": [
+            "接頭"
+          ],
+          "definition": [
+            "くらゐノ條ヲ見ヨ。「ー二位」「ー五位」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-い(名)【趣意】ココロバセ。カンガヘ。ミコミ。",
+        "ranges": [
+          [
+            2947,
+            2971
+          ]
+        ],
+        "xyxy": [
+          1006,
+          2088,
+          1065,
+          2737
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018166",
+        "fields": {
+          "headword": [
+            "趣意"
+          ],
+          "reading": [
+            "しゆ-い"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココロバセ。カンガヘ。ミコミ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-いん(名)【朱印】足利氏、德川氏ノ世ニ、命令書ノ證トシテ用ヰタル印、朱肉ニテ押ス、其黑肉ニテ押シタルヲ黑印トイヒテ貴シトス、又、墨付トモイヘリ。",
+        "ranges": [
+          [
+            2971,
+            3043
+          ]
+        ],
+        "xyxy": [
+          765,
+          2084,
+          1006,
+          2910
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018167",
+        "fields": {
+          "headword": [
+            "朱印"
+          ],
+          "reading": [
+            "しゆ-いん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "足利氏、德川氏ノ世ニ、命令書ノ證トシテ用ヰタル印、朱肉ニテ押ス、其黑肉ニテ押シタルヲ黑印トイヒテ貴シトス、又、墨付トモイヘリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆう(名)【雌雄】(一)めト、をト。（鳥類ニイフ）(二)カチマケ。勝負。「ーヲ決ス」",
+        "ranges": [
+          [
+            3043,
+            3088
+          ]
+        ],
+        "xyxy": [
+          619,
+          2083,
+          754,
+          2907
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018168",
+        "fields": {
+          "headword": [
+            "雌雄"
+          ],
+          "reading": [
+            "しゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "めト、をト。（鳥類ニイフ）",
+            "カチマケ。勝負。「ーヲ決ス」"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "しやつきり(副)確ト立チテ動カヌ狀ニイフ語。挺然しやつくり(名)吃逆ノ訛。しやつけう(名)石橋、或ハ、釋敎ノ條ヲ見ヨ。",
+    "シヤツプ(名)〔佛語、Chapeau.〕西洋製ノ帽子ノ名、羅紗、毛皮、ナドニテ造ル、形、種種ナリ。シヤツポ。しや-てい(名)【舍弟】家ノ弟。オトウト。家弟しや-てき(名)【射的】的ヲ立テテ、小銃ニテ打ツヿヲ習フヿ。",
+    "しや-てつ(名)【車轍】ワダチ。車ノ過ギタル痕。しや-とう(名)【社頭】神社ノホトリ。しや-にち(名)【社日】春分、秋分、ノ前後ニ近キ戊ノ日ノ稱。春ノー（春社）ニハ種ヲ蒔キ、秋ノー（秋社）ニハ五穀ヲ刈リテ、田ノ神ヲ祭ルベキ日トス。",
+    "しや-にん(名)【社人】神社ニ事フル人。カンヌシ。じや-ねん(名)【邪念】不正ノ思ヒ立テ。惡念。じや-のめ(名)【蛇目】紋所ノ名、太キ環ノ象ヲ圖ス。",
+    "シヤバ(名)【娑婆】〔梵語、忍界、忍土、ナドト譯ス、衆生ノ三毒諸煩惱ヲ忍受スルガ故ニイフトゾ〕又、娑婆。佛經ニ、三千大千國土ノ總名、卽チ、此ノ世。現世。",
+    "しや-ばく(名)沙漠ニ同ジ。じや-はふ(名)【邪法】正シキ道ニ背ケル敎ヘ。じや-ばら(名)【蛇腹】蛇腹伏ノ略、縫紋ナドノ緣ニ、左縒右縒ノ絲ヲ并ベ伏セテ、綴ヂツケタルモノ、古ヘノ伏組ナリ。",
+    "じやび-せん(名)【蛇皮線】琉球ノ樂器、三味線ニ似テ、胴ヲえらぶうなぎノ皮ニテ張ル。しや-ふ(名)【車夫】クルマヒキ。シヤリキ。しやぶ-る(他動・規・一)舐ル、ニ同ジ。",
+    "しや-べつ(名)【差別】ケヂメ。サベツ。區別。辨別しやべ-る(自動・規・一)多ク煩ハシク物言フ。饒舌。多辨ジヤボ(名)朱欒ノ條ヲ見ヨ。",
+    "シヤボテン(名)さぼてんニ同ジ。しや-ほん(名)【寫本】書キ寫シタル書物。（版本ニ對ス）",
+    "シヤボン(名)【石鹼】〔西班牙語、Xabon.佛語、Savon.石鹼ハ其音譯字ナリ〕(一)物ヲ洗ヒテ、油、垢、ナドヲ脫スニ用ヰルモノ、亞爾加里ト膏油トニテ製シ、固マラセテ成ル、水ニ溶シテ用ヰル。(二)スベテ、油ヲ落スモノノ名、無患子ノ皮、白豆ナド、皆言フ。",
+    "ジヤボン(名)朱欒ノ條ヲ見ヨ。",
+    "シヤボン-まめ(名)【石鹼豆】しろあづきノ一名、あらひ〓トシテ、油ヲ洗ヒ落スガ故ニ名トス。",
+    "じや-マ(名)【邪魔】(一)害ヲナス魔。惡魔。（魔ノ條ヲ見ヨ）(二)物事ノ妨ゲトナルモノ。ササハリ。コシヤウ。「ーニナル」「ーヲ拂フ」障礙",
+    "しやみ(名)しやみせんノ略、さみせんノ條ヲ見ヨ。シヤミ(名)【沙彌】〔梵語、息慈ト譯ス、息レ惡行レ慈ノ意〕始メテ佛門ニ入リ髮ヲ剃リシ男子ノ稱。女ナルヲー尼トイフ。",
+    "しやみせん(名)【三味線】さみせんノ條ヲ見ヨ。しやみせん-ぐさ(名)さみせんぐさニ同ジ。シヤミニ(名)【沙彌尼】沙彌ノ條ヲ見ヨ。",
+    "シヤム(名)しやもノ條ヲ見ヨ。じやん-けん(名)〔兩拳ノ訛カ〕石拳ニ同ジ、東京兒童ノ語。しや-むしよ(名)【社務所】神社ノ事務ヲ執ル所。",
+    "シヤンス(名)〔相思ノ唐音ト云〕情人。（九州）",
+    "しやん-と(副)(一)正シク整ヒタル狀ニイフ語。「ーシテ置ク」整然(二)傾カヌ、項垂レズ、確立スル狀ニイフ語。「ーシテ居ル」挺然",
+    "シヤンパン(名)【三鞭酒】〔佛國ノChampagne.ノ地ヨリ製出ス〕佛蘭西ヨリ舶來スル一種ノ酒、烈シク揮發シ泡立チテ甘美ナルモノ。シヤムロ-ぞめ(名)【暹羅染】更紗ノ條ヲ見ヨ。しや-めん(名)【赦免】罪ヲ赦スヿ。",
+    "シヤモ(名)〔暹羅鷄ノ轉略〕正シクハシヤム。鷄ノ一種、初メ暹羅ヨリ渡セリトイフ、形大ク、高サ一尺許、肩、張リ、冠、小シ、羽毛、多クハ禿ゲテ、尾、殊ニ短ク、脛、太ク、距尖リテ長ク、能ク鬪フ。鬪鷄。其小キモノヲ通事トイフ。",
+    "シヤモ(名)蝦夷ヨリ內地ノ人ヲ稱スル語。しや-もじ(名)【杓文字】飯杓子ニ同ジ。（女房詞）しや-もつ(名)【謝物】謝禮ノ贈物。",
+    "シヤモン(名)【沙門】〔梵語、沙迦摩那ノ約、勤息ト譯ス〕善ヲ勤メ惡ヲ息ムル人、卽チ僧ノ泛稱。桑門。",
+    "しやもん-す(他動・不規・二)【借問】〔借與レ假通〕假初ニ問フ。問フ。じやもん-せき(名)【蛇紋石】礦物、色、暗綠ニシテ美シ。しや-やう(名)【斜陽】夕日。夕陽。",
+    "しや-らく(名)【洒落】人ノ氣象ノ、嚴格ナラズシテ、打チ開ケタルヿ。「風流ー」シヤラ-じゆ(名)【娑羅樹】さらじゆノ條ヲ見ヨ。じやら-す(他動・規・一)戲レルヤウニナス。「猫ヲー」",
+    "シヤラ-そうじゆ(名)【娑羅雙樹】さらそうじゆノ條ヲ見ヨ。しやり(名)錫ノ鉛ヲ雜ヘザル上品ナルモノ、鏡ナドニ作ル。唐錫。純錫",
+    "シヤリ(名)【舍利】〔梵語、設利羅ノ略、元ハ、米粒ノ義、佛骨、相似タレバ、轉ジテ、骨身ナド譯ス〕(一)又、舍利。佛ノ火葬ノ骨。(二)白キ石ノ名、津輕ノ今別平舘ノ濱ニ生ズ。(三)蠶ノ病ノ名、十分ニ成長シテ、絲ヲ吐カズ、白ク乾固リテ死ス。オシヤリ。殭蠶",
+    "じやり(名)砂利ニ同ジ。しやり-えん(名)【瀉利鹽】硫酸マグネシア、製鹽ノカタマリ、卽チ、にがしほニテ、氷ヲ碎ケルガ如シ、下劑トス。しやり-かうべ(名)【髑髏】されかうべノ訛。",
+    "しや-りき(名)【車力】車ニテ荷ヲ運送スルヲ業トスル者。車脚夫",
+    "シヤリベツ(名)【舍利別】〔Syrupus.〕砂糖ヲ、水ニテ煮テ、濃キ液トシタルモノ、藥ニ加ヘテ、飲ミ用ヰル。しや-りん(名)【車輪】クルマノワ。○ーニナル。奮ヒテ働ク。しや-りやう(名)【社領】神社ニ屬キタル領地。",
+    "しやれ(名)〔洒落テイフ言葉ノ意ナラム、しやれるノ條ヲ見ヨ、或ハ、戲ノ轉カ〕地口ノ短キガ如キモノニテ、談話ノ間、座興ナドニ戲レテ言フモノ。しや-れい(名)【謝禮】カタジケナシト禮スルヿ。",
+    "じや-れい(名)【射禮】禁中、正月ニ、弓ヲ射シメラルル公事、十五日ニ先ヅ、兵部省手番トイフヿアリテ、射手ヲ整ヘ定メ、十七日ニ建禮門ニテ行ハル。しやれ-かうべ(名)【髑髏】されかうべニ同ジ。しやれ-き(名)曝レタル材。",
+    "しやれ-もの(名)(一)洒落タル振舞ヲナス人。(二)華美ナル着飾ヲナス人。",
+    "しやれる(動)曝ル、ノ訛。",
+    "しや-れる(自動・規・四・變)〔人情世態ニ曝レタル意ト云、或ハ、戲ルノ轉カ〕(一)世俗ヲ脫ケタル物言ヒ振舞ヲナス。洒落(二)轉ジテ、華美ニ着飾ル。色メカシク裝フ。矯飾",
+    "じや-れる(自動・規・四・變)〔戲ルルノ轉訛〕狎レテ戲ル。（犬、猫、ナド）しや-ゐん(名)【社員】同ジ社ノ人。",
+    "しゆ(名)【朱】(一)辰砂。（支那ニ）(二)銀朱、其條ヲ見ヨ。(三)銖ノ略字、其條ヲ見ヨ。",
+    "しゆ(名)【銖】(一)秤目ノ名、兩ノ條ヲ見ヨ。(二)舊キ貨幣ニ、步ノ四分ノ一、或ハ、兩ノ十六分ノ一、卽チ、銀目ノ三匁七分五厘ナリ、常ニ略シテ朱ノ字ヲ書ス。",
+    "しゆ(名)【主】(一)ヌシ。アルジ。(二)キミ。シユウ。主君。(三)モト。オモタルモノ。ヲサ。「ートシテ」「ータルモノ」",
+    "しゆ(名)【首】(一)ハジメ。カシラ。「コレヲートス」(二)刑法ニ、罪ヲ犯シタル發頭人。（從ニ對ス）",
+    "しゆ(接尾)【首】詩歌ヲ數フルニイフ語。「歌十ー」「詩三ー」しゆ(接尾)【種】クサ。イロ。「肴一ー」「菜三ー」しゆ(接尾)衆ノ條ヲ見ヨ。「女中ー」「子供ー」",
+    "じゆ(名)【儒】支那ノ古ヘノ聖人ノ道ヲ學ビ得テ、之ヲ守リ、之ヲ敎ヘナドスル人。儒者。",
+    "じゆ(名)【壽】(一)コトホギ。イハヒ。(二)ヨハヒ。トシ。年齡。「ー百歲」",
+    "じゆ(名)【樹】木ニ同ジ。じゆ(接頭)【從】くらゐノ條ヲ見ヨ。「ー二位」「ー五位」しゆ-い(名)【趣意】ココロバセ。カンガヘ。ミコミ。",
+    "しゆ-いん(名)【朱印】足利氏、德川氏ノ世ニ、命令書ノ證トシテ用ヰタル印、朱肉ニテ押ス、其黑肉ニテ押シタルヲ黑印トイヒテ貴シトス、又、墨付トモイヘリ。",
+    "しゆう(名)【雌雄】(一)めト、をト。（鳥類ニイフ）(二)カチマケ。勝負。「ーヲ決ス」"
+  ],
+  "sheet_sha256": "51acdad51cd9416882b4585e7ce806f00f43f729c595741831ad91879863f2b1",
+  "index_rows": 86,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

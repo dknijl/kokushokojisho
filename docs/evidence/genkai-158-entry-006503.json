@@ -1,0 +1,156 @@
+{
+  "run_id": "0118f30866fe06fd31c689dc5a466497edd848944aacb21f2e5ea537d17ecbf6",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/158",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 1
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "28a0527e51385f0d7dcd120a42c5989b1ac309da5a1d721ae8254f6d11f32daf",
+    "run_id": "0118f30866fe06fd31c689dc5a466497edd848944aacb21f2e5ea537d17ecbf6",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "748559168787651310"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "748559168787651310": {
+        "draft_sha256": "dc58160462c50f5308074393c235e02ede5d1bd96284cb5198a0a4e940a9bfe2",
+        "image_sha256": "688e44374ee3c956f1e4f2ee09c63ba25b631066cce21b0a488dd9f5b47b4f51",
+        "index_id": "GENKAI:006503",
+        "ocr_boxes": [
+          166,
+          167,
+          168
+        ],
+        "page": 158,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "3621592db752b8cebc59f332bc46d1399cd578c1c5d839c383580f376379bd0c",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "cab8cdabc8457e0f63520cb4fbadf2d6a23085d85254766d1db267f785431905",
+    "review_status": "provisional",
+    "run_id": "0118f30866fe06fd31c689dc5a466497edd848944aacb21f2e5ea537d17ecbf6",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "0118f30866fe06fd31c689dc5a466497edd848944aacb21f2e5ea537d17ecbf6",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 5.422037375159562,
+    "invocation_wall_seconds_measured": 5.4331426250282675,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 4.969499581259295,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 1,
+    "request_seconds": 5.422037375159562,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "7d39f000cec5a2fc3ff8dcebd4951a24ca301dd6b89a97d5ca41b0bbabb61534",
+  "rows": [
+    {
+      "index_id": "GENKAI:006503",
+      "location": "右頁下段",
+      "index_reading": "かかと",
+      "index_spellings": [
+        "踵"
+      ],
+      "transcription": "かかと(名)【踵】〔駈處ノ轉カ〕くびすニ同ジ。(關東)",
+      "start": 0,
+      "end": 27,
+      "boxes": [
+        166,
+        167,
+        168
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f215c7209f8a515f6d51dc01adb29fd67ce9bc90a3925e12c19e4ffc48f19e79",
+      "entry_id": "748559168787651310",
+      "senses": 1
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 1,
+    "wall_seconds": 5.4331426250282675,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  },
+  "parent_interval": {
+    "end": 1472,
+    "sha256": "ac249a592a460654e603ee1aef174c8de10010a4417c6b08995b581c8e3b8908",
+    "start": 1445,
+    "version": "genkai-spread-158-2"
+  },
+  "reread": {
+    "boxes": [
+      166,
+      167,
+      168
+    ],
+    "comparison": {
+      "image_sha256": "57cfec987a98f39578b29dbe062bc1bb5c4541d66475b47441a9ea35c2ce0f6f",
+      "index_id": "GENKAI:006864",
+      "url": "https://dl.ndl.go.jp/pid/992954/1/163",
+      "xyxy": [
+        1637,
+        397,
+        1725,
+        1110
+      ]
+    },
+    "definition": "〔駈處ノ轉カ〕くびすニ同ジ。(關東)",
+    "image_sha256": "688e44374ee3c956f1e4f2ee09c63ba25b631066cce21b0a488dd9f5b47b4f51",
+    "note": "右頁下段の枠字「踵」に続く語源注。馬偏と右の丘を163コマ左頁上段の「かける」の枠字「駈」と比較し、傍訓「カケ」「ト」を確認した。末尾のカは原辞書の推測。",
+    "parent_sha256": "ac249a592a460654e603ee1aef174c8de10010a4417c6b08995b581c8e3b8908",
+    "reason": "語源注の駈の字形を再読",
+    "status": "ai_unreviewed"
+  }
+}

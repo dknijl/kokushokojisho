@@ -1,0 +1,386 @@
+{
+  "run_id": "d8c535423de3c001d7208eae92125177d2b47358d2d6192c971b26a0911862f1",
+  "joined": {
+    "index_id": "GENKAI:008846",
+    "following_id": "GENKAI:008847",
+    "status": "provisional",
+    "headword": "聞忌",
+    "parts": [
+      {
+        "page": 191,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+        "image_sha256": "d80a4590cf00b2a754976ae9885e68fcdbdbf42368a13c84698f8c1ab845f873",
+        "ocr_sha256": "5ca32ff97670c520fe60cfbe288253ac92458b855211aa4ef05bb48cf2c956fc",
+        "xyxy": [
+          700,
+          2094,
+          763,
+          2907
+        ],
+        "ocr_ranges": [
+          {
+            "box": 407,
+            "char_start": 3063,
+            "char_end": 3068
+          },
+          {
+            "box": 408,
+            "char_start": 3068,
+            "char_end": 3087
+          }
+        ],
+        "ocr": "きき-いみ(名)聞忌親族、遠地ニテ死シ、音信ニテ",
+        "text": "きき-いみ(名)【聞忌】親族、遠地ニテ死シ、音信ニテ",
+        "start": 0,
+        "end": 26
+      },
+      {
+        "page": 192,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/192",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/192",
+        "image_sha256": "fd081da63d5e83a126aac6b80ce747c7f52826b19a3fe71f1051ba8ffb386216",
+        "ocr_sha256": "42942ec46332571c0f26070ca9d451e2740e79708b2113c0c51dd7f9f6797bc7",
+        "xyxy": [
+          4011,
+          453,
+          4080,
+          778
+        ],
+        "ocr_ranges": [
+          {
+            "box": 2,
+            "char_start": 6,
+            "char_end": 16
+          },
+          {
+            "box": 1,
+            "char_start": 5,
+            "char_end": 6
+          }
+        ],
+        "ocr": "聞キ知リテ受クル忌。1",
+        "text": "聞キ知リテ受クル忌。",
+        "start": 26,
+        "end": 36
+      }
+    ],
+    "note": "191コマ左頁末の聞忌「親族、遠地ニテ死シ、音信ニテ」に、192コマ右頁上段第一列が続く。イミの傍訓は枠1。次の列は聞入。",
+    "reading_sha256": "5792f8d6c071a960f235de264d4d6261edeb7a1c8de8e4e979fc7e75cb0d4285"
+  },
+  "audit": {
+    "index_id": "GENKAI:008846",
+    "following_id": "GENKAI:008847",
+    "record_sha256": "a694bb1f4c5928a169baeb3745482cda173dd28c2e7fe16c802bbda1cf23ce3b",
+    "boxes": [
+      [
+        407,
+        408
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "note": "191コマ末の「音信ニテ」から192コマ冒頭の「聞キ知リテ受クル忌。」まで。忌の傍訓はイミ。次の見出しは聞入。",
+    "previous_id": "901467723388682324",
+    "previous_sha256": "c66417575054c38da7b5b5df6901a2dc987fb27579b3313a3e6e48e470b842db",
+    "margin": [],
+    "following_boxes": [],
+    "redirect_unindexed": true,
+    "missing_tail": {
+      "page": 192,
+      "sha256": "d0b5d2c411cd5ed34d2f2ead1b64a4cda147b1bf2d861d93114a10977e70b02a"
+    }
+  },
+  "extraction": {
+    "source_entry_key": "lx:84f22c78bbacb4be78e7d8eab51a89178eac50a2b2ab7b24a76e03388c3cd7f8",
+    "raw_text": "きき-いみ(名)【聞忌】親族、遠地ニテ死シ、音信ニテ聞キ知リテ受クル忌。",
+    "source_segments": [
+      {
+        "char_end": 26,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+        "image_region": [
+          700,
+          2094,
+          63,
+          813
+        ],
+        "ocr_ranges": [
+          {
+            "box": 407,
+            "char_start": 3063,
+            "char_end": 3068
+          },
+          {
+            "box": 408,
+            "char_start": 3068,
+            "char_end": 3087
+          }
+        ],
+        "page": 191,
+        "page_id": "992954_191_fragment_aaa4ff1d1f83b1588c3744031b2ce37d0e4e59e30acd9226e4958b92b3c5a157",
+        "raw_text": "きき-いみ(名)【聞忌】親族、遠地ニテ死シ、音信ニテ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 10,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/192",
+        "image_region": [
+          4011,
+          453,
+          69,
+          325
+        ],
+        "ocr_ranges": [
+          {
+            "box": 2,
+            "char_start": 6,
+            "char_end": 16
+          },
+          {
+            "box": 1,
+            "char_start": 5,
+            "char_end": 6
+          }
+        ],
+        "page": 192,
+        "page_id": "992954_192_fragment_08d3d1b1593ec3e6e4e01ebcbb6b1a0325b1904a24f384c7242ede3c4bcf0213",
+        "raw_text": "聞キ知リテ受クル忌。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/192",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "親族、遠地ニテ死シ、音信ニテ聞キ知リテ受クル忌。",
+          "source_segments": [
+            {
+              "char_end": 26,
+              "char_start": 12,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+              "image_region": [
+                700,
+                2094,
+                63,
+                813
+              ],
+              "page": 191,
+              "page_id": "992954_191_fragment_aaa4ff1d1f83b1588c3744031b2ce37d0e4e59e30acd9226e4958b92b3c5a157",
+              "raw_text": "親族、遠地ニテ死シ、音信ニテ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 10,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/192",
+              "image_region": [
+                4011,
+                453,
+                69,
+                325
+              ],
+              "page": 192,
+              "page_id": "992954_192_fragment_08d3d1b1593ec3e6e4e01ebcbb6b1a0325b1904a24f384c7242ede3c4bcf0213",
+              "raw_text": "聞キ知リテ受クル忌。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/192",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "聞忌",
+          "source_segments": [
+            {
+              "char_end": 11,
+              "char_start": 9,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+              "image_region": [
+                700,
+                2094,
+                63,
+                813
+              ],
+              "page": 191,
+              "page_id": "992954_191_fragment_aaa4ff1d1f83b1588c3744031b2ce37d0e4e59e30acd9226e4958b92b3c5a157",
+              "raw_text": "聞忌",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "名",
+          "source_segments": [
+            {
+              "char_end": 7,
+              "char_start": 6,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+              "image_region": [
+                700,
+                2094,
+                63,
+                813
+              ],
+              "page": 191,
+              "page_id": "992954_191_fragment_aaa4ff1d1f83b1588c3744031b2ce37d0e4e59e30acd9226e4958b92b3c5a157",
+              "raw_text": "名",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "きき-いみ",
+          "source_segments": [
+            {
+              "char_end": 5,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+              "image_region": [
+                700,
+                2094,
+                63,
+                813
+              ],
+              "page": 191,
+              "page_id": "992954_191_fragment_aaa4ff1d1f83b1588c3744031b2ce37d0e4e59e30acd9226e4958b92b3c5a157",
+              "raw_text": "きき-いみ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 191,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/191",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/191",
+          "image_sha256": "d80a4590cf00b2a754976ae9885e68fcdbdbf42368a13c84698f8c1ab845f873",
+          "ocr_sha256": "5ca32ff97670c520fe60cfbe288253ac92458b855211aa4ef05bb48cf2c956fc",
+          "xyxy": [
+            700,
+            2094,
+            763,
+            2907
+          ],
+          "ocr_ranges": [
+            {
+              "box": 407,
+              "char_start": 3063,
+              "char_end": 3068
+            },
+            {
+              "box": 408,
+              "char_start": 3068,
+              "char_end": 3087
+            }
+          ],
+          "ocr": "きき-いみ(名)聞忌親族、遠地ニテ死シ、音信ニテ",
+          "text": "きき-いみ(名)【聞忌】親族、遠地ニテ死シ、音信ニテ",
+          "start": 0,
+          "end": 26
+        },
+        {
+          "page": 192,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/192",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/192",
+          "image_sha256": "fd081da63d5e83a126aac6b80ce747c7f52826b19a3fe71f1051ba8ffb386216",
+          "ocr_sha256": "42942ec46332571c0f26070ca9d451e2740e79708b2113c0c51dd7f9f6797bc7",
+          "xyxy": [
+            4011,
+            453,
+            4080,
+            778
+          ],
+          "ocr_ranges": [
+            {
+              "box": 2,
+              "char_start": 6,
+              "char_end": 16
+            },
+            {
+              "box": 1,
+              "char_start": 5,
+              "char_end": 6
+            }
+          ],
+          "ocr": "聞キ知リテ受クル忌。1",
+          "text": "聞キ知リテ受クル忌。",
+          "start": 26,
+          "end": 36
+        }
+      ],
+      "index_id": "GENKAI:008846",
+      "transcription_sha256": "5792f8d6c071a960f235de264d4d6261edeb7a1c8de8e4e979fc7e75cb0d4285",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "a694bb1f4c5928a169baeb3745482cda173dd28c2e7fe16c802bbda1cf23ce3b"
+  },
+  "usage": {
+    "run_id": "d8c535423de3c001d7208eae92125177d2b47358d2d6192c971b26a0911862f1",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 14.434321417007595,
+    "invocation_wall_seconds_measured": 14.446784582920372,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 2.491903979973564,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "221142204111426219"
+    ],
+    "errors": [],
+    "import_id": "862245f3977b709a7ac4bb9235c5d3f93e7d149ea587a03496a4511aec2801df",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "ec91b4871ca6c82fe2a1624d093bbdd6e6a64910440dc4963e23b188511086d8",
+    "redirects": {
+      "901467723388682324": "221142204111426219"
+    },
+    "review_status": "provisional",
+    "run_id": "d8c535423de3c001d7208eae92125177d2b47358d2d6192c971b26a0911862f1",
+    "status": "published"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "page": 150,
+  "source_id": "992954",
+  "image_sha256": "a7a2c61efab7d35a34d53a55f42592f995107b143753077cd7e27930b9975d69",
+  "status": "ai_unreviewed",
+  "run_id": "ace7e037f8168fa6421c5272edacf3038adf994170ba5ba934f22dc6e25b3271",
+  "checks": {},
+  "misbindings": [
+    {
+      "indexed_split": true,
+      "previous_id": "482896977824518168",
+      "previous_sha256": "7092426d5a7c16ff238586d873473f9ec6bdaf3cdb19ac3dcc4790371adcfa27",
+      "assigned": {
+        "index_id": "GENKAI:006073",
+        "boxes": [
+          373,
+          374,
+          375
+        ],
+        "headword": "親椀",
+        "record_sha256": "090baf0933025484603183af222ae8d5d86d3bb67240468d7894cdae38ecd1d5",
+        "quote_sha256": "917e8ba2704c4a2da5f5fe9b58bda99de648abe729698e5eb9065b8720046615"
+      },
+      "actual": {
+        "index_id": "GENKAI:006074",
+        "boxes": [
+          379,
+          376,
+          377,
+          378,
+          469,
+          380
+        ],
+        "headword": "老",
+        "record_sha256": "eb4d531467667bacc360d34e217099a533787d90e2d963a34880426574fdd921",
+        "quote_sha256": "91a3e642a6db23f0009940ec7c4a2e55411414c3a710187cd276d66002a99ebc"
+      },
+      "note": "親椀は飯椀ノ大ナルモノ。まで。左隣に老の活用表と自動詞の表示があり、年取ル。まで続く。齡積ル。年の二重OCRは同じ座標。",
+      "additional_boxes": [
+        {
+          "box": 376,
+          "quote": "(自動)",
+          "xyxy": [
+            1173.0,
+            1579.0,
+            1211.0,
+            1667.0
+          ],
+          "note": "老の自動詞の表示。"
+        }
+      ]
+    }
+  ]
+}

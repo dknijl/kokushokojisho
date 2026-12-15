@@ -93,7 +93,7 @@ def audit():
         evidence=json.loads(path.read_bytes())
         if not evidence.get('summary',{}).get('index_rows'):
             continue
-        if not evidence.get('parent_interval'):
+        if path.name.endswith('-section.json'):
             pages.append(int(path.stem.split('-')[1]))
         rows.extend(page_references(evidence,index,reviews))
     if set(reviews)!={row['index_id'] for row in rows if row.get('pending_review')}:

@@ -1,0 +1,414 @@
+{
+  "run_id": "b3d8b8df3c1bf99b3bebc195ba112952e3ca867e734113cdf97cb204f9706454",
+  "joined": {
+    "index_id": "GENKAI:031708",
+    "following_id": "GENKAI:031709",
+    "status": "provisional",
+    "headword": "氷魚",
+    "parts": [
+      {
+        "page": 517,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+        "image_sha256": "50b2f5d52b48aaf73ba7748d4013e63e8f9569741b323e96ac27922ffb6f392d",
+        "ocr_sha256": "aa22431890f24b1cce2216e734737abdbfd4fdb1dbd7be024561ae7274cda73a",
+        "xyxy": [
+          820,
+          2131,
+          881,
+          2952
+        ],
+        "ocr_ranges": [
+          {
+            "box": 368,
+            "char_start": 3202,
+            "char_end": 3207
+          },
+          {
+            "box": 369,
+            "char_start": 3207,
+            "char_end": 3209
+          },
+          {
+            "box": 370,
+            "char_start": 3209,
+            "char_end": 3216
+          },
+          {
+            "box": 371,
+            "char_start": 3216,
+            "char_end": 3225
+          }
+        ],
+        "ocr": "ひを(名)氷魚〔ひうをノ約〕近江ノ湖中、山城ノ",
+        "text": "ひ-を(名)【氷魚】〔ひうをノ約〕近江ノ湖中、山城ノ",
+        "start": 0,
+        "end": 26
+      },
+      {
+        "page": 518,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/518",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/518",
+        "image_sha256": "a2e6ccf00406ad49f803a01c8d40e138548897c8058f4b4b15dea39256b2bb1e",
+        "ocr_sha256": "9ac3de4c6ac1bd7b1a8230e667cf3b228b67b4a0e642d48fda2f97704c970252",
+        "xyxy": [
+          4151,
+          429,
+          4278,
+          1221
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 1,
+            "char_end": 26
+          },
+          {
+            "box": 2,
+            "char_start": 26,
+            "char_end": 45
+          }
+        ],
+        "ocr": "宇治川ニ產ス、形、さらうを二似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬三瓦リテ捕ル。",
+        "text": "宇治川ニ產ス、形、しらうをニ似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬ニ亙リテ捕ル。",
+        "start": 26,
+        "end": 70
+      }
+    ],
+    "note": "517末尾の山城ノから518右頁上段の宇治川へ続く。形の次は同段のあさがほのさと異なり、しらうをと判読。捕ルまでで次の火桶を含めない。",
+    "reading_sha256": "10f23395e3592ffc02495504d4abc176a32d524c99405c0e78b710730c0ac322"
+  },
+  "audit": {
+    "index_id": "GENKAI:031708",
+    "following_id": "GENKAI:031709",
+    "record_sha256": "4de8edf09c840365891189d8318682721efdad3f520f84643f86e2b72ca95c59",
+    "boxes": [
+      [
+        368,
+        369,
+        370,
+        371
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "note": "517末尾の山城ノから518右頁上段の宇治川へ続く。形の次は同段のあさがほのさと異なり、しらうをと判読。捕ルまでで次の火桶を含めない。",
+    "previous_id": "1031947775463911401",
+    "previous_sha256": "7c5e19e970c4cb1a0b3be5b099f76ed88ee17ed8e89da7f05c6dedbe3de1627c",
+    "margin": [],
+    "following_boxes": [],
+    "missing_tail": {
+      "page": 518,
+      "sha256": "683c6c532fe8d1a74bd4630037e40aabbfc2af15f1cdb4c43c1307fa7613499d"
+    }
+  },
+  "extraction": {
+    "source_entry_key": "lx:14108c5d7b7f3c818e3251b4dab3c4b6d079d485a328865d9735fd15c1e3cbcc",
+    "raw_text": "ひ-を(名)【氷魚】〔ひうをノ約〕近江ノ湖中、山城ノ宇治川ニ產ス、形、しらうをニ似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬ニ亙リテ捕ル。",
+    "source_segments": [
+      {
+        "char_end": 26,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+        "image_region": [
+          820,
+          2131,
+          61,
+          821
+        ],
+        "ocr_ranges": [
+          {
+            "box": 368,
+            "char_end": 3207,
+            "char_start": 3202
+          },
+          {
+            "box": 369,
+            "char_end": 3209,
+            "char_start": 3207
+          },
+          {
+            "box": 370,
+            "char_end": 3216,
+            "char_start": 3209
+          },
+          {
+            "box": 371,
+            "char_end": 3225,
+            "char_start": 3216
+          }
+        ],
+        "page": 517,
+        "page_id": "992954_517_fragment_cc5751980e3d885cdfbf82374a00b9c1ad5b70cf244987dc9d9ed72d06e0fd11",
+        "raw_text": "ひ-を(名)【氷魚】〔ひうをノ約〕近江ノ湖中、山城ノ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 44,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/518",
+        "image_region": [
+          4151,
+          429,
+          127,
+          792
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 26,
+            "char_start": 1
+          },
+          {
+            "box": 2,
+            "char_end": 45,
+            "char_start": 26
+          }
+        ],
+        "page": 518,
+        "page_id": "992954_518_fragment_e4bf376fd89b3637e7986811fcc875dc6859aa6d48434cf06fe6d7a4be97b8f6",
+        "raw_text": "宇治川ニ產ス、形、しらうをニ似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬ニ亙リテ捕ル。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/518",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "〔ひうをノ約〕近江ノ湖中、山城ノ宇治川ニ產ス、形、しらうをニ似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬ニ亙リテ捕ル。",
+          "source_segments": [
+            {
+              "char_end": 26,
+              "char_start": 10,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+              "image_region": [
+                820,
+                2131,
+                61,
+                821
+              ],
+              "page": 517,
+              "page_id": "992954_517_fragment_cc5751980e3d885cdfbf82374a00b9c1ad5b70cf244987dc9d9ed72d06e0fd11",
+              "raw_text": "〔ひうをノ約〕近江ノ湖中、山城ノ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 44,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/518",
+              "image_region": [
+                4151,
+                429,
+                127,
+                792
+              ],
+              "page": 518,
+              "page_id": "992954_518_fragment_e4bf376fd89b3637e7986811fcc875dc6859aa6d48434cf06fe6d7a4be97b8f6",
+              "raw_text": "宇治川ニ產ス、形、しらうをニ似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬ニ亙リテ捕ル。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/518",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "氷魚",
+          "source_segments": [
+            {
+              "char_end": 9,
+              "char_start": 7,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+              "image_region": [
+                820,
+                2131,
+                61,
+                821
+              ],
+              "page": 517,
+              "page_id": "992954_517_fragment_cc5751980e3d885cdfbf82374a00b9c1ad5b70cf244987dc9d9ed72d06e0fd11",
+              "raw_text": "氷魚",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "名",
+          "source_segments": [
+            {
+              "char_end": 5,
+              "char_start": 4,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+              "image_region": [
+                820,
+                2131,
+                61,
+                821
+              ],
+              "page": 517,
+              "page_id": "992954_517_fragment_cc5751980e3d885cdfbf82374a00b9c1ad5b70cf244987dc9d9ed72d06e0fd11",
+              "raw_text": "名",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "ひ-を",
+          "source_segments": [
+            {
+              "char_end": 3,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+              "image_region": [
+                820,
+                2131,
+                61,
+                821
+              ],
+              "page": 517,
+              "page_id": "992954_517_fragment_cc5751980e3d885cdfbf82374a00b9c1ad5b70cf244987dc9d9ed72d06e0fd11",
+              "raw_text": "ひ-を",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "index_id": "GENKAI:031708",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/517",
+          "end": 26,
+          "image_sha256": "50b2f5d52b48aaf73ba7748d4013e63e8f9569741b323e96ac27922ffb6f392d",
+          "ocr": "ひを(名)氷魚〔ひうをノ約〕近江ノ湖中、山城ノ",
+          "ocr_ranges": [
+            {
+              "box": 368,
+              "char_end": 3207,
+              "char_start": 3202
+            },
+            {
+              "box": 369,
+              "char_end": 3209,
+              "char_start": 3207
+            },
+            {
+              "box": 370,
+              "char_end": 3216,
+              "char_start": 3209
+            },
+            {
+              "box": 371,
+              "char_end": 3225,
+              "char_start": 3216
+            }
+          ],
+          "ocr_sha256": "aa22431890f24b1cce2216e734737abdbfd4fdb1dbd7be024561ae7274cda73a",
+          "page": 517,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/517",
+          "start": 0,
+          "text": "ひ-を(名)【氷魚】〔ひうをノ約〕近江ノ湖中、山城ノ",
+          "xyxy": [
+            820,
+            2131,
+            881,
+            2952
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/518",
+          "end": 70,
+          "image_sha256": "a2e6ccf00406ad49f803a01c8d40e138548897c8058f4b4b15dea39256b2bb1e",
+          "ocr": "宇治川ニ產ス、形、さらうを二似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬三瓦リテ捕ル。",
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_end": 26,
+              "char_start": 1
+            },
+            {
+              "box": 2,
+              "char_end": 45,
+              "char_start": 26
+            }
+          ],
+          "ocr_sha256": "9ac3de4c6ac1bd7b1a8230e667cf3b228b67b4a0e642d48fda2f97704c970252",
+          "page": 518,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/518",
+          "start": 26,
+          "text": "宇治川ニ產ス、形、しらうをニ似テ小ク、色、潔白ニシテ氷ノ如シ、秋ノ末ヨリ冬ニ亙リテ捕ル。",
+          "xyxy": [
+            4151,
+            429,
+            4278,
+            1221
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "10f23395e3592ffc02495504d4abc176a32d524c99405c0e78b710730c0ac322"
+    },
+    "record_sha256": "4de8edf09c840365891189d8318682721efdad3f520f84643f86e2b72ca95c59"
+  },
+  "usage": {
+    "run_id": "b3d8b8df3c1bf99b3bebc195ba112952e3ca867e734113cdf97cb204f9706454",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 9.993846458150074,
+    "invocation_wall_seconds_measured": 10.007294707931578,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 6.9948974266261414,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "c51554e1ee95fa459c8663c14df22243c41045c3894cecbc49540a207031b274",
+    "run_id": "b3d8b8df3c1bf99b3bebc195ba112952e3ca867e734113cdf97cb204f9706454",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "1031947775463911401"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "preview_sha256": "a70e1e057bdd1086470593b457e0088c84e1e7de9d0b9d34071f7a02d0064c9b"
+  }
+}

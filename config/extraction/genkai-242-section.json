@@ -1,0 +1,3089 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 242,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-242-1",
+    "image_sha256": "2147076c985c97482626d4a1192e608bcc06b2d290e0655d7e90b0ec7a6a03e7",
+    "ocr_sha256": "ef1493b8c8995db3be0e6e80c0f6355c2c335f3abea92d16ee8fc6e6f5c7430f",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "printed_variants": true,
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "ごげん(名)【語原】一箇ノ語ノ成レル原。",
+        "ranges": [
+          [
+            0,
+            25
+          ]
+        ],
+        "xyxy": [
+          4040,
+          368,
+          4119,
+          1009
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012727",
+        "fields": {
+          "headword": [
+            "語原"
+          ],
+          "reading": [
+            "ごげん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "一箇ノ語ノ成レル原。"
+          ]
+        }
+      },
+      {
+        "quote": "ご-げん(名)【御見】〔見參ノ略カ〕會フヿノ敬語。(婦人ノ語)",
+        "ranges": [
+          [
+            25,
+            61
+          ]
+        ],
+        "xyxy": [
+          3921,
+          371,
+          4051,
+          1205
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012728",
+        "fields": {
+          "headword": [
+            "御見"
+          ],
+          "reading": [
+            "ご-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔見參ノ略カ〕會フヿノ敬語。(婦人ノ語)"
+          ]
+        }
+      },
+      {
+        "quote": "こげめし(名)【焦飯】こげノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            61,
+            76
+          ]
+        ],
+        "xyxy": [
+          3852,
+          368,
+          3910,
+          961
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012729",
+        "fields": {
+          "headword": [
+            "焦飯"
+          ],
+          "reading": [
+            "こげめし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "こげノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こけもも(名)【苔桃】いはなしニ同ジ。",
+        "ranges": [
+          [
+            76,
+            94
+          ]
+        ],
+        "xyxy": [
+          3788,
+          368,
+          3846,
+          961
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012730",
+        "fields": {
+          "headword": [
+            "苔桃"
+          ],
+          "reading": [
+            "こけもも"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いはなしニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こけら(名)【𣏕】〈杮〉(一)材ヲ斫リ削リテ出デタル細片。コツパ。(二)今、材ヲ薄ク削ギテ、長サ七八寸、幅、二三寸ノ薄片トシタルモノ、板屋ヲ葺クニ用ヰル、多クハ、檜、槇、椹、ノ材ナリ。ヤネイタ。",
+        "ranges": [
+          [
+            94,
+            192
+          ]
+        ],
+        "xyxy": [
+          3531,
+          365,
+          3784,
+          1208
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012731",
+        "fields": {
+          "headword": [
+            "𣏕"
+          ],
+          "reading": [
+            "こけら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "材ヲ斫リ削リテ出デタル細片。コツパ。",
+            "今、材ヲ薄ク削ギテ、長サ七八寸、幅、二三寸ノ薄片トシタルモノ、板屋ヲ葺クニ用ヰル、多クハ、檜、槇、椹、ノ材ナリ。ヤネイタ。"
+          ],
+          "variants": [
+            "杮"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こけら(名)【蘿】苔トイフニ同ジ。「ーツイタル松ノ枝」",
+        "ranges": [
+          [
+            192,
+            218
+          ]
+        ],
+        "xyxy": [
+          3459,
+          348,
+          3541,
+          1177
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012732",
+        "fields": {
+          "headword": [
+            "蘿"
+          ],
+          "reading": [
+            "こけら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "苔トイフニ同ジ。「ーツイタル松ノ枝」"
+          ]
+        }
+      },
+      {
+        "quote": "こけら(名)鱗ニ同ジ。",
+        "ranges": [
+          [
+            218,
+            228
+          ]
+        ],
+        "xyxy": [
+          3406,
+          347,
+          3485,
+          735
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012733",
+        "fields": {
+          "headword": [
+            "こけら"
+          ],
+          "reading": [
+            "こけら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鱗ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "こげら(名)小鳥ノ名、きつつきノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            228,
+            246
+          ]
+        ],
+        "xyxy": [
+          3337,
+          365,
+          3394,
+          1046
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012734",
+        "fields": {
+          "headword": [
+            "こげら"
+          ],
+          "reading": [
+            "こげら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "小鳥ノ名、きつつきノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こけらぶき(名)【柿葺】屋ヲ柿ニテ葺キタルヿ。(茅葺、瓦葺ニ對ス)板屋",
+        "ranges": [
+          [
+            246,
+            284
+          ]
+        ],
+        "xyxy": [
+          3212,
+          365,
+          3347,
+          1206
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012735",
+        "fields": {
+          "headword": [
+            "柿葺"
+          ],
+          "reading": [
+            "こけらぶき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "屋ヲ柿ニテ葺キタルヿ。(茅葺、瓦葺ニ對ス)板屋"
+          ]
+        }
+      },
+      {
+        "quote": "こ-ける(自動・規・四・變)【倒】ツマヅキ、タフル。マロブ。コロブ。",
+        "ranges": [
+          [
+            284,
+            328
+          ]
+        ],
+        "xyxy": [
+          3093,
+          349,
+          3206,
+          1192
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012736",
+        "fields": {
+          "headword": [
+            "倒"
+          ],
+          "reading": [
+            "こ-ける"
+          ],
+          "part_of_speech": [
+            "自動・規・四・變"
+          ],
+          "definition": [
+            "ツマヅキ、タフル。マロブ。コロブ。"
+          ]
+        }
+      },
+      {
+        "quote": "こ-ける(自動・規・四・變)痩セテ肉脫ツ。「頰、ー」痩セー」憔悴",
+        "ranges": [
+          [
+            328,
+            371
+          ]
+        ],
+        "xyxy": [
+          2953,
+          344,
+          3093,
+          1195
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012737",
+        "fields": {
+          "headword": [
+            "こ-ける"
+          ],
+          "reading": [
+            "こ-ける"
+          ],
+          "part_of_speech": [
+            "自動・規・四・變"
+          ],
+          "definition": [
+            "痩セテ肉脫ツ。「頰、ー」痩セー」憔悴"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こ-げる(自動・規・四・變)【焦】〔こがるノ轉〕焦ル。火ニ燒ケテ黑クナル。",
+        "ranges": [
+          [
+            371,
+            420
+          ]
+        ],
+        "xyxy": [
+          2829,
+          365,
+          2955,
+          1189
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012738",
+        "fields": {
+          "headword": [
+            "焦"
+          ],
+          "reading": [
+            "こ-げる"
+          ],
+          "part_of_speech": [
+            "自動・規・四・變"
+          ],
+          "definition": [
+            "〔こがるノ轉〕焦ル。火ニ燒ケテ黑クナル。"
+          ]
+        }
+      },
+      {
+        "quote": "ここ(代)【此處】最モ身ニ近キ地位ニイフ代名詞。コノトコロ。(そこ、かしこニ對ス)",
+        "ranges": [
+          [
+            420,
+            458
+          ]
+        ],
+        "xyxy": [
+          2705,
+          357,
+          2825,
+          1191
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012739",
+        "fields": {
+          "headword": [
+            "此處"
+          ],
+          "reading": [
+            "ここ"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "最モ身ニ近キ地位ニイフ代名詞。コノトコロ。(そこ、かしこニ對ス)"
+          ]
+        }
+      },
+      {
+        "quote": "ここ(數)【九】ここのつノ略。",
+        "ranges": [
+          [
+            458,
+            472
+          ]
+        ],
+        "xyxy": [
+          2644,
+          357,
+          2700,
+          795
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012740",
+        "fields": {
+          "headword": [
+            "九"
+          ],
+          "reading": [
+            "ここ"
+          ],
+          "part_of_speech": [
+            "數"
+          ],
+          "definition": [
+            "ここのつノ略。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こ-ご(名)【古語】(一)古ヘノ言。古言。(二)古ヘノ人ノ語リタル詞。「ーニ曰ク」",
+        "ranges": [
+          [
+            472,
+            515
+          ]
+        ],
+        "xyxy": [
+          2506,
+          357,
+          2652,
+          1190
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012741",
+        "fields": {
+          "headword": [
+            "古語"
+          ],
+          "reading": [
+            "こ-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古ヘノ言。古言。",
+            "古ヘノ人ノ語リタル詞。「ーニ曰ク」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ご-ご(名)【午後】ヒルスギ。(時ノ條ヲ見ヨ)",
+        "ranges": [
+          [
+            515,
+            536
+          ]
+        ],
+        "xyxy": [
+          2464,
+          360,
+          2513,
+          980
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012742",
+        "fields": {
+          "headword": [
+            "午後"
+          ],
+          "reading": [
+            "ご-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒルスギ。(時ノ條ヲ見ヨ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こ-こう(名)【虎口】トラノクチ。甚ダ危キ時。「ーノ難ヲ逃ル」",
+        "ranges": [
+          [
+            537,
+            568
+          ]
+        ],
+        "xyxy": [
+          3977,
+          1247,
+          4104,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012743",
+        "fields": {
+          "headword": [
+            "虎口"
+          ],
+          "reading": [
+            "こ-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トラノクチ。甚ダ危キ時。「ーノ難ヲ逃ル」"
+          ]
+        }
+      },
+      {
+        "quote": "こ-こう(名)【股肱】股ト肱ト。最モ賴ミトスベキモノ。「ーノ臣」",
+        "ranges": [
+          [
+            568,
+            596
+          ]
+        ],
+        "xyxy": [
+          3851,
+          1243,
+          3982,
+          2089
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012744",
+        "fields": {
+          "headword": [
+            "股肱"
+          ],
+          "reading": [
+            "こ-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "股ト肱ト。最モ賴ミトスベキモノ。「ーノ臣」"
+          ]
+        }
+      },
+      {
+        "quote": "こ-こう(名)【糊口】口ニ糊スルヿ。クチスギ。",
+        "ranges": [
+          [
+            596,
+            617
+          ]
+        ],
+        "xyxy": [
+          3780,
+          1241,
+          3851,
+          1876
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012745",
+        "fields": {
+          "headword": [
+            "糊口"
+          ],
+          "reading": [
+            "こ-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "口ニ糊スルヿ。クチスギ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こ-こう(名)【戸口】戸數ト人口ト。",
+        "ranges": [
+          [
+            617,
+            637
+          ]
+        ],
+        "xyxy": [
+          3715,
+          1240,
+          3790,
+          1814
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012746",
+        "fields": {
+          "headword": [
+            "戸口"
+          ],
+          "reading": [
+            "こ-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "戸數ト人口ト。"
+          ]
+        }
+      },
+      {
+        "quote": "ご-こう(名)【五港】橫濱、神戶、長崎、新潟、箱館ノ五箇所ノ開港場ノ稱。",
+        "ranges": [
+          [
+            637,
+            670
+          ]
+        ],
+        "xyxy": [
+          3585,
+          1240,
+          3710,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012747",
+        "fields": {
+          "headword": [
+            "五港"
+          ],
+          "reading": [
+            "ご-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "橫濱、神戶、長崎、新潟、箱館ノ五箇所ノ開港場ノ稱。"
+          ]
+        }
+      },
+      {
+        "quote": "こごえる(動)凍ユ、ノ訛。",
+        "ranges": [
+          [
+            670,
+            682
+          ]
+        ],
+        "xyxy": [
+          3525,
+          1220,
+          3600,
+          1629
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012748",
+        "fields": {
+          "headword": [
+            "こごえる"
+          ],
+          "reading": [
+            "こごえる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "凍ユ、ノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ご-こく(名)【五穀】(一)米、麥、粟、黍、豆ノ五ツノ稱。(二)穀類ノ總稱。",
+        "ranges": [
+          [
+            682,
+            717
+          ]
+        ],
+        "xyxy": [
+          3395,
+          1239,
+          3517,
+          2071
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012749",
+        "fields": {
+          "headword": [
+            "五穀"
+          ],
+          "reading": [
+            "ご-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "米、麥、粟、黍、豆ノ五ツノ稱。",
+            "穀類ノ總稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ご-こく(副)【後刻】ノチホド。ノチガタ。",
+        "ranges": [
+          [
+            717,
+            734
+          ]
+        ],
+        "xyxy": [
+          3329,
+          1239,
+          3387,
+          1818
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012750",
+        "fields": {
+          "headword": [
+            "後刻"
+          ],
+          "reading": [
+            "ご-こく"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "ノチホド。ノチガタ。"
+          ]
+        }
+      },
+      {
+        "quote": "ここ-し(形・二)大ヤウナリ。「舞ノ狀、ココシウ、ナマメイタル」ココシウ、美シゲナル」",
+        "ranges": [
+          [
+            734,
+            791
+          ]
+        ],
+        "xyxy": [
+          3203,
+          1225,
+          3329,
+          2070
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012751",
+        "fields": {
+          "headword": [
+            "ここ-し"
+          ],
+          "reading": [
+            "ここ-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "大ヤウナリ。「舞ノ狀、ココシウ、ナマメイタル」ココシウ、美シゲナル」"
+          ]
+        }
+      },
+      {
+        "quote": "こ-ごし(名)【小腰】少シ腰ヲマグルヿ。「ーヲカガメテ」",
+        "ranges": [
+          [
+            791,
+            817
+          ]
+        ],
+        "xyxy": [
+          3138,
+          1239,
+          3195,
+          2055
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012752",
+        "fields": {
+          "headword": [
+            "小腰"
+          ],
+          "reading": [
+            "こ-ごし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "少シ腰ヲマグルヿ。「ーヲカガメテ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こご-し(形・二)〔凝ル意ト云〕險シ。「石ガ根ノ、コゴシキ道ノ」",
+        "ranges": [
+          [
+            817,
+            866
+          ]
+        ],
+        "xyxy": [
+          3013,
+          1225,
+          3148,
+          2078
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012753",
+        "fields": {
+          "headword": [
+            "こご-し"
+          ],
+          "reading": [
+            "こご-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "〔凝ル意ト云〕險シ。「石ガ根ノ、コゴシキ道ノ」"
+          ]
+        }
+      },
+      {
+        "quote": "こ-ごしよ(名)【小御所】ごんごしよト呼ブ、足利將軍ノ頃ヨリ禁中ニ設ケテ、將軍參內ノ時、裝束ヲ更ヘ休息スル所ノ稱、長橋ノ局ノ向ヒニアリトゾ。",
+        "ranges": [
+          [
+            866,
+            933
+          ]
+        ],
+        "xyxy": [
+          2818,
+          1230,
+          3013,
+          2069
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012754",
+        "fields": {
+          "headword": [
+            "小御所"
+          ],
+          "reading": [
+            "こ-ごしよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ごんごしよト呼ブ、足利將軍ノ頃ヨリ禁中ニ設ケテ、將軍參內ノ時、裝束ヲ更ヘ休息スル所ノ稱、長橋ノ局ノ向ヒニアリトゾ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここた(副)【幾許】イクバク多ク。「ー戀シキヲ」ーカナシモ」",
+        "ranges": [
+          [
+            933,
+            961
+          ]
+        ],
+        "xyxy": [
+          2702,
+          1215,
+          2814,
+          2066
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012755",
+        "fields": {
+          "headword": [
+            "幾許"
+          ],
+          "reading": [
+            "ここた"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "イクバク多ク。「ー戀シキヲ」ーカナシモ」"
+          ]
+        }
+      },
+      {
+        "quote": "ここたく(副)幾許ニ同ジ。「ーモ、シゲキ戀カモ」ーノ罪」",
+        "ranges": [
+          [
+            961,
+            986
+          ]
+        ],
+        "xyxy": [
+          2578,
+          1215,
+          2690,
+          2063
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012756",
+        "fields": {
+          "headword": [
+            "ここたく"
+          ],
+          "reading": [
+            "ここたく"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "幾許ニ同ジ。「ーモ、シゲキ戀カモ」ーノ罪」"
+          ]
+        }
+      },
+      {
+        "quote": "ここち(名)【心地】〔心內ノ略カ、心持ノ略カ、又ハ、心路ノ略カトモイフ〕ココロモチ。氣分。氣色。心神",
+        "ranges": [
+          [
+            986,
+            1038
+          ]
+        ],
+        "xyxy": [
+          2449,
+          1228,
+          2586,
+          2068
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012757",
+        "fields": {
+          "headword": [
+            "心地"
+          ],
+          "reading": [
+            "ここち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔心內ノ略カ、心持ノ略カ、又ハ、心路ノ略カトモイフ〕ココロモチ。氣分。氣色。心神"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こ-ごと(名)【小言】事ヲ分ケ言ヒテ戒ムルヿ。訓戒",
+        "ranges": [
+          [
+            1039,
+            1061
+          ]
+        ],
+        "xyxy": [
+          4022,
+          2124,
+          4083,
+          2939
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012758",
+        "fields": {
+          "headword": [
+            "小言"
+          ],
+          "reading": [
+            "こ-ごと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ヲ分ケ言ヒテ戒ムルヿ。訓戒"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここに(副)【於此】(一)此ノ處ニ。(二)此ノ場合ニ。茲爰",
+        "ranges": [
+          [
+            1061,
+            1089
+          ]
+        ],
+        "xyxy": [
+          3905,
+          2125,
+          4021,
+          2955
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012759",
+        "fields": {
+          "headword": [
+            "於此"
+          ],
+          "reading": [
+            "ここに"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "此ノ處ニ。",
+            "此ノ場合ニ。茲爰"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここにおいて(接)【於是】此時ニ。斯クアリケレバ。此理ニ因テ。(漢籍讀ニ)",
+        "ranges": [
+          [
+            1089,
+            1122
+          ]
+        ],
+        "xyxy": [
+          3775,
+          2125,
+          3892,
+          2958
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012760",
+        "fields": {
+          "headword": [
+            "於是"
+          ],
+          "reading": [
+            "ここにおいて"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "此時ニ。斯クアリケレバ。此理ニ因テ。(漢籍讀ニ)"
+          ]
+        }
+      },
+      {
+        "quote": "ここぬか(名)【九日】ここのかニ同ジ。",
+        "ranges": [
+          [
+            1122,
+            1140
+          ]
+        ],
+        "xyxy": [
+          3709,
+          2103,
+          3764,
+          2700
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012761",
+        "fields": {
+          "headword": [
+            "九日"
+          ],
+          "reading": [
+            "ここぬか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ここのかニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ここの(數)【九】ココノツノ。「ー返リ」ー年」",
+        "ranges": [
+          [
+            1140,
+            1163
+          ]
+        ],
+        "xyxy": [
+          3645,
+          2117,
+          3719,
+          2758
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012762",
+        "fields": {
+          "headword": [
+            "九"
+          ],
+          "reading": [
+            "ここの"
+          ],
+          "part_of_speech": [
+            "數"
+          ],
+          "definition": [
+            "ココノツノ。「ー返リ」ー年」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここのか(名)【九日】(一)月ノ第九ノ日。(二)日數、ココノツ。",
+        "ranges": [
+          [
+            1163,
+            1194
+          ]
+        ],
+        "xyxy": [
+          3531,
+          2115,
+          3658,
+          2952
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012763",
+        "fields": {
+          "headword": [
+            "九日"
+          ],
+          "reading": [
+            "ここのか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "月ノ第九ノ日。",
+            "日數、ココノツ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここのそぢ(數)【九十】十ヲ九ツ合ハセタル數。九十。",
+        "ranges": [
+          [
+            1194,
+            1221
+          ]
+        ],
+        "xyxy": [
+          3451,
+          2100,
+          3525,
+          2947
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012764",
+        "fields": {
+          "headword": [
+            "九十"
+          ],
+          "reading": [
+            "ここのそぢ"
+          ],
+          "part_of_speech": [
+            "數"
+          ],
+          "definition": [
+            "十ヲ九ツ合ハセタル數。九十。"
+          ]
+        }
+      },
+      {
+        "quote": "ここのつ(名)【九】時ノ名、ときノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1221,
+            1232
+          ]
+        ],
+        "xyxy": [
+          3378,
+          2115,
+          3451,
+          2775
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012765",
+        "fields": {
+          "headword": [
+            "九"
+          ],
+          "reading": [
+            "ここのつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "時ノ名、ときノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "ここの-つ(數)【九箇】五ト四ト合ハセタル數。九。キウ。",
+        "ranges": [
+          [
+            1232,
+            1257
+          ]
+        ],
+        "xyxy": [
+          3321,
+          2115,
+          3393,
+          2944
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012766",
+        "fields": {
+          "headword": [
+            "九箇"
+          ],
+          "reading": [
+            "ここの-つ"
+          ],
+          "part_of_speech": [
+            "數"
+          ],
+          "definition": [
+            "五ト四ト合ハセタル數。九。キウ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここの-へ(名)【九重】(一)物ノ九ツ重ナリタルヿ。(二)ーノ門ノ中ノ意ニテ、禁裏ノ一稱。(九天ニ擬シテ、天子九門トイフヨリシテイフ)",
+        "ranges": [
+          [
+            1257,
+            1319
+          ]
+        ],
+        "xyxy": [
+          3132,
+          2115,
+          3318,
+          2949
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012767",
+        "fields": {
+          "headword": [
+            "九重"
+          ],
+          "reading": [
+            "ここの-へ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物ノ九ツ重ナリタルヿ。",
+            "ーノ門ノ中ノ意ニテ、禁裏ノ一稱。(九天ニ擬シテ、天子九門トイフヨリシテイフ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ここばく(副)幾許、ニ同ジ。「思ヘドモ、シルシモナシト、知ルモノヲ、ナゾーモ、我ガ戀渡ル」",
+        "ranges": [
+          [
+            1319,
+            1366
+          ]
+        ],
+        "xyxy": [
+          3002,
+          2096,
+          3143,
+          2950
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012768",
+        "fields": {
+          "headword": [
+            "ここばく"
+          ],
+          "reading": [
+            "ここばく"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "幾許、ニ同ジ。「思ヘドモ、シルシモナシト、知ルモノヲ、ナゾーモ、我ガ戀渡ル」"
+          ]
+        }
+      },
+      {
+        "quote": "こ-こん(名)【古今】いにしへトいまト。昔モ今モ。「ーニ類ヒ無シ」ー一人」",
+        "ranges": [
+          [
+            1366,
+            1400
+          ]
+        ],
+        "xyxy": [
+          2873,
+          2112,
+          2999,
+          2939
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012769",
+        "fields": {
+          "headword": [
+            "古今"
+          ],
+          "reading": [
+            "こ-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いにしへトいまト。昔モ今モ。「ーニ類ヒ無シ」ー一人」"
+          ]
+        }
+      },
+      {
+        "quote": "こご-む(自動・規・一)【跼】かがむ(規・一)ニ同ジ。",
+        "ranges": [
+          [
+            1400,
+            1436
+          ]
+        ],
+        "xyxy": [
+          2764,
+          2109,
+          2867,
+          2938
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012770",
+        "fields": {
+          "headword": [
+            "跼"
+          ],
+          "reading": [
+            "こご-む"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "かがむ(規・一)ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こご-む(他動・規・二)【跼】かがむ(規・二)ニ同ジ。",
+        "ranges": [
+          [
+            1436,
+            1475
+          ]
+        ],
+        "xyxy": [
+          2630,
+          2109,
+          2748,
+          2935
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012771",
+        "fields": {
+          "headword": [
+            "跼"
+          ],
+          "reading": [
+            "こご-む"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "かがむ(規・二)ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ご-こん(名)【語根】語學ノ語、語尾ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1475,
+            1499
+          ]
+        ],
+        "xyxy": [
+          2564,
+          2103,
+          2639,
+          2848
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012772",
+        "fields": {
+          "headword": [
+            "語根"
+          ],
+          "reading": [
+            "ご-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "語學ノ語、語尾ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "ご-ごん(名)【五言】詩、ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1499,
+            1514
+          ]
+        ],
+        "xyxy": [
+          2501,
+          2102,
+          2562,
+          2650
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012773",
+        "fields": {
+          "headword": [
+            "五言"
+          ],
+          "reading": [
+            "ご-ごん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "詩、ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こ-ごめ(名)【粉米】搗キ精グルトキ、碎ケタル米。碎米",
+        "ranges": [
+          [
+            1514,
+            1536
+          ],
+          [
+            1537,
+            1539
+          ]
+        ],
+        "xyxy": [
+          2177,
+          389,
+          2496,
+          2891
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012774",
+        "fields": {
+          "headword": [
+            "粉米"
+          ],
+          "reading": [
+            "こ-ごめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "搗キ精グルトキ、碎ケタル米。碎米"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こごめ-ざくら(名)【小米櫻】叢生、高サ三四尺、葉、狹ク長ク薄クシテ縱理アリ、春、白花ヲ開ク、大サ、錢ノ如ク、形、粶ノ如シ、故ニ名トス、一名、小米花。畿內ニ、はぜばな。其重瓣ナルハ、形、蜆ノ肉ノ如シトテ、しじみばなノ名アリ。笑靨花",
+        "ranges": [
+          [
+            1539,
+            1654
+          ]
+        ],
+        "xyxy": [
+          1864,
+          351,
+          2177,
+          1189
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012775",
+        "fields": {
+          "headword": [
+            "小米櫻"
+          ],
+          "reading": [
+            "こごめ-ざくら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "叢生、高サ三四尺、葉、狹ク長ク薄クシテ縱理アリ、春、白花ヲ開ク、大サ、錢ノ如ク、形、粶ノ如シ、故ニ名トス、一名、小米花。畿內ニ、はぜばな。其重瓣ナルハ、形、蜆ノ肉ノ如シトテ、しじみばなノ名アリ。笑靨花"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こごめ-ばな(名)【小米花】(一)こごめざくらノ一名。(二)いぼたノ一名。",
+        "ranges": [
+          [
+            1654,
+            1686
+          ]
+        ],
+        "xyxy": [
+          1739,
+          346,
+          1858,
+          1190
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012776",
+        "fields": {
+          "headword": [
+            "小米花"
+          ],
+          "reading": [
+            "こごめ-ばな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "こごめざくらノ一名。",
+            "いぼたノ一名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こごめる(動)跼ム(規・二)ノ訛。",
+        "ranges": [
+          [
+            1686,
+            1702
+          ]
+        ],
+        "xyxy": [
+          1675,
+          328,
+          1747,
+          818
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012777",
+        "fields": {
+          "headword": [
+            "こごめる"
+          ],
+          "reading": [
+            "こごめる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "跼ム(規・二)ノ訛。"
+          ]
+        }
+      },
+      {
+        "quote": "ここもと(代)【此許】コノトコロ。",
+        "ranges": [
+          [
+            1702,
+            1716
+          ]
+        ],
+        "xyxy": [
+          1609,
+          347,
+          1672,
+          830
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012778",
+        "fields": {
+          "headword": [
+            "此許"
+          ],
+          "reading": [
+            "ここもと"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "コノトコロ。"
+          ]
+        }
+      },
+      {
+        "quote": "こごもり-ざけ(名)【子籠鮭】鹽引ノ鮭ノ腹ニ、又、其鮞ヲ鹽漬ニシタルヲ籠メタルモノ。イレコザケ。內子鮭",
+        "ranges": [
+          [
+            1716,
+            1764
+          ]
+        ],
+        "xyxy": [
+          1489,
+          349,
+          1606,
+          1179
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012779",
+        "fields": {
+          "headword": [
+            "子籠鮭"
+          ],
+          "reading": [
+            "こごもり-ざけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鹽引ノ鮭ノ腹ニ、又、其鮞ヲ鹽漬ニシタルヲ籠メタルモノ。イレコザケ。內子鮭"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こご-ゆ(自動・規・二)【凍】身、凍ル。寒サニ侵サレテ、體ノ感覺ヲ失フ。",
+        "ranges": [
+          [
+            1764,
+            1811
+          ]
+        ],
+        "xyxy": [
+          1365,
+          347,
+          1489,
+          1176
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012780",
+        "fields": {
+          "headword": [
+            "凍"
+          ],
+          "reading": [
+            "こご-ゆ"
+          ],
+          "part_of_speech": [
+            "自動・規・二"
+          ],
+          "definition": [
+            "身、凍ル。寒サニ侵サレテ、體ノ感覺ヲ失フ。"
+          ]
+        }
+      },
+      {
+        "quote": "ここら(代)此處ノアタリ。",
+        "ranges": [
+          [
+            1811,
+            1822
+          ]
+        ],
+        "xyxy": [
+          1301,
+          344,
+          1351,
+          775
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012781",
+        "fields": {
+          "headword": [
+            "ここら"
+          ],
+          "reading": [
+            "ここら"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "此處ノアタリ。"
+          ]
+        }
+      },
+      {
+        "quote": "ここら(副)【許多】アマタ。多ク。甚ダ。「程モナク、散リナムモノヲ、櫻花、ー久シク、待タセツル哉」中宮ニハ、宮達サヘ、アマター、大人ビ給フメルニ」",
+        "ranges": [
+          [
+            1822,
+            1895
+          ]
+        ],
+        "xyxy": [
+          1110,
+          331,
+          1293,
+          1179
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012782",
+        "fields": {
+          "headword": [
+            "許多"
+          ],
+          "reading": [
+            "ここら"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "アマタ。多ク。甚ダ。「程モナク、散リナムモノヲ、櫻花、ー久シク、待タセツル哉」中宮ニハ、宮達サヘ、アマター、大人ビ給フメルニ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こごり-どうふ(名)氷豆腐ニ同ジ。",
+        "ranges": [
+          [
+            1895,
+            1915
+          ]
+        ],
+        "xyxy": [
+          1046,
+          347,
+          1123,
+          903
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012783",
+        "fields": {
+          "headword": [
+            "こごり-どうふ"
+          ],
+          "reading": [
+            "こごり-どうふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "氷豆腐ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "こご-る(自動・規・一)〔凍イ凝ルノ約カト云〕凍リテ凝ル。(油ナドニ)凍結",
+        "ranges": [
+          [
+            1915,
+            1958
+          ]
+        ],
+        "xyxy": [
+          918,
+          349,
+          1033,
+          1176
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012784",
+        "fields": {
+          "headword": [
+            "こご-る"
+          ],
+          "reading": [
+            "こご-る"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔凍イ凝ルノ約カト云〕凍リテ凝ル。(油ナドニ)凍結"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ(名)【心】〔凝凝ノ約ト云〕(一)心ノ臟(心ノ條ヲ見ヨ)(二)動物ノ物ヲ思ヒ、事ヲ行フ主宰。精神。(三)情ナサケ。「ーヲ動カス」ーニ染ム」情(四)オモヒ。ココロバセ。「ーニ任ス」行カムノーアリ」意(五)オモンバカリ。カンガヘ。「ー淺シ」ー無シ」ーヲ盡クス」思慮(六)コトワケ。意味。「文字ノー」文章ノー」謎ノー」意義○ーノ鬼。己ガ思做ニテ物恐シク思フヿ。闇鬼○ーノ雲。迷フヿ。マドヒ。○ーノ駒。意ノ馳スルヿ。意馬○ーノ底。誠心。赤心○ーノ丈。思ヘル限。○ーノ友。心底ヲ知合フ友。心友○ーノ闇。思ヒ亂レテ惑フヿ。",
+        "ranges": [
+          [
+            1958,
+            2100
+          ],
+          [
+            2101,
+            2229
+          ]
+        ],
+        "xyxy": [
+          597,
+          347,
+          2234,
+          2060
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012785",
+        "fields": {
+          "headword": [
+            "心"
+          ],
+          "reading": [
+            "こころ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心ノ臟(心ノ條ヲ見ヨ)",
+            "動物ノ物ヲ思ヒ、事ヲ行フ主宰。精神。",
+            "情ナサケ。「ーヲ動カス」ーニ染ム」情",
+            "オモヒ。ココロバセ。「ーニ任ス」行カムノーアリ」意",
+            "オモンバカリ。カンガヘ。「ー淺シ」ー無シ」ーヲ盡クス」思慮",
+            "コトワケ。意味。「文字ノー」文章ノー」謎ノー」意義○ーノ鬼。己ガ思做ニテ物恐シク思フヿ。闇鬼○ーノ雲。迷フヿ。マドヒ。○ーノ駒。意ノ馳スルヿ。意馬○ーノ底。誠心。赤心○ーノ丈。思ヘル限。○ーノ友。心底ヲ知合フ友。心友○ーノ闇。思ヒ亂レテ惑フヿ。"
+          ],
+          "annotations": [
+            "〔凝凝ノ約ト云〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-あて(名)【心當】オシハカリ。推量。推測",
+        "ranges": [
+          [
+            2229,
+            2250
+          ]
+        ],
+        "xyxy": [
+          1741,
+          1223,
+          1797,
+          1981
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012786",
+        "fields": {
+          "headword": [
+            "心當"
+          ],
+          "reading": [
+            "こころ-あて"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オシハカリ。推量。推測"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-いき(名)【心行】ココロバヘ。ココロバセ。意氣",
+        "ranges": [
+          [
+            2250,
+            2276
+          ]
+        ],
+        "xyxy": [
+          1675,
+          1202,
+          1735,
+          1962
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012787",
+        "fields": {
+          "headword": [
+            "心行"
+          ],
+          "reading": [
+            "こころ-いき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココロバヘ。ココロバセ。意氣"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-いられ(名)心苛ツヿ。「ノドカニ思セ、ーシテ、ナ恨ミ聞エ給ヒソ」",
+        "ranges": [
+          [
+            2276,
+            2316
+          ]
+        ],
+        "xyxy": [
+          1553,
+          1207,
+          1688,
+          2052
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012788",
+        "fields": {
+          "headword": [
+            "こころ-いられ"
+          ],
+          "reading": [
+            "こころ-いられ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心苛ツヿ。「ノドカニ思セ、ーシテ、ナ恨ミ聞エ給ヒソ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-う(他動・規・二)【心得】心ニ知リ得。心ニ解ス。會心",
+        "ranges": [
+          [
+            2316,
+            2356
+          ]
+        ],
+        "xyxy": [
+          1431,
+          1223,
+          1545,
+          2049
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012789",
+        "fields": {
+          "headword": [
+            "心得"
+          ],
+          "reading": [
+            "こころ-う"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "心ニ知リ得。心ニ解ス。會心"
+          ]
+        }
+      },
+      {
+        "quote": "こころえ(名)【心得】ココロウルヿ。心ニ解シテアルヿ。",
+        "ranges": [
+          [
+            2356,
+            2381
+          ]
+        ],
+        "xyxy": [
+          1365,
+          1220,
+          1421,
+          1997
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012790",
+        "fields": {
+          "headword": [
+            "心得"
+          ],
+          "reading": [
+            "こころえ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココロウルヿ。心ニ解シテアルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "こころえ-ちがひ(名)【心得違】誤リ思ヒテアルヿ。誤解",
+        "ranges": [
+          [
+            2381,
+            2403
+          ]
+        ],
+        "xyxy": [
+          1240,
+          1220,
+          1359,
+          2020
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012791",
+        "fields": {
+          "headword": [
+            "心得違"
+          ],
+          "reading": [
+            "こころえ-ちがひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "誤リ思ヒテアルヿ。誤解"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころえる(動)【心得】こころう、ノ訛。",
+        "ranges": [
+          [
+            2403,
+            2419
+          ]
+        ],
+        "xyxy": [
+          1178,
+          1202,
+          1232,
+          1813
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012792",
+        "fields": {
+          "headword": [
+            "心得"
+          ],
+          "reading": [
+            "こころえる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "こころう、ノ訛。"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-おきて(名)【心掟】心ノ處置。「生キタラムトモ覺エザリツルヲ、此御こころおきてノ、スコシ、物思ヒ、ナグサメラルルニゾ」",
+        "ranges": [
+          [
+            2419,
+            2484
+          ]
+        ],
+        "xyxy": [
+          985,
+          1204,
+          1189,
+          2055
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012793",
+        "fields": {
+          "headword": [
+            "心掟"
+          ],
+          "reading": [
+            "こころ-おきて"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心ノ處置。「生キタラムトモ覺エザリツルヲ、此御こころおきてノ、スコシ、物思ヒ、ナグサメラルルニゾ」"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-おぼえ(名)【心覺】心ニオボエテ居ルヿ。記臆。",
+        "ranges": [
+          [
+            2484,
+            2506
+          ]
+        ],
+        "xyxy": [
+          921,
+          1223,
+          977,
+          2030
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012794",
+        "fields": {
+          "headword": [
+            "心覺"
+          ],
+          "reading": [
+            "こころ-おぼえ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心ニオボエテ居ルヿ。記臆。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-がかり(名)【心掛】常ニ思ヒ煩ヒテアルヿ。キヅカヒ。懸念。關心",
+        "ranges": [
+          [
+            2506,
+            2539
+          ]
+        ],
+        "xyxy": [
+          794,
+          1223,
+          913,
+          2055
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012795",
+        "fields": {
+          "headword": [
+            "心掛"
+          ],
+          "reading": [
+            "こころ-がかり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "常ニ思ヒ煩ヒテアルヿ。キヅカヒ。懸念。關心"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-がく(他動・規・二)【心掛】常ニ心ヲツク。常ニ思ヒ設ク。用意",
+        "ranges": [
+          [
+            2539,
+            2586
+          ]
+        ],
+        "xyxy": [
+          664,
+          1225,
+          788,
+          2057
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012796",
+        "fields": {
+          "headword": [
+            "心掛"
+          ],
+          "reading": [
+            "こころ-がく"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "常ニ心ヲツク。常ニ思ヒ設ク。用意"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-がけ(名)【心掛】心掛クルヿ。常ニ心ニ思ヒ設ケテ居ルヿ。用意",
+        "ranges": [
+          [
+            2586,
+            2610
+          ],
+          [
+            2611,
+            2618
+          ]
+        ],
+        "xyxy": [
+          600,
+          1223,
+          2233,
+          2384
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012797",
+        "fields": {
+          "headword": [
+            "心掛"
+          ],
+          "reading": [
+            "こころ-がけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心掛クルヿ。常ニ心ニ思ヒ設ケテ居ルヿ。用意"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころがける(動)こころがくノ訛。",
+        "ranges": [
+          [
+            2618,
+            2632
+          ]
+        ],
+        "xyxy": [
+          2126,
+          2078,
+          2177,
+          2628
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012798",
+        "fields": {
+          "headword": [
+            "こころがける"
+          ],
+          "reading": [
+            "こころがける"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "こころがくノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-がはり(名)【心變】(一)狂氣。(二)意思ノ他ニ移ルヿ。變心",
+        "ranges": [
+          [
+            2632,
+            2667
+          ]
+        ],
+        "xyxy": [
+          2007,
+          2099,
+          2137,
+          2931
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012799",
+        "fields": {
+          "headword": [
+            "心變"
+          ],
+          "reading": [
+            "こころ-がはり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "狂氣。",
+            "意思ノ他ニ移ルヿ。變心"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-がまへ(名)【心構】心ニ構ヘテ待受クルヿ。豫テ思ヒテアルヿ。覺悟。用意心算",
+        "ranges": [
+          [
+            2667,
+            2706
+          ]
+        ],
+        "xyxy": [
+          1869,
+          2102,
+          2017,
+          2936
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012800",
+        "fields": {
+          "headword": [
+            "心構"
+          ],
+          "reading": [
+            "こころ-がまへ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心ニ構ヘテ待受クルヿ。豫テ思ヒテアルヿ。覺悟。用意心算"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-がら(名)【心柄】然、思ヘルヨリ、斯クナレルヿ。",
+        "ranges": [
+          [
+            2706,
+            2730
+          ]
+        ],
+        "xyxy": [
+          1803,
+          2099,
+          1861,
+          2867
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012801",
+        "fields": {
+          "headword": [
+            "心柄"
+          ],
+          "reading": [
+            "こころ-がら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "然、思ヘルヨリ、斯クナレルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-ぐみ(名)【心組】思ヒ設クルヿ。心算",
+        "ranges": [
+          [
+            2730,
+            2750
+          ]
+        ],
+        "xyxy": [
+          1744,
+          2099,
+          1797,
+          2793
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012802",
+        "fields": {
+          "headword": [
+            "心組"
+          ],
+          "reading": [
+            "こころ-ぐみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "思ヒ設クルヿ。心算"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-ぐる-し(形・二)【心苦】(一)苦ニ思フ。氣遣ハシ。「此御方ノ御イサメヲノミゾ、ワヅラハシク、ココログルシウ思ヒキコエサセ給ヒケル」思ハム子ヲ、法師ニナシタラムコソハ、イトーカルベケレ」(二)氣ノ毒ナリ。「ートヤ思ヒケム、ヤウヤウアハレト思ヒケリ」袿ヲ着タマヘル、イト寒ゲニー」",
+        "ranges": [
+          [
+            2750,
+            2902
+          ]
+        ],
+        "xyxy": [
+          1364,
+          2102,
+          1752,
+          2933
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012803",
+        "fields": {
+          "headword": [
+            "心苦"
+          ],
+          "reading": [
+            "こころ-ぐる-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "苦ニ思フ。氣遣ハシ。「此御方ノ御イサメヲノミゾ、ワヅラハシク、ココログルシウ思ヒキコエサセ給ヒケル」思ハム子ヲ、法師ニナシタラムコソハ、イトーカルベケレ」",
+            "氣ノ毒ナリ。「ートヤ思ヒケム、ヤウヤウアハレト思ヒケリ」袿ヲ着タマヘル、イト寒ゲニー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころざし(名)【志】(一)ココロザスヿ。オモヒコミ。所存。(二)志シテ物ヲ贈ルヿ。「帶、太刀、是ハ、昔ノ人ノ御ーナリトテ、送ラセテケリ」ツラク見ユレド、ーハセムトス」御使ニモ、二ナキサマノーヲツクス」贈貽",
+        "ranges": [
+          [
+            2902,
+            3001
+          ]
+        ],
+        "xyxy": [
+          1115,
+          2096,
+          1364,
+          2942
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012804",
+        "fields": {
+          "headword": [
+            "志"
+          ],
+          "reading": [
+            "こころざし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココロザスヿ。オモヒコミ。所存。",
+            "志シテ物ヲ贈ルヿ。「帶、太刀、是ハ、昔ノ人ノ御ーナリトテ、送ラセテケリ」ツラク見ユレド、ーハセムトス」御使ニモ、二ナキサマノーヲツクス」贈貽"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころざ-す(自動・規・一)【志】〔心指スノ義〕(一)心行キ向フ。オモヒタツ。メザス。(二)心指シテ贈ル。與フ。「筑紫ヨリ刺櫛ヲートテ」此男ノ心ザセリケル扇ニ、書キツケテ侍リケル」人ニモ心ザシ、又、我モ食ヒテ」贈與",
+        "ranges": [
+          [
+            3001,
+            3116
+          ]
+        ],
+        "xyxy": [
+          796,
+          2102,
+          1107,
+          2944
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012805",
+        "fields": {
+          "headword": [
+            "志"
+          ],
+          "reading": [
+            "こころざ-す"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "心行キ向フ。オモヒタツ。メザス。",
+            "心指シテ贈ル。與フ。「筑紫ヨリ刺櫛ヲートテ」此男ノ心ザセリケル扇ニ、書キツケテ侍リケル」人ニモ心ザシ、又、我モ食ヒテ」贈與"
+          ],
+          "annotations": [
+            "〔心指スノ義〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "こころ-ざはり(名)【心障】思ヒニ逆フヿ。",
+        "ranges": [
+          [
+            3116,
+            3134
+          ]
+        ],
+        "xyxy": [
+          730,
+          2099,
+          788,
+          2713
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012806",
+        "fields": {
+          "headword": [
+            "心障"
+          ],
+          "reading": [
+            "こころ-ざはり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "思ヒニ逆フヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "こころ-ざま(名)【心状】心操ノ狀。心體。",
+        "ranges": [
+          [
+            3134,
+            3164
+          ]
+        ],
+        "xyxy": [
+          665,
+          2086,
+          746,
+          2759
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012807",
+        "fields": {
+          "headword": [
+            "心状"
+          ],
+          "reading": [
+            "こころ-ざま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心操ノ狀。心體。"
+          ]
+        }
+      },
+      {
+        "quote": "こ-ころし(名)【子殺】自ラ吾ガ子ヲ殺スヿ。",
+        "ranges": [
+          [
+            3164,
+            3183
+          ]
+        ],
+        "xyxy": [
+          603,
+          2102,
+          661,
+          2792
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012808",
+        "fields": {
+          "headword": [
+            "子殺"
+          ],
+          "reading": [
+            "こ-ころし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "自ラ吾ガ子ヲ殺スヿ。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "ごげん(名)【語原】一箇ノ語ノ成レル原。ご-げん(名)【御見】〔見參ノ略カ〕會フヿノ敬語。(婦人ノ語)こげめし(名)【焦飯】こげノ條ヲ見ヨ。",
+    "こけもも(名)【苔桃】いはなしニ同ジ。",
+    "こけら(名)【𣏕】〈杮〉(一)材ヲ斫リ削リテ出デタル細片。コツパ。(二)今、材ヲ薄ク削ギテ、長サ七八寸、幅、二三寸ノ薄片トシタルモノ、板屋ヲ葺クニ用ヰル、多クハ、檜、槇、椹、ノ材ナリ。ヤネイタ。",
+    "こけら(名)【蘿】苔トイフニ同ジ。「ーツイタル松ノ枝」こけら(名)鱗ニ同ジ。こげら(名)小鳥ノ名、きつつきノ條ヲ見ヨ。",
+    "こけらぶき(名)【柿葺】屋ヲ柿ニテ葺キタルヿ。(茅葺、瓦葺ニ對ス)板屋こ-ける(自動・規・四・變)【倒】ツマヅキ、タフル。マロブ。コロブ。こ-ける(自動・規・四・變)痩セテ肉脫ツ。「頰、ー」痩セー」憔悴",
+    "こ-げる(自動・規・四・變)【焦】〔こがるノ轉〕焦ル。火ニ燒ケテ黑クナル。ここ(代)【此處】最モ身ニ近キ地位ニイフ代名詞。コノトコロ。(そこ、かしこニ對ス)ここ(數)【九】ここのつノ略。",
+    "こ-ご(名)【古語】(一)古ヘノ言。古言。(二)古ヘノ人ノ語リタル詞。「ーニ曰ク」",
+    "ご-ご(名)【午後】ヒルスギ。(時ノ條ヲ見ヨ)",
+    "こ-こう(名)【虎口】トラノクチ。甚ダ危キ時。「ーノ難ヲ逃ル」こ-こう(名)【股肱】股ト肱ト。最モ賴ミトスベキモノ。「ーノ臣」こ-こう(名)【糊口】口ニ糊スルヿ。クチスギ。",
+    "こ-こう(名)【戸口】戸數ト人口ト。ご-こう(名)【五港】橫濱、神戶、長崎、新潟、箱館ノ五箇所ノ開港場ノ稱。こごえる(動)凍ユ、ノ訛。",
+    "ご-こく(名)【五穀】(一)米、麥、粟、黍、豆ノ五ツノ稱。(二)穀類ノ總稱。",
+    "ご-こく(副)【後刻】ノチホド。ノチガタ。ここ-し(形・二)大ヤウナリ。「舞ノ狀、ココシウ、ナマメイタル」ココシウ、美シゲナル」こ-ごし(名)【小腰】少シ腰ヲマグルヿ。「ーヲカガメテ」",
+    "こご-し(形・二)〔凝ル意ト云〕險シ。「石ガ根ノ、コゴシキ道ノ」こ-ごしよ(名)【小御所】ごんごしよト呼ブ、足利將軍ノ頃ヨリ禁中ニ設ケテ、將軍參內ノ時、裝束ヲ更ヘ休息スル所ノ稱、長橋ノ局ノ向ヒニアリトゾ。",
+    "ここた(副)【幾許】イクバク多ク。「ー戀シキヲ」ーカナシモ」ここたく(副)幾許ニ同ジ。「ーモ、シゲキ戀カモ」ーノ罪」ここち(名)【心地】〔心內ノ略カ、心持ノ略カ、又ハ、心路ノ略カトモイフ〕ココロモチ。氣分。氣色。心神",
+    "こ-ごと(名)【小言】事ヲ分ケ言ヒテ戒ムルヿ。訓戒",
+    "ここに(副)【於此】(一)此ノ處ニ。(二)此ノ場合ニ。茲爰",
+    "ここにおいて(接)【於是】此時ニ。斯クアリケレバ。此理ニ因テ。(漢籍讀ニ)ここぬか(名)【九日】ここのかニ同ジ。ここの(數)【九】ココノツノ。「ー返リ」ー年」",
+    "ここのか(名)【九日】(一)月ノ第九ノ日。(二)日數、ココノツ。",
+    "ここのそぢ(數)【九十】十ヲ九ツ合ハセタル數。九十。ここのつ(名)【九】時ノ名、ときノ條ヲ見ヨ。ここの-つ(數)【九箇】五ト四ト合ハセタル數。九。キウ。",
+    "ここの-へ(名)【九重】(一)物ノ九ツ重ナリタルヿ。(二)ーノ門ノ中ノ意ニテ、禁裏ノ一稱。(九天ニ擬シテ、天子九門トイフヨリシテイフ)",
+    "ここばく(副)幾許、ニ同ジ。「思ヘドモ、シルシモナシト、知ルモノヲ、ナゾーモ、我ガ戀渡ル」こ-こん(名)【古今】いにしへトいまト。昔モ今モ。「ーニ類ヒ無シ」ー一人」こご-む(自動・規・一)【跼】かがむ(規・一)ニ同ジ。",
+    "こご-む(他動・規・二)【跼】かがむ(規・二)ニ同ジ。ご-こん(名)【語根】語學ノ語、語尾ノ條ヲ見ヨ。ご-ごん(名)【五言】詩、ノ條ヲ見ヨ。",
+    "こ-ごめ(名)【粉米】搗キ精グルトキ、碎ケタル米。碎米",
+    "こごめ-ざくら(名)【小米櫻】叢生、高サ三四尺、葉、狹ク長ク薄クシテ縱理アリ、春、白花ヲ開ク、大サ、錢ノ如ク、形、粶ノ如シ、故ニ名トス、一名、小米花。畿內ニ、はぜばな。其重瓣ナルハ、形、蜆ノ肉ノ如シトテ、しじみばなノ名アリ。笑靨花",
+    "こごめ-ばな(名)【小米花】(一)こごめざくらノ一名。(二)いぼたノ一名。",
+    "こごめる(動)跼ム(規・二)ノ訛。ここもと(代)【此許】コノトコロ。こごもり-ざけ(名)【子籠鮭】鹽引ノ鮭ノ腹ニ、又、其鮞ヲ鹽漬ニシタルヲ籠メタルモノ。イレコザケ。內子鮭",
+    "こご-ゆ(自動・規・二)【凍】身、凍ル。寒サニ侵サレテ、體ノ感覺ヲ失フ。ここら(代)此處ノアタリ。ここら(副)【許多】アマタ。多ク。甚ダ。「程モナク、散リナムモノヲ、櫻花、ー久シク、待タセツル哉」中宮ニハ、宮達サヘ、アマター、大人ビ給フメルニ」",
+    "こごり-どうふ(名)氷豆腐ニ同ジ。こご-る(自動・規・一)〔凍イ凝ルノ約カト云〕凍リテ凝ル。(油ナドニ)凍結",
+    "こころ(名)【心】〔凝凝ノ約ト云〕(一)心ノ臟(心ノ條ヲ見ヨ)(二)動物ノ物ヲ思ヒ、事ヲ行フ主宰。精神。(三)情ナサケ。「ーヲ動カス」ーニ染ム」情(四)オモヒ。ココロバセ。「ーニ任ス」行カムノーアリ」意(五)オモンバカリ。カンガヘ。「ー淺シ」ー無シ」ーヲ盡クス」思慮(六)コトワケ。意味。「文字ノー」文章ノー」謎ノー」意義○ーノ鬼。己ガ思做ニテ物恐シク思フヿ。闇鬼○ーノ雲。迷フヿ。マドヒ。○ーノ駒。意ノ馳スルヿ。意馬○ーノ底。誠心。赤心○ーノ丈。思ヘル限。○ーノ友。心底ヲ知合フ友。心友○ーノ闇。思ヒ亂レテ惑フヿ。",
+    "こころ-あて(名)【心當】オシハカリ。推量。推測こころ-いき(名)【心行】ココロバヘ。ココロバセ。意氣こころ-いられ(名)心苛ツヿ。「ノドカニ思セ、ーシテ、ナ恨ミ聞エ給ヒソ」",
+    "こころ-う(他動・規・二)【心得】心ニ知リ得。心ニ解ス。會心こころえ(名)【心得】ココロウルヿ。心ニ解シテアルヿ。こころえ-ちがひ(名)【心得違】誤リ思ヒテアルヿ。誤解",
+    "こころえる(動)【心得】こころう、ノ訛。こころ-おきて(名)【心掟】心ノ處置。「生キタラムトモ覺エザリツルヲ、此御こころおきてノ、スコシ、物思ヒ、ナグサメラルルニゾ」こころ-おぼえ(名)【心覺】心ニオボエテ居ルヿ。記臆。",
+    "こころ-がかり(名)【心掛】常ニ思ヒ煩ヒテアルヿ。キヅカヒ。懸念。關心こころ-がく(他動・規・二)【心掛】常ニ心ヲツク。常ニ思ヒ設ク。用意こころ-がけ(名)【心掛】心掛クルヿ。常ニ心ニ思ヒ設ケテ居ルヿ。用意",
+    "こころがける(動)こころがくノ訛。",
+    "こころ-がはり(名)【心變】(一)狂氣。(二)意思ノ他ニ移ルヿ。變心",
+    "こころ-がまへ(名)【心構】心ニ構ヘテ待受クルヿ。豫テ思ヒテアルヿ。覺悟。用意心算こころ-がら(名)【心柄】然、思ヘルヨリ、斯クナレルヿ。こころ-ぐみ(名)【心組】思ヒ設クルヿ。心算",
+    "こころ-ぐる-し(形・二)【心苦】(一)苦ニ思フ。氣遣ハシ。「此御方ノ御イサメヲノミゾ、ワヅラハシク、ココログルシウ思ヒキコエサセ給ヒケル」思ハム子ヲ、法師ニナシタラムコソハ、イトーカルベケレ」(二)氣ノ毒ナリ。「ートヤ思ヒケム、ヤウヤウアハレト思ヒケリ」袿ヲ着タマヘル、イト寒ゲニー」",
+    "こころざし(名)【志】(一)ココロザスヿ。オモヒコミ。所存。(二)志シテ物ヲ贈ルヿ。「帶、太刀、是ハ、昔ノ人ノ御ーナリトテ、送ラセテケリ」ツラク見ユレド、ーハセムトス」御使ニモ、二ナキサマノーヲツクス」贈貽",
+    "こころざ-す(自動・規・一)【志】〔心指スノ義〕(一)心行キ向フ。オモヒタツ。メザス。(二)心指シテ贈ル。與フ。「筑紫ヨリ刺櫛ヲートテ」此男ノ心ザセリケル扇ニ、書キツケテ侍リケル」人ニモ心ザシ、又、我モ食ヒテ」贈與",
+    "こころ-ざはり(名)【心障】思ヒニ逆フヿ。こころ-ざま(名)【心状】心操ノ狀。心體。こ-ころし(名)【子殺】自ラ吾ガ子ヲ殺スヿ。"
+  ],
+  "sheet_sha256": "c25af4265dee32824728090d5cecc344e8219a51cba70034ac539ec2c84891ec",
+  "index_rows": 82,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

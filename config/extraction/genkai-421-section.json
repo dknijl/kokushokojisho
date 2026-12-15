@@ -1,0 +1,3592 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 421,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-421-1",
+    "image_sha256": "c72ee6d50fa1907df71d8384cf2cd6051e2a24461fd06facbd390d0327495e4b",
+    "ocr_sha256": "a0d1222e0e2188bdf641a27a1b69d31d534410f15913c856bdf078e66b83ac38",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "でう-もく(名)【條目】事ノ條條ヲ立テテ書キ連ヌルモノ。箇條。",
+        "ranges": [
+          [
+            0,
+            32
+          ]
+        ],
+        "xyxy": [
+          4094,
+          410,
+          4240,
+          1250
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025176",
+        "fields": {
+          "headword": [
+            "條目"
+          ],
+          "reading": [
+            "でう-もく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ノ條條ヲ立テテ書キ連ヌルモノ。箇條。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-や(名)【朝野】朝廷ト民間ト。",
+        "ranges": [
+          [
+            32,
+            50
+          ]
+        ],
+        "xyxy": [
+          4027,
+          413,
+          4101,
+          985
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025177",
+        "fields": {
+          "headword": [
+            "朝野"
+          ],
+          "reading": [
+            "てう-や"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝廷ト民間ト。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-やう(名)【朝陽】アサヒ。日ノ出。",
+        "ranges": [
+          [
+            50,
+            67
+          ]
+        ],
+        "xyxy": [
+          3969,
+          416,
+          4035,
+          980
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025178",
+        "fields": {
+          "headword": [
+            "朝陽"
+          ],
+          "reading": [
+            "てう-やう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アサヒ。日ノ出。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でう-やく(名)【條約】條目ヲ立テテ約定スルヿ。",
+        "ranges": [
+          [
+            67,
+            88
+          ]
+        ],
+        "xyxy": [
+          3904,
+          416,
+          3961,
+          1179
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025179",
+        "fields": {
+          "headword": [
+            "條約"
+          ],
+          "reading": [
+            "でう-やく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "條目ヲ立テテ約定スルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-り(名)【調理】(一)事ヲ程善ク調ヘ治ムルヿ。(二)料理。",
+        "ranges": [
+          [
+            88,
+            117
+          ]
+        ],
+        "xyxy": [
+          3778,
+          414,
+          3916,
+          1248
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025180",
+        "fields": {
+          "headword": [
+            "調理"
+          ],
+          "reading": [
+            "てう-り"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ヲ程善ク調ヘ治ムルヿ。",
+            "料理。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でう-り(名)【條理】事ノスヂミチ。理合。",
+        "ranges": [
+          [
+            117,
+            136
+          ]
+        ],
+        "xyxy": [
+          3719,
+          416,
+          3791,
+          1033
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025181",
+        "fields": {
+          "headword": [
+            "條理"
+          ],
+          "reading": [
+            "でう-り"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ノスヂミチ。理合。"
+          ]
+        }
+      },
+      {
+        "quote": "でう-れい(名)【條例】條目ニ立テタル掟。",
+        "ranges": [
+          [
+            136,
+            157
+          ]
+        ],
+        "xyxy": [
+          3649,
+          418,
+          3725,
+          1060
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025182",
+        "fields": {
+          "headword": [
+            "條例"
+          ],
+          "reading": [
+            "でう-れい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "條目ニ立テタル掟。"
+          ]
+        }
+      },
+      {
+        "quote": "てう-れう(名)【蛁蟟】ミンミンゼミ。",
+        "ranges": [
+          [
+            157,
+            175
+          ]
+        ],
+        "xyxy": [
+          3589,
+          418,
+          3663,
+          942
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025183",
+        "fields": {
+          "headword": [
+            "蛁蟟"
+          ],
+          "reading": [
+            "てう-れう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ミンミンゼミ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てう-れん(名)【調練】兵法ヲ以テ、兵隊ヲ戰ニ習ハスルヿ。陣立ノ稽古。操練",
+        "ranges": [
+          [
+            175,
+            210
+          ]
+        ],
+        "xyxy": [
+          3462,
+          417,
+          3597,
+          1247
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025184",
+        "fields": {
+          "headword": [
+            "調練"
+          ],
+          "reading": [
+            "てう-れん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "兵法ヲ以テ、兵隊ヲ戰ニ習ハスルヿ。陣立ノ稽古。操練"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ろう(名)【嘲弄】アザケリナブルヿ。侮弄",
+        "ranges": [
+          [
+            210,
+            229
+          ]
+        ],
+        "xyxy": [
+          3372,
+          410,
+          3472,
+          1118
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025185",
+        "fields": {
+          "headword": [
+            "嘲弄"
+          ],
+          "reading": [
+            "てう-ろう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アザケリナブルヿ。侮弄"
+          ]
+        }
+      },
+      {
+        "quote": "てう-ゐ(名)【朝威】朝廷ノ威力。",
+        "ranges": [
+          [
+            229,
+            244
+          ]
+        ],
+        "xyxy": [
+          3329,
+          418,
+          3395,
+          948
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025186",
+        "fields": {
+          "headword": [
+            "朝威"
+          ],
+          "reading": [
+            "てう-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朝廷ノ威力。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "テエブル(名)【卓】〔英語、Table.〕机ノ脚ノ高キモノ、食事、書見ナド、種種ノ用トス。",
+        "ranges": [
+          [
+            244,
+            287
+          ]
+        ],
+        "xyxy": [
+          3210,
+          418,
+          3329,
+          1245
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025187",
+        "fields": {
+          "headword": [
+            "卓"
+          ],
+          "reading": [
+            "テエブル"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔英語、Table.〕机ノ脚ノ高キモノ、食事、書見ナド、種種ノ用トス。"
+          ]
+        }
+      },
+      {
+        "quote": "テエル(名)【兩】支那ノ金量ノ名、凡ソ我ガ一圓五十六錢二厘。",
+        "ranges": [
+          [
+            287,
+            315
+          ]
+        ],
+        "xyxy": [
+          3077,
+          416,
+          3207,
+          1243
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025188",
+        "fields": {
+          "headword": [
+            "兩"
+          ],
+          "reading": [
+            "テエル"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "支那ノ金量ノ名、凡ソ我ガ一圓五十六錢二厘。"
+          ]
+        }
+      },
+      {
+        "quote": "て-おき(名)【手置】常常、心ヲ用ヰテ、取扱ヒ置クヿ。",
+        "ranges": [
+          [
+            315,
+            339
+          ]
+        ],
+        "xyxy": [
+          3015,
+          413,
+          3074,
+          1242
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025189",
+        "fields": {
+          "headword": [
+            "手置"
+          ],
+          "reading": [
+            "て-おき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "常常、心ヲ用ヰテ、取扱ヒ置クヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-おくれ(名)【手後】爲ルニ機ノ後ルルヿ。失期",
+        "ranges": [
+          [
+            339,
+            360
+          ]
+        ],
+        "xyxy": [
+          2949,
+          413,
+          3026,
+          1160
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025190",
+        "fields": {
+          "headword": [
+            "手後"
+          ],
+          "reading": [
+            "て-おくれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "爲ルニ機ノ後ルルヿ。失期"
+          ]
+        }
+      },
+      {
+        "quote": "て-おち(名)【手落】仕業ノ仕殘シ。シオチ。テヌケ。オチド。脫誤遺失",
+        "ranges": [
+          [
+            360,
+            392
+          ]
+        ],
+        "xyxy": [
+          2826,
+          416,
+          2944,
+          1245
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025191",
+        "fields": {
+          "headword": [
+            "手落"
+          ],
+          "reading": [
+            "て-おち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仕業ノ仕殘シ。シオチ。テヌケ。オチド。脫誤遺失"
+          ]
+        }
+      },
+      {
+        "quote": "て-おひ(名)【手負】鬪ヒテ創ヲ負ヒタルヿ。負傷",
+        "ranges": [
+          [
+            392,
+            414
+          ]
+        ],
+        "xyxy": [
+          2759,
+          416,
+          2841,
+          1179
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025192",
+        "fields": {
+          "headword": [
+            "手負"
+          ],
+          "reading": [
+            "て-おひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鬪ヒテ創ヲ負ヒタルヿ。負傷"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-おぼえ(名)【手覺】豫テ爲テ、其手段ヲ覺エテ居ルヿ。",
+        "ranges": [
+          [
+            414,
+            439
+          ]
+        ],
+        "xyxy": [
+          2649,
+          414,
+          2777,
+          1245
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025193",
+        "fields": {
+          "headword": [
+            "手覺"
+          ],
+          "reading": [
+            "て-おぼえ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "豫テ爲テ、其手段ヲ覺エテ居ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-おも-し(形・一)【手重】(一)爲ルニ容易ナラズ。オツコフナリ。難(二)扱フヿ丁寧ナリ。「手重クモテナス」鄭重",
+        "ranges": [
+          [
+            439,
+            465
+          ],
+          [
+            466,
+            499
+          ]
+        ],
+        "xyxy": [
+          2588,
+          424,
+          4221,
+          2120
+        ],
+        "location": "右頁上段",
+        "hold": "第一義の片仮名を再確認。",
+        "index_id": "GENKAI:025194",
+        "fields": {
+          "headword": [
+            "手重"
+          ],
+          "reading": [
+            "て-おも-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "爲ルニ容易ナラズ。オツコフナリ。難",
+            "扱フヿ丁寧ナリ。「手重クモテナス」鄭重"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-おり(名)【手織】布帛ノ手ヅカラ織リタルモノ。（工人ノ織レルニ對ス）「ーノ綿布」",
+        "ranges": [
+          [
+            499,
+            538
+          ]
+        ],
+        "xyxy": [
+          3963,
+          1286,
+          4086,
+          2114
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025195",
+        "fields": {
+          "headword": [
+            "手織"
+          ],
+          "reading": [
+            "て-おり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "布帛ノ手ヅカラ織リタルモノ。（工人ノ織レルニ對ス）「ーノ綿布」"
+          ]
+        }
+      },
+      {
+        "quote": "て-か(名)【手下】てしたニ同ジ。",
+        "ranges": [
+          [
+            538,
+            552
+          ]
+        ],
+        "xyxy": [
+          3898,
+          1287,
+          3960,
+          1782
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025196",
+        "fields": {
+          "headword": [
+            "手下"
+          ],
+          "reading": [
+            "て-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "てしたニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "で-がうし(名)【出格子】窓ノ格子ヲ、張出シテ作レルモノ。",
+        "ranges": [
+          [
+            552,
+            578
+          ]
+        ],
+        "xyxy": [
+          3783,
+          1283,
+          3912,
+          2118
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025197",
+        "fields": {
+          "headword": [
+            "出格子"
+          ],
+          "reading": [
+            "で-がうし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "窓ノ格子ヲ、張出シテ作レルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がかり(名)【手懸】物事ヲ探リ索ムル緣トナルモノ。テヅル。",
+        "ranges": [
+          [
+            578,
+            606
+          ]
+        ],
+        "xyxy": [
+          3656,
+          1287,
+          3770,
+          2116
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025198",
+        "fields": {
+          "headword": [
+            "手懸"
+          ],
+          "reading": [
+            "て-がかり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物事ヲ探リ索ムル緣トナルモノ。テヅル。"
+          ]
+        }
+      },
+      {
+        "quote": "て-かき(名)【手書】文字ヲ巧ニ書ク人ノ稱。手者。能書。",
+        "ranges": [
+          [
+            606,
+            632
+          ]
+        ],
+        "xyxy": [
+          3523,
+          1284,
+          3661,
+          2113
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025199",
+        "fields": {
+          "headword": [
+            "手書"
+          ],
+          "reading": [
+            "て-かき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文字ヲ巧ニ書ク人ノ稱。手者。能書。"
+          ]
+        }
+      },
+      {
+        "quote": "て-が-く(他動・規・二)【手懸】我ガ仕事トシテ爲ス。與管",
+        "ranges": [
+          [
+            632,
+            670
+          ]
+        ],
+        "xyxy": [
+          3393,
+          1289,
+          3532,
+          2115
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025200",
+        "fields": {
+          "headword": [
+            "手懸"
+          ],
+          "reading": [
+            "て-が-く"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "我ガ仕事トシテ爲ス。與管"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-かけ(名)妾ニ同ジ。",
+        "ranges": [
+          [
+            670,
+            682
+          ]
+        ],
+        "xyxy": [
+          3323,
+          1284,
+          3406,
+          1651
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025201",
+        "fields": {
+          "headword": [
+            "て-かけ"
+          ],
+          "reading": [
+            "て-かけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妾ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "で-がけ(名)【出掛】出デムトスル時。デシナ。",
+        "ranges": [
+          [
+            682,
+            703
+          ]
+        ],
+        "xyxy": [
+          3265,
+          1289,
+          3334,
+          1933
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025202",
+        "fields": {
+          "headword": [
+            "出掛"
+          ],
+          "reading": [
+            "で-がけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "出デムトスル時。デシナ。"
+          ]
+        }
+      },
+      {
+        "quote": "て-かご(名)【手籠】物ヲ入レテ提ゲ行クニ用ヰル小キ籠。手提ノ籠。提籃",
+        "ranges": [
+          [
+            703,
+            734
+          ]
+        ],
+        "xyxy": [
+          3134,
+          1287,
+          3260,
+          2114
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025203",
+        "fields": {
+          "headword": [
+            "手籠"
+          ],
+          "reading": [
+            "て-かご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物ヲ入レテ提ゲ行クニ用ヰル小キ籠。手提ノ籠。提籃"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がさ(名)【手傘】さしがさニ同ジ。",
+        "ranges": [
+          [
+            734,
+            751
+          ]
+        ],
+        "xyxy": [
+          3074,
+          1284,
+          3130,
+          1839
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025204",
+        "fields": {
+          "headword": [
+            "手傘"
+          ],
+          "reading": [
+            "て-がさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "さしがさニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "て-かし(名)【手械】テカセ。手錠。（枷ノ條ヲ見ヨ）",
+        "ranges": [
+          [
+            751,
+            776
+          ]
+        ],
+        "xyxy": [
+          3006,
+          1287,
+          3087,
+          2034
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025205",
+        "fields": {
+          "headword": [
+            "手械"
+          ],
+          "reading": [
+            "て-かし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "テカセ。手錠。（枷ノ條ヲ見ヨ）"
+          ]
+        }
+      },
+      {
+        "quote": "でか-し(形・一)【大】オホイナリ。イカシ。",
+        "ranges": [
+          [
+            776,
+            803
+          ]
+        ],
+        "xyxy": [
+          2938,
+          1263,
+          3005,
+          2022
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025206",
+        "fields": {
+          "headword": [
+            "大"
+          ],
+          "reading": [
+            "でか-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "オホイナリ。イカシ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-かず(名)【手數】爲ルニ次第ノ多キヿ。手數。",
+        "ranges": [
+          [
+            803,
+            827
+          ]
+        ],
+        "xyxy": [
+          2880,
+          1281,
+          2957,
+          2013
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025207",
+        "fields": {
+          "headword": [
+            "手數"
+          ],
+          "reading": [
+            "て-かず"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "爲ルニ次第ノ多キヿ。手數。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でか-す(他動・規・一)【出來】(一)出來ルヤウニナス。起ス。(二)仕遂グ。成ス。果ス。",
+        "ranges": [
+          [
+            827,
+            880
+          ]
+        ],
+        "xyxy": [
+          2763,
+          1287,
+          2875,
+          2112
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025208",
+        "fields": {
+          "headword": [
+            "出來"
+          ],
+          "reading": [
+            "でか-す"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "出來ルヤウニナス。起ス。",
+            "仕遂グ。成ス。果ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-かせ(名)【手械】てかしノ轉。",
+        "ranges": [
+          [
+            880,
+            894
+          ]
+        ],
+        "xyxy": [
+          2692,
+          1281,
+          2762,
+          1775
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025209",
+        "fields": {
+          "headword": [
+            "手械"
+          ],
+          "reading": [
+            "て-かせ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "てかしノ轉。"
+          ]
+        }
+      },
+      {
+        "quote": "で-かせき(名)【出稼】家ヲ出デ、他所ニテ稼グヿ。",
+        "ranges": [
+          [
+            894,
+            916
+          ]
+        ],
+        "xyxy": [
+          2636,
+          1287,
+          2695,
+          2041
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025210",
+        "fields": {
+          "headword": [
+            "出稼"
+          ],
+          "reading": [
+            "で-かせき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "家ヲ出デ、他所ニテ稼グヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がた(名)【手形】〔押手ト意同ジ〕(一)公私ノ文書ニ、後ノ證トシ標トスルモノ、古ハ、其人ノ掌ニ墨ヲ塗リテ、其形ヲ押セリ。後世ハ、專ラ印ヲ押(二)後ニハ、直ニ其文書ノ稱。切手。切符。券契疏(三)鞍ニ刻ミアル處、騎ルニ手ヲ懸ク。",
+        "ranges": [
+          [
+            916,
+            941
+          ],
+          [
+            942,
+            1032
+          ]
+        ],
+        "xyxy": [
+          2579,
+          1287,
+          4224,
+          2987
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025211",
+        "fields": {
+          "headword": [
+            "手形"
+          ],
+          "reading": [
+            "て-がた"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "公私ノ文書ニ、後ノ證トシ標トスルモノ、古ハ、其人ノ掌ニ墨ヲ塗リテ、其形ヲ押セリ。後世ハ、專ラ印ヲ押",
+            "後ニハ、直ニ其文書ノ稱。切手。切符。券契疏",
+            "鞍ニ刻ミアル處、騎ルニ手ヲ懸ク。"
+          ],
+          "annotations": [
+            "〔押手ト意同ジ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がた-し(形・一)【手堅】爲ルヿ慥ニテ危カラズ。堅固ナリ。",
+        "ranges": [
+          [
+            1032,
+            1059
+          ]
+        ],
+        "xyxy": [
+          3833,
+          2157,
+          3948,
+          2981
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025212",
+        "fields": {
+          "headword": [
+            "手堅"
+          ],
+          "reading": [
+            "て-がた-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "爲ルヿ慥ニテ危カラズ。堅固ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がね(名)【手鐵】手械。德川氏ノ制ニ、庶人ノ閏刑ノ名、鐵環、二箇連合シタルニテ、兩手ヲ束ネ、鎖ヲオロス、三十日、五十日、或ハ、一百日ニ至ル。又、手錠。",
+        "ranges": [
+          [
+            1059,
+            1133
+          ]
+        ],
+        "xyxy": [
+          3577,
+          2157,
+          3827,
+          2984
+        ],
+        "location": "右頁下段",
+        "hold": "刑名の閏と日数の箇所を再確認。",
+        "index_id": "GENKAI:025213",
+        "fields": {
+          "headword": [
+            "手鐵"
+          ],
+          "reading": [
+            "て-がね"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手械。德川氏ノ制ニ、庶人ノ閏刑ノ名、鐵環、二箇連合シタルニテ、兩手ヲ束ネ、鎖ヲオロス、三十日、五十日、或ハ、一百日ニ至ル。又、手錠。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がはり(名)【手替】仕事ニ替リ合フ人。",
+        "ranges": [
+          [
+            1133,
+            1153
+          ]
+        ],
+        "xyxy": [
+          3512,
+          2155,
+          3586,
+          2809
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025214",
+        "fields": {
+          "headword": [
+            "手替"
+          ],
+          "reading": [
+            "て-がはり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仕事ニ替リ合フ人。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "で-かはり(名)【出替】(一)我レ出デテ彼レ入ルヿ。入リカハルヿ。交替(二)奴婢ノ年每ニ雇期限ヲ終ヘテ相代ハルヿ、昔ハ、二月ナリキ、今ハ三月トス。",
+        "ranges": [
+          [
+            1153,
+            1224
+          ]
+        ],
+        "xyxy": [
+          3298,
+          2155,
+          3509,
+          2984
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025215",
+        "fields": {
+          "headword": [
+            "出替"
+          ],
+          "reading": [
+            "で-かはり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "我レ出デテ彼レ入ルヿ。入リカハルヿ。交替",
+            "奴婢ノ年每ニ雇期限ヲ終ヘテ相代ハルヿ、昔ハ、二月ナリキ、今ハ三月トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がひ(名)【手飼】手ヅカラ飼フヿ。我ガ家ニ飼フヿ。「ーノ犬」",
+        "ranges": [
+          [
+            1224,
+            1253
+          ]
+        ],
+        "xyxy": [
+          3204,
+          2155,
+          3309,
+          2981
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025216",
+        "fields": {
+          "headword": [
+            "手飼"
+          ],
+          "reading": [
+            "て-がひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手ヅカラ飼フヿ。我ガ家ニ飼フヿ。「ーノ犬」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がみ(名)【手紙】〔書紙ノ義ト云〕(一)古クハ、半切紙ノ稱。(二)今ハ、用事ヲ記シテ他ヘ言ヒ送ル文書ノ稱。フミ。消息。書狀。書翰。手簡尺牘",
+        "ranges": [
+          [
+            1253,
+            1323
+          ]
+        ],
+        "xyxy": [
+          3001,
+          2152,
+          3207,
+          2983
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025217",
+        "fields": {
+          "headword": [
+            "手紙"
+          ],
+          "reading": [
+            "て-がみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古クハ、半切紙ノ稱。",
+            "今ハ、用事ヲ記シテ他ヘ言ヒ送ル文書ノ稱。フミ。消息。書狀。書翰。手簡尺牘"
+          ],
+          "annotations": [
+            "〔書紙ノ義ト云〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-がら(名)【手柄】〔手幹ノ義カト云〕イサヲ。事ヲ善ク爲遂ゲタルデキバエ。功名。功勳",
+        "ranges": [
+          [
+            1323,
+            1363
+          ]
+        ],
+        "xyxy": [
+          2872,
+          2152,
+          3001,
+          2979
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025218",
+        "fields": {
+          "headword": [
+            "手柄"
+          ],
+          "reading": [
+            "て-がら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔手幹ノ義カト云〕イサヲ。事ヲ善ク爲遂ゲタルデキバエ。功名。功勳"
+          ]
+        }
+      },
+      {
+        "quote": "て-がる(名)【手輕】爲ルニ容易キヿ。手重カラヌヿ。簡易輕便",
+        "ranges": [
+          [
+            1363,
+            1390
+          ]
+        ],
+        "xyxy": [
+          2756,
+          2152,
+          2872,
+          2965
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025219",
+        "fields": {
+          "headword": [
+            "手輕"
+          ],
+          "reading": [
+            "て-がる"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "爲ルニ容易キヿ。手重カラヌヿ。簡易輕便"
+          ]
+        }
+      },
+      {
+        "quote": "て-がる-し(形・一)【手輕】爲ルニ容易シ。扱フヿ重重シカラズ。簡易",
+        "ranges": [
+          [
+            1390,
+            1430
+          ]
+        ],
+        "xyxy": [
+          2634,
+          2155,
+          2749,
+          2974
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025220",
+        "fields": {
+          "headword": [
+            "手輕"
+          ],
+          "reading": [
+            "て-がる-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "爲ルニ容易シ。扱フヿ重重シカラズ。簡易"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき(名)【敵】(一)カタキ。我ニ寇ナス者。仇。(二)戰ヒノ相手。寇。",
+        "ranges": [
+          [
+            1430,
+            1458
+          ],
+          [
+            1459,
+            1464
+          ]
+        ],
+        "xyxy": [
+          2320,
+          456,
+          2631,
+          2967
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025221",
+        "fields": {
+          "headword": [
+            "敵"
+          ],
+          "reading": [
+            "てき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カタキ。我ニ寇ナス者。仇。",
+            "戰ヒノ相手。寇。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき(接尾)【的】〔驀地、怪底、ナドノ、地、底、ト同音ノ語ナリ〕漢語ノ末ニツク語、之ノ意ヲナス。",
+        "ranges": [
+          [
+            1464,
+            1509
+          ]
+        ],
+        "xyxy": [
+          2198,
+          418,
+          2318,
+          1242
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025222",
+        "fields": {
+          "headword": [
+            "的"
+          ],
+          "reading": [
+            "てき"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "〔驀地、怪底、ナドノ、地、底、ト同音ノ語ナリ〕漢語ノ末ニツク語、之ノ意ヲナス。"
+          ]
+        }
+      },
+      {
+        "quote": "て-ぎ(名)【手木】十手ニ同ジ。",
+        "ranges": [
+          [
+            1509,
+            1522
+          ]
+        ],
+        "xyxy": [
+          2134,
+          416,
+          2198,
+          901
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025223",
+        "fields": {
+          "headword": [
+            "手木"
+          ],
+          "reading": [
+            "て-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "十手ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でき(名)【出來】(一)デクルヿ。作リテ成レル狀。出來。(二)出來合ノ略。「ーノ品」",
+        "ranges": [
+          [
+            1522,
+            1567
+          ]
+        ],
+        "xyxy": [
+          2007,
+          413,
+          2153,
+          1235
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025224",
+        "fields": {
+          "headword": [
+            "出來"
+          ],
+          "reading": [
+            "でき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "デクルヿ。作リテ成レル狀。出來。",
+            "出來合ノ略。「ーノ品」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でき-あがり(名)【出來上】デキアガルヿ。作リテ成ルヿ。成就",
+        "ranges": [
+          [
+            1567,
+            1593
+          ]
+        ],
+        "xyxy": [
+          1874,
+          414,
+          2003,
+          1242
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025225",
+        "fields": {
+          "headword": [
+            "出來上"
+          ],
+          "reading": [
+            "でき-あがり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "デキアガルヿ。作リテ成ルヿ。成就"
+          ]
+        }
+      },
+      {
+        "quote": "でき-あが-る(自動・規・一)【出來上】作リテ成ル。成就竣功",
+        "ranges": [
+          [
+            1593,
+            1628
+          ]
+        ],
+        "xyxy": [
+          1747,
+          418,
+          1869,
+          1245
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025226",
+        "fields": {
+          "headword": [
+            "出來上"
+          ],
+          "reading": [
+            "でき-あが-る"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "作リテ成ル。成就竣功"
+          ]
+        }
+      },
+      {
+        "quote": "でき-あき(名)【出來秋】秋ニ、稻、實リテ刈入ルル時。秋收",
+        "ranges": [
+          [
+            1628,
+            1657
+          ]
+        ],
+        "xyxy": [
+          1617,
+          418,
+          1755,
+          1259
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025227",
+        "fields": {
+          "headword": [
+            "出來秋"
+          ],
+          "reading": [
+            "でき-あき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秋ニ、稻、實リテ刈入ルル時。秋收"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でき-あひ(名)【出來合】作リテ成リテアルヿ。作リ置キテ、賣ルニ備ヘテアルヿ。（誂ヘニ對ス）",
+        "ranges": [
+          [
+            1657,
+            1700
+          ]
+        ],
+        "xyxy": [
+          1486,
+          418,
+          1614,
+          1245
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025228",
+        "fields": {
+          "headword": [
+            "出來合"
+          ],
+          "reading": [
+            "でき-あひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "作リテ成リテアルヿ。作リ置キテ、賣ルニ備ヘテアルヿ。（誂ヘニ對ス）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-い(名)【適意】(一)ココロニカナフヿ。(二)心ノママニスルヿ。隨意。",
+        "ranges": [
+          [
+            1700,
+            1737
+          ]
+        ],
+        "xyxy": [
+          1362,
+          420,
+          1484,
+          1250
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025229",
+        "fields": {
+          "headword": [
+            "適意"
+          ],
+          "reading": [
+            "てき-い"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ココロニカナフヿ。",
+            "心ノママニスルヿ。隨意。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-えう(名)【摘要】肝要ノ處ヲ摘ミ取ルヿ。",
+        "ranges": [
+          [
+            1737,
+            1757
+          ]
+        ],
+        "xyxy": [
+          1297,
+          424,
+          1354,
+          1144
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025230",
+        "fields": {
+          "headword": [
+            "摘要"
+          ],
+          "reading": [
+            "てき-えう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "肝要ノ處ヲ摘ミ取ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "て-きき(名)【手利】手技ノ敏クシテ巧ナルヿ。巧手",
+        "ranges": [
+          [
+            1757,
+            1779
+          ]
+        ],
+        "xyxy": [
+          1234,
+          424,
+          1295,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025231",
+        "fields": {
+          "headword": [
+            "手利"
+          ],
+          "reading": [
+            "て-きき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手技ノ敏クシテ巧ナルヿ。巧手"
+          ]
+        }
+      },
+      {
+        "quote": "てき-ぎ(名)【適宜】ホドヨキヿ。相應。",
+        "ranges": [
+          [
+            1779,
+            1796
+          ]
+        ],
+        "xyxy": [
+          1168,
+          424,
+          1232,
+          1001
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025232",
+        "fields": {
+          "headword": [
+            "適宜"
+          ],
+          "reading": [
+            "てき-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホドヨキヿ。相應。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でき-ごころ(名)【出來心】不圖起ル思ヒツキ。",
+        "ranges": [
+          [
+            1796,
+            1816
+          ]
+        ],
+        "xyxy": [
+          1110,
+          424,
+          1184,
+          1151
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025233",
+        "fields": {
+          "headword": [
+            "出來心"
+          ],
+          "reading": [
+            "でき-ごころ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "不圖起ル思ヒツキ。"
+          ]
+        }
+      },
+      {
+        "quote": "でき-ごと(名)【出來事】不圖起ル事柄。",
+        "ranges": [
+          [
+            1816,
+            1836
+          ]
+        ],
+        "xyxy": [
+          1041,
+          424,
+          1120,
+          1091
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025234",
+        "fields": {
+          "headword": [
+            "出來事"
+          ],
+          "reading": [
+            "でき-ごと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "不圖起ル事柄。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-さい(名)【嫡妻】正妻。（妾ニ對ス）",
+        "ranges": [
+          [
+            1836,
+            1854
+          ]
+        ],
+        "xyxy": [
+          974,
+          424,
+          1038,
+          1028
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025235",
+        "fields": {
+          "headword": [
+            "嫡妻"
+          ],
+          "reading": [
+            "てき-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "正妻。（妾ニ對ス）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-し(名)【嫡子】ちやくしニ同ジ。",
+        "ranges": [
+          [
+            1854,
+            1874
+          ]
+        ],
+        "xyxy": [
+          908,
+          426,
+          974,
+          985
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025236",
+        "fields": {
+          "headword": [
+            "嫡子"
+          ],
+          "reading": [
+            "てき-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ちやくしニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "でき-し(名)【溺死】水ニ溺レテ死スルヿ。水死。",
+        "ranges": [
+          [
+            1874,
+            1898
+          ]
+        ],
+        "xyxy": [
+          844,
+          424,
+          924,
+          1134
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025237",
+        "fields": {
+          "headword": [
+            "溺死"
+          ],
+          "reading": [
+            "でき-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "水ニ溺レテ死スルヿ。水死。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-しゆ(名)【敵手】相手。",
+        "ranges": [
+          [
+            1898,
+            1910
+          ]
+        ],
+        "xyxy": [
+          778,
+          425,
+          844,
+          879
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025238",
+        "fields": {
+          "headword": [
+            "敵手"
+          ],
+          "reading": [
+            "てき-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "相手。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-しよう(名)【的證】分明ナル證據。",
+        "ranges": [
+          [
+            1910,
+            1928
+          ]
+        ],
+        "xyxy": [
+          717,
+          423,
+          786,
+          1038
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:025239",
+        "fields": {
+          "headword": [
+            "的證"
+          ],
+          "reading": [
+            "てき-しよう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "分明ナル證據。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-す(自動・不規・二)【敵】敵トナル。抗フ。敵對ス。",
+        "ranges": [
+          [
+            1929,
+            1969
+          ]
+        ],
+        "xyxy": [
+          2272,
+          1292,
+          2392,
+          2110
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025240",
+        "fields": {
+          "headword": [
+            "敵"
+          ],
+          "reading": [
+            "てき-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "敵トナル。抗フ。敵對ス。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-す(自動・不規・二)【適】カナフ。アタル。相應ス。",
+        "ranges": [
+          [
+            1969,
+            2010
+          ]
+        ],
+        "xyxy": [
+          2145,
+          1292,
+          2270,
+          2113
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025241",
+        "fields": {
+          "headword": [
+            "適"
+          ],
+          "reading": [
+            "てき-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "カナフ。アタル。相應ス。"
+          ]
+        }
+      },
+      {
+        "quote": "て-きず(名)【手疵】鬪ニ負ヒタル切疵。負傷",
+        "ranges": [
+          [
+            2010,
+            2031
+          ]
+        ],
+        "xyxy": [
+          2080,
+          1287,
+          2140,
+          2028
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025242",
+        "fields": {
+          "headword": [
+            "手疵"
+          ],
+          "reading": [
+            "て-きず"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鬪ニ負ヒタル切疵。負傷"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-せつ(名)【適切】極メテ善ク適當スルヿ。",
+        "ranges": [
+          [
+            2031,
+            2052
+          ]
+        ],
+        "xyxy": [
+          2001,
+          1284,
+          2080,
+          1986
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025243",
+        "fields": {
+          "headword": [
+            "適切"
+          ],
+          "reading": [
+            "てき-せつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "極メテ善ク適當スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-そん(名)【嫡孫】ちやくそんニ同ジ。",
+        "ranges": [
+          [
+            2052,
+            2070
+          ]
+        ],
+        "xyxy": [
+          1946,
+          1289,
+          2008,
+          1912
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025244",
+        "fields": {
+          "headword": [
+            "嫡孫"
+          ],
+          "reading": [
+            "てき-そん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ちやくそんニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-たい(名)【敵對】敵トナルヿ。テムカヒ。ハムカヒ。抗敵",
+        "ranges": [
+          [
+            2070,
+            2097
+          ]
+        ],
+        "xyxy": [
+          1816,
+          1289,
+          1943,
+          2084
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025245",
+        "fields": {
+          "headword": [
+            "敵對"
+          ],
+          "reading": [
+            "てき-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "敵トナルヿ。テムカヒ。ハムカヒ。抗敵"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-たう(名)【適當】恰モ好ク程ニ當ルヿ。相當。",
+        "ranges": [
+          [
+            2097,
+            2119
+          ]
+        ],
+        "xyxy": [
+          1749,
+          1289,
+          1814,
+          2042
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025246",
+        "fields": {
+          "headword": [
+            "適當"
+          ],
+          "reading": [
+            "てき-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "恰モ好ク程ニ當ルヿ。相當。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-た-ふ(自動・規・一)【敵對】〔字ノ音ヲ活用ス〕敵對ヲナス。テムカフ。ハムカフ。抗敵",
+        "ranges": [
+          [
+            2119,
+            2167
+          ]
+        ],
+        "xyxy": [
+          1626,
+          1296,
+          1749,
+          2113
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025247",
+        "fields": {
+          "headword": [
+            "敵對"
+          ],
+          "reading": [
+            "てき-た-ふ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔字ノ音ヲ活用ス〕敵對ヲナス。テムカフ。ハムカフ。抗敵"
+          ]
+        }
+      },
+      {
+        "quote": "てき-ちゆう(名)【適中】正シク中ルヿ。",
+        "ranges": [
+          [
+            2167,
+            2186
+          ]
+        ],
+        "xyxy": [
+          1558,
+          1292,
+          1641,
+          1883
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025248",
+        "fields": {
+          "headword": [
+            "適中"
+          ],
+          "reading": [
+            "てき-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "正シク中ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-ちよく(名)【躑躅】(一)タメラフヿ。タユタフヿ。(二)ツツジ。",
+        "ranges": [
+          [
+            2186,
+            2218
+          ]
+        ],
+        "xyxy": [
+          1441,
+          1292,
+          1558,
+          2121
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025249",
+        "fields": {
+          "headword": [
+            "躑躅"
+          ],
+          "reading": [
+            "てき-ちよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タメラフヿ。タユタフヿ。",
+            "ツツジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-ど(名)【適度】程ニカナフヿ。",
+        "ranges": [
+          [
+            2218,
+            2235
+          ]
+        ],
+        "xyxy": [
+          1365,
+          1292,
+          1426,
+          1796
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025250",
+        "fields": {
+          "headword": [
+            "適度"
+          ],
+          "reading": [
+            "てき-ど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "程ニカナフヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "て-ぎね(名)【手杵】杵ノ一種、木幹ノ中括レテ、手ニテ握リ、眞直ニ搗クベク作レルモノ。細腰杵コレニ用ヰル臼モ、立鼓ノ形セリ。",
+        "ranges": [
+          [
+            2235,
+            2295
+          ]
+        ],
+        "xyxy": [
+          1179,
+          1294,
+          1365,
+          2120
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025251",
+        "fields": {
+          "headword": [
+            "手杵"
+          ],
+          "reading": [
+            "て-ぎね"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "杵ノ一種、木幹ノ中括レテ、手ニテ握リ、眞直ニ搗クベク作レルモノ。細腰杵コレニ用ヰル臼モ、立鼓ノ形セリ。"
+          ]
+        }
+      },
+      {
+        "quote": "て-ぎは(名)【手際】仕業ノ成リタル狀。デキバエ。",
+        "ranges": [
+          [
+            2295,
+            2318
+          ]
+        ],
+        "xyxy": [
+          1115,
+          1294,
+          1192,
+          2025
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025252",
+        "fields": {
+          "headword": [
+            "手際"
+          ],
+          "reading": [
+            "て-ぎは"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仕業ノ成リタル狀。デキバエ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "で-ぎは(名)【出際】家ヲ出デムトスル時。デシナ。デシマ。デガケ。",
+        "ranges": [
+          [
+            2318,
+            2346
+          ]
+        ],
+        "xyxy": [
+          985,
+          1294,
+          1104,
+          2118
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025253",
+        "fields": {
+          "headword": [
+            "出際"
+          ],
+          "reading": [
+            "で-ぎは"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "家ヲ出デムトスル時。デシナ。デシマ。デガケ。"
+          ]
+        }
+      },
+      {
+        "quote": "でき-ばえ(名)【出來映】成就シテ映アルヿ。好キ手際。",
+        "ranges": [
+          [
+            2346,
+            2371
+          ]
+        ],
+        "xyxy": [
+          851,
+          1296,
+          997,
+          2121
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:025254",
+        "fields": {
+          "headword": [
+            "出來映"
+          ],
+          "reading": [
+            "でき-ばえ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "成就シテ映アルヿ。好キ手際。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てきはき(副)〔的白ノ音轉カト云、イカガ〕用辨ニ敏キ狀ニイフ語。カヒガヒシク。スバヤク。ハキハキト。敏捷",
+        "ranges": [
+          [
+            2371,
+            2420
+          ]
+        ],
+        "xyxy": [
+          729,
+          1297,
+          848,
+          2124
+        ],
+        "location": "左頁中段",
+        "hold": "注の的白と用辨の字形を再確認。",
+        "index_id": "GENKAI:025255",
+        "fields": {
+          "headword": [
+            "てきはき"
+          ],
+          "reading": [
+            "てきはき"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔的白ノ音轉カト云、イカガ〕用辨ニ敏キ狀ニイフ語。カヒガヒシク。スバヤク。ハキハキト。敏捷"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-はつ(名)【摘發】見出シテ發クヿ。",
+        "ranges": [
+          [
+            2421,
+            2440
+          ]
+        ],
+        "xyxy": [
+          2333,
+          2155,
+          2401,
+          2759
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025256",
+        "fields": {
+          "headword": [
+            "摘發"
+          ],
+          "reading": [
+            "てき-はつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "見出シテ發クヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "でき-ぶげん(名)【出來分限】にはかぶげんニ同ジ。",
+        "ranges": [
+          [
+            2440,
+            2460
+          ]
+        ],
+        "xyxy": [
+          2278,
+          2155,
+          2333,
+          2925
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025257",
+        "fields": {
+          "headword": [
+            "出來分限"
+          ],
+          "reading": [
+            "でき-ぶげん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "にはかぶげんニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-ぼ(名)【嫡母】父ノ嫡妻。",
+        "ranges": [
+          [
+            2460,
+            2475
+          ]
+        ],
+        "xyxy": [
+          2213,
+          2160,
+          2280,
+          2640
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025258",
+        "fields": {
+          "headword": [
+            "嫡母"
+          ],
+          "reading": [
+            "てき-ぼ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "父ノ嫡妻。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-きん(名)【手金】手付金ノ中略。",
+        "ranges": [
+          [
+            2475,
+            2490
+          ]
+        ],
+        "xyxy": [
+          2144,
+          2154,
+          2217,
+          2727
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025259",
+        "fields": {
+          "headword": [
+            "手金"
+          ],
+          "reading": [
+            "て-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手付金ノ中略。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-めん(名)【覿面】マノアタリ。目ノ前ニ驗ノ著キヿ。「因果ー」ーニ藥ガ利ク」",
+        "ranges": [
+          [
+            2490,
+            2527
+          ]
+        ],
+        "xyxy": [
+          2020,
+          2160,
+          2147,
+          2985
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025260",
+        "fields": {
+          "headword": [
+            "覿面"
+          ],
+          "reading": [
+            "てき-めん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マノアタリ。目ノ前ニ驗ノ著キヿ。「因果ー」ーニ藥ガ利ク」"
+          ]
+        }
+      },
+      {
+        "quote": "できもの(名)【出來物】皮膚ニ生ズル瘡類ノ總名。ハレモノ。腫物。フキデモノ。瘡瘍腫",
+        "ranges": [
+          [
+            2527,
+            2569
+          ]
+        ],
+        "xyxy": [
+          1889,
+          2160,
+          2015,
+          2987
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025261",
+        "fields": {
+          "headword": [
+            "出來物"
+          ],
+          "reading": [
+            "できもの"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "皮膚ニ生ズル瘡類ノ總名。ハレモノ。腫物。フキデモノ。瘡瘍腫"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "てき-やく(名)【敵藥】藥ノ互ニ害トナルモノ。",
+        "ranges": [
+          [
+            2569,
+            2588
+          ]
+        ],
+        "xyxy": [
+          1821,
+          2160,
+          1885,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025262",
+        "fields": {
+          "headword": [
+            "敵藥"
+          ],
+          "reading": [
+            "てき-やく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "藥ノ互ニ害トナルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-よう(名)【適用】當テハメ用ヰルヿ。",
+        "ranges": [
+          [
+            2588,
+            2606
+          ]
+        ],
+        "xyxy": [
+          1759,
+          2163,
+          1821,
+          2785
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025263",
+        "fields": {
+          "headword": [
+            "適用"
+          ],
+          "reading": [
+            "てき-よう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "當テハメ用ヰルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "で-きる(自動・規・四)【出來】でくニ同ジ。",
+        "ranges": [
+          [
+            2606,
+            2638
+          ]
+        ],
+        "xyxy": [
+          1643,
+          2163,
+          1762,
+          2989
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025264",
+        "fields": {
+          "headword": [
+            "出來"
+          ],
+          "reading": [
+            "で-きる"
+          ],
+          "part_of_speech": [
+            "自動・規・四"
+          ],
+          "definition": [
+            "でくニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-きれ(名)【手切】交涉ヲ絶ツヿ。絕交",
+        "ranges": [
+          [
+            2638,
+            2653
+          ]
+        ],
+        "xyxy": [
+          1566,
+          2160,
+          1632,
+          2819
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025265",
+        "fields": {
+          "headword": [
+            "手切"
+          ],
+          "reading": [
+            "て-きれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "交涉ヲ絶ツヿ。絕交"
+          ]
+        }
+      },
+      {
+        "quote": "で-ぎれ(名)【出切】衣ヲ裁チテ餘リタル切屑。",
+        "ranges": [
+          [
+            2653,
+            2671
+          ]
+        ],
+        "xyxy": [
+          1503,
+          2160,
+          1567,
+          2891
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025266",
+        "fields": {
+          "headword": [
+            "出切"
+          ],
+          "reading": [
+            "で-ぎれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "衣ヲ裁チテ餘リタル切屑。"
+          ]
+        }
+      },
+      {
+        "quote": "てき-れい(名)【的例】分明ナル例。",
+        "ranges": [
+          [
+            2671,
+            2685
+          ]
+        ],
+        "xyxy": [
+          1434,
+          2163,
+          1498,
+          2714
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025267",
+        "fields": {
+          "headword": [
+            "的例"
+          ],
+          "reading": [
+            "てき-れい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "分明ナル例。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "て-ぎれい(名)【手綺麗】手際ノ穢カラヌヿ。",
+        "ranges": [
+          [
+            2685,
+            2704
+          ]
+        ],
+        "xyxy": [
+          1374,
+          2163,
+          1435,
+          2836
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025268",
+        "fields": {
+          "headword": [
+            "手綺麗"
+          ],
+          "reading": [
+            "て-ぎれい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手際ノ穢カラヌヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "でく(名)【木偶】〔でくぐつノ略カ〕人形ニ同ジ。",
+        "ranges": [
+          [
+            2704,
+            2724
+          ]
+        ],
+        "xyxy": [
+          1311,
+          2163,
+          1372,
+          2907
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025269",
+        "fields": {
+          "headword": [
+            "木偶"
+          ],
+          "reading": [
+            "でく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔でくぐつノ略カ〕人形ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "で-く(自動・規・三)【出來】〔出來ノ約ニテ、語尾ノ變化ヲ轉ズ〕(一)出デ來。顯ハレ出ヅ。(二)作リテ成ル。デキル。シユツタイス。成就(三)爲スヿヲ得。デキル。能爲",
+        "ranges": [
+          [
+            2724,
+            2819
+          ]
+        ],
+        "xyxy": [
+          1059,
+          2165,
+          1322,
+          2992
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025270",
+        "fields": {
+          "headword": [
+            "出來"
+          ],
+          "reading": [
+            "で-く"
+          ],
+          "part_of_speech": [
+            "自動・規・三"
+          ],
+          "definition": [
+            "出デ來。顯ハレ出ヅ。",
+            "作リテ成ル。デキル。シユツタイス。成就",
+            "爲スヿヲ得。デキル。能爲"
+          ],
+          "annotations": [
+            "〔出來ノ約ニテ、語尾ノ變化ヲ轉ズ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "でくぐつ(名)【傀儡】くぐつノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2819,
+            2835
+          ]
+        ],
+        "xyxy": [
+          989,
+          2165,
+          1055,
+          2789
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:025271",
+        "fields": {
+          "headword": [
+            "傀儡"
+          ],
+          "reading": [
+            "でくぐつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "くぐつノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "テグス(名)【天蠶絲】〔天絲、又ハ、蟲絲ノ唐音カト云〕天蠶ノ腹中ヨリ取ル絲ノ名、其蟲ノ繭ヲ作ラザル前ニ、其頭ヲ斷チ、脊ヲ竪ニ割キ、腹中ヨリ二條ノ絲ノ如キモノヲ引出シテ、酢ニ浸シテ延バス、大抵、長",
+        "ranges": [
+          [
+            2835,
+            2928
+          ]
+        ],
+        "xyxy": [
+          734,
+          2165,
+          985,
+          3008
+        ],
+        "location": "左頁下段",
+        "hold": "長さと用途は422コマに続く。",
+        "index_id": "GENKAI:025272",
+        "fields": {
+          "headword": [
+            "天蠶絲"
+          ],
+          "reading": [
+            "テグス"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔天絲、又ハ、蟲絲ノ唐音カト云〕天蠶ノ腹中ヨリ取ル絲ノ名、其蟲ノ繭ヲ作ラザル前ニ、其頭ヲ斷チ、脊ヲ竪ニ割キ、腹中ヨリ二條ノ絲ノ如キモノヲ引出シテ、酢ニ浸シテ延バス、大抵、長"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "でう-もく(名)【條目】事ノ條條ヲ立テテ書キ連ヌルモノ。箇條。てう-や(名)【朝野】朝廷ト民間ト。てう-やう(名)【朝陽】アサヒ。日ノ出。",
+    "でう-やく(名)【條約】條目ヲ立テテ約定スルヿ。",
+    "てう-り(名)【調理】(一)事ヲ程善ク調ヘ治ムルヿ。(二)料理。",
+    "でう-り(名)【條理】事ノスヂミチ。理合。でう-れい(名)【條例】條目ニ立テタル掟。てう-れう(名)【蛁蟟】ミンミンゼミ。",
+    "てう-れん(名)【調練】兵法ヲ以テ、兵隊ヲ戰ニ習ハスルヿ。陣立ノ稽古。操練てう-ろう(名)【嘲弄】アザケリナブルヿ。侮弄てう-ゐ(名)【朝威】朝廷ノ威力。",
+    "テエブル(名)【卓】〔英語、Table.〕机ノ脚ノ高キモノ、食事、書見ナド、種種ノ用トス。テエル(名)【兩】支那ノ金量ノ名、凡ソ我ガ一圓五十六錢二厘。て-おき(名)【手置】常常、心ヲ用ヰテ、取扱ヒ置クヿ。",
+    "て-おくれ(名)【手後】爲ルニ機ノ後ルルヿ。失期て-おち(名)【手落】仕業ノ仕殘シ。シオチ。テヌケ。オチド。脫誤遺失て-おひ(名)【手負】鬪ヒテ創ヲ負ヒタルヿ。負傷",
+    "て-おぼえ(名)【手覺】豫テ爲テ、其手段ヲ覺エテ居ルヿ。",
+    "て-おも-し(形・一)【手重】(一)爲ルニ容易ナラズ。オツコフナリ。難(二)扱フヿ丁寧ナリ。「手重クモテナス」鄭重",
+    "て-おり(名)【手織】布帛ノ手ヅカラ織リタルモノ。（工人ノ織レルニ對ス）「ーノ綿布」て-か(名)【手下】てしたニ同ジ。で-がうし(名)【出格子】窓ノ格子ヲ、張出シテ作レルモノ。",
+    "て-がかり(名)【手懸】物事ヲ探リ索ムル緣トナルモノ。テヅル。て-かき(名)【手書】文字ヲ巧ニ書ク人ノ稱。手者。能書。て-が-く(他動・規・二)【手懸】我ガ仕事トシテ爲ス。與管",
+    "て-かけ(名)妾ニ同ジ。で-がけ(名)【出掛】出デムトスル時。デシナ。て-かご(名)【手籠】物ヲ入レテ提ゲ行クニ用ヰル小キ籠。手提ノ籠。提籃",
+    "て-がさ(名)【手傘】さしがさニ同ジ。て-かし(名)【手械】テカセ。手錠。（枷ノ條ヲ見ヨ）でか-し(形・一)【大】オホイナリ。イカシ。",
+    "て-かず(名)【手數】爲ルニ次第ノ多キヿ。手數。",
+    "でか-す(他動・規・一)【出來】(一)出來ルヤウニナス。起ス。(二)仕遂グ。成ス。果ス。",
+    "て-かせ(名)【手械】てかしノ轉。で-かせき(名)【出稼】家ヲ出デ、他所ニテ稼グヿ。",
+    "て-がた(名)【手形】〔押手ト意同ジ〕(一)公私ノ文書ニ、後ノ證トシ標トスルモノ、古ハ、其人ノ掌ニ墨ヲ塗リテ、其形ヲ押セリ。後世ハ、專ラ印ヲ押(二)後ニハ、直ニ其文書ノ稱。切手。切符。券契疏(三)鞍ニ刻ミアル處、騎ルニ手ヲ懸ク。",
+    "て-がた-し(形・一)【手堅】爲ルヿ慥ニテ危カラズ。堅固ナリ。",
+    "て-がね(名)【手鐵】手械。德川氏ノ制ニ、庶人ノ閏刑ノ名、鐵環、二箇連合シタルニテ、兩手ヲ束ネ、鎖ヲオロス、三十日、五十日、或ハ、一百日ニ至ル。又、手錠。",
+    "て-がはり(名)【手替】仕事ニ替リ合フ人。",
+    "で-かはり(名)【出替】(一)我レ出デテ彼レ入ルヿ。入リカハルヿ。交替(二)奴婢ノ年每ニ雇期限ヲ終ヘテ相代ハルヿ、昔ハ、二月ナリキ、今ハ三月トス。",
+    "て-がひ(名)【手飼】手ヅカラ飼フヿ。我ガ家ニ飼フヿ。「ーノ犬」",
+    "て-がみ(名)【手紙】〔書紙ノ義ト云〕(一)古クハ、半切紙ノ稱。(二)今ハ、用事ヲ記シテ他ヘ言ヒ送ル文書ノ稱。フミ。消息。書狀。書翰。手簡尺牘",
+    "て-がら(名)【手柄】〔手幹ノ義カト云〕イサヲ。事ヲ善ク爲遂ゲタルデキバエ。功名。功勳て-がる(名)【手輕】爲ルニ容易キヿ。手重カラヌヿ。簡易輕便て-がる-し(形・一)【手輕】爲ルニ容易シ。扱フヿ重重シカラズ。簡易",
+    "てき(名)【敵】(一)カタキ。我ニ寇ナス者。仇。(二)戰ヒノ相手。寇。",
+    "てき(接尾)【的】〔驀地、怪底、ナドノ、地、底、ト同音ノ語ナリ〕漢語ノ末ニツク語、之ノ意ヲナス。て-ぎ(名)【手木】十手ニ同ジ。",
+    "でき(名)【出來】(一)デクルヿ。作リテ成レル狀。出來。(二)出來合ノ略。「ーノ品」",
+    "でき-あがり(名)【出來上】デキアガルヿ。作リテ成ルヿ。成就でき-あが-る(自動・規・一)【出來上】作リテ成ル。成就竣功でき-あき(名)【出來秋】秋ニ、稻、實リテ刈入ルル時。秋收",
+    "でき-あひ(名)【出來合】作リテ成リテアルヿ。作リ置キテ、賣ルニ備ヘテアルヿ。（誂ヘニ對ス）",
+    "てき-い(名)【適意】(一)ココロニカナフヿ。(二)心ノママニスルヿ。隨意。",
+    "てき-えう(名)【摘要】肝要ノ處ヲ摘ミ取ルヿ。て-きき(名)【手利】手技ノ敏クシテ巧ナルヿ。巧手てき-ぎ(名)【適宜】ホドヨキヿ。相應。",
+    "でき-ごころ(名)【出來心】不圖起ル思ヒツキ。でき-ごと(名)【出來事】不圖起ル事柄。てき-さい(名)【嫡妻】正妻。（妾ニ對ス）",
+    "てき-し(名)【嫡子】ちやくしニ同ジ。でき-し(名)【溺死】水ニ溺レテ死スルヿ。水死。てき-しゆ(名)【敵手】相手。",
+    "てき-しよう(名)【的證】分明ナル證據。",
+    "てき-す(自動・不規・二)【敵】敵トナル。抗フ。敵對ス。てき-す(自動・不規・二)【適】カナフ。アタル。相應ス。て-きず(名)【手疵】鬪ニ負ヒタル切疵。負傷",
+    "てき-せつ(名)【適切】極メテ善ク適當スルヿ。てき-そん(名)【嫡孫】ちやくそんニ同ジ。てき-たい(名)【敵對】敵トナルヿ。テムカヒ。ハムカヒ。抗敵",
+    "てき-たう(名)【適當】恰モ好ク程ニ當ルヿ。相當。てき-た-ふ(自動・規・一)【敵對】〔字ノ音ヲ活用ス〕敵對ヲナス。テムカフ。ハムカフ。抗敵てき-ちゆう(名)【適中】正シク中ルヿ。",
+    "てき-ちよく(名)【躑躅】(一)タメラフヿ。タユタフヿ。(二)ツツジ。",
+    "てき-ど(名)【適度】程ニカナフヿ。て-ぎね(名)【手杵】杵ノ一種、木幹ノ中括レテ、手ニテ握リ、眞直ニ搗クベク作レルモノ。細腰杵コレニ用ヰル臼モ、立鼓ノ形セリ。て-ぎは(名)【手際】仕業ノ成リタル狀。デキバエ。",
+    "で-ぎは(名)【出際】家ヲ出デムトスル時。デシナ。デシマ。デガケ。でき-ばえ(名)【出來映】成就シテ映アルヿ。好キ手際。",
+    "てきはき(副)〔的白ノ音轉カト云、イカガ〕用辨ニ敏キ狀ニイフ語。カヒガヒシク。スバヤク。ハキハキト。敏捷",
+    "てき-はつ(名)【摘發】見出シテ發クヿ。でき-ぶげん(名)【出來分限】にはかぶげんニ同ジ。てき-ぼ(名)【嫡母】父ノ嫡妻。",
+    "て-きん(名)【手金】手付金ノ中略。てき-めん(名)【覿面】マノアタリ。目ノ前ニ驗ノ著キヿ。「因果ー」ーニ藥ガ利ク」できもの(名)【出來物】皮膚ニ生ズル瘡類ノ總名。ハレモノ。腫物。フキデモノ。瘡瘍腫",
+    "てき-やく(名)【敵藥】藥ノ互ニ害トナルモノ。てき-よう(名)【適用】當テハメ用ヰルヿ。で-きる(自動・規・四)【出來】でくニ同ジ。",
+    "て-きれ(名)【手切】交涉ヲ絶ツヿ。絕交で-ぎれ(名)【出切】衣ヲ裁チテ餘リタル切屑。てき-れい(名)【的例】分明ナル例。",
+    "て-ぎれい(名)【手綺麗】手際ノ穢カラヌヿ。でく(名)【木偶】〔でくぐつノ略カ〕人形ニ同ジ。",
+    "で-く(自動・規・三)【出來】〔出來ノ約ニテ、語尾ノ變化ヲ轉ズ〕(一)出デ來。顯ハレ出ヅ。(二)作リテ成ル。デキル。シユツタイス。成就(三)爲スヿヲ得。デキル。能爲",
+    "でくぐつ(名)【傀儡】くぐつノ條ヲ見ヨ。",
+    "テグス(名)【天蠶絲】〔天絲、又ハ、蟲絲ノ唐音カト云〕天蠶ノ腹中ヨリ取ル絲ノ名、其蟲ノ繭ヲ作ラザル前ニ、其頭ヲ斷チ、脊ヲ竪ニ割キ、腹中ヨリ二條ノ絲ノ如キモノヲ引出シテ、酢ニ浸シテ延バス、大抵、長"
+  ],
+  "sheet_sha256": "8db6e6ee35bc57d817a9c0f8117fe0c1ca35ed652a481caf0763403c81ef04e2",
+  "index_rows": 97,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

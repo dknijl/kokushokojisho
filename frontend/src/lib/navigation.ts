@@ -2,8 +2,10 @@ import type { Mode } from "./api";
 
 // Group the NDL witnesses; one dictionary may span several editions or volumes.
 export const dictionaries = [
+  {key:"kwrs",name:"和名類聚抄",ids:["2606770"]},
   {key:"ruiju",name:"類聚名義抄",ids:Array.from({length:10},(_,i)=>String(2586891+i))},
   {key:"iroha",name:"色葉字類抄",ids:["1182105","1182119","3438233","3438234","3438235"]},
+  {key:"kagakushu",name:"下學集",ids:["2538644"]},
   {key:"setsuyo",name:"節用集",ids:["1286982","3439535"]},
   {key:"jirin",name:"辞林",ids:["863016"]},
   {key:"genkai",name:"言海",ids:["992954"]},

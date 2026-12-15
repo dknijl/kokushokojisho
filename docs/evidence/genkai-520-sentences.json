@@ -1,0 +1,99 @@
+{
+  "page": 520,
+  "scope": "lookup_text with up to five candidates. Test strings in mixed script, not quotations or sense disambiguation.",
+  "role": "kokusho_anon",
+  "checks": [
+    {
+      "text": "夜もふくる。",
+      "word": "ふくる",
+      "matched": {
+        "GENKAI:031904": {
+          "id": "60968625387185436",
+          "start": 2,
+          "end": 5,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 3
+        },
+        "GENKAI:031905": {
+          "id": "528593085953244007",
+          "start": 2,
+          "end": 5,
+          "rank": 2,
+          "senses_returned": 1,
+          "senses_in_entry": 2
+        }
+      }
+    },
+    {
+      "text": "風ふきしきて。",
+      "word": "ふきしき",
+      "matched": {
+        "GENKAI:031871": {
+          "id": "723416716688694365",
+          "start": 1,
+          "end": 5,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "ふかみにはまる。",
+      "word": "ふかみ",
+      "matched": {
+        "GENKAI:031856": {
+          "id": "137586206306678268",
+          "start": 0,
+          "end": 3,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "不虞の災。",
+      "word": "不虞",
+      "matched": {
+        "GENKAI:031908": {
+          "id": "654472700700102370",
+          "start": 0,
+          "end": 2,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "御ぶくを着る。",
+      "word": "ぶく",
+      "matched": {
+        "GENKAI:031909": {
+          "id": "876028889485075359",
+          "start": 1,
+          "end": 3,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 2
+        }
+      }
+    },
+    {
+      "text": "不具と記す。",
+      "word": "不具",
+      "matched": {
+        "GENKAI:031907": {
+          "id": "574215991677154192",
+          "start": 0,
+          "end": 2,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 3
+        }
+      }
+    }
+  ]
+}

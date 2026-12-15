@@ -3,10 +3,50 @@ import json
 from pathlib import Path
 import unittest
 
-from scripts.compare_image_samples import first_pass, summarize, variant_agreement
+from scripts.compare_image_samples import exact_ocr_coverage, first_pass, summarize, variant_agreement
 
 
 class ImageSummaryTests(unittest.TestCase):
+    def test_missing_comparison_is_generated_once_and_corruption_is_rejected(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from kokusho_etl.storage import digest
+        from scripts import genkai_spread_report as spread
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / 'rebound'
+            payload = b'{"run_id":"rebound"}'
+            snapshot = folder / f'comparison-{digest(payload)}.json'
+
+            def render(run):
+                (root / run).mkdir()
+                snapshot.write_bytes(payload)
+
+            with patch.object(spread, 'Path', return_value=root), \
+                    patch.object(spread, 'image_report', side_effect=render) as generate:
+                self.assertEqual(spread.load_comparison('rebound'), {'run_id': 'rebound'})
+                self.assertEqual(spread.load_comparison('rebound'), {'run_id': 'rebound'})
+                snapshot.write_bytes(payload + b' ')
+                with self.assertRaisesRegex(ValueError, 'Invalid image comparison'):
+                    spread.load_comparison('rebound')
+                generate.assert_called_once_with('rebound')
+
+    def test_ocr_coverage_requires_the_whole_entry_and_no_other_text(self):
+        first = dict(start=0, end=4, page=188)
+        last = dict(start=7, end=18, page=188)
+        rows = [dict(boxes=[first, last])]
+        def score(*citations):
+            return exact_ocr_coverage(rows, [[dict(citations=citations)]], 188)['matches']
+        self.assertEqual(score(first), 0)
+        self.assertEqual(score(first, dict(last, end=19)), 0)
+        self.assertEqual(score(first, dict(last, page=189)), 0)
+        self.assertEqual(score(dict(first, end=18)), 0)
+        self.assertEqual(score(last, dict(first, end=2), dict(first, start=2)), 1)
+        duplicate = dict(citations=[first, last])
+        result = exact_ocr_coverage(rows, [[duplicate, duplicate]], 188)
+        self.assertEqual((result['matches'], result['predictions']), (1, 2))
+
     def test_interrupted_trial_is_not_reused_or_counted_twice(self):
         from scripts.genkai_spread_report import interrupted_trial,read_run,ROOT
         first='ae9eb24c3f6790d3656052e80569b735a69a361ad3200aa33c84e6486e04dde0'

@@ -45,6 +45,60 @@ def overlaps(region,bounds):
     return max(l,x)<min(r,x2) and max(t,y)<min(b,y2)
 
 
+def _compared_kana(page, slot, review, original, corrected):
+    """One interior kana, pinned to the printed counterpart and its reverse gloss."""
+    if (page['page'] != 478 or slot['index_id'] != 'GENKAI:029211'
+            or slot['ocr_boxes'] != [253,254,255]
+            or original != '黐ニテ鳥ヲ捕フルモノ、今ノはおカト云。'
+            or corrected != original.replace('はお','はご')):
+        return False
+    comparison = review.get('comparison')
+    if comparison != dict(page=481, index_id='GENKAI:029436', boxes=[302,303,304,305],
+                          image_sha256='10ee7cd4e5d698da0b3fa2eabb2a15807e673e73b67ffab3fa4cc46aaf42bd88',
+                          xyxy=[1977,2133,2106,2955]):
+        return False
+    _, path, image, *_ = SECTIONS[('992954',481)]
+    if digest((path/image).read_bytes()) != comparison['image_sha256']:
+        return False
+    # Check the other scan independently of the corrected entry. No text
+    # or offsets on 481 are spliced into the citation on 478.
+    from .corpus import load_profile, source_pages
+    profile = load_profile('genkai')
+    _, (other,) = prepare_section(profile, source_pages(profile,[481]))
+    refs = {s['index_id']:s for s in other['lineage']['slots']}
+    ref = refs[comparison['index_id']]
+    return (not ref['hold'] and ref['headword'] == slot['headword'] == '黐擌'
+            and ref['reading'] == ['はご'] and ref['definition'][0].startswith('古言、ハガ。')
+            and ref['ocr_boxes'] == comparison['boxes'] and ref['xyxy'] == comparison['xyxy']
+            and refs['GENKAI:029438']['reading'] == ['はご-いた']
+            and refs['GENKAI:029439']['reading'] == ['はごくむ'])
+
+
+def reread_definition(page, slot, text):
+    """Only re-open a single held gloss with an image-pinned second reading."""
+    key=slot['index_id']
+    path=CONFIG.parent/'transcriptions'/f"992954-{page['page']}-entry-{key[7:]}-reread.json"
+    if not path.exists():
+        path=CONFIG.parent/'transcriptions'/f"992954-{page['page']}-reread.json"
+    review=json.loads(path.read_bytes()).get(key) if path.exists() else None
+    if (not review or not slot['hold'] or review['reason']!=slot['hold']
+            or review['image_sha256']!=page['lineage']['image_sha256']
+            or review['parent_sha256']!=page['input_sha256']
+            or review['boxes']!=slot['ocr_boxes'] or not review['note'].strip()
+            or review['status']!='ai_unreviewed' or len(slot['definition'])!=1):
+        raise ValueError('No verified second reading for this held interval')
+    original,=slot['definition']
+    corrected=review['definition']
+    if (not original or not text.endswith(original) or slot['expected_fields']['definition']!=[original]
+            or not corrected or '〓' in corrected or any(c in corrected for c in '【】\n')
+            or not (corrected.startswith(original[:-1])
+                    or _compared_kana(page,slot,review,original,corrected))):
+        raise ValueError('Second reading outside the verified text')
+    fields=dict(slot['expected_fields'],definition=[corrected])
+    return (dict(slot,definition=[corrected],expected_fields=fields,hold='',reread=review),
+            text[:-len(original)]+corrected)
+
+
 def prepare_entry(profile,pages,key):
     """Re-infer one reviewed interval while retaining its complete OCR mapping."""
     if (profile['dictionary']!='genkai' or not key.startswith('GENKAI:') or len(key)!=13
@@ -53,11 +107,13 @@ def prepare_entry(profile,pages,key):
     config,(page,)=prepare_section(profile,pages)
     ref=page['lineage']
     matches=[s for s in ref['slots'] if s.get('index_id')==key]
-    if len(matches)!=1 or matches[0]['hold'] or not matches[0].get('ocr_ranges'):
+    if len(matches)!=1 or not matches[0].get('ocr_ranges'):
         raise ValueError('No legible image interval for this index identifier')
     slot,=matches
     a,b=slot['start'],slot['end']
     text=page['raw_text'][a:b]
+    if slot['hold']:
+        slot,text=reread_definition(page,slot,text)
     sha=digest(text.encode())
     lineage=dict(ref,slots=[dict(slot,start=0,end=len(text))],
                  parent_interval=dict(start=a,end=b,sha256=page['input_sha256'],version=config['version']),
@@ -79,7 +135,7 @@ def prepare_section(profile,pages,*,version=None):
     if version and version.startswith('genkai-joined-'):
         from .genkai_continuation import prepare_joined
         return prepare_joined(profile,pages,version=version)
-    from .printed_layout import prepare as print_order, provider_ranges
+    from .printed_layout import leading_ranges, prepare as print_order, provider_ranges
     if len(pages)!=1 or (profile['source_id'],pages[0]['page']) not in SECTIONS:
         raise ValueError('No image section for these pages')
     raw, = pages
@@ -113,15 +169,15 @@ def prepare_section(profile,pages,*,version=None):
         raise ValueError('Missing transcription passage')
     cursor_ocr = 0
     carry = data.get('leading_fragment')
+    if carry or 'index_rows' in data:
+        from ..genkai_scans import previous_spread
+        from .genkai_binding import spread_keys
+        keys, previous = spread_keys(profile, raw['page'])
     if carry:
-        from .genkai_binding import load_catalog
-        entries = load_catalog(profile)['entries']
-        first = next(i for i,e in enumerate(entries) if e['page']==raw['page'])
-        previous = entries[first-1]
         cursor_ocr = carry['end']
-        if (not first or previous['key']!=carry['index_id'] or previous['page']!=raw['page']-1
+        if (previous != (previous_spread(raw['page']), carry['index_id'])
                 or not carry['text'] or carry['text']!=ordered['raw_text'][:cursor_ocr]
-                or carry['ocr_ranges']!=provider_ranges(ordered,0,cursor_ocr)):
+                or carry['ocr_ranges']!=leading_ranges(ordered,cursor_ocr)):
             raise ValueError('Invalid preceding entry fragment')
         used.update(span['box'] for span in carry['ocr_ranges'])
     if 'sheet_sha256' in data:
@@ -168,8 +224,6 @@ def prepare_section(profile,pages,*,version=None):
             if continuous:
                 slots[-1]['ocr_ranges']=spans
     if 'index_rows' in data:
-        from .genkai_binding import load_catalog
-        keys=[e['key'] for e in load_catalog(profile)['entries'] if e['page']==raw['page']]
         indexed=[]
         for slot in slots:
             key=slot['index_id']
@@ -182,7 +236,7 @@ def prepare_section(profile,pages,*,version=None):
             else:
                 indexed.append(key)
         if (cursor_ocr!=len(ordered['raw_text']) or len(indexed)!=data['index_rows'] or
-                indexed!=keys or len({s['index_id'] for s in slots})!=len(slots)):
+                tuple(indexed)!=keys or len({s['index_id'] for s in slots})!=len(slots)):
             raise ValueError('Incomplete indexed spread')
     sha=digest(text.encode())
     lineage=dict(ocr_id=raw['id'],ocr=raw['raw_text'],ocr_sha256=raw['input_sha256'],

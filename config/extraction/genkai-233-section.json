@@ -1,0 +1,3321 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 233,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-233-1",
+    "image_sha256": "7be2bae04444092fe1aed8a36f789971a1e5990f9699e7eb5c0f84b2a48e629e",
+    "ocr_sha256": "90c4f4c4ca06b44bc69de6b11b2af916fde7a60f4da531c18c6122bbd597853b",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true,
+    "printed_variants": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "げん-おう(名)〔源翁和尚ノ、鐵椎モテ、那須野ノ殺生石ヲ碎ケルヨリシテ稱スト云〕鎚ノ一種、頭、鐵製ニテ大ナルモノ。大鎚。攻石椎",
+        "ranges": [
+          [
+            0,
+            60
+          ]
+        ],
+        "xyxy": [
+          3932,
+          421,
+          4131,
+          1235
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011943",
+        "fields": {
+          "headword": [
+            "げん-おう"
+          ],
+          "reading": [
+            "げん-おう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔源翁和尚ノ、鐵椎モテ、那須野ノ殺生石ヲ碎ケルヨリシテ稱スト云〕鎚ノ一種、頭、鐵製ニテ大ナルモノ。大鎚。攻石椎"
+          ]
+        }
+      },
+      {
+        "quote": "けん-か(名)【縣下】縣ノ支配下。",
+        "ranges": [
+          [
+            60,
+            74
+          ]
+        ],
+        "xyxy": [
+          3871,
+          418,
+          3945,
+          937
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011944",
+        "fields": {
+          "headword": [
+            "縣下"
+          ],
+          "reading": [
+            "けん-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "縣ノ支配下。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-が(名)【犬牙】(一)イヌノキバ。(二)物ノ、互ニ折レ曲リテ、入リ違ヒニナレルヿ。「ー錯綜」",
+        "ranges": [
+          [
+            74,
+            123
+          ]
+        ],
+        "xyxy": [
+          3739,
+          418,
+          3873,
+          1232
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011945",
+        "fields": {
+          "headword": [
+            "犬牙"
+          ],
+          "reading": [
+            "けん-が"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イヌノキバ。",
+            "物ノ、互ニ折レ曲リテ、入リ違ヒニナレルヿ。「ー錯綜」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-か(名)【絃歌】琴、三絃ナド彈キ、歌ヲウタフヿ。「ーノ聲」",
+        "ranges": [
+          [
+            123,
+            151
+          ]
+        ],
+        "xyxy": [
+          3628,
+          416,
+          3744,
+          1243
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011946",
+        "fields": {
+          "headword": [
+            "絃歌"
+          ],
+          "reading": [
+            "げん-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "琴、三絃ナド彈キ、歌ヲウタフヿ。「ーノ聲」"
+          ]
+        }
+      },
+      {
+        "quote": "げん-か(名)【原價】モトネ。",
+        "ranges": [
+          [
+            151,
+            161
+          ]
+        ],
+        "xyxy": [
+          3557,
+          413,
+          3621,
+          826
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011947",
+        "fields": {
+          "headword": [
+            "原價"
+          ],
+          "reading": [
+            "げん-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モトネ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-か(名)【減價】ネサゲ。",
+        "ranges": [
+          [
+            161,
+            173
+          ]
+        ],
+        "xyxy": [
+          3499,
+          416,
+          3555,
+          836
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011948",
+        "fields": {
+          "headword": [
+            "減價"
+          ],
+          "reading": [
+            "げん-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ネサゲ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-かい(名)【見解】文章ノ意味ノ解シ方。ミドコロ。",
+        "ranges": [
+          [
+            173,
+            198
+          ]
+        ],
+        "xyxy": [
+          3428,
+          416,
+          3489,
+          1216
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011949",
+        "fields": {
+          "headword": [
+            "見解"
+          ],
+          "reading": [
+            "けん-かい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "文章ノ意味ノ解シ方。ミドコロ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-かい(名)【狷介】人ノ性質ニ、頑ニ志ヲ執リテ、情ヲ容レズ、聊ナル不義不正ヲモ敢ヘテセザルヿ。",
+        "ranges": [
+          [
+            198,
+            247
+          ]
+        ],
+        "xyxy": [
+          3297,
+          415,
+          3430,
+          1235
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011950",
+        "fields": {
+          "headword": [
+            "狷介"
+          ],
+          "reading": [
+            "けん-かい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ノ性質ニ、頑ニ志ヲ執リテ、情ヲ容レズ、聊ナル不義不正ヲモ敢ヘテセザルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-がい(名)【懸崖】キリギシ。ガケ。",
+        "ranges": [
+          [
+            247,
+            266
+          ]
+        ],
+        "xyxy": [
+          3238,
+          408,
+          3300,
+          975
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011951",
+        "fields": {
+          "headword": [
+            "懸崖"
+          ],
+          "reading": [
+            "けん-がい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キリギシ。ガケ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-かう(名)【健康】スコヤカナルヿ。病ナキヿ。ヂヤウブ。タツシヤ。",
+        "ranges": [
+          [
+            266,
+            298
+          ]
+        ],
+        "xyxy": [
+          3117,
+          408,
+          3236,
+          1222
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011952",
+        "fields": {
+          "headword": [
+            "健康"
+          ],
+          "reading": [
+            "けん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スコヤカナルヿ。病ナキヿ。ヂヤウブ。タツシヤ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-かう(名)【權衡】(一)秤ノ錘ト、竿ト。(二)物事ノ釣合。「ーヲ保ツ」ーヲ失フ」",
+        "ranges": [
+          [
+            298,
+            340
+          ]
+        ],
+        "xyxy": [
+          2987,
+          410,
+          3117,
+          1221
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011953",
+        "fields": {
+          "headword": [
+            "權衡"
+          ],
+          "reading": [
+            "けん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秤ノ錘ト、竿ト。",
+            "物事ノ釣合。「ーヲ保ツ」ーヲ失フ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-かう(名)【言行】ことばトおこなひト。口ニ言フト、身ニ行フト。「ー一致」",
+        "ranges": [
+          [
+            340,
+            374
+          ]
+        ],
+        "xyxy": [
+          2860,
+          408,
+          2981,
+          1226
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011954",
+        "fields": {
+          "headword": [
+            "言行"
+          ],
+          "reading": [
+            "げん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ことばトおこなひト。口ニ言フト、身ニ行フト。「ー一致」"
+          ]
+        }
+      },
+      {
+        "quote": "げん-かう(名)【現行】マノアタリ行フヿ。現在行ハルルヿ。",
+        "ranges": [
+          [
+            374,
+            399
+          ]
+        ],
+        "xyxy": [
+          2747,
+          408,
+          2854,
+          1213
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011955",
+        "fields": {
+          "headword": [
+            "現行"
+          ],
+          "reading": [
+            "げん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マノアタリ行フヿ。現在行ハルルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-かう(名)【原稿】原ノ稿本。",
+        "ranges": [
+          [
+            399,
+            418
+          ]
+        ],
+        "xyxy": [
+          2672,
+          405,
+          2752,
+          911
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011956",
+        "fields": {
+          "headword": [
+            "原稿"
+          ],
+          "reading": [
+            "げん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "原ノ稿本。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-かうはん(名)【現行犯】法律ノ語、罪ヲ犯セルヲ、マノアタリニ認メラレタルモノ。",
+        "ranges": [
+          [
+            418,
+            458
+          ]
+        ],
+        "xyxy": [
+          2551,
+          403,
+          2668,
+          1226
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011957",
+        "fields": {
+          "headword": [
+            "現行犯"
+          ],
+          "reading": [
+            "げん-かうはん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "法律ノ語、罪ヲ犯セルヲ、マノアタリニ認メラレタルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-かく(名)【懸隔】カケヘダタリタルヿ。遙ニ離レタルヿ。久シク絶エタルヿ。「天地ー」十年ー」",
+        "ranges": [
+          [
+            458,
+            486
+          ],
+          [
+            487,
+            507
+          ]
+        ],
+        "xyxy": [
+          2493,
+          405,
+          4109,
+          1925
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011958",
+        "fields": {
+          "headword": [
+            "懸隔"
+          ],
+          "reading": [
+            "けん-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カケヘダタリタルヿ。遙ニ離レタルヿ。久シク絶エタルヿ。「天地ー」十年ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-かく(名)【劔客】劍術ヲツカフ人。",
+        "ranges": [
+          [
+            507,
+            526
+          ]
+        ],
+        "xyxy": [
+          3985,
+          1273,
+          4051,
+          1864
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011959",
+        "fields": {
+          "headword": [
+            "劔客"
+          ],
+          "reading": [
+            "けん-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "劍術ヲツカフ人。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-がく(名)【兼學】數事ヲ兼ネ學ブヿ。「八宗ー」",
+        "ranges": [
+          [
+            526,
+            550
+          ]
+        ],
+        "xyxy": [
+          3926,
+          1273,
+          3982,
+          2081
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011960",
+        "fields": {
+          "headword": [
+            "兼學"
+          ],
+          "reading": [
+            "けん-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "數事ヲ兼ネ學ブヿ。「八宗ー」"
+          ]
+        }
+      },
+      {
+        "quote": "げん-かく(名)【嚴格】嚴重ニ同ジ。",
+        "ranges": [
+          [
+            550,
+            566
+          ]
+        ],
+        "xyxy": [
+          3868,
+          1273,
+          3926,
+          1813
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011961",
+        "fields": {
+          "headword": [
+            "嚴格"
+          ],
+          "reading": [
+            "げん-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "嚴重ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-がく(名)【減額】數ヲ減ラスヿ。",
+        "ranges": [
+          [
+            566,
+            583
+          ]
+        ],
+        "xyxy": [
+          3799,
+          1268,
+          3864,
+          1832
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011962",
+        "fields": {
+          "headword": [
+            "減額"
+          ],
+          "reading": [
+            "げん-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "數ヲ減ラスヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-がのべん(名)【懸河辨】極メテ能辨ナルヲ稱スル語。",
+        "ranges": [
+          [
+            583,
+            607
+          ]
+        ],
+        "xyxy": [
+          3677,
+          1268,
+          3795,
+          2090
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011963",
+        "fields": {
+          "headword": [
+            "懸河辨"
+          ],
+          "reading": [
+            "けん-がのべん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "極メテ能辨ナルヲ稱スル語。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-かん(名)【阮咸】〔晋ノ阮咸造ル〕樂器ノ名、即チ、月琴。",
+        "ranges": [
+          [
+            607,
+            636
+          ]
+        ],
+        "xyxy": [
+          3552,
+          1264,
+          3674,
+          2081
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011964",
+        "fields": {
+          "headword": [
+            "阮咸"
+          ],
+          "reading": [
+            "げん-かん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔晋ノ阮咸造ル〕樂器ノ名、即チ、月琴。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-かん(名)【嚴寒】キビシキサムサ。甚寒。",
+        "ranges": [
+          [
+            636,
+            657
+          ]
+        ],
+        "xyxy": [
+          3487,
+          1268,
+          3547,
+          1920
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011965",
+        "fields": {
+          "headword": [
+            "嚴寒"
+          ],
+          "reading": [
+            "げん-かん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キビシキサムサ。甚寒。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ぎ(名)【嫌疑】疑ハシキヿ。ウタグリ。キラヒ。「ーノモノヤアルト、戯レニモトガム」我ヲーノ者ト思ヒテトラフルト、思ヒツルニ」",
+        "ranges": [
+          [
+            657,
+            720
+          ]
+        ],
+        "xyxy": [
+          3299,
+          1265,
+          3486,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011966",
+        "fields": {
+          "headword": [
+            "嫌疑"
+          ],
+          "reading": [
+            "けん-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "疑ハシキヿ。ウタグリ。キラヒ。「ーノモノヤアルト、戯レニモトガム」我ヲーノ者ト思ヒテトラフルト、思ヒツルニ」"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ぎ(名)【建議】意見ヲ建テテ申シ出ヅルヿ。",
+        "ranges": [
+          [
+            720,
+            743
+          ]
+        ],
+        "xyxy": [
+          3228,
+          1265,
+          3292,
+          2003
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011967",
+        "fields": {
+          "headword": [
+            "建議"
+          ],
+          "reading": [
+            "けん-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "意見ヲ建テテ申シ出ヅルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-き(名)【元氣】(一)人ノ精神ノ健全ニテアルヲイフ語。「病癒エテ、ーニ回ル」(二)轉ジテ、氣象ノ勢好キヿ。活潑",
+        "ranges": [
+          [
+            743,
+            798
+          ]
+        ],
+        "xyxy": [
+          3039,
+          1263,
+          3223,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011968",
+        "fields": {
+          "headword": [
+            "元氣"
+          ],
+          "reading": [
+            "げん-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ノ精神ノ健全ニテアルヲイフ語。「病癒エテ、ーニ回ル」",
+            "轉ジテ、氣象ノ勢好キヿ。活潑"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-き(名)【驗氣】病ノ快キ驗ノ見ユルヿ。「二人ノ子、西京ノ家ニテ、付添ヒテ療スルニ、母、少シーニ付キケル故」",
+        "ranges": [
+          [
+            798,
+            852
+          ]
+        ],
+        "xyxy": [
+          2854,
+          1247,
+          3036,
+          2082
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011969",
+        "fields": {
+          "headword": [
+            "驗氣"
+          ],
+          "reading": [
+            "げん-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "病ノ快キ驗ノ見ユルヿ。「二人ノ子、西京ノ家ニテ、付添ヒテ療スルニ、母、少シーニ付キケル故」"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ぎう(名)【牽牛】ヒコボシ。",
+        "ranges": [
+          [
+            852,
+            867
+          ]
+        ],
+        "xyxy": [
+          2789,
+          1260,
+          2847,
+          1723
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011970",
+        "fields": {
+          "headword": [
+            "牽牛"
+          ],
+          "reading": [
+            "けん-ぎう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒコボシ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ぎう-くわ(名)【牽牛花】アサガホ。",
+        "ranges": [
+          [
+            867,
+            885
+          ]
+        ],
+        "xyxy": [
+          2724,
+          1257,
+          2791,
+          1850
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011971",
+        "fields": {
+          "headword": [
+            "牽牛花"
+          ],
+          "reading": [
+            "けん-ぎう-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アサガホ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-きん(名)【兼勤】二三ノ役目ヲ兼ネテ勤ムルヿ。兼務",
+        "ranges": [
+          [
+            885,
+            910
+          ]
+        ],
+        "xyxy": [
+          2604,
+          1257,
+          2724,
+          2061
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011972",
+        "fields": {
+          "headword": [
+            "兼勤"
+          ],
+          "reading": [
+            "けん-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "二三ノ役目ヲ兼ネテ勤ムルヿ。兼務"
+          ]
+        }
+      },
+      {
+        "quote": "けん-きん(名)【獻金】金錢ヲ獻上スルヿ。",
+        "ranges": [
+          [
+            910,
+            929
+          ]
+        ],
+        "xyxy": [
+          2541,
+          1260,
+          2599,
+          1890
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011973",
+        "fields": {
+          "headword": [
+            "獻金"
+          ],
+          "reading": [
+            "けん-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "金錢ヲ獻上スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-きん(名)【獻芹】〔嵇叔夜書所レ言〕進上物ニイフ謙稱、志ハアレドモ、品物ハ粗ナル意。寸志。「ーノ微衷」",
+        "ranges": [
+          [
+            929,
+            959
+          ],
+          [
+            960,
+            989
+          ]
+        ],
+        "xyxy": [
+          2484,
+          1257,
+          4103,
+          2944
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:011974",
+        "fields": {
+          "headword": [
+            "獻芹"
+          ],
+          "reading": [
+            "けん-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔嵇叔夜書所レ言〕進上物ニイフ謙稱、志ハアレドモ、品物ハ粗ナル意。寸志。「ーノ微衷」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-きん(名)【現金】物ヲ買フニ、マノアタリニ價ノ代ヲ拂フヿ。現銀。即金。(かけうり、かしうりニ對ス)",
+        "ranges": [
+          [
+            989,
+            1038
+          ]
+        ],
+        "xyxy": [
+          3858,
+          2125,
+          3973,
+          2939
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011975",
+        "fields": {
+          "headword": [
+            "現金"
+          ],
+          "reading": [
+            "げん-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物ヲ買フニ、マノアタリニ價ノ代ヲ拂フヿ。現銀。即金。(かけうり、かしうりニ對ス)"
+          ]
+        }
+      },
+      {
+        "quote": "げん-きん(名)【嚴禁】嚴シク差止ムルヿ。嚴重ナル禁制。",
+        "ranges": [
+          [
+            1038,
+            1062
+          ]
+        ],
+        "xyxy": [
+          3738,
+          2122,
+          3856,
+          2942
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011976",
+        "fields": {
+          "headword": [
+            "嚴禁"
+          ],
+          "reading": [
+            "げん-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "嚴シク差止ムルヿ。嚴重ナル禁制。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-ぎん(名)【現銀】現金ニ同ジ。",
+        "ranges": [
+          [
+            1062,
+            1077
+          ]
+        ],
+        "xyxy": [
+          3671,
+          2123,
+          3727,
+          2660
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011977",
+        "fields": {
+          "headword": [
+            "現銀"
+          ],
+          "reading": [
+            "げん-ぎん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "現金ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-きやう(名)【牽強】強ヒテ、ヒキツクルコト。無理ニ、コジツクルヿ。「ー附會」",
+        "ranges": [
+          [
+            1077,
+            1115
+          ]
+        ],
+        "xyxy": [
+          3543,
+          2117,
+          3666,
+          2933
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011978",
+        "fields": {
+          "headword": [
+            "牽強"
+          ],
+          "reading": [
+            "けん-きやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "強ヒテ、ヒキツクルコト。無理ニ、コジツクルヿ。「ー附會」"
+          ]
+        }
+      },
+      {
+        "quote": "げん-きやう(名)【現况】現在ノ景况。",
+        "ranges": [
+          [
+            1115,
+            1132
+          ]
+        ],
+        "xyxy": [
+          3480,
+          2120,
+          3539,
+          2702
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011979",
+        "fields": {
+          "headword": [
+            "現况"
+          ],
+          "reading": [
+            "げん-きやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "現在ノ景况。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-きゆう(名)【研究】ミガキキハムルコト。善ク深ク考ヘ分クルヿ。",
+        "ranges": [
+          [
+            1132,
+            1164
+          ]
+        ],
+        "xyxy": [
+          3354,
+          2120,
+          3478,
+          2929
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011980",
+        "fields": {
+          "headword": [
+            "研究"
+          ],
+          "reading": [
+            "けん-きゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ミガキキハムルコト。善ク深ク考ヘ分クルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-ぎよ(名)懸魚ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1164,
+            1180
+          ]
+        ],
+        "xyxy": [
+          3289,
+          2120,
+          3365,
+          2618
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011981",
+        "fields": {
+          "headword": [
+            "けん-ぎよ"
+          ],
+          "reading": [
+            "けん-ぎよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "懸魚ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-ぎよ(名)【言語】コトバ。モノイヒ。",
+        "ranges": [
+          [
+            1180,
+            1200
+          ]
+        ],
+        "xyxy": [
+          3223,
+          2115,
+          3289,
+          2655
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011982",
+        "fields": {
+          "headword": [
+            "言語"
+          ],
+          "reading": [
+            "げん-ぎよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "コトバ。モノイヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "け-むく-だつ(自動・規・一)〔毛蠢起ノ義〕毛、ウゴメキテ起ツ。毛〓",
+        "ranges": [
+          [
+            1200,
+            1244
+          ]
+        ],
+        "xyxy": [
+          3093,
+          2117,
+          3214,
+          2921
+        ],
+        "location": "右頁下段",
+        "hold": "末尾の傍記の第二字が不鮮明",
+        "index_id": "GENKAI:011983",
+        "fields": {
+          "headword": [
+            "け-むく-だつ"
+          ],
+          "reading": [
+            "け-むく-だつ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔毛蠢起ノ義〕毛、ウゴメキテ起ツ。毛〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-くん(名)【賢君】賢德アル君。",
+        "ranges": [
+          [
+            1244,
+            1261
+          ]
+        ],
+        "xyxy": [
+          3031,
+          2113,
+          3098,
+          2657
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011984",
+        "fields": {
+          "headword": [
+            "賢君"
+          ],
+          "reading": [
+            "けん-くん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "賢德アル君。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-くん(名)【元勳】國家ニ大功アル人ノ稱。",
+        "ranges": [
+          [
+            1261,
+            1281
+          ]
+        ],
+        "xyxy": [
+          2965,
+          2110,
+          3030,
+          2817
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011985",
+        "fields": {
+          "headword": [
+            "元勳"
+          ],
+          "reading": [
+            "げん-くん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "國家ニ大功アル人ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-くわ(名)【喧嘩】(一)カマビスシキコト。ヤカマシキコト。(二)諍ヒ鬪フコト。諍鬪",
+        "ranges": [
+          [
+            1281,
+            1322
+          ]
+        ],
+        "xyxy": [
+          2841,
+          2114,
+          2966,
+          2925
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011986",
+        "fields": {
+          "headword": [
+            "喧嘩"
+          ],
+          "reading": [
+            "けん-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カマビスシキコト。ヤカマシキコト。",
+            "諍ヒ鬪フコト。諍鬪"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-くわ(名)【嚴科】嚴シキ罰。「ーニ處ス」",
+        "ranges": [
+          [
+            1322,
+            1346
+          ]
+        ],
+        "xyxy": [
+          2781,
+          2111,
+          2854,
+          2774
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011987",
+        "fields": {
+          "headword": [
+            "嚴科"
+          ],
+          "reading": [
+            "げん-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "嚴シキ罰。「ーニ處ス」"
+          ]
+        }
+      },
+      {
+        "quote": "げん-くわ(名)玄關ノ略。",
+        "ranges": [
+          [
+            1346,
+            1359
+          ]
+        ],
+        "xyxy": [
+          2720,
+          2109,
+          2783,
+          2514
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011988",
+        "fields": {
+          "headword": [
+            "げん-くわ"
+          ],
+          "reading": [
+            "げん-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "玄關ノ略。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-くわい(名)【縣會】一縣下ノ人民ノ選擧シタル議員ノ會議、其縣ノ地方稅ノ出ヅル所ヲ議セシム。",
+        "ranges": [
+          [
+            1359,
+            1405
+          ]
+        ],
+        "xyxy": [
+          2589,
+          2109,
+          2722,
+          2923
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011989",
+        "fields": {
+          "headword": [
+            "縣會"
+          ],
+          "reading": [
+            "けん-くわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "一縣下ノ人民ノ選擧シタル議員ノ會議、其縣ノ地方稅ノ出ヅル所ヲ議セシム。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-くわん(名)【兼官】カケツカサ。本官ノ外ニ兼ネ勤ムル官。",
+        "ranges": [
+          [
+            1405,
+            1436
+          ]
+        ],
+        "xyxy": [
+          2485,
+          2109,
+          2597,
+          2920
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:011990",
+        "fields": {
+          "headword": [
+            "兼官"
+          ],
+          "reading": [
+            "けん-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カケツカサ。本官ノ外ニ兼ネ勤ムル官。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-くわん(名)【縣官】縣廳ノ官人。",
+        "ranges": [
+          [
+            1437,
+            1453
+          ]
+        ],
+        "xyxy": [
+          2230,
+          403,
+          2286,
+          977
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011991",
+        "fields": {
+          "headword": [
+            "縣官"
+          ],
+          "reading": [
+            "けん-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "縣廳ノ官人。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-くわん(名)【玄關】〔玄妙ノ門ノ義〕(一)禪寺ニ、客殿ニ入ル門。(二)轉ジテ、常ノ人家ニモ、正面ノ入口ノ稱。",
+        "ranges": [
+          [
+            1453,
+            1505
+          ]
+        ],
+        "xyxy": [
+          2055,
+          400,
+          2230,
+          1216
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011992",
+        "fields": {
+          "headword": [
+            "玄關"
+          ],
+          "reading": [
+            "げん-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "禪寺ニ、客殿ニ入ル門。",
+            "轉ジテ、常ノ人家ニモ、正面ノ入口ノ稱。"
+          ],
+          "annotations": [
+            "〔玄妙ノ門ノ義〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-げう(名)【撿挍】(一)内外官ノ他司ノ事ヲ攝スルモノ。(二)一寺ノ統領、法事ヲ點檢スル職。(高野山ナド、專ラ稱ス)(三)盲官ノ名。(其條ヲ見ヨ)",
+        "ranges": [
+          [
+            1505,
+            1580
+          ]
+        ],
+        "xyxy": [
+          1853,
+          392,
+          2060,
+          1208
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011993",
+        "fields": {
+          "headword": [
+            "撿挍"
+          ],
+          "reading": [
+            "けん-げう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "内外官ノ他司ノ事ヲ攝スルモノ。",
+            "一寺ノ統領、法事ヲ點檢スル職。(高野山ナド、專ラ稱ス)",
+            "盲官ノ名。(其條ヲ見ヨ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-げつ(名)【弦月】ユミハリツキ。",
+        "ranges": [
+          [
+            1580,
+            1595
+          ]
+        ],
+        "xyxy": [
+          1792,
+          389,
+          1850,
+          909
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011994",
+        "fields": {
+          "headword": [
+            "弦月"
+          ],
+          "reading": [
+            "げん-げつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ユミハリツキ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-げふ(名)【兼業】本業ノ外ニスル業。",
+        "ranges": [
+          [
+            1595,
+            1612
+          ]
+        ],
+        "xyxy": [
+          1726,
+          389,
+          1803,
+          1007
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011995",
+        "fields": {
+          "headword": [
+            "兼業"
+          ],
+          "reading": [
+            "けん-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "本業ノ外ニスル業。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-げん(名)【建言】建白ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1612,
+            1631
+          ]
+        ],
+        "xyxy": [
+          1662,
+          389,
+          1744,
+          993
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011996",
+        "fields": {
+          "headword": [
+            "建言"
+          ],
+          "reading": [
+            "けん-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "建白ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-げん(名)【權限】權力、權利等ノ界限。",
+        "ranges": [
+          [
+            1631,
+            1650
+          ]
+        ],
+        "xyxy": [
+          1603,
+          392,
+          1658,
+          1078
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011997",
+        "fields": {
+          "headword": [
+            "權限"
+          ],
+          "reading": [
+            "けん-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "權力、權利等ノ界限。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-こ(名)【眷顧】カヘリミ。情ヲカクルヿ。メグミ。",
+        "ranges": [
+          [
+            1650,
+            1672
+          ]
+        ],
+        "xyxy": [
+          1542,
+          392,
+          1598,
+          1128
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011998",
+        "fields": {
+          "headword": [
+            "眷顧"
+          ],
+          "reading": [
+            "けん-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カヘリミ。情ヲカクルヿ。メグミ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-ご(名)【堅固】(一)カタキヿ。心タシカナルヿ。「ーノ田舍人」道心ー」(二)スコヤカナルヿ。健全(三)ヂヤウブナルヿ。容易ク毀レヌヿ。「ーノ造リ」堅牢(四)備ヘノ嚴シキヿ。「要害ー」用心ー」周備",
+        "ranges": [
+          [
+            1672,
+            1771
+          ]
+        ],
+        "xyxy": [
+          1289,
+          392,
+          1540,
+          1203
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:011999",
+        "fields": {
+          "headword": [
+            "堅固"
+          ],
+          "reading": [
+            "けん-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カタキヿ。心タシカナルヿ。「ーノ田舍人」道心ー」",
+            "スコヤカナルヿ。健全",
+            "ヂヤウブナルヿ。容易ク毀レヌヿ。「ーノ造リ」堅牢",
+            "備ヘノ嚴シキヿ。「要害ー」用心ー」周備"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-こ(名)【拳固】ニギリコブシ。(多ク、人ヲ毆ツニイフ)又、拳骨。(共ニ、東京)拳",
+        "ranges": [
+          [
+            1771,
+            1811
+          ]
+        ],
+        "xyxy": [
+          1168,
+          373,
+          1285,
+          1205
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012000",
+        "fields": {
+          "headword": [
+            "拳固"
+          ],
+          "reading": [
+            "げん-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ニギリコブシ。(多ク、人ヲ毆ツニイフ)又、拳骨。(共ニ、東京)拳"
+          ]
+        }
+      },
+      {
+        "quote": "げん-ご(名)【言語】げんぎよニ同ジ。",
+        "ranges": [
+          [
+            1811,
+            1827
+          ]
+        ],
+        "xyxy": [
+          1104,
+          389,
+          1168,
+          940
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012001",
+        "fields": {
+          "headword": [
+            "言語"
+          ],
+          "reading": [
+            "げん-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "げんぎよニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-ご(名)【原語】原ノ言詞。(寫取リ、翻譯シ、又ハ改メタルニ對シテイフ)",
+        "ranges": [
+          [
+            1827,
+            1864
+          ]
+        ],
+        "xyxy": [
+          977,
+          387,
+          1115,
+          1205
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012002",
+        "fields": {
+          "headword": [
+            "原語"
+          ],
+          "reading": [
+            "げん-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "原ノ言詞。(寫取リ、翻譯シ、又ハ改メタルニ對シテイフ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-こく(名)【建國】新ニ國ヲ建ツルヿ。獨立ノ國ヲ興スヿ。",
+        "ranges": [
+          [
+            1864,
+            1891
+          ]
+        ],
+        "xyxy": [
+          852,
+          389,
+          974,
+          1205
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012003",
+        "fields": {
+          "headword": [
+            "建國"
+          ],
+          "reading": [
+            "けん-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "新ニ國ヲ建ツルヿ。獨立ノ國ヲ興スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-こく(名)【現石】草高ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1891,
+            1908
+          ]
+        ],
+        "xyxy": [
+          783,
+          384,
+          842,
+          993
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012004",
+        "fields": {
+          "headword": [
+            "現石"
+          ],
+          "reading": [
+            "げん-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草高ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-こく(名)【原告】訴訟ヲ起ス方。訴訟人。(被告ニ對ス)",
+        "ranges": [
+          [
+            1908,
+            1934
+          ]
+        ],
+        "xyxy": [
+          664,
+          387,
+          796,
+          1202
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:012005",
+        "fields": {
+          "headword": [
+            "原告"
+          ],
+          "reading": [
+            "げん-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "訴訟ヲ起ス方。訴訟人。(被告ニ對ス)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-こく(名)【嚴酷】キビシキヿ。甚ダ辛キヿ。",
+        "ranges": [
+          [
+            1935,
+            1955
+          ]
+        ],
+        "xyxy": [
+          2227,
+          1247,
+          2283,
+          1941
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012006",
+        "fields": {
+          "headword": [
+            "嚴酷"
+          ],
+          "reading": [
+            "げん-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キビシキヿ。甚ダ辛キヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-こつ(名)【拳骨】拳固ニ同ジ。(東京卑語)",
+        "ranges": [
+          [
+            1955,
+            1976
+          ]
+        ],
+        "xyxy": [
+          2172,
+          1228,
+          2229,
+          1976
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012007",
+        "fields": {
+          "headword": [
+            "拳骨"
+          ],
+          "reading": [
+            "げん-こつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "拳固ニ同ジ。(東京卑語)"
+          ]
+        }
+      },
+      {
+        "quote": "けん-こん(名)【乾坤】天地トイフニ同ジ。(乾ト坤トノ各條ヲ見ヨ)",
+        "ranges": [
+          [
+            1976,
+            2006
+          ]
+        ],
+        "xyxy": [
+          2049,
+          1247,
+          2187,
+          2060
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012008",
+        "fields": {
+          "headword": [
+            "乾坤"
+          ],
+          "reading": [
+            "けん-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天地トイフニ同ジ。(乾ト坤トノ各條ヲ見ヨ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-こん(名)【現今】イマ。マノアタリ。現在。當時。",
+        "ranges": [
+          [
+            2006,
+            2031
+          ]
+        ],
+        "xyxy": [
+          1982,
+          1247,
+          2047,
+          1994
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012009",
+        "fields": {
+          "headword": [
+            "現今"
+          ],
+          "reading": [
+            "げん-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イマ。マノアタリ。現在。當時。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げんごらうぶな(名)〔近江ノ佐佐木家ノ臣、錦織源五郎、漁業ヲ司リテ、京ヘ進ラセシニ起ルト云、或云、夏頃ノ延ナリト〕鮒ノ最大ナルモノ、近江ノ湖ニ產ズ、大ナルハ、長サ、二尺、巾八寸ニ至ル、首小ク色白クシテ、略、銀色ヲナセリ、味、最上ナリトス。ゲゴロブナ。荷包鯽",
+        "ranges": [
+          [
+            2031,
+            2157
+          ]
+        ],
+        "xyxy": [
+          1598,
+          1247,
+          1975,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012010",
+        "fields": {
+          "headword": [
+            "げんごらうぶな"
+          ],
+          "reading": [
+            "げんごらうぶな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔近江ノ佐佐木家ノ臣、錦織源五郎、漁業ヲ司リテ、京ヘ進ラセシニ起ルト云、或云、夏頃ノ延ナリト〕鮒ノ最大ナルモノ、近江ノ湖ニ產ズ、大ナルハ、長サ、二尺、巾八寸ニ至ル、首小ク色白クシテ、略、銀色ヲナセリ、味、最上ナリトス。ゲゴロブナ。荷包鯽"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げんごらうむし(名)【源五郎蟲】形、あぶらむしニ似テ肥ユ、池、溝ナドニ生ジ、自在ニ泳ギ、又、能ク飛ブ、體ニ油ノ氣アリ。龍蝨",
+        "ranges": [
+          [
+            2157,
+            2217
+          ]
+        ],
+        "xyxy": [
+          1415,
+          1244,
+          1592,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012011",
+        "fields": {
+          "headword": [
+            "源五郎蟲"
+          ],
+          "reading": [
+            "げんごらうむし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "形、あぶらむしニ似テ肥ユ、池、溝ナドニ生ジ、自在ニ泳ギ、又、能ク飛ブ、體ニ油ノ氣アリ。龍蝨"
+          ]
+        }
+      },
+      {
+        "quote": "けん-さ(名)【撿査】〔査、考察也〕物事ノ實ヲ撿メテ察ルコト。",
+        "ranges": [
+          [
+            2217,
+            2248
+          ]
+        ],
+        "xyxy": [
+          1288,
+          1244,
+          1423,
+          2060
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012012",
+        "fields": {
+          "headword": [
+            "撿査"
+          ],
+          "reading": [
+            "けん-さ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔査、考察也〕物事ノ實ヲ撿メテ察ルコト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-ざ(名)【驗者】加持祈禱ナドニ效驗アル者。「イミジキー」カバカリノ天ノ下ノー」ヤンゴトナキー、メヅラカナリト、モテナヤム」",
+        "ranges": [
+          [
+            2248,
+            2312
+          ]
+        ],
+        "xyxy": [
+          1107,
+          1225,
+          1298,
+          2060
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012013",
+        "fields": {
+          "headword": [
+            "驗者"
+          ],
+          "reading": [
+            "げん-ざ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "加持祈禱ナドニ效驗アル者。「イミジキー」カバカリノ天ノ下ノー」ヤンゴトナキー、メヅラカナリト、モテナヤム」"
+          ]
+        }
+      },
+      {
+        "quote": "けん-さい(名)【賢才】賢德アリ才智アルコト。",
+        "ranges": [
+          [
+            2312,
+            2331
+          ]
+        ],
+        "xyxy": [
+          1035,
+          1241,
+          1102,
+          1941
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012014",
+        "fields": {
+          "headword": [
+            "賢才"
+          ],
+          "reading": [
+            "けん-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "賢德アリ才智アルコト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-さい(名)【衒妻】〈幻妻〉(一)人ノ妻ヲ罵リ呼ブ語。(近畿)(二)夜發。(紀州)",
+        "ranges": [
+          [
+            2331,
+            2373
+          ]
+        ],
+        "xyxy": [
+          907,
+          1225,
+          1031,
+          2058
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012015",
+        "fields": {
+          "headword": [
+            "衒妻"
+          ],
+          "reading": [
+            "げん-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ノ妻ヲ罵リ呼ブ語。(近畿)",
+            "夜發。(紀州)"
+          ],
+          "variants": [
+            "幻妻"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-ざい(名)【現在】(一)マノアタリニアルコト。目ノ前ニアルコト。(二)今。今ノ時。マノアタリ。(過去、未來、ニ對ス)(三)佛說ニ、三世ノ一。現世。(三世ノ條ヲ見ヨ)",
+        "ranges": [
+          [
+            2373,
+            2459
+          ]
+        ],
+        "xyxy": [
+          722,
+          1239,
+          908,
+          2055
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012016",
+        "fields": {
+          "headword": [
+            "現在"
+          ],
+          "reading": [
+            "げん-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マノアタリニアルコト。目ノ前ニアルコト。",
+            "今。今ノ時。マノアタリ。(過去、未來、ニ對ス)",
+            "佛說ニ、三世ノ一。現世。(三世ノ條ヲ見ヨ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "げん-ざい(副)【現在】マノアタリニ。目ノ前ニ。現",
+        "ranges": [
+          [
+            2459,
+            2483
+          ]
+        ],
+        "xyxy": [
+          656,
+          1236,
+          719,
+          1962
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:012017",
+        "fields": {
+          "headword": [
+            "現在"
+          ],
+          "reading": [
+            "げん-ざい"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "マノアタリニ。目ノ前ニ。現"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-さう(名)【險相】顏色ノ鋭キコト。ケンマク。「ーカヘテ」",
+        "ranges": [
+          [
+            2484,
+            2513
+          ]
+        ],
+        "xyxy": [
+          2174,
+          2099,
+          2278,
+          2907
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012018",
+        "fields": {
+          "headword": [
+            "險相"
+          ],
+          "reading": [
+            "けん-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "顏色ノ鋭キコト。ケンマク。「ーカヘテ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-さき(名)【劍先】〓",
+        "ranges": [
+          [
+            2513,
+            2563
+          ]
+        ],
+        "xyxy": [
+          2044,
+          2104,
+          2179,
+          2920
+        ],
+        "location": "左頁下段",
+        "hold": "語義の取り込みを保留",
+        "index_id": "GENKAI:012019",
+        "fields": {
+          "headword": [
+            "劍先"
+          ],
+          "reading": [
+            "けん-さき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-さつ(名)【賢察】推察ノ敬語。",
+        "ranges": [
+          [
+            2563,
+            2578
+          ]
+        ],
+        "xyxy": [
+          1982,
+          2104,
+          2038,
+          2649
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012020",
+        "fields": {
+          "headword": [
+            "賢察"
+          ],
+          "reading": [
+            "けん-さつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "推察ノ敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ざん(名)【嶮山】ケハシキヤマ。「ー惡所」",
+        "ranges": [
+          [
+            2578,
+            2600
+          ]
+        ],
+        "xyxy": [
+          1914,
+          2104,
+          1980,
+          2778
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012021",
+        "fields": {
+          "headword": [
+            "嶮山"
+          ],
+          "reading": [
+            "けん-ざん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ケハシキヤマ。「ー惡所」"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ざん(名)【建盞】茶家ニ、天目ノ一種、上品ナルモノノ稱、支那ノ建安ノ地ノ產ナルヲ元トス。土、釉、同物ニテ、形ノ稍異ナルヲ、胡盞トイフ。",
+        "ranges": [
+          [
+            2600,
+            2666
+          ]
+        ],
+        "xyxy": [
+          1722,
+          2102,
+          1909,
+          2918
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012022",
+        "fields": {
+          "headword": [
+            "建盞"
+          ],
+          "reading": [
+            "けん-ざん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "茶家ニ、天目ノ一種、上品ナルモノノ稱、支那ノ建安ノ地ノ產ナルヲ元トス。土、釉、同物ニテ、形ノ稍異ナルヲ、胡盞トイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けん-ざん(名)【獻殘】獻上ノ物ノ殘餘ノ不用ニナレルモノ。",
+        "ranges": [
+          [
+            2666,
+            2694
+          ]
+        ],
+        "xyxy": [
+          1606,
+          2104,
+          1734,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012023",
+        "fields": {
+          "headword": [
+            "獻殘"
+          ],
+          "reading": [
+            "けん-ざん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "獻上ノ物ノ殘餘ノ不用ニナレルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "げん-ざん(名)【見參】〔見參ヨリ轉ズ〕會フヿノ敬語。「ーニ入ル」謁",
+        "ranges": [
+          [
+            2694,
+            2725
+          ]
+        ],
+        "xyxy": [
+          1479,
+          2102,
+          1590,
+          2920
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012024",
+        "fields": {
+          "headword": [
+            "見參"
+          ],
+          "reading": [
+            "げん-ざん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔見參ヨリ轉ズ〕會フヿノ敬語。「ーニ入ル」謁"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けんざん-やき(名)【乾山燒】陶器ノ名、元祿年間、京都、嵯峨ノ住、緒方乾山(名ハ深省、畫工光琳ノ弟)製ス、樂燒ニ似タリ、てづくねアリ。旋盤製アリ。",
+        "ranges": [
+          [
+            2725,
+            2794
+          ]
+        ],
+        "xyxy": [
+          1237,
+          2104,
+          1472,
+          2920
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012025",
+        "fields": {
+          "headword": [
+            "乾山燒"
+          ],
+          "reading": [
+            "けんざん-やき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "陶器ノ名、元祿年間、京都、嵯峨ノ住、緒方乾山(名ハ深省、畫工光琳ノ弟)製ス、樂燒ニ似タリ、てづくねアリ。旋盤製アリ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-ざを(名)【間竿】土地ノ廣狹ノ間數ヲ測ルニ用ヰル棒。尺度ヲ盛レリ。丈篙",
+        "ranges": [
+          [
+            2794,
+            2829
+          ]
+        ],
+        "xyxy": [
+          1102,
+          2099,
+          1219,
+          2910
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012026",
+        "fields": {
+          "headword": [
+            "間竿"
+          ],
+          "reading": [
+            "けん-ざを"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "土地ノ廣狹ノ間數ヲ測ルニ用ヰル棒。尺度ヲ盛レリ。丈篙"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けむし(名)【枲】をあさニ同ジ、麻ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2829,
+            2849
+          ]
+        ],
+        "xyxy": [
+          1035,
+          2083,
+          1099,
+          2771
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012027",
+        "fields": {
+          "headword": [
+            "枲"
+          ],
+          "reading": [
+            "けむし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "をあさニ同ジ、麻ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けむし(名)【毛蟲】黑色、或ハ、褐色ニシテ、大ナルハ二三寸、身圓ク長ク、全身ニ剛キ毛アリテ、人ヲ螫ス、樹ニ棲ミ、葉ヲ食フ、後ニ羽化シテ、蝶トナル。毛〓",
+        "ranges": [
+          [
+            2849,
+            2923
+          ]
+        ],
+        "xyxy": [
+          841,
+          2096,
+          1031,
+          2920
+        ],
+        "location": "左頁下段",
+        "hold": "末尾の別表記の下字は要再照合",
+        "index_id": "GENKAI:012028",
+        "fields": {
+          "headword": [
+            "毛蟲"
+          ],
+          "reading": [
+            "けむし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "黑色、或ハ、褐色ニシテ、大ナルハ二三寸、身圓ク長ク、全身ニ剛キ毛アリテ、人ヲ螫ス、樹ニ棲ミ、葉ヲ食フ、後ニ羽化シテ、蝶トナル。毛〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "けむし(形・一)【烟】けぶしニ同ジ。",
+        "ranges": [
+          [
+            2923,
+            2947
+          ]
+        ],
+        "xyxy": [
+          780,
+          2099,
+          839,
+          2771
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012029",
+        "fields": {
+          "headword": [
+            "烟"
+          ],
+          "reading": [
+            "けむし"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "けぶしニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-し(名)【撿使】事實ヲ見屆クル使ノ役目。",
+        "ranges": [
+          [
+            2947,
+            2968
+          ]
+        ],
+        "xyxy": [
+          717,
+          2096,
+          775,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012030",
+        "fields": {
+          "headword": [
+            "撿使"
+          ],
+          "reading": [
+            "けん-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事實ヲ見屆クル使ノ役目。"
+          ]
+        }
+      },
+      {
+        "quote": "けん-し(名)【撿屍】變死ナドノ死骸ヲ撿ムルヿ。",
+        "ranges": [
+          [
+            2968,
+            2990
+          ]
+        ],
+        "xyxy": [
+          656,
+          2096,
+          714,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:012031",
+        "fields": {
+          "headword": [
+            "撿屍"
+          ],
+          "reading": [
+            "けん-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "變死ナドノ死骸ヲ撿ムルヿ。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "げん-おう(名)〔源翁和尚ノ、鐵椎モテ、那須野ノ殺生石ヲ碎ケルヨリシテ稱スト云〕鎚ノ一種、頭、鐵製ニテ大ナルモノ。大鎚。攻石椎けん-か(名)【縣下】縣ノ支配下。",
+    "けん-が(名)【犬牙】(一)イヌノキバ。(二)物ノ、互ニ折レ曲リテ、入リ違ヒニナレルヿ。「ー錯綜」",
+    "げん-か(名)【絃歌】琴、三絃ナド彈キ、歌ヲウタフヿ。「ーノ聲」げん-か(名)【原價】モトネ。げん-か(名)【減價】ネサゲ。",
+    "けん-かい(名)【見解】文章ノ意味ノ解シ方。ミドコロ。けん-かい(名)【狷介】人ノ性質ニ、頑ニ志ヲ執リテ、情ヲ容レズ、聊ナル不義不正ヲモ敢ヘテセザルヿ。けん-がい(名)【懸崖】キリギシ。ガケ。",
+    "けん-かう(名)【健康】スコヤカナルヿ。病ナキヿ。ヂヤウブ。タツシヤ。",
+    "けん-かう(名)【權衡】(一)秤ノ錘ト、竿ト。(二)物事ノ釣合。「ーヲ保ツ」ーヲ失フ」",
+    "げん-かう(名)【言行】ことばトおこなひト。口ニ言フト、身ニ行フト。「ー一致」げん-かう(名)【現行】マノアタリ行フヿ。現在行ハルルヿ。げん-かう(名)【原稿】原ノ稿本。",
+    "げん-かうはん(名)【現行犯】法律ノ語、罪ヲ犯セルヲ、マノアタリニ認メラレタルモノ。けん-かく(名)【懸隔】カケヘダタリタルヿ。遙ニ離レタルヿ。久シク絶エタルヿ。「天地ー」十年ー」",
+    "けん-かく(名)【劔客】劍術ヲツカフ人。けん-がく(名)【兼學】數事ヲ兼ネ學ブヿ。「八宗ー」げん-かく(名)【嚴格】嚴重ニ同ジ。",
+    "げん-がく(名)【減額】數ヲ減ラスヿ。けん-がのべん(名)【懸河辨】極メテ能辨ナルヲ稱スル語。げん-かん(名)【阮咸】〔晋ノ阮咸造ル〕樂器ノ名、即チ、月琴。",
+    "げん-かん(名)【嚴寒】キビシキサムサ。甚寒。けん-ぎ(名)【嫌疑】疑ハシキヿ。ウタグリ。キラヒ。「ーノモノヤアルト、戯レニモトガム」我ヲーノ者ト思ヒテトラフルト、思ヒツルニ」けん-ぎ(名)【建議】意見ヲ建テテ申シ出ヅルヿ。",
+    "げん-き(名)【元氣】(一)人ノ精神ノ健全ニテアルヲイフ語。「病癒エテ、ーニ回ル」(二)轉ジテ、氣象ノ勢好キヿ。活潑",
+    "げん-き(名)【驗氣】病ノ快キ驗ノ見ユルヿ。「二人ノ子、西京ノ家ニテ、付添ヒテ療スルニ、母、少シーニ付キケル故」けん-ぎう(名)【牽牛】ヒコボシ。けん-ぎう-くわ(名)【牽牛花】アサガホ。",
+    "けん-きん(名)【兼勤】二三ノ役目ヲ兼ネテ勤ムルヿ。兼務けん-きん(名)【獻金】金錢ヲ獻上スルヿ。けん-きん(名)【獻芹】〔嵇叔夜書所レ言〕進上物ニイフ謙稱、志ハアレドモ、品物ハ粗ナル意。寸志。「ーノ微衷」",
+    "げん-きん(名)【現金】物ヲ買フニ、マノアタリニ價ノ代ヲ拂フヿ。現銀。即金。(かけうり、かしうりニ對ス)げん-きん(名)【嚴禁】嚴シク差止ムルヿ。嚴重ナル禁制。げん-ぎん(名)【現銀】現金ニ同ジ。",
+    "けん-きやう(名)【牽強】強ヒテ、ヒキツクルコト。無理ニ、コジツクルヿ。「ー附會」げん-きやう(名)【現况】現在ノ景况。けん-きゆう(名)【研究】ミガキキハムルコト。善ク深ク考ヘ分クルヿ。",
+    "けん-ぎよ(名)懸魚ノ條ヲ見ヨ。げん-ぎよ(名)【言語】コトバ。モノイヒ。",
+    "け-むく-だつ(自動・規・一)〔毛蠢起ノ義〕毛、ウゴメキテ起ツ。毛〓",
+    "けん-くん(名)【賢君】賢德アル君。げん-くん(名)【元勳】國家ニ大功アル人ノ稱。",
+    "けん-くわ(名)【喧嘩】(一)カマビスシキコト。ヤカマシキコト。(二)諍ヒ鬪フコト。諍鬪",
+    "げん-くわ(名)【嚴科】嚴シキ罰。「ーニ處ス」げん-くわ(名)玄關ノ略。けん-くわい(名)【縣會】一縣下ノ人民ノ選擧シタル議員ノ會議、其縣ノ地方稅ノ出ヅル所ヲ議セシム。",
+    "けん-くわん(名)【兼官】カケツカサ。本官ノ外ニ兼ネ勤ムル官。",
+    "けん-くわん(名)【縣官】縣廳ノ官人。",
+    "げん-くわん(名)【玄關】〔玄妙ノ門ノ義〕(一)禪寺ニ、客殿ニ入ル門。(二)轉ジテ、常ノ人家ニモ、正面ノ入口ノ稱。",
+    "けん-げう(名)【撿挍】(一)内外官ノ他司ノ事ヲ攝スルモノ。(二)一寺ノ統領、法事ヲ點檢スル職。(高野山ナド、專ラ稱ス)(三)盲官ノ名。(其條ヲ見ヨ)",
+    "げん-げつ(名)【弦月】ユミハリツキ。けん-げふ(名)【兼業】本業ノ外ニスル業。けん-げん(名)【建言】建白ノ條ヲ見ヨ。",
+    "けん-げん(名)【權限】權力、權利等ノ界限。けん-こ(名)【眷顧】カヘリミ。情ヲカクルヿ。メグミ。",
+    "けん-ご(名)【堅固】(一)カタキヿ。心タシカナルヿ。「ーノ田舍人」道心ー」(二)スコヤカナルヿ。健全(三)ヂヤウブナルヿ。容易ク毀レヌヿ。「ーノ造リ」堅牢(四)備ヘノ嚴シキヿ。「要害ー」用心ー」周備",
+    "げん-こ(名)【拳固】ニギリコブシ。(多ク、人ヲ毆ツニイフ)又、拳骨。(共ニ、東京)拳げん-ご(名)【言語】げんぎよニ同ジ。げん-ご(名)【原語】原ノ言詞。(寫取リ、翻譯シ、又ハ改メタルニ對シテイフ)",
+    "けん-こく(名)【建國】新ニ國ヲ建ツルヿ。獨立ノ國ヲ興スヿ。げん-こく(名)【現石】草高ノ條ヲ見ヨ。げん-こく(名)【原告】訴訟ヲ起ス方。訴訟人。(被告ニ對ス)",
+    "げん-こく(名)【嚴酷】キビシキヿ。甚ダ辛キヿ。げん-こつ(名)【拳骨】拳固ニ同ジ。(東京卑語)けん-こん(名)【乾坤】天地トイフニ同ジ。(乾ト坤トノ各條ヲ見ヨ)",
+    "げん-こん(名)【現今】イマ。マノアタリ。現在。當時。",
+    "げんごらうぶな(名)〔近江ノ佐佐木家ノ臣、錦織源五郎、漁業ヲ司リテ、京ヘ進ラセシニ起ルト云、或云、夏頃ノ延ナリト〕鮒ノ最大ナルモノ、近江ノ湖ニ產ズ、大ナルハ、長サ、二尺、巾八寸ニ至ル、首小ク色白クシテ、略、銀色ヲナセリ、味、最上ナリトス。ゲゴロブナ。荷包鯽",
+    "げんごらうむし(名)【源五郎蟲】形、あぶらむしニ似テ肥ユ、池、溝ナドニ生ジ、自在ニ泳ギ、又、能ク飛ブ、體ニ油ノ氣アリ。龍蝨けん-さ(名)【撿査】〔査、考察也〕物事ノ實ヲ撿メテ察ルコト。",
+    "げん-ざ(名)【驗者】加持祈禱ナドニ效驗アル者。「イミジキー」カバカリノ天ノ下ノー」ヤンゴトナキー、メヅラカナリト、モテナヤム」けん-さい(名)【賢才】賢德アリ才智アルコト。",
+    "げん-さい(名)【衒妻】〈幻妻〉(一)人ノ妻ヲ罵リ呼ブ語。(近畿)(二)夜發。(紀州)",
+    "げん-ざい(名)【現在】(一)マノアタリニアルコト。目ノ前ニアルコト。(二)今。今ノ時。マノアタリ。(過去、未來、ニ對ス)(三)佛說ニ、三世ノ一。現世。(三世ノ條ヲ見ヨ)",
+    "げん-ざい(副)【現在】マノアタリニ。目ノ前ニ。現",
+    "けん-さう(名)【險相】顏色ノ鋭キコト。ケンマク。「ーカヘテ」",
+    "けん-さき(名)【劍先】〓",
+    "けん-さつ(名)【賢察】推察ノ敬語。けん-ざん(名)【嶮山】ケハシキヤマ。「ー惡所」けん-ざん(名)【建盞】茶家ニ、天目ノ一種、上品ナルモノノ稱、支那ノ建安ノ地ノ產ナルヲ元トス。土、釉、同物ニテ、形ノ稍異ナルヲ、胡盞トイフ。",
+    "けん-ざん(名)【獻殘】獻上ノ物ノ殘餘ノ不用ニナレルモノ。げん-ざん(名)【見參】〔見參ヨリ轉ズ〕會フヿノ敬語。「ーニ入ル」謁",
+    "けんざん-やき(名)【乾山燒】陶器ノ名、元祿年間、京都、嵯峨ノ住、緒方乾山(名ハ深省、畫工光琳ノ弟)製ス、樂燒ニ似タリ、てづくねアリ。旋盤製アリ。けん-ざを(名)【間竿】土地ノ廣狹ノ間數ヲ測ルニ用ヰル棒。尺度ヲ盛レリ。丈篙",
+    "けむし(名)【枲】をあさニ同ジ、麻ノ條ヲ見ヨ。",
+    "けむし(名)【毛蟲】黑色、或ハ、褐色ニシテ、大ナルハ二三寸、身圓ク長ク、全身ニ剛キ毛アリテ、人ヲ螫ス、樹ニ棲ミ、葉ヲ食フ、後ニ羽化シテ、蝶トナル。毛〓",
+    "けむし(形・一)【烟】けぶしニ同ジ。けん-し(名)【撿使】事實ヲ見屆クル使ノ役目。けん-し(名)【撿屍】變死ナドノ死骸ヲ撿ムルヿ。"
+  ],
+  "sheet_sha256": "1d0c16ed9eeac4db4d40363bf5d3df9980b6889c040b60f6e49ee329886ec487",
+  "index_rows": 89,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

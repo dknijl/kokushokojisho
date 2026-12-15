@@ -1,0 +1,63 @@
+{
+  "page": 517,
+  "scope": "lookup_text with up to five candidates. Test strings in mixed script, not quotations or sense disambiguation.",
+  "role": "kokusho_anon",
+  "checks": [
+    {
+      "text": "日も暮れて、潮ひる。",
+      "word": "ひる",
+      "matched": {
+        "GENKAI:031645": {
+          "id": "281727370998792297",
+          "start": 7,
+          "end": 9,
+          "rank": 4,
+          "senses_returned": 1,
+          "senses_in_entry": 3
+        }
+      }
+    },
+    {
+      "text": "風にひるがへる。",
+      "word": "ひるがへる",
+      "matched": {
+        "GENKAI:031649": {
+          "id": "520614413829362608",
+          "start": 2,
+          "end": 7,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "道ひろく。",
+      "word": "ひろく",
+      "matched": {
+        "GENKAI:031687": {
+          "id": "230911528757921280",
+          "start": 1,
+          "end": 4,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 3
+        }
+      }
+    },
+    {
+      "text": "ひろひよみをする。",
+      "word": "ひろひよみ",
+      "matched": {
+        "GENKAI:031689": {
+          "id": "787342073685663347",
+          "start": 0,
+          "end": 5,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    }
+  ]
+}

@@ -3,11 +3,30 @@
 The output is an OCR derivative. Every character uses its original line's box,
 and an explicit mapping back to the unmodified provider text.
 """
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from functools import lru_cache
 import json
 from pathlib import Path
 from ..storage import digest
 
 CONFIG = Path('config/extraction/printed-layout.json')
+
+# The final dictionary leaf (1110a–b) ends in the middle tier. The
+# facing page and bottom tier are blank. Preserve all non-entry regions.
+GENKAI_LAST_LEAF = (2880,4265,355,1217,2090,2963,0,0)
+GENKAI_LAST_IMAGE = 'b88e36a1835b21aa40cbbe906a6748bd2365b686dd78401757d4405dcd0d6581'
+GENKAI_LAST_OCR = '117dbdf46b4c6df0676262c47e6435ff624c2cd03ff6572f4e4897ed613bf834'
+
+
+def final_genkai_bands(page, leaves, bands, outside, image_hash):
+    """Validate the exception by both source fingerprints and complete box sets."""
+    return (page.get('source_id') == '992954' and page.get('page') == 632
+            and page['input_sha256'] == GENKAI_LAST_OCR and image_hash == GENKAI_LAST_IMAGE
+            and leaves == [list(GENKAI_LAST_LEAF)] and len(bands) == 3 and not bands[2]
+            and set(bands[0]) == {*range(25,63),73,75}
+            and set(bands[1]) == set(range(1,25))
+            and set(outside) == {0,*range(63,73),74,76,77})
 
 
 def tier_position(region,leaves):
@@ -24,7 +43,11 @@ def tier_position(region,leaves):
 
 def ordered_boxes(regions,leaves):
     # Group fragments of a single print column before ordering top-to-bottom.
-    bands=[[] for _ in range(6)]
+    # The volume can end on a right-hand page with the facing leaf blank.
+    # Still require three nonempty tiers on every declared printed leaf.
+    if len(leaves) not in (1,2):
+        raise ValueError('Expected one or two printed leaves')
+    bands=[[] for _ in range(3*len(leaves))]
     outside=[]
     for i,box in enumerate(regions):
         location=tier_position(box,leaves)
@@ -49,7 +72,8 @@ def apply_box_order(bands, corrections):
     seen=set()
     for change in corrections:
         before,after=change['before'],change['after']
-        if (len(before)<2 or len(set(before))!=len(before) or sorted(before)!=sorted(after)
+        if (any(type(i) is not int or i < 0 for i in (*before, *after))
+                or len(before)<2 or len(set(before))!=len(before) or sorted(before)!=sorted(after)
                 or seen.intersection(before) or not change['note'] or before==after):
             raise ValueError('Invalid OCR permutation')
         matches=[(b,b.index(before[0])) for b in bands if before[0] in b]
@@ -70,7 +94,8 @@ def reviewed_boxes(page, leaves, revision):
         apply_box_order(bands,revision['changes'])
         for item in revision.get('headings',[]):
             box=item['box']
-            if box<0 or not item['note'] or not 0<=item['tier']<6 or box not in bands[item['tier']]:
+            if (type(box) is not int or type(item['tier']) is not int or box<0 or not item['note']
+                    or not 0<=item['tier']<len(bands) or box not in bands[item['tier']]):
                 raise ValueError('Missing or repeated heading')
             a,b,*xyxy=page['line_regions'][box]
             if page['raw_text'][a:b]!=item['quote'] or xyxy!=item['xyxy']:
@@ -85,7 +110,8 @@ def reorder(page,layout):
     regions=page['line_regions']
     revision=layout.get('box_order',{}).get(str(page['page']))
     bands,outside=reviewed_boxes(page,leaves,revision)
-    if not all(bands):
+    if not all(bands) and not final_genkai_bands(page, leaves, bands, outside,
+                                                  layout['images'][str(page['page'])]):
         raise ValueError('Missing OCR lines in a printed tier')
     raw=page['raw_text']
     text=''
@@ -93,6 +119,8 @@ def reorder(page,layout):
     mapping=[]
     seen={}
     for tier,band in enumerate(bands):
+        if not band:
+            continue
         if text: text+='\n'
         for i in band:
             a,b,*xyxy=regions[i]
@@ -119,14 +147,31 @@ def reorder(page,layout):
             'raw_text':text,'line_regions':lines,'printed_layout':provenance}
 
 
+@lru_cache(maxsize=1)
+def _layouts(contents):
+    # Re-read the entire configuration on each call. Cache only its parse.
+    return json.loads(contents)
+
+
 def prepare(profile,pages):
-    layout=json.loads(CONFIG.read_bytes()).get(profile['source_id'])
+    layout=_layouts(CONFIG.read_bytes()).get(profile['source_id'])
     if not layout or not pages or any(str(p['page']) not in layout['spreads'] for p in pages):
         raise ValueError('No inspected print layout for this selection')
     source=Path('data/processed')/layout['folder']
-    for n in [layout['sample'],*[p['page'] for p in pages]]:
+    def verify_image(n):
         if digest((source/f'{n}.jpg').read_bytes())!=layout['images'][str(n)]:
             raise ValueError('NDL image fingerprint mismatch')
+
+    numbers = dict.fromkeys([layout['sample'], *(p['page'] for p in pages)])
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        checks = pool.map(verify_image, numbers)
+        # Only the selected spreads' mutable values may escape the parse cache.
+        keys = [str(p['page']) for p in pages]
+        selected = dict(images=layout['images'],
+                        spreads={k:deepcopy(layout['spreads'][k]) for k in keys},
+                        box_order={k:deepcopy(layout.get('box_order',{}).get(k)) for k in keys})
+        ordered = [reorder(p,selected) for p in pages]
+        list(checks)
     examples=[]
     for example,region in zip(profile['examples'],layout['sample_regions'],strict=True):
         if example['page']!=layout['sample']:
@@ -134,11 +179,11 @@ def prepare(profile,pages):
         if profile['dictionary']=='genkai' and example['text'].startswith('い-とく'):
             # The OCR reading of 異國 is suspect in this typeface.
             continue
-        examples.append({**example,'xywh':region,'image_sha256':layout['images'][str(layout['sample'])]})
+        examples.append({**example,'xywh':deepcopy(region),'image_sha256':layout['images'][str(layout['sample'])]})
     return {**profile,'examples':examples,'input_kind':'ordered_ocr',
         'version':profile['version']+'-tiers-1',
         'schema_fields':['headword','reading','part_of_speech','definition','category',
-                         'variants','examples','citations','annotations']}, [reorder(p,layout) for p in pages]
+                         'variants','examples','citations','annotations']}, ordered
 
 
 def locate_unaligned(extraction, text):
@@ -155,6 +200,20 @@ def locate_unaligned(extraction, text):
     if start < 0 or text.find(quote, start+1) >= 0:
         return extraction
     return {**extraction, 'char_interval': {'start_pos': start, 'end_pos': start+len(quote)}}
+
+
+def leading_ranges(page, end):
+    """Project a continued entry across tiers, preserving the ordered offset."""
+    if not 0 < end <= len(page['raw_text']):
+        raise ValueError('Invalid continuation range')
+    spans = []
+    start = 0
+    for block in page['raw_text'][:end].split('\n'):
+        if not block:
+            raise ValueError('Empty continuation tier')
+        spans.extend(provider_ranges(page, start, start + len(block)))
+        start += len(block) + 1
+    return spans
 
 
 def provider_ranges(page, start, end):

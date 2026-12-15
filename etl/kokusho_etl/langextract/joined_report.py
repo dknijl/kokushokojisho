@@ -32,8 +32,30 @@ def rejected_prediction(error):
 
 
 def prior_attempts(root, pages, review):
-    """Account for rejected LX responses only on the identical pair of source fragments."""
+    """Distinguish a revised transcription from rejected model responses."""
     seen=set()
+    if fix:=review.get('opening_glyph'):
+        run=fix['superseded_run']
+        seen.add(run)
+        original=read_run(run,root)['plan']
+        verify_responses(original,root/run)
+        first,last=original['pages']
+        changed,tail=pages
+        old_parts=first['lineage']['joined']['parts']
+        new_parts=changed['lineage']['joined']['parts']
+        path,=(root/run/'validation').glob('*.json')
+        result=json.loads(path.read_bytes())
+        entry,=result['entries']
+        if (result['run_id']!=run or result['errors'] or result['status']!='image_check_passed'
+                or digest(first['raw_text'].encode())!=fix['quote_sha256']
+                or first['raw_text'].count(fix['prior'])!=1
+                or first['raw_text'].replace(fix['prior'],fix['printed'])!=changed['raw_text']
+                or last['raw_text']!=tail['raw_text']
+                or [dict(old_parts[0],text=changed['raw_text']),old_parts[1]]!=new_parts):
+            raise ValueError('Unrelated transcription before glyph correction')
+        check_joined(entry,original['pages'])
+        yield dict(run_id=run,reason=fix['note'],validation_sha256=digest(path.read_bytes()),
+                   superseded_text=first['raw_text'],usage=statistics(run,root))
     for item in review.get('rejected_runs',[]):
         run=item['id']
         if run in seen or not item['reason'].strip():

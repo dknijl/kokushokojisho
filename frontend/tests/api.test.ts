@@ -8,6 +8,7 @@ import {
   indexBindingSchema,
 } from "../src/lib/api";
 import { readLocation, searchUrl } from "../src/lib/navigation";
+import { createDictionaryClient } from "../../packages/dictionary-client/src/index";
 
 afterEach(() => vi.unstubAllGlobals());
 describe('grounded extraction contract',()=>{
@@ -37,6 +38,19 @@ describe('grounded extraction contract',()=>{
  });
 });
 describe("public search contract", () => {
+  it("preserves an optional NDL page in the app and public client", async () => {
+    const url = "https://dl.ndl.go.jp/pid/2586891/1/6";
+    const row = {
+      id: "726613374725259298", headword: "人", reading: null, part_of_speech: null,
+      summary: "KRM", source_count: 1, exact_rank: 1, score: 0,
+    };
+    const rows = [{ ...row, ndl_page_url: url }, { ...row, ndl_page_url: null }, row];
+    vi.stubGlobal("fetch", async () => Response.json(rows));
+    const client = createDictionaryClient({ baseUrl: "https://example.org/api/v1" });
+    for (const result of [(await searchEntries("人", "literal", 0)).rows, await client.searchEntries("人")]) {
+      expect(result.map(hit => hit.ndl_page_url)).toEqual([url, null, undefined]);
+    }
+  });
   it.each([0, 50, 51, 100, 101])(
     "handles %i API rows without exposing the sentinel",
     async (count) => {

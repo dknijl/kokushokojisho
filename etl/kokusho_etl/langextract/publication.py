@@ -229,6 +229,25 @@ def write_publication(conn, items, snapshot):
       WHERE d.detail->>'extraction_id' IS DISTINCT FROM s.detail->>'extraction_id' LIMIT 1''').fetchone():
         raise ValueError('Public entry identity collision')
     for item in items:
+        if 'index_heading_correction' in item:
+            # An unframed kana heading was indexed as the entire gloss.
+            # Keep its immutable source record and correct the display and
+            # exact-match surface together inside the publication transaction.
+            detail = item['detail']
+            prior = item['index_heading_correction']
+            updated = conn.execute('''UPDATE published.lookup_forms SET surface=%s,match_key=published.word_key(%s)
+                WHERE lexeme_id=%s AND surface=%s AND form_type='headword' AND conjugation IS NULL
+                AND provenance=%s''', (detail['headword'],detail['headword'],int(detail['id']),prior,
+                                        Jsonb({'artifact_id':detail['artifact_id']})))
+            if updated.rowcount != 1:
+                raise ValueError('Index lookup identity changed')
+            updated = conn.execute('''UPDATE published.entry_documents d
+                SET headword=s.detail->>'headword',search_text=s.search_text
+                FROM lx_public s WHERE d.lexeme_id=s.id AND s.id=%s AND d.headword=%s''',
+                (int(detail['id']),prior))
+            if updated.rowcount != 1:
+                raise ValueError('Index display heading changed')
+            continue
         if not item.get('image_correction'):
             continue
         detail = item['detail']
@@ -319,7 +338,23 @@ def publication_fingerprint(report, items):
         dict(detail=i['detail'], redirect=i.get('redirect')) for i in items])))
 
 
-def publish_snapshot(snapshot, dry_run=False, expect_preview=None):
+def cited_entries(conn, pid, pages):
+    # Match migration 044's expression. Check both values on the same citation
+    # after the index narrows the search to entries mentioning any target page.
+    scope = Jsonb({'pid': pid, 'pages': pages})
+    return conn.execute('''SELECT detail FROM published.entry_details
+      WHERE (jsonb_path_query_array(detail,'$.senses[*].citations[*].page')
+          || jsonb_path_query_array(detail,'$.machine_extraction.citations[*].page')
+          || jsonb_path_query_array(detail,'$.headword_index.citations[*].page')
+          || jsonb_path_query_array(detail,'$.source_transcription.citations[*].page')) @> ANY(%s::jsonb[])
+        AND (jsonb_path_exists(detail,'$.senses[*].citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)
+          OR jsonb_path_exists(detail,'$.machine_extraction.citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)
+          OR jsonb_path_exists(detail,'$.headword_index.citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)
+          OR jsonb_path_exists(detail,'$.source_transcription.citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s))''',
+        ([Jsonb([n]) for n in pages], scope, scope, scope, scope)).fetchall()
+
+
+def publish_snapshot(snapshot, dry_run=False, expect_preview=None, *, split_review=None, margin_key=None):
     policy = json.loads(Path('data/editorial/publication-policy.json').read_bytes())
     if policy.get('mode') != 'provisional' or policy.get('authorized_by') != 'user':
         raise ValueError('Recorded provisional publication policy is required')
@@ -330,21 +365,42 @@ def publish_snapshot(snapshot, dry_run=False, expect_preview=None):
         index_catalog = load_catalog(snapshot['parameters']['profile'])
     with connect(publisher=True) as conn:
         conn.execute('SELECT pg_advisory_xact_lock(724019)')
+        if margin_key is not None:
+            from .genkai_reconciliation import select_margin_record
+            original=conn.execute('SELECT detail FROM published.provisional_releases WHERE source_id=%s',
+                                  (release_key,)).fetchone()
+            if split_review is not None or not original or not (dry_run or expect_preview):
+                raise ValueError('Margin correction requires an original release and a checked preview')
+            snapshot=select_margin_record(snapshot,original['detail'],margin_key)
+            release_key='genkai-margin:'+margin_key
+        if split_review is not None:
+            from .genkai_split import select_held
+            original = conn.execute('SELECT detail FROM published.provisional_releases WHERE source_id=%s',
+                                    (release_key,)).fetchone()
+            if not original or not (dry_run or expect_preview):
+                raise ValueError('Indexed split requires a prior publication and checked preview')
+            snapshot = select_held(snapshot, original['detail'], split_review)
+            group, = split_review['misbindings']
+            release_key = 'genkai-split:' + group['previous_id']
         staged = conn.execute('SELECT parameters FROM ingest.extraction_runs WHERE id=%s', (snapshot['id'],)).fetchone()
         if (staged and staged['parameters']['provenance'] != snapshot['parameters']) or (not staged and not dry_run):
             raise ValueError('Import this exact extraction snapshot before publication')
         ocr = conn.execute('SELECT artifact_sha256,detail FROM published.ocr_sources WHERE id=%s', (pid,)).fetchone()
         if not ocr or ocr['artifact_sha256'] != snapshot['batch']['files']['fulltext.json']['sha256']:
             raise ValueError('Public OCR source differs from the grounded extraction')
-        canonical_records = conn.execute('''SELECT c.payload,l.status AS lexeme_status FROM dict.source_entries e
+        # Before staging, separate_conflicts needs other keys on the same page.
+        # Once staged, only the exact submitted keys can affect eligibility.
+        submitted = [r['source_entry_key'] for r in snapshot['records']]
+        canonical_records = conn.execute('''SELECT c.payload,c.review_status,l.status AS lexeme_status FROM dict.source_entries e
           JOIN ingest.candidates c ON c.id=e.candidate_id JOIN dict.editions d ON d.id=e.edition_id
           JOIN dict.lexemes l ON l.id=e.lexeme_id
-          WHERE d.provider='ndl' AND d.external_id=%s AND e.source_entry_key LIKE 'lx:%%' ''', (pid,)).fetchall()
+          WHERE d.provider='ndl' AND d.external_id=%s AND e.source_entry_key LIKE 'lx:%%'
+            AND (%s OR e.source_entry_key=ANY(%s))''', (pid, not staged, submitted)).fetchall()
         current = {r['payload']['source_entry_key']: r['payload']['record_sha256'] for r in canonical_records}
         eligible = [r for r in snapshot['records'] if current.get(r['source_entry_key']) == r['record_sha256']]
         if not staged:
-            from .importer import separate_conflicts
-            additions, unchanged, _ = separate_conflicts(snapshot['records'], [r['payload'] for r in canonical_records])
+            from .importer import snapshot_conflicts
+            additions, unchanged, _ = snapshot_conflicts(snapshot, canonical_records)
             allowed = {r['source_entry_key'] for r in additions} | set(unchanged)
             eligible = [r for r in snapshot['records'] if r['source_entry_key'] in allowed]
         # The review importer shares this transaction lock. Rejected identical
@@ -352,7 +408,7 @@ def publish_snapshot(snapshot, dry_run=False, expect_preview=None):
         rejected = {(r['source_entry_key'], r['record_sha256']) for r in conn.execute('''
           SELECT source_entry_key,payload->>'record_sha256' AS record_sha256 FROM ingest.candidates
           WHERE review_status='rejected' AND source_entry_key=ANY(%s)''',
-          ([r['source_entry_key'] for r in snapshot['records']],))}
+          (submitted,))}
         withdrawn = {r['payload']['source_entry_key'] for r in canonical_records if r['lexeme_status']=='withdrawn'}
         review_blocks = {}
         for record in snapshot['records']:
@@ -364,24 +420,36 @@ def publish_snapshot(snapshot, dry_run=False, expect_preview=None):
         errors = [{'source_entry_key': r['source_entry_key'],
                    'reason': review_blocks.get(r['source_entry_key'],'canonical_conflict')}
                   for r in snapshot['records'] if r['source_entry_key'] not in eligible_keys]
-        scope = Jsonb({'pid': pid, 'pages': [p['page'] for p in snapshot['pages']]})
-        existing = conn.execute('''SELECT detail FROM published.entry_details
-          WHERE jsonb_path_exists(detail,'$.senses[*].citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)
-             OR jsonb_path_exists(detail,'$.machine_extraction.citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)
-             OR jsonb_path_exists(detail,'$.headword_index.citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)
-             OR jsonb_path_exists(detail,'$.source_transcription.citations[*] ? (@.source_id == $pid && @.page == $pages[*])',%s)''',
-          (scope, scope, scope, scope)).fetchall()
+        existing = cited_entries(conn, pid, [p['page'] for p in snapshot['pages']])
         previous = conn.execute('SELECT detail FROM published.provisional_releases WHERE source_id=%s', (release_key,)).fetchone()
         if previous:
             eligible, frozen = retain_redirect_holds(previous['detail'], eligible)
             errors.extend(frozen)
         items, conflicts = publication_plan(eligible, [r['detail'] for r in existing], snapshot, index_catalog)
         errors += conflicts
+        if margin_key is not None:
+            spec=snapshot['margin_review']
+            pin=spec['checks'][margin_key]
+            redirect = 'index_only_id' in pin
+            if errors or len(items)!=1 or not items[0]['bound'] or ('redirect' in items[0]) != redirect:
+                raise ValueError('Unresolved end-of-scan conflict')
+            target=items[0]['detail']
+            machine=target['machine_extraction']
+            if (target['id']!=pin.get('index_only_id',pin['previous_id']) or target['headword_index']['entry_id']!=margin_key
+                    or machine['record_sha256']!=pin['record_sha256'] or bool(machine.get('previous_ocr_senses'))==redirect
+                    or (redirect and items[0]['redirect']['previous_id']!=pin['previous_id'])
+                    or machine['image_correction']['audit_sha256']!=digest(canonical(spec))):
+                raise ValueError('End-of-scan correction changed its destination')
+        if split_review is not None:
+            from .genkai_split import check_targets
+            check_targets(items, errors, split_review)
         report = {'import_id': snapshot['id'], 'run_id': snapshot['parameters']['run_id'], 'entries': len(items),
                   'new_entries': sum(not item['bound'] for item in items), 'bound_entries': sum(item['bound'] for item in items),
                   'errors': errors, 'entry_ids': [item['detail']['id'] for item in items],
                   'status': 'publication_planned_only' if dry_run else 'published', 'review_status': 'provisional',
                   'database_written': not dry_run, 'model_called': False}
+        if split_review is not None:
+            report['split_sha256'] = digest(canonical(split_review))
         drafts = {i['detail']['id']: i['detail']['editorial_draft'] for i in items if 'editorial_draft' in i['detail']}
         if drafts:
             report['image_drafts'] = drafts
@@ -416,6 +484,7 @@ def publish_snapshot(snapshot, dry_run=False, expect_preview=None):
         if index_catalog:
             card['modern_entry_count'] = card.get('modern_entry_count', 0) + sum(
                 'editorial_draft' in i['detail'] and 'editorial_draft' not in public.get(i['detail']['id'], {})
+                and 'draft_transfer' not in i.get('redirect', {})
                 for i in changed)
             counts = conn.execute("""SELECT count(*) AS indexed,
               count(*) FILTER(WHERE jsonb_array_length(detail->'senses')>0) AS linked,

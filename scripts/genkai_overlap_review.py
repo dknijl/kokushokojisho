@@ -8,9 +8,9 @@ from pathlib import Path
 import argparse
 import json
 
-from kokusho_etl.langextract.genkai_binding import image_spellings,load_catalog,record_match_key
+from kokusho_etl.langextract.genkai_binding import printed_pos,printed_reading,image_spellings,load_catalog,record_match_key
 from kokusho_etl.langextract.genkai_reconciliation import (
-    legacy_ranges, partition_member, reviewed_overlap, review_spec,
+    legacy_ranges, partition_member, reviewed_overlap, review_spec, interval_review,
 )
 from kokusho_etl.langextract.importer import prepare_import
 from kokusho_etl.storage import digest,canonical
@@ -83,7 +83,7 @@ def propose(snapshot,old,decisions=None):
     for e in load_catalog(profile)['entries']:
         if e['page']==page['page']:
             for head in image_spellings(e,ref['image_sha256']):
-                keys[e['page'],e['reading'],head,e['part_of_speech']].add(e['key'])
+                keys[e['page'],printed_reading(e,ref['image_sha256']),head,printed_pos(e,ref['image_sha256'])].add(e['key'])
     spec=dict(source_id='992954',page=page['page'],image_sha256=ref['image_sha256'])
     if decisions is not None and any(decisions.get(k)!=v for k,v in spec.items()):
         raise ValueError('Box review belongs to another image')
@@ -176,7 +176,25 @@ def audit_preview(snapshot,old,preview):
     previous={o['id']:o for o in archived(old)}
     redirects=preview.get('redirects',{})
     changes={}
-    spec=review_spec(page['page'])
+    spec=interval_review(page)
+    if spec.get('columns') and 'parent_interval' not in page['lineage']:
+        from kokusho_etl.langextract.genkai_reflow import checked_columns
+        pins=checked_columns(page,spec,previous,{k:r for k,(_,r) in selected.items()})
+        for key,pin in pins.items():
+            if 'previous_id' not in pin:
+                continue
+            prior=pin['previous_id']
+            if 'headword_index' in previous[prior] and selected[key][0]!=prior:
+                raise ValueError('Unexpected change to indexed column owner')
+            changes[prior]=[selected[key][0]]
+    for group in spec.get('ordered_quartets', {}).values():
+        keys = {p['index_id'] for p in group['parts']} | {group['intervening']['index_id']}
+        if len(keys) != 5 or not keys <= selected.keys():
+            raise ValueError('Incomplete quartet or missing intermediate heading')
+    for group in spec.get('ordered_triples', {}).values():
+        keys = {p['index_id'] for p in group['parts']}
+        if len(keys) != 3 or not keys <= selected.keys():
+            raise ValueError('Incomplete adjacent triple')
     for group in [*spec.get('ordered_pairs',{}).values(),*spec.get('transfers',[])]:
         keys=set(group['keys'] if 'keys' in group else [p['index_id'] for p in group['parts']])
         if len(keys)!=2 or (keys & selected.keys() and not keys<=selected.keys()):
@@ -192,6 +210,12 @@ def audit_preview(snapshot,old,preview):
         if prior in changes or selected[group['assigned']['index_id']][0] != prior:
             raise ValueError('Index identity changed during OCR reassignment')
         changes[prior] = [prior]
+        if 'displaced_tail' in group or 'whole_donor' in group:
+            pin = group['whole_donor'] if 'whole_donor' in group else group['displaced_tail']['donor']
+            donor = pin['previous_id']
+            if donor in changes:
+                raise ValueError('Repeated OCR donor')
+            changes[donor] = [prior]
         if 'neighbor' in group:
             neighbor = group['neighbor']
             if neighbor['previous_id'] in changes:

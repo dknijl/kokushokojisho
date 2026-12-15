@@ -154,6 +154,7 @@ nav a[aria-current] {
   z-index: 20;
   padding: 12px;
 }
+.skip:not(:focus) { clip-path:inset(50%); }
 .skip:focus {
   top: 10px;
 }
@@ -564,6 +565,15 @@ footer small {
   font-size: 0.92rem;
   line-height: 2.2;
 }
+.guide-links {
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.guide-links a {
+  padding: 0.6rem 0;
+  color: var(--teal);
+  text-decoration: underline;
+}
 .entry-page {
   padding: 35px 0 80px;
 }
@@ -877,8 +887,23 @@ mark { background: #fff173; color: #192c31; }
 .reader { max-width: 62rem; margin: 2rem auto; }
 .reader textarea { display:block; width:100%; box-sizing:border-box; margin:1rem 0; padding:1rem; font:inherit; line-height:2; background:#fffef9; color:inherit; border:1px solid #817e72; border-radius:.5rem; }
 .reader-actions,.candidate-list { display:flex; flex-wrap:wrap; gap:.7rem; }
-.reader-text { white-space:pre-wrap; font-size:1.3rem; line-height:2.2; padding:1.5rem 0; overflow-wrap:anywhere; }
-.word { display:inline; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-decoration:underline; text-decoration-color:#8e6244; text-underline-offset:.2em; }
+.reader-actions[aria-busy="false"] button:disabled { cursor:default; }
+.reader-actions button:first-child { background:var(--teal); color:white; padding:9px 16px; }
+.reader h2 { margin:1.5rem 0 .4rem; font-size:1.2rem; }
+.reader-text { white-space:pre-wrap; font-size:1.3rem; line-height:2.2; padding:.5rem 0 1.5rem; overflow-wrap:anywhere; }
+.reader .processing { margin:.5rem 0; }
+.reading-guide { font-size:.88rem; color:var(--muted); }
+.reader details { margin-bottom:.8rem; }
+@media (max-width: 600px) {
+  .reader { margin:1rem auto; }
+  .reader .small-title { margin-bottom:.5rem; }
+  .reader textarea { height:8rem; margin:.5rem 0; }
+  .reader-actions button { flex:1; font-size:.83rem; text-wrap:balance; }
+}
+.reader-text .word + .word { margin-inline-start:.45em; }
+.reader-text .word:not(.matched) { text-decoration-style:dotted; }
+.reader-text .word:hover { background:#f2e6d3; }
+.word { display:inline; max-width:100%; overflow-wrap:anywhere; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-decoration:underline; text-decoration-color:#8e6244; text-underline-offset:.2em; }
 .dictionary-popup { max-width:min(40rem,calc(100vw - 3rem)); max-height:80vh; overflow:auto; border:1px solid #aaa18d; border-radius:.8rem; padding:1.5rem; color:#263e41; background:#fffdf7; }
 .dictionary-popup::backdrop { background:#17272888; }
 .close-dialog { float:right; }

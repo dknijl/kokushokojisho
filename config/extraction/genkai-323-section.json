@@ -1,0 +1,3495 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 323,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-323-1",
+    "image_sha256": "79db3a922c28f9ad2953f0e9d50a64d4488e0a6678193380bd8c3686297e7e5d",
+    "ocr_sha256": "9f3ba3a8032aba25608b4c39593101e6a87b4bc64c78013defb818b2f80ebc51",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "しゆく-じゆ(名)【宿儒】博學年功ノ儒者。",
+        "ranges": [
+          [
+            0,
+            19
+          ]
+        ],
+        "xyxy": [
+          3989,
+          411,
+          4056,
+          1086
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018278",
+        "fields": {
+          "headword": [
+            "宿儒"
+          ],
+          "reading": [
+            "しゆく-じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "博學年功ノ儒者。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-しよ(名)【宿所】ヤドルトコロ。住ム家。スマヒ。",
+        "ranges": [
+          [
+            19,
+            45
+          ]
+        ],
+        "xyxy": [
+          3929,
+          411,
+          3987,
+          1149
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018279",
+        "fields": {
+          "headword": [
+            "宿所"
+          ],
+          "reading": [
+            "しゆく-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヤドルトコロ。住ム家。スマヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-す(自動・不規・二)【宿】ヤドル。泊ル。",
+        "ranges": [
+          [
+            45,
+            79
+          ]
+        ],
+        "xyxy": [
+          3809,
+          414,
+          3926,
+          1224
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018280",
+        "fields": {
+          "headword": [
+            "宿"
+          ],
+          "reading": [
+            "しゆく-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "ヤドル。泊ル。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-す(他動・不規・二)【祝】〔祝スノ誤〕イハフ。コトブク。賀",
+        "ranges": [
+          [
+            79,
+            121
+          ]
+        ],
+        "xyxy": [
+          3674,
+          411,
+          3797,
+          1233
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018281",
+        "fields": {
+          "headword": [
+            "祝"
+          ],
+          "reading": [
+            "しゆく-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "〔祝スノ誤〕イハフ。コトブク。賀"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-す(自動・不規・二)【熟】(一)煮ラレテ成ル。(二)熟ム。〓。（稻、果ナドニ）(三)雜リテ熟ル。（釀ス物ナドニ）(四)全ク調フ。十分ニ成ル。「相談ー」(五)爲ルニ馴ル。巧ニナル。上手ニナル。熟練ス、練磨ス。（學術ナドニ）",
+        "ranges": [
+          [
+            121,
+            235
+          ]
+        ],
+        "xyxy": [
+          3369,
+          409,
+          3671,
+          1240
+        ],
+        "location": "右頁上段",
+        "hold": "第二義の熟ムの次の語",
+        "index_id": "GENKAI:018282",
+        "fields": {
+          "headword": [
+            "熟"
+          ],
+          "reading": [
+            "じゆく-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "煮ラレテ成ル。",
+            "熟ム。〓。（稻、果ナドニ）",
+            "雜リテ熟ル。（釀ス物ナドニ）",
+            "全ク調フ。十分ニ成ル。「相談ー」",
+            "爲ルニ馴ル。巧ニナル。上手ニナル。熟練ス、練磨ス。（學術ナドニ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-すゐ(名)【宿醉】フツカヱヒ。",
+        "ranges": [
+          [
+            235,
+            251
+          ]
+        ],
+        "xyxy": [
+          3302,
+          401,
+          3361,
+          911
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018283",
+        "fields": {
+          "headword": [
+            "宿醉"
+          ],
+          "reading": [
+            "しゆく-すゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "フツカヱヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-すゐ(名)【熟睡】靜ニ善ク寐入ルヿ。熟眠。",
+        "ranges": [
+          [
+            251,
+            273
+          ]
+        ],
+        "xyxy": [
+          3232,
+          396,
+          3296,
+          1168
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018284",
+        "fields": {
+          "headword": [
+            "熟睡"
+          ],
+          "reading": [
+            "じゆく-すゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "靜ニ善ク寐入ルヿ。熟眠。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-すゐ(名)【熟醉】十分ニ醉フヿ。",
+        "ranges": [
+          [
+            273,
+            289
+          ]
+        ],
+        "xyxy": [
+          3154,
+          397,
+          3231,
+          998
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018285",
+        "fields": {
+          "headword": [
+            "熟醉"
+          ],
+          "reading": [
+            "じゆく-すゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "十分ニ醉フヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-せい(名)【塾生】塾ニ居ル生徒。",
+        "ranges": [
+          [
+            289,
+            307
+          ]
+        ],
+        "xyxy": [
+          3109,
+          391,
+          3171,
+          1014
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018286",
+        "fields": {
+          "headword": [
+            "塾生"
+          ],
+          "reading": [
+            "じゆく-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "塾ニ居ル生徒。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-せう(名)【縮小】チヂマルヿ。チヒサクナルヿ。",
+        "ranges": [
+          [
+            307,
+            334
+          ]
+        ],
+        "xyxy": [
+          3042,
+          392,
+          3117,
+          1118
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018287",
+        "fields": {
+          "headword": [
+            "縮小"
+          ],
+          "reading": [
+            "しゆく-せう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "チヂマルヿ。チヒサクナルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-だい(名)【宿題】詩ノ題ニ、會日ノ數日前ニ出シ置キテ作ラシムルモノ。（席上ノ題ニ對ス）",
+        "ranges": [
+          [
+            334,
+            379
+          ]
+        ],
+        "xyxy": [
+          2911,
+          389,
+          3044,
+          1216
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018288",
+        "fields": {
+          "headword": [
+            "宿題"
+          ],
+          "reading": [
+            "しゆく-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "詩ノ題ニ、會日ノ數日前ニ出シ置キテ作ラシムルモノ。（席上ノ題ニ對ス）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-たつ(名)【熟達】熟練シ上達スルヿ。上手ニナルヿ。",
+        "ranges": [
+          [
+            379,
+            404
+          ]
+        ],
+        "xyxy": [
+          2795,
+          384,
+          2910,
+          1217
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018289",
+        "fields": {
+          "headword": [
+            "熟達"
+          ],
+          "reading": [
+            "じゆく-たつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "熟練シ上達スルヿ。上手ニナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-だん(名)【熟談】(一)善ク話シ合フヿ。(二)示談。和談。",
+        "ranges": [
+          [
+            404,
+            431
+          ]
+        ],
+        "xyxy": [
+          2665,
+          381,
+          2788,
+          1208
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018290",
+        "fields": {
+          "headword": [
+            "熟談"
+          ],
+          "reading": [
+            "じゆく-だん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "善ク話シ合フヿ。",
+            "示談。和談。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆくち(名)【朱口】魚ノ名、いせごひノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            431,
+            451
+          ]
+        ],
+        "xyxy": [
+          2596,
+          387,
+          2655,
+          1154
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018291",
+        "fields": {
+          "headword": [
+            "朱口"
+          ],
+          "reading": [
+            "しゆくち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "魚ノ名、いせごひノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-ち(名)【熟知】善ク知リ居ルヿ。",
+        "ranges": [
+          [
+            451,
+            468
+          ]
+        ],
+        "xyxy": [
+          2535,
+          382,
+          2595,
+          980
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018292",
+        "fields": {
+          "headword": [
+            "熟知"
+          ],
+          "reading": [
+            "じゆく-ち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "善ク知リ居ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-ちん(名)【宿賃】宿料ニ同ジ。",
+        "ranges": [
+          [
+            468,
+            485
+          ]
+        ],
+        "xyxy": [
+          2482,
+          387,
+          2538,
+          958
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018293",
+        "fields": {
+          "headword": [
+            "宿賃"
+          ],
+          "reading": [
+            "しゆく-ちん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "宿料ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-ぢよ(名)【淑女】德行アル女。",
+        "ranges": [
+          [
+            485,
+            500
+          ]
+        ],
+        "xyxy": [
+          2424,
+          387,
+          2482,
+          956
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018294",
+        "fields": {
+          "headword": [
+            "淑女"
+          ],
+          "reading": [
+            "しゆく-ぢよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "德行アル女。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-ちよく(名)【宿直】トノヰ。トマリバン。",
+        "ranges": [
+          [
+            501,
+            523
+          ]
+        ],
+        "xyxy": [
+          3981,
+          1274,
+          4048,
+          1938
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018295",
+        "fields": {
+          "headword": [
+            "宿直"
+          ],
+          "reading": [
+            "しゆく-ちよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トノヰ。トマリバン。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-つぎ(名)【宿繼】宿場ヨリ宿場ヘ、人馬ヲ繼ギ替ヘテ、荷ヲ送ルヿ。驛送遞送",
+        "ranges": [
+          [
+            523,
+            559
+          ]
+        ],
+        "xyxy": [
+          3855,
+          1281,
+          3977,
+          2097
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018296",
+        "fields": {
+          "headword": [
+            "宿繼"
+          ],
+          "reading": [
+            "しゆく-つぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "宿場ヨリ宿場ヘ、人馬ヲ繼ギ替ヘテ、荷ヲ送ルヿ。驛送遞送"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-てい(名)【宿酲】フツカヱヒ。",
+        "ranges": [
+          [
+            559,
+            575
+          ]
+        ],
+        "xyxy": [
+          3793,
+          1275,
+          3851,
+          1783
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018297",
+        "fields": {
+          "headword": [
+            "宿酲"
+          ],
+          "reading": [
+            "しゆく-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "フツカヱヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-てつ(名)【熟鐵】キタヒガネ。ナマガネ。（鐵ノ條ヲ見ヨ）",
+        "ranges": [
+          [
+            575,
+            605
+          ]
+        ],
+        "xyxy": [
+          3674,
+          1273,
+          3802,
+          2094
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018298",
+        "fields": {
+          "headword": [
+            "熟鐵"
+          ],
+          "reading": [
+            "じゆく-てつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キタヒガネ。ナマガネ。（鐵ノ條ヲ見ヨ）"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-どく(名)【熟讀】善ク讀ミ味フヿ。「ー玩味」",
+        "ranges": [
+          [
+            605,
+            629
+          ]
+        ],
+        "xyxy": [
+          3589,
+          1269,
+          3666,
+          2060
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018299",
+        "fields": {
+          "headword": [
+            "熟讀"
+          ],
+          "reading": [
+            "じゆく-どく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "善ク讀ミ味フヿ。「ー玩味」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-ば(名)【宿場】驛、又、宿ニ同ジ。",
+        "ranges": [
+          [
+            629,
+            646
+          ]
+        ],
+        "xyxy": [
+          3545,
+          1267,
+          3609,
+          1876
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018300",
+        "fields": {
+          "headword": [
+            "宿場"
+          ],
+          "reading": [
+            "しゆく-ば"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "驛、又、宿ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-はう(名)【祝砲】祝儀ニ放ツ大砲。",
+        "ranges": [
+          [
+            646,
+            666
+          ]
+        ],
+        "xyxy": [
+          3468,
+          1266,
+          3547,
+          1917
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018301",
+        "fields": {
+          "headword": [
+            "祝砲"
+          ],
+          "reading": [
+            "しゆく-はう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "祝儀ニ放ツ大砲。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-ばう(名)【宿坊】貴族ノ大寺ニ詣ヅルトキ、其塔頭ナドヲ休息所ニ用ヰルモノ。",
+        "ranges": [
+          [
+            666,
+            704
+          ]
+        ],
+        "xyxy": [
+          3356,
+          1267,
+          3484,
+          2090
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018302",
+        "fields": {
+          "headword": [
+            "宿坊"
+          ],
+          "reading": [
+            "しゆく-ばう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "貴族ノ大寺ニ詣ヅルトキ、其塔頭ナドヲ休息所ニ用ヰルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-はつ(名)【祝髮】〔祝、斷也〕髮ヲ剃リ去リテ佛門ニ入ルヿ。落飾。",
+        "ranges": [
+          [
+            704,
+            738
+          ]
+        ],
+        "xyxy": [
+          3229,
+          1267,
+          3357,
+          2088
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018303",
+        "fields": {
+          "headword": [
+            "祝髮"
+          ],
+          "reading": [
+            "しゆく-はつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔祝、斷也〕髮ヲ剃リ去リテ佛門ニ入ルヿ。落飾。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-ふ(名)【叔父】ヲヂ。父ノ弟。",
+        "ranges": [
+          [
+            738,
+            755
+          ]
+        ],
+        "xyxy": [
+          3164,
+          1262,
+          3225,
+          1803
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018304",
+        "fields": {
+          "headword": [
+            "叔父"
+          ],
+          "reading": [
+            "しゆく-ふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヲヂ。父ノ弟。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-ぶん(名)【祝文】祝詞ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            755,
+            775
+          ]
+        ],
+        "xyxy": [
+          3101,
+          1262,
+          3159,
+          1898
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018305",
+        "fields": {
+          "headword": [
+            "祝文"
+          ],
+          "reading": [
+            "しゆく-ぶん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "祝詞ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-へい(名)【宿弊】惡シキ習慣。",
+        "ranges": [
+          [
+            775,
+            793
+          ]
+        ],
+        "xyxy": [
+          3031,
+          1259,
+          3107,
+          1845
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018306",
+        "fields": {
+          "headword": [
+            "宿弊"
+          ],
+          "reading": [
+            "しゆく-へい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "惡シキ習慣。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-ぼ(名)【叔母】ヲバ。父ノ妹。",
+        "ranges": [
+          [
+            793,
+            810
+          ]
+        ],
+        "xyxy": [
+          2952,
+          1257,
+          3031,
+          1790
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018307",
+        "fields": {
+          "headword": [
+            "叔母"
+          ],
+          "reading": [
+            "しゆく-ぼ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヲバ。父ノ妹。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-まう(名)【宿望】久シク掛ケシ望ミ。",
+        "ranges": [
+          [
+            810,
+            830
+          ]
+        ],
+        "xyxy": [
+          2902,
+          1259,
+          2965,
+          1927
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018308",
+        "fields": {
+          "headword": [
+            "宿望"
+          ],
+          "reading": [
+            "しゆく-まう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "久シク掛ケシ望ミ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-みん(名)【熟眠】熟睡ニ同ジ。",
+        "ranges": [
+          [
+            830,
+            850
+          ]
+        ],
+        "xyxy": [
+          2841,
+          1254,
+          2915,
+          1839
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018309",
+        "fields": {
+          "headword": [
+            "熟眠"
+          ],
+          "reading": [
+            "じゆく-みん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "熟睡ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-くん(名)【主君】アルジノキミ。シユウ。主人。",
+        "ranges": [
+          [
+            850,
+            873
+          ]
+        ],
+        "xyxy": [
+          2777,
+          1257,
+          2833,
+          1972
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018310",
+        "fields": {
+          "headword": [
+            "主君"
+          ],
+          "reading": [
+            "しゆ-くん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アルジノキミ。シユウ。主人。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-や(副)【夙夜】明暮。朝夕。「ー匪レ懈、以事二一人一」",
+        "ranges": [
+          [
+            873,
+            898
+          ]
+        ],
+        "xyxy": [
+          2647,
+          1251,
+          2778,
+          2098
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018311",
+        "fields": {
+          "headword": [
+            "夙夜"
+          ],
+          "reading": [
+            "しゆく-や"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "明暮。朝夕。「ー匪レ懈、以事二一人一」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-ゆう(名)【祝融】〔祝、大也。融、明也〕(一)支那ニ、火ノ神。(二)火災。「ーノ災」",
+        "ranges": [
+          [
+            898,
+            937
+          ]
+        ],
+        "xyxy": [
+          2528,
+          1254,
+          2648,
+          2073
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018312",
+        "fields": {
+          "headword": [
+            "祝融"
+          ],
+          "reading": [
+            "しゆく-ゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "支那ニ、火ノ神。",
+            "火災。「ーノ災」"
+          ],
+          "annotations": [
+            "〔祝、大也。融、明也〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-らう(名)【宿老】(一)年功ヲ積ミタル老人。耆老(二)轉ジテ、老中、家老、年寄役ナドノ稱。",
+        "ranges": [
+          [
+            937,
+            985
+          ]
+        ],
+        "xyxy": [
+          2407,
+          1251,
+          2529,
+          2069
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018313",
+        "fields": {
+          "headword": [
+            "宿老"
+          ],
+          "reading": [
+            "しゆく-らう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "年功ヲ積ミタル老人。耆老",
+            "轉ジテ、老中、家老、年寄役ナドノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-らん(名)【熟覽】ツラツラ打チ見ルヿ。",
+        "ranges": [
+          [
+            986,
+            1006
+          ]
+        ],
+        "xyxy": [
+          3967,
+          2139,
+          4032,
+          2812
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018314",
+        "fields": {
+          "headword": [
+            "熟覽"
+          ],
+          "reading": [
+            "じゆく-らん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツラツラ打チ見ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-りよ(名)【熟慮】善ク思ヒハカルヿ。",
+        "ranges": [
+          [
+            1006,
+            1026
+          ]
+        ],
+        "xyxy": [
+          3903,
+          2140,
+          3968,
+          2769
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018315",
+        "fields": {
+          "headword": [
+            "熟慮"
+          ],
+          "reading": [
+            "じゆく-りよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "善ク思ヒハカルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-れう(名)【宿料】旅宿、寄宿ノ食料。宿賃。",
+        "ranges": [
+          [
+            1026,
+            1052
+          ]
+        ],
+        "xyxy": [
+          3836,
+          2140,
+          3918,
+          2926
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018316",
+        "fields": {
+          "headword": [
+            "宿料"
+          ],
+          "reading": [
+            "しゆく-れう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "旅宿、寄宿ノ食料。宿賃。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆく-れん(名)【熟練】學術ヲ學ビ馴レテ、巧ニナルヿ。",
+        "ranges": [
+          [
+            1052,
+            1075
+          ]
+        ],
+        "xyxy": [
+          3775,
+          2136,
+          3840,
+          2961
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018317",
+        "fields": {
+          "headword": [
+            "熟練"
+          ],
+          "reading": [
+            "じゆく-れん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "學術ヲ學ビ馴レテ、巧ニナルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆく-ろ(名)【熟路】通ヒ馴レタル路筋。",
+        "ranges": [
+          [
+            1075,
+            1093
+          ]
+        ],
+        "xyxy": [
+          3717,
+          2138,
+          3781,
+          2764
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018318",
+        "fields": {
+          "headword": [
+            "熟路"
+          ],
+          "reading": [
+            "じゆく-ろ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "通ヒ馴レタル路筋。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-くわん(名)【首卷】書物ノ首ノ卷。",
+        "ranges": [
+          [
+            1093,
+            1110
+          ]
+        ],
+        "xyxy": [
+          3650,
+          2136,
+          3714,
+          2743
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018319",
+        "fields": {
+          "headword": [
+            "首卷"
+          ],
+          "reading": [
+            "しゆ-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書物ノ首ノ卷。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆく-ゑい(名)【宿衞】宿直シテ衞ルヿ。",
+        "ranges": [
+          [
+            1110,
+            1133
+          ]
+        ],
+        "xyxy": [
+          3601,
+          2139,
+          3669,
+          2769
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018320",
+        "fields": {
+          "headword": [
+            "宿衞"
+          ],
+          "reading": [
+            "しゆく-ゑい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "宿直シテ衞ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆく-ゑん(名)【宿怨】遺恨ニ同ジ。",
+        "ranges": [
+          [
+            1133,
+            1153
+          ]
+        ],
+        "xyxy": [
+          3539,
+          2134,
+          3613,
+          2708
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018321",
+        "fields": {
+          "headword": [
+            "宿怨"
+          ],
+          "reading": [
+            "しゆく-ゑん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "遺恨ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-げふ(名)【修業】業ヲヲサムルヿ。學ビ習フヿ。稽古。",
+        "ranges": [
+          [
+            1153,
+            1181
+          ]
+        ],
+        "xyxy": [
+          3414,
+          2131,
+          3549,
+          2952
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018322",
+        "fields": {
+          "headword": [
+            "修業"
+          ],
+          "reading": [
+            "しゆ-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "業ヲヲサムルヿ。學ビ習フヿ。稽古。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆ-げふ(名)【受業】學業ノ敎ヘヲ受クルヿ。",
+        "ranges": [
+          [
+            1181,
+            1203
+          ]
+        ],
+        "xyxy": [
+          3348,
+          2128,
+          3403,
+          2811
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018323",
+        "fields": {
+          "headword": [
+            "受業"
+          ],
+          "reading": [
+            "じゆ-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "學業ノ敎ヘヲ受クルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ-げふ(名)【授業】學業ヲ敎ヘ授クルヿ。",
+        "ranges": [
+          [
+            1203,
+            1222
+          ]
+        ],
+        "xyxy": [
+          3284,
+          2128,
+          3353,
+          2787
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018324",
+        "fields": {
+          "headword": [
+            "授業"
+          ],
+          "reading": [
+            "じゆ-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "學業ヲ敎ヘ授クルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-げんじや(名)【修驗者】次條ヲ見ヨ。",
+        "ranges": [
+          [
+            1222,
+            1242
+          ]
+        ],
+        "xyxy": [
+          3215,
+          2128,
+          3275,
+          2784
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018325",
+        "fields": {
+          "headword": [
+            "修驗者"
+          ],
+          "reading": [
+            "しゆ-げんじや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "次條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-げんだう(名)【修驗道】〔優婆塞ニテ、隱ノ學ヲセズ、唯、驗ノ行ノミ修ムレバイフトゾ〕佛敎ノ一派、醍醐ノ僧、聖寶（字、多帝、寬平九年寂ス）コレヲ起シ、役公小角ヲ祖トス、胎藏界、金剛界ノ兩部ヲ旨トシ、加持祈禱ヲナシ、本地垂跡ノ說ヲ以テ、神モ事フ、コレヲ兩部神道ナドイフ、顯、密、二派、當山修驗（眞言宗、三寶院）本山修驗（天台宗、聖護院）アリ。其人ヲ修驗者トイヒ、半、頭髮ヲ薙シ、篠掛、袈裟、頭巾ヲ着ケ、大刀ヲ佩ビ、金剛杖ヲツキ、法螺ヲ吹キテ、山野ニ露宿シ、修行ス、故ニ山伏ノ名モアリ、吉野ノ大峯ニ入ルヲ先務トス。（おほみねいりノ條ヲ見ヨ）",
+        "ranges": [
+          [
+            1242,
+            1511
+          ]
+        ],
+        "xyxy": [
+          2464,
+          2128,
+          3210,
+          2952
+        ],
+        "location": "右頁下段",
+        "hold": "語源注と聖寶の割注",
+        "index_id": "GENKAI:018326",
+        "fields": {
+          "headword": [
+            "修驗道"
+          ],
+          "reading": [
+            "しゆ-げんだう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔優婆塞ニテ、隱ノ學ヲセズ、唯、驗ノ行ノミ修ムレバイフトゾ〕佛敎ノ一派、醍醐ノ僧、聖寶（字、多帝、寬平九年寂ス）コレヲ起シ、役公小角ヲ祖トス、胎藏界、金剛界ノ兩部ヲ旨トシ、加持祈禱ヲナシ、本地垂跡ノ說ヲ以テ、神モ事フ、コレヲ兩部神道ナドイフ、顯、密、二派、當山修驗（眞言宗、三寶院）本山修驗（天台宗、聖護院）アリ。其人ヲ修驗者トイヒ、半、頭髮ヲ薙シ、篠掛、袈裟、頭巾ヲ着ケ、大刀ヲ佩ビ、金剛杖ヲツキ、法螺ヲ吹キテ、山野ニ露宿シ、修行ス、故ニ山伏ノ名モアリ、吉野ノ大峯ニ入ルヲ先務トス。（おほみねいりノ條ヲ見ヨ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-ご(名)【守護】(一)護ルヿ。(二)源賴朝ノ、朝廷ニ奏シテ、警備ノ爲ニ、諸國ノ國司ニ副ヘテ置ケル職、同時ニ、莊園ニ副ヘタルヲ地頭トイヒ、皆、賴朝ノ家臣ヲ以テ補セリ。後ニ、國司、莊司、權ヲ失ヒ、守護、地頭、世襲シテ領主ノ如シ、是レ、後ノ大名小名ノ起レル所ナリ。",
+        "ranges": [
+          [
+            1511,
+            1538
+          ],
+          [
+            1539,
+            1639
+          ]
+        ],
+        "xyxy": [
+          1980,
+          422,
+          2466,
+          2923
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018327",
+        "fields": {
+          "headword": [
+            "守護"
+          ],
+          "reading": [
+            "しゆ-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "護ルヿ。",
+            "源賴朝ノ、朝廷ニ奏シテ、警備ノ爲ニ、諸國ノ國司ニ副ヘテ置ケル職、同時ニ、莊園ニ副ヘタルヲ地頭トイヒ、皆、賴朝ノ家臣ヲ以テ補セリ。後ニ、國司、莊司、權ヲ失ヒ、守護、地頭、世襲シテ領主ノ如シ、是レ、後ノ大名小名ノ起レル所ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆ-ごう(名)【准后】(一)女官ノ、皇子皇女ヲ生ミマヰラセタルナドニ、時トシテ賜ハル稱號、皇后ニ准ズル意ナリ。(二)誤テ、准三后ノ略稱。",
+        "ranges": [
+          [
+            1639,
+            1703
+          ]
+        ],
+        "xyxy": [
+          1785,
+          397,
+          1980,
+          1217
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018328",
+        "fields": {
+          "headword": [
+            "准后"
+          ],
+          "reading": [
+            "じゆ-ごう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "女官ノ、皇子皇女ヲ生ミマヰラセタルナドニ、時トシテ賜ハル稱號、皇后ニ准ズル意ナリ。",
+            "誤テ、准三后ノ略稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-ざ(名)【朱座】德川氏ノ時ニ、朱ヲ調進セシメシ所ノ稱、尙、遍ク世ニモ專賣セリ。",
+        "ranges": [
+          [
+            1703,
+            1743
+          ]
+        ],
+        "xyxy": [
+          1655,
+          389,
+          1797,
+          1216
+        ],
+        "location": "左頁上段",
+        "hold": "所ノ稱に続く文字",
+        "index_id": "GENKAI:018329",
+        "fields": {
+          "headword": [
+            "朱座"
+          ],
+          "reading": [
+            "しゆ-ざ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "德川氏ノ時ニ、朱ヲ調進セシメシ所ノ稱、尙、遍ク世ニモ專賣セリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-ざ(名)【首座】カミクラ。上座。上席。",
+        "ranges": [
+          [
+            1743,
+            1763
+          ]
+        ],
+        "xyxy": [
+          1590,
+          389,
+          1656,
+          1031
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018330",
+        "fields": {
+          "headword": [
+            "首座"
+          ],
+          "reading": [
+            "しゆ-ざ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カミクラ。上座。上席。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-ざい(名)【主宰】頭立チテツカサドルヿ。",
+        "ranges": [
+          [
+            1763,
+            1782
+          ]
+        ],
+        "xyxy": [
+          1525,
+          389,
+          1588,
+          1084
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018331",
+        "fields": {
+          "headword": [
+            "主宰"
+          ],
+          "reading": [
+            "しゆ-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "頭立チテツカサドルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-ざう(名)【酒造】酒ヲ釀シツクルヿ。",
+        "ranges": [
+          [
+            1782,
+            1799
+          ]
+        ],
+        "xyxy": [
+          1460,
+          392,
+          1524,
+          999
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018332",
+        "fields": {
+          "headword": [
+            "酒造"
+          ],
+          "reading": [
+            "しゆ-ざう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒ヲ釀シツクルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じゆ-さんぐう(名)【准三宮】攝政關白ナドニ、時トシテ授ケラルル重キ稱號、三宮ニ准ジテ、其給祿ヲ賜ハル。准三后。",
+        "ranges": [
+          [
+            1799,
+            1850
+          ]
+        ],
+        "xyxy": [
+          1285,
+          392,
+          1465,
+          1211
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018333",
+        "fields": {
+          "headword": [
+            "准三宮"
+          ],
+          "reading": [
+            "じゆ-さんぐう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "攝政關白ナドニ、時トシテ授ケラルル重キ稱號、三宮ニ准ジテ、其給祿ヲ賜ハル。准三后。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ-さんごう(名)【准三后】准三宮ニ同ジ。",
+        "ranges": [
+          [
+            1850,
+            1873
+          ]
+        ],
+        "xyxy": [
+          1219,
+          387,
+          1295,
+          1083
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018334",
+        "fields": {
+          "headword": [
+            "准三后"
+          ],
+          "reading": [
+            "じゆ-さんごう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "准三宮ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-し(名)【殊死】必死ニ同ジ。「ーシテ戰フ」",
+        "ranges": [
+          [
+            1873,
+            1893
+          ]
+        ],
+        "xyxy": [
+          1152,
+          389,
+          1216,
+          1103
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018335",
+        "fields": {
+          "headword": [
+            "殊死"
+          ],
+          "reading": [
+            "しゆ-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "必死ニ同ジ。「ーシテ戰フ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-じ(名)【朱字】印ノ文字ノ部ヲ凸ク刻リテ、朱肉ニテ押セバ、字ノ朱色ニ現ハルルモノ。朱文又、字ヲ凹クシテ、白ク現ハスヲ白字トイフ。白文",
+        "ranges": [
+          [
+            1893,
+            1961
+          ]
+        ],
+        "xyxy": [
+          958,
+          384,
+          1163,
+          1212
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018336",
+        "fields": {
+          "headword": [
+            "朱字"
+          ],
+          "reading": [
+            "しゆ-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "印ノ文字ノ部ヲ凸ク刻リテ、朱肉ニテ押セバ、字ノ朱色ニ現ハルルモノ。朱文又、字ヲ凹クシテ、白ク現ハスヲ白字トイフ。白文"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-じん(名)【主人】(一)家ノ主。アルジ。(二)己ガ仕フル君。シユウ。",
+        "ranges": [
+          [
+            1961,
+            1995
+          ]
+        ],
+        "xyxy": [
+          839,
+          382,
+          974,
+          1212
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018337",
+        "fields": {
+          "headword": [
+            "主人"
+          ],
+          "reading": [
+            "しゆ-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "家ノ主。アルジ。",
+            "己ガ仕フル君。シユウ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-しや(名)【取捨】取ルト、捨ツルト。用ヰルト、用ヰヌト。",
+        "ranges": [
+          [
+            1995,
+            2025
+          ]
+        ],
+        "xyxy": [
+          722,
+          384,
+          835,
+          1205
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018338",
+        "fields": {
+          "headword": [
+            "取捨"
+          ],
+          "reading": [
+            "しゆ-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "取ルト、捨ツルト。用ヰルト、用ヰヌト。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ-しや(名)【儒者】儒ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2025,
+            2043
+          ]
+        ],
+        "xyxy": [
+          642,
+          379,
+          713,
+          948
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:018339",
+        "fields": {
+          "headword": [
+            "儒者"
+          ],
+          "reading": [
+            "じゆ-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "儒ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-しやう(名)【首唱】初ニ唱フルヿ。言ヒ出スヿ。",
+        "ranges": [
+          [
+            2044,
+            2069
+          ]
+        ],
+        "xyxy": [
+          2214,
+          1267,
+          2275,
+          2004
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018340",
+        "fields": {
+          "headword": [
+            "首唱"
+          ],
+          "reading": [
+            "しゆ-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "初ニ唱フルヿ。言ヒ出スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-しやう(名)【首相】首座ニ居ル宰相。",
+        "ranges": [
+          [
+            2069,
+            2087
+          ]
+        ],
+        "xyxy": [
+          2158,
+          1265,
+          2214,
+          1909
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018341",
+        "fields": {
+          "headword": [
+            "首相"
+          ],
+          "reading": [
+            "しゆ-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "首座ニ居ル宰相。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-しやう(名)【主將】總大將。",
+        "ranges": [
+          [
+            2087,
+            2102
+          ]
+        ],
+        "xyxy": [
+          2095,
+          1262,
+          2156,
+          1781
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018342",
+        "fields": {
+          "headword": [
+            "主將"
+          ],
+          "reading": [
+            "しゆ-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "總大將。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-じやう(名)【主上】天子ヲ其御身ニ就キテ指シ呼ビ奉ル語。上",
+        "ranges": [
+          [
+            2102,
+            2133
+          ]
+        ],
+        "xyxy": [
+          1972,
+          1258,
+          2094,
+          2081
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018343",
+        "fields": {
+          "headword": [
+            "主上"
+          ],
+          "reading": [
+            "しゆ-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天子ヲ其御身ニ就キテ指シ呼ビ奉ル語。上"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-じやう(名)【衆生】佛經ノ語、モロモロノ生ケルモノ。世上ノアラユル動物。",
+        "ranges": [
+          [
+            2133,
+            2170
+          ]
+        ],
+        "xyxy": [
+          1842,
+          1259,
+          1963,
+          2082
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018344",
+        "fields": {
+          "headword": [
+            "衆生"
+          ],
+          "reading": [
+            "しゆ-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛經ノ語、モロモロノ生ケルモノ。世上ノアラユル動物。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-じやく(名)朱雀ニ同ジ。四神ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2170,
+            2192
+          ]
+        ],
+        "xyxy": [
+          1774,
+          1259,
+          1832,
+          1981
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018345",
+        "fields": {
+          "headword": [
+            "しゆ-じやく"
+          ],
+          "reading": [
+            "しゆ-じやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朱雀ニ同ジ。四神ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-じゆ(名)【侏儒】背ノ低キ人ノ稱。一寸法師。",
+        "ranges": [
+          [
+            2192,
+            2215
+          ]
+        ],
+        "xyxy": [
+          1706,
+          1259,
+          1768,
+          2043
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018346",
+        "fields": {
+          "headword": [
+            "侏儒"
+          ],
+          "reading": [
+            "しゆ-じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "背ノ低キ人ノ稱。一寸法師。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-じゆ(副)【種種】クサグサ。サマザマ。イロイロ。",
+        "ranges": [
+          [
+            2215,
+            2238
+          ]
+        ],
+        "xyxy": [
+          1646,
+          1259,
+          1703,
+          1959
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018347",
+        "fields": {
+          "headword": [
+            "種種"
+          ],
+          "reading": [
+            "しゆ-じゆ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "クサグサ。サマザマ。イロイロ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-しよう(名)【殊勝】(一)佛經ノ語、殊ニ勝レタルヿ。德ノ驚歎スベキヿ。(二)ケナゲナルヿ。神妙。奇特。",
+        "ranges": [
+          [
+            2238,
+            2291
+          ]
+        ],
+        "xyxy": [
+          1515,
+          1259,
+          1653,
+          2079
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018348",
+        "fields": {
+          "headword": [
+            "殊勝"
+          ],
+          "reading": [
+            "しゆ-しよう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛經ノ語、殊ニ勝レタルヿ。德ノ驚歎スベキヿ。",
+            "ケナゲナルヿ。神妙。奇特。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-しよく(名)【酒色】飮酒ト女色ト。「ーニ耽ル」",
+        "ranges": [
+          [
+            2291,
+            2314
+          ]
+        ],
+        "xyxy": [
+          1454,
+          1257,
+          1515,
+          2043
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018349",
+        "fields": {
+          "headword": [
+            "酒色"
+          ],
+          "reading": [
+            "しゆ-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "飮酒ト女色ト。「ーニ耽ル」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-しよく(名)【殊色】勝レタル容姿。「ーアリ」",
+        "ranges": [
+          [
+            2314,
+            2336
+          ]
+        ],
+        "xyxy": [
+          1394,
+          1259,
+          1468,
+          1985
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018350",
+        "fields": {
+          "headword": [
+            "殊色"
+          ],
+          "reading": [
+            "しゆ-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "勝レタル容姿。「ーアリ」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆす(名)【繻子】絹布ノ一種、地、厚クシテ甚ダ光澤多キモノ、緯ヲ經ノ間ニ隱シテ織ル。八絲緞",
+        "ranges": [
+          [
+            2336,
+            2381
+          ]
+        ],
+        "xyxy": [
+          1269,
+          1257,
+          1389,
+          2073
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018351",
+        "fields": {
+          "headword": [
+            "繻子"
+          ],
+          "reading": [
+            "しゆす"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "絹布ノ一種、地、厚クシテ甚ダ光澤多キモノ、緯ヲ經ノ間ニ隱シテ織ル。八絲緞"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-す(他動・不規・二)【修】ヲサム。オコナフ。「法ヲー」",
+        "ranges": [
+          [
+            2381,
+            2425
+          ]
+        ],
+        "xyxy": [
+          1148,
+          1262,
+          1272,
+          2076
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018352",
+        "fields": {
+          "headword": [
+            "修"
+          ],
+          "reading": [
+            "しゆ-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "ヲサム。オコナフ。「法ヲー」"
+          ]
+        }
+      },
+      {
+        "quote": "じゆず(名)【數珠】ずずニ同ジ。",
+        "ranges": [
+          [
+            2425,
+            2437
+          ]
+        ],
+        "xyxy": [
+          1070,
+          1251,
+          1151,
+          1746
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018353",
+        "fields": {
+          "headword": [
+            "數珠"
+          ],
+          "reading": [
+            "じゆず"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ずずニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆず-かけばと(名)【數珠掛鳩】ずずかけばとニ同ジ。",
+        "ranges": [
+          [
+            2437,
+            2463
+          ]
+        ],
+        "xyxy": [
+          961,
+          1251,
+          1079,
+          2074
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018354",
+        "fields": {
+          "headword": [
+            "數珠掛鳩"
+          ],
+          "reading": [
+            "じゆず-かけばと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ずずかけばとニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆすずり(名)【朱硯】朱墨ヲ研ルニ用ヰル硯。",
+        "ranges": [
+          [
+            2463,
+            2485
+          ]
+        ],
+        "xyxy": [
+          883,
+          1254,
+          949,
+          1987
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018355",
+        "fields": {
+          "headword": [
+            "朱硯"
+          ],
+          "reading": [
+            "しゆすずり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "朱墨ヲ研ルニ用ヰル硯。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆずみ(名)【朱墨】辰砂ト銀朱トヲ、秦皮ノ水ニテ、膠ニ和シテ固メタルモノ、研リテ朱色ノ書畫ナドヲカク。朱錠子",
+        "ranges": [
+          [
+            2485,
+            2540
+          ]
+        ],
+        "xyxy": [
+          703,
+          1249,
+          884,
+          2068
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018356",
+        "fields": {
+          "headword": [
+            "朱墨"
+          ],
+          "reading": [
+            "しゆずみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "辰砂ト銀朱トヲ、秦皮ノ水ニテ、膠ニ和シテ固メタルモノ、研リテ朱色ノ書畫ナドヲカク。朱錠子"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ-すゐ(名)【入水】自ラ水ニ入リテ死スルヿ。身投。自水。投身",
+        "ranges": [
+          [
+            2540,
+            2566
+          ],
+          [
+            2567,
+            2572
+          ]
+        ],
+        "xyxy": [
+          634,
+          1246,
+          2251,
+          2367
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:018357",
+        "fields": {
+          "headword": [
+            "入水"
+          ],
+          "reading": [
+            "じゆ-すゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "自ラ水ニ入リテ死スルヿ。身投。自水。投身"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-せい(名)【酒精】アルコオル。燒酎。",
+        "ranges": [
+          [
+            2572,
+            2592
+          ]
+        ],
+        "xyxy": [
+          2146,
+          2126,
+          2207,
+          2701
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018358",
+        "fields": {
+          "headword": [
+            "酒精"
+          ],
+          "reading": [
+            "しゆ-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アルコオル。燒酎。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-ぜい(名)【酒稅】酒ヲ賣買スルニ課スル稅。",
+        "ranges": [
+          [
+            2592,
+            2612
+          ]
+        ],
+        "xyxy": [
+          2079,
+          2123,
+          2149,
+          2833
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018359",
+        "fields": {
+          "headword": [
+            "酒稅"
+          ],
+          "reading": [
+            "しゆ-ぜい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒ヲ賣買スルニ課スル稅。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-せいたう(名)【壽星桃】カラモモ。",
+        "ranges": [
+          [
+            2612,
+            2630
+          ]
+        ],
+        "xyxy": [
+          2022,
+          2123,
+          2085,
+          2695
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018360",
+        "fields": {
+          "headword": [
+            "壽星桃"
+          ],
+          "reading": [
+            "しゆ-せいたう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カラモモ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-せき(名)【酒席】酒宴ノ席。",
+        "ranges": [
+          [
+            2630,
+            2646
+          ]
+        ],
+        "xyxy": [
+          1962,
+          2126,
+          2015,
+          2631
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018361",
+        "fields": {
+          "headword": [
+            "酒席"
+          ],
+          "reading": [
+            "しゆ-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒宴ノ席。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-せき(名)【手跡】フデノアト。其人ノ書キタル文字。墨蹟",
+        "ranges": [
+          [
+            2646,
+            2674
+          ]
+        ],
+        "xyxy": [
+          1837,
+          2123,
+          1955,
+          2952
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018362",
+        "fields": {
+          "headword": [
+            "手跡"
+          ],
+          "reading": [
+            "しゆ-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "フデノアト。其人ノ書キタル文字。墨蹟"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-せきえい(名)【酒石英】葡萄酒ヲ貯ヘタル樽ノ中ニ自ラ生ズルモノ、形、色、共ニ石英ニ似タリ、酒石酸ニ製ス。",
+        "ranges": [
+          [
+            2674,
+            2725
+          ]
+        ],
+        "xyxy": [
+          1639,
+          2122,
+          1827,
+          2941
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018363",
+        "fields": {
+          "headword": [
+            "酒石英"
+          ],
+          "reading": [
+            "しゆ-せきえい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "葡萄酒ヲ貯ヘタル樽ノ中ニ自ラ生ズルモノ、形、色、共ニ石英ニ似タリ、酒石酸ニ製ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆせき-さん(名)【酒石酸】酒石英ニテ製スル藥品、甚ダ酸シ。",
+        "ranges": [
+          [
+            2725,
+            2751
+          ]
+        ],
+        "xyxy": [
+          1513,
+          2123,
+          1630,
+          2934
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018364",
+        "fields": {
+          "headword": [
+            "酒石酸"
+          ],
+          "reading": [
+            "しゆせき-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒石英ニテ製スル藥品、甚ダ酸シ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-ぜん(名)修繕ニ同ジ。",
+        "ranges": [
+          [
+            2751,
+            2764
+          ]
+        ],
+        "xyxy": [
+          1447,
+          2120,
+          1505,
+          2555
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018365",
+        "fields": {
+          "headword": [
+            "しゆ-ぜん"
+          ],
+          "reading": [
+            "しゆ-ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "修繕ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ-ぜん(名)【受禪】帝位ノ讓ヲ受ケタマフヿ。（卽位ノ條ヲ見ヨ）",
+        "ranges": [
+          [
+            2764,
+            2798
+          ]
+        ],
+        "xyxy": [
+          1329,
+          2118,
+          1455,
+          2931
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018366",
+        "fields": {
+          "headword": [
+            "受禪"
+          ],
+          "reading": [
+            "じゆ-ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝位ノ讓ヲ受ケタマフヿ。（卽位ノ條ヲ見ヨ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆぜん-かん(名)【主膳監】春宮坊ニ屬シテ、皇太子ノ御膳ノ事ヲ掌ル監、四等ノ官ハ、正、祐、（判官ヲ闕ク）令史ノミナリ。",
+        "ranges": [
+          [
+            2798,
+            2858
+          ]
+        ],
+        "xyxy": [
+          1142,
+          2117,
+          1324,
+          2934
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018367",
+        "fields": {
+          "headword": [
+            "主膳監"
+          ],
+          "reading": [
+            "しゆぜん-かん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "春宮坊ニ屬シテ、皇太子ノ御膳ノ事ヲ掌ル監、四等ノ官ハ、正、祐、（判官ヲ闕ク）令史ノミナリ。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-ぜんじ(名)【修禪寺】伊豆ノ修禪寺ノ地ヨリ出ヅル紙ノ名。",
+        "ranges": [
+          [
+            2858,
+            2888
+          ]
+        ],
+        "xyxy": [
+          1011,
+          2115,
+          1135,
+          2936
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018368",
+        "fields": {
+          "headword": [
+            "修禪寺"
+          ],
+          "reading": [
+            "しゆ-ぜんじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "伊豆ノ修禪寺ノ地ヨリ出ヅル紙ノ名。"
+          ]
+        }
+      },
+      {
+        "quote": "じゆ-せんし(名)【鑄錢司】古ヘ、錢ヲ鑄造ルヿヲ掌ル司。",
+        "ranges": [
+          [
+            2888,
+            2915
+          ]
+        ],
+        "xyxy": [
+          892,
+          2115,
+          1019,
+          2932
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018369",
+        "fields": {
+          "headword": [
+            "鑄錢司"
+          ],
+          "reading": [
+            "じゆ-せんし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古ヘ、錢ヲ鑄造ルヿヲ掌ル司。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しゆ-せんど(名)【守錢奴】金持ノ吝キヲ罵リイフ語。",
+        "ranges": [
+          [
+            2915,
+            2939
+          ]
+        ],
+        "xyxy": [
+          757,
+          2110,
+          876,
+          2932
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018370",
+        "fields": {
+          "headword": [
+            "守錢奴"
+          ],
+          "reading": [
+            "しゆ-せんど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "金持ノ吝キヲ罵リイフ語。"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-そ(名)【首鼠】ドチラツカズナルヿ。「ー兩端」",
+        "ranges": [
+          [
+            2939,
+            2962
+          ]
+        ],
+        "xyxy": [
+          690,
+          2112,
+          749,
+          2843
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018371",
+        "fields": {
+          "headword": [
+            "首鼠"
+          ],
+          "reading": [
+            "しゆ-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ドチラツカズナルヿ。「ー兩端」"
+          ]
+        }
+      },
+      {
+        "quote": "しゆ-そ(名)【呪詛】呪ヒ詛フヿ。",
+        "ranges": [
+          [
+            2962,
+            2976
+          ]
+        ],
+        "xyxy": [
+          624,
+          2112,
+          685,
+          2610
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:018372",
+        "fields": {
+          "headword": [
+            "呪詛"
+          ],
+          "reading": [
+            "しゆ-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "呪ヒ詛フヿ。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "しゆく-じゆ(名)【宿儒】博學年功ノ儒者。しゆく-しよ(名)【宿所】ヤドルトコロ。住ム家。スマヒ。しゆく-す(自動・不規・二)【宿】ヤドル。泊ル。",
+    "しゆく-す(他動・不規・二)【祝】〔祝スノ誤〕イハフ。コトブク。賀",
+    "じゆく-す(自動・不規・二)【熟】(一)煮ラレテ成ル。(二)熟ム。〓。（稻、果ナドニ）(三)雜リテ熟ル。（釀ス物ナドニ）(四)全ク調フ。十分ニ成ル。「相談ー」(五)爲ルニ馴ル。巧ニナル。上手ニナル。熟練ス、練磨ス。（學術ナドニ）",
+    "しゆく-すゐ(名)【宿醉】フツカヱヒ。じゆく-すゐ(名)【熟睡】靜ニ善ク寐入ルヿ。熟眠。じゆく-すゐ(名)【熟醉】十分ニ醉フヿ。",
+    "じゆく-せい(名)【塾生】塾ニ居ル生徒。しゆく-せう(名)【縮小】チヂマルヿ。チヒサクナルヿ。しゆく-だい(名)【宿題】詩ノ題ニ、會日ノ數日前ニ出シ置キテ作ラシムルモノ。（席上ノ題ニ對ス）",
+    "じゆく-たつ(名)【熟達】熟練シ上達スルヿ。上手ニナルヿ。",
+    "じゆく-だん(名)【熟談】(一)善ク話シ合フヿ。(二)示談。和談。",
+    "しゆくち(名)【朱口】魚ノ名、いせごひノ條ヲ見ヨ。じゆく-ち(名)【熟知】善ク知リ居ルヿ。しゆく-ちん(名)【宿賃】宿料ニ同ジ。",
+    "しゆく-ぢよ(名)【淑女】德行アル女。",
+    "しゆく-ちよく(名)【宿直】トノヰ。トマリバン。しゆく-つぎ(名)【宿繼】宿場ヨリ宿場ヘ、人馬ヲ繼ギ替ヘテ、荷ヲ送ルヿ。驛送遞送しゆく-てい(名)【宿酲】フツカヱヒ。",
+    "じゆく-てつ(名)【熟鐵】キタヒガネ。ナマガネ。（鐵ノ條ヲ見ヨ）じゆく-どく(名)【熟讀】善ク讀ミ味フヿ。「ー玩味」しゆく-ば(名)【宿場】驛、又、宿ニ同ジ。",
+    "しゆく-はう(名)【祝砲】祝儀ニ放ツ大砲。しゆく-ばう(名)【宿坊】貴族ノ大寺ニ詣ヅルトキ、其塔頭ナドヲ休息所ニ用ヰルモノ。しゆく-はつ(名)【祝髮】〔祝、斷也〕髮ヲ剃リ去リテ佛門ニ入ルヿ。落飾。",
+    "しゆく-ふ(名)【叔父】ヲヂ。父ノ弟。しゆく-ぶん(名)【祝文】祝詞ノ條ヲ見ヨ。しゆく-へい(名)【宿弊】惡シキ習慣。",
+    "しゆく-ぼ(名)【叔母】ヲバ。父ノ妹。しゆく-まう(名)【宿望】久シク掛ケシ望ミ。じゆく-みん(名)【熟眠】熟睡ニ同ジ。",
+    "しゆ-くん(名)【主君】アルジノキミ。シユウ。主人。しゆく-や(副)【夙夜】明暮。朝夕。「ー匪レ懈、以事二一人一」",
+    "しゆく-ゆう(名)【祝融】〔祝、大也。融、明也〕(一)支那ニ、火ノ神。(二)火災。「ーノ災」",
+    "しゆく-らう(名)【宿老】(一)年功ヲ積ミタル老人。耆老(二)轉ジテ、老中、家老、年寄役ナドノ稱。",
+    "じゆく-らん(名)【熟覽】ツラツラ打チ見ルヿ。じゆく-りよ(名)【熟慮】善ク思ヒハカルヿ。しゆく-れう(名)【宿料】旅宿、寄宿ノ食料。宿賃。",
+    "じゆく-れん(名)【熟練】學術ヲ學ビ馴レテ、巧ニナルヿ。じゆく-ろ(名)【熟路】通ヒ馴レタル路筋。しゆ-くわん(名)【首卷】書物ノ首ノ卷。",
+    "しゆく-ゑい(名)【宿衞】宿直シテ衞ルヿ。しゆく-ゑん(名)【宿怨】遺恨ニ同ジ。しゆ-げふ(名)【修業】業ヲヲサムルヿ。學ビ習フヿ。稽古。",
+    "じゆ-げふ(名)【受業】學業ノ敎ヘヲ受クルヿ。じゆ-げふ(名)【授業】學業ヲ敎ヘ授クルヿ。しゆ-げんじや(名)【修驗者】次條ヲ見ヨ。",
+    "しゆ-げんだう(名)【修驗道】〔優婆塞ニテ、隱ノ學ヲセズ、唯、驗ノ行ノミ修ムレバイフトゾ〕佛敎ノ一派、醍醐ノ僧、聖寶（字、多帝、寬平九年寂ス）コレヲ起シ、役公小角ヲ祖トス、胎藏界、金剛界ノ兩部ヲ旨トシ、加持祈禱ヲナシ、本地垂跡ノ說ヲ以テ、神モ事フ、コレヲ兩部神道ナドイフ、顯、密、二派、當山修驗（眞言宗、三寶院）本山修驗（天台宗、聖護院）アリ。其人ヲ修驗者トイヒ、半、頭髮ヲ薙シ、篠掛、袈裟、頭巾ヲ着ケ、大刀ヲ佩ビ、金剛杖ヲツキ、法螺ヲ吹キテ、山野ニ露宿シ、修行ス、故ニ山伏ノ名モアリ、吉野ノ大峯ニ入ルヲ先務トス。（おほみねいりノ條ヲ見ヨ）",
+    "しゆ-ご(名)【守護】(一)護ルヿ。(二)源賴朝ノ、朝廷ニ奏シテ、警備ノ爲ニ、諸國ノ國司ニ副ヘテ置ケル職、同時ニ、莊園ニ副ヘタルヲ地頭トイヒ、皆、賴朝ノ家臣ヲ以テ補セリ。後ニ、國司、莊司、權ヲ失ヒ、守護、地頭、世襲シテ領主ノ如シ、是レ、後ノ大名小名ノ起レル所ナリ。",
+    "じゆ-ごう(名)【准后】(一)女官ノ、皇子皇女ヲ生ミマヰラセタルナドニ、時トシテ賜ハル稱號、皇后ニ准ズル意ナリ。(二)誤テ、准三后ノ略稱。",
+    "しゆ-ざ(名)【朱座】德川氏ノ時ニ、朱ヲ調進セシメシ所ノ稱、尙、遍ク世ニモ專賣セリ。",
+    "しゆ-ざ(名)【首座】カミクラ。上座。上席。しゆ-ざい(名)【主宰】頭立チテツカサドルヿ。しゆ-ざう(名)【酒造】酒ヲ釀シツクルヿ。",
+    "じゆ-さんぐう(名)【准三宮】攝政關白ナドニ、時トシテ授ケラルル重キ稱號、三宮ニ准ジテ、其給祿ヲ賜ハル。准三后。じゆ-さんごう(名)【准三后】准三宮ニ同ジ。しゆ-し(名)【殊死】必死ニ同ジ。「ーシテ戰フ」",
+    "しゆ-じ(名)【朱字】印ノ文字ノ部ヲ凸ク刻リテ、朱肉ニテ押セバ、字ノ朱色ニ現ハルルモノ。朱文又、字ヲ凹クシテ、白ク現ハスヲ白字トイフ。白文",
+    "しゆ-じん(名)【主人】(一)家ノ主。アルジ。(二)己ガ仕フル君。シユウ。",
+    "しゆ-しや(名)【取捨】取ルト、捨ツルト。用ヰルト、用ヰヌト。じゆ-しや(名)【儒者】儒ノ條ヲ見ヨ。",
+    "しゆ-しやう(名)【首唱】初ニ唱フルヿ。言ヒ出スヿ。しゆ-しやう(名)【首相】首座ニ居ル宰相。しゆ-しやう(名)【主將】總大將。",
+    "しゆ-じやう(名)【主上】天子ヲ其御身ニ就キテ指シ呼ビ奉ル語。上しゆ-じやう(名)【衆生】佛經ノ語、モロモロノ生ケルモノ。世上ノアラユル動物。しゆ-じやく(名)朱雀ニ同ジ。四神ノ條ヲ見ヨ。",
+    "しゆ-じゆ(名)【侏儒】背ノ低キ人ノ稱。一寸法師。しゆ-じゆ(副)【種種】クサグサ。サマザマ。イロイロ。",
+    "しゆ-しよう(名)【殊勝】(一)佛經ノ語、殊ニ勝レタルヿ。德ノ驚歎スベキヿ。(二)ケナゲナルヿ。神妙。奇特。",
+    "しゆ-しよく(名)【酒色】飮酒ト女色ト。「ーニ耽ル」しゆ-しよく(名)【殊色】勝レタル容姿。「ーアリ」しゆす(名)【繻子】絹布ノ一種、地、厚クシテ甚ダ光澤多キモノ、緯ヲ經ノ間ニ隱シテ織ル。八絲緞",
+    "しゆ-す(他動・不規・二)【修】ヲサム。オコナフ。「法ヲー」じゆず(名)【數珠】ずずニ同ジ。じゆず-かけばと(名)【數珠掛鳩】ずずかけばとニ同ジ。",
+    "しゆすずり(名)【朱硯】朱墨ヲ研ルニ用ヰル硯。しゆずみ(名)【朱墨】辰砂ト銀朱トヲ、秦皮ノ水ニテ、膠ニ和シテ固メタルモノ、研リテ朱色ノ書畫ナドヲカク。朱錠子じゆ-すゐ(名)【入水】自ラ水ニ入リテ死スルヿ。身投。自水。投身",
+    "しゆ-せい(名)【酒精】アルコオル。燒酎。しゆ-ぜい(名)【酒稅】酒ヲ賣買スルニ課スル稅。しゆ-せいたう(名)【壽星桃】カラモモ。",
+    "しゆ-せき(名)【酒席】酒宴ノ席。しゆ-せき(名)【手跡】フデノアト。其人ノ書キタル文字。墨蹟しゆ-せきえい(名)【酒石英】葡萄酒ヲ貯ヘタル樽ノ中ニ自ラ生ズルモノ、形、色、共ニ石英ニ似タリ、酒石酸ニ製ス。",
+    "しゆせき-さん(名)【酒石酸】酒石英ニテ製スル藥品、甚ダ酸シ。しゆ-ぜん(名)修繕ニ同ジ。じゆ-ぜん(名)【受禪】帝位ノ讓ヲ受ケタマフヿ。（卽位ノ條ヲ見ヨ）",
+    "しゆぜん-かん(名)【主膳監】春宮坊ニ屬シテ、皇太子ノ御膳ノ事ヲ掌ル監、四等ノ官ハ、正、祐、（判官ヲ闕ク）令史ノミナリ。しゆ-ぜんじ(名)【修禪寺】伊豆ノ修禪寺ノ地ヨリ出ヅル紙ノ名。じゆ-せんし(名)【鑄錢司】古ヘ、錢ヲ鑄造ルヿヲ掌ル司。",
+    "しゆ-せんど(名)【守錢奴】金持ノ吝キヲ罵リイフ語。しゆ-そ(名)【首鼠】ドチラツカズナルヿ。「ー兩端」しゆ-そ(名)【呪詛】呪ヒ詛フヿ。"
+  ],
+  "sheet_sha256": "a0694df21e2c1934277e80263c3b62681943335cba100fdbc9cc740722552613",
+  "index_rows": 95,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

@@ -79,7 +79,7 @@ export const machineExtractionSchema = z.object({
   image_reference:z.object({category:z.string(),ocr_boxes:z.array(z.number().int()),review_status:z.literal('ai_unreviewed'),
     deferred_field:z.enum(['reading','annotations','side_note']).optional()}).optional(),
   source_entry_key:z.string(),record_sha256:z.string(),run_id:z.string(),import_id:z.string(),
-  engine:z.literal('LangExtract'),engine_version:z.string(),provider:z.string(),model:z.string(),
+  engine:z.enum(['LangExtract','NDL-coordinate']),engine_version:z.string(),provider:z.string(),model:z.string(),
   model_versions:z.array(z.string()),prompt_version:z.string(),review_status:z.literal('provisional'),
   definition_status:z.enum(['extracted','not_extracted']),raw_text:z.string(),raw_highlights:positions,
   citations:z.array(citation).min(1),
@@ -100,10 +100,10 @@ export const headwordIndexSchema = z.object({
  location:z.string(),fields:z.record(z.string(),z.string()),citations:z.array(citation).min(1),
 });
 export const sourceTranscriptionSchema = z.object({
- entry_id:z.string(),dataset:z.enum(['jiruisho','bunmei']),title:z.string(),version:z.string(),snapshot_date:z.string(),
+ entry_id:z.string(),dataset:z.enum(['jiruisho','bunmei','kwrs']),title:z.string(),version:z.string(),snapshot_date:z.string(),
  url:externalUrl,entry_url:externalUrl,license:rights,credit:z.string(),creator:z.string(),changes:z.string(),
  readings:z.array(z.object({kind:z.enum(['headword_reading','character_reading']),label:z.string(),original:z.string(),character_position:z.number().int().positive().nullable()})),
- note_status:z.enum(['present','not_in_dataset']),fields:z.array(z.object({label:z.string(),value:z.string()})),
+ derived_headword:z.boolean().optional(),note_status:z.enum(['present','not_in_dataset']),fields:z.array(z.object({label:z.string(),value:z.string()})),
  citations:z.array(citation).min(1),
 });
 export const entrySchema = z.object({
@@ -153,6 +153,7 @@ export const entrySchema = z.object({
 export type Entry = z.infer<typeof entrySchema>;
 export const searchRow = z.object({
   id: identifier,
+  ndl_page_url: z.string().regex(/^https:\/\/dl\.ndl\.go\.jp\/pid\/[1-9]\d*\/1\/[1-9]\d*$/).nullish(),
   headword: z.string(),
   reading: z.string().nullable(),
   part_of_speech: z.string().nullable(),

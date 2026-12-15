@@ -1,0 +1,2371 @@
+{
+  "run_id": "850b05bc65391bbe66642f7a50931ccde9e43c06b373d91e31f675817db98aa6",
+  "metrics": {
+    "aligned": 57,
+    "clear": 51,
+    "definition_matches": 51,
+    "definitions": 51,
+    "eligible": 51,
+    "explicit_readings": 51,
+    "field_matches": 57,
+    "head_matches": 51,
+    "held": 6,
+    "missing": 0,
+    "outputs": 57,
+    "pair_matches": 51,
+    "reading_matches": 51,
+    "slots": 57,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/285",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 57,
+    "publication_holds": 3,
+    "published": 48,
+    "held": 9,
+    "published_senses": 50
+  },
+  "validation": {
+    "entries": 51,
+    "errors": 6,
+    "missing_chunks": 0,
+    "report_id": "a4b0a18e3d31ae9ad18e153fc3156ee89f50ec9e37c29d168494427a64374a6b",
+    "run_id": "850b05bc65391bbe66642f7a50931ccde9e43c06b373d91e31f675817db98aa6",
+    "status": "image_check_partial",
+    "uncovered_spans": 6
+  },
+  "publication": {
+    "bound_entries": 48,
+    "database_written": true,
+    "entries": 48,
+    "entry_ids": [
+      "1081820815826661954",
+      "449757852846031665",
+      "461195676805754553",
+      "959908384655038588",
+      "589503083423855604",
+      "599543683558218773",
+      "597380318189388424",
+      "417718161130139830",
+      "357622945120707972",
+      "1036449098176646176",
+      "246818091619572982",
+      "44289146270257319",
+      "944771443878066080",
+      "451258334012024327",
+      "649087718282397209",
+      "887594495706198780",
+      "143234410821524292",
+      "741110574821556625",
+      "92210345647753335",
+      "229583411332321302",
+      "983693538213434548",
+      "439516106627471155",
+      "794600391673465168",
+      "635737222399337944",
+      "963665991846355770",
+      "1000214853397679574",
+      "895156443316891881",
+      "531600959757692835",
+      "585679204100468675",
+      "123528008979397508",
+      "830495857437252598",
+      "778606370518605150",
+      "358923004987074026",
+      "725656689581365195",
+      "1076722331050535257",
+      "1124547461708267507",
+      "300857069652954977",
+      "869063419140188018",
+      "884093137710357078",
+      "606247357919207841",
+      "646611758961185339",
+      "363585088036366659",
+      "468370676824558151",
+      "632086963728915232",
+      "253939680359887870",
+      "637349300735423093",
+      "280769630412443467",
+      "62751550510372196"
+    ],
+    "errors": [
+      {
+        "existing_ids": [
+          "320516830627799398"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:0f591a72e39821b0597aea0f7ed61d929dadd0ddb0fa7589c5b9f11976a6cd71"
+      },
+      {
+        "existing_ids": [
+          "320516830627799398"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:a16f8d4bdbe67727e6d6775b2c3fc598e3649997ed29c650238c38c960c3cb32"
+      },
+      {
+        "existing_ids": [
+          "121483297223120481"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:313ba3b218a91c9634300bd1fc5b4ba9853e1b28dfb03830c8ebe33c76391348"
+      }
+    ],
+    "image_drafts": {
+      "1000214853397679574": {
+        "draft_sha256": "81d69de4f1b304749e037793941a906d1b31d219f7081aaadd000afdb4a477d8",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015723",
+        "ocr_boxes": [
+          310,
+          309,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1036449098176646176": {
+        "draft_sha256": "5fd8c26749e1b4974e191d33e8d363122d3c56f20f774b18f25e518492ba5d8d",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015706",
+        "ocr_boxes": [
+          118,
+          119,
+          120,
+          121,
+          122,
+          123
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1076722331050535257": {
+        "draft_sha256": "c0ea29789a7f4400ad1b730eb62e16750218dabfe7add5b2a5243f5aa5912c6e",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015732",
+        "ocr_boxes": [
+          370,
+          371,
+          372
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1081820815826661954": {
+        "draft_sha256": "5cad173585046bdb7c60fb422e75079514bbcd09af7b6f54878a726740d7e5fb",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015694",
+        "ocr_boxes": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1124547461708267507": {
+        "draft_sha256": "1213cdb9264c62314ddb4473b1c5c04fed740412d03d9bce66047bd3a9379e91",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015733",
+        "ocr_boxes": [
+          374,
+          373,
+          375,
+          376,
+          377
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "123528008979397508": {
+        "draft_sha256": "2e9096e8d2293ebf31ee47fad1db9552e7314cdecd5204334d1fe449e3394f92",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015727",
+        "ocr_boxes": [
+          337,
+          338,
+          339,
+          340
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "143234410821524292": {
+        "draft_sha256": "2a0958d4e3b1d2f5d208f679827e82711461fb0aacaf8d3a27d4f1553355bcd7",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015713",
+        "ocr_boxes": [
+          173,
+          174,
+          175,
+          176
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "229583411332321302": {
+        "draft_sha256": "61df40c5429b690fbbef7c69b7ece5e38f31528715ac441f0bd09c542dedd88c",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015716",
+        "ocr_boxes": [
+          260,
+          261,
+          262
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "246818091619572982": {
+        "draft_sha256": "b55848c3666c086e8eccab023c134e750051d8b851abba78714012f61f684a91",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015707",
+        "ocr_boxes": [
+          124,
+          125,
+          126,
+          127,
+          128,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "253939680359887870": {
+        "draft_sha256": "ce7a0b1af9561065f3958eebe9572710987e84728fc5c6229aec087a21e0727d",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015743",
+        "ocr_boxes": [
+          227,
+          228,
+          229,
+          230
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "280769630412443467": {
+        "draft_sha256": "8863578616cf308374c241d96504315365a41ea000b242d309d3145766127508",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015745",
+        "ocr_boxes": [
+          239,
+          240,
+          241,
+          242,
+          243
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "300857069652954977": {
+        "draft_sha256": "a7db643b60aad917690e16031b1c12bb61c78d7054fd972c3b1dd5d196d1f9e4",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015734",
+        "ocr_boxes": [
+          379,
+          378,
+          380,
+          381,
+          382,
+          383
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "357622945120707972": {
+        "draft_sha256": "878fea60ca77b4d88c4faefd39796b410be3faed332e7e32a4aabfd1a324484d",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015705",
+        "ocr_boxes": [
+          115,
+          114,
+          116,
+          117
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "358923004987074026": {
+        "draft_sha256": "fb5b66151a95b3d3f28af91e0703f713a1332e71a6a3071bc25c7241981c4f0b",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015730",
+        "ocr_boxes": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "363585088036366659": {
+        "draft_sha256": "a46803b2542ad67a3836383451c87560bd0cf99d54c9dc5e6b48fd823447bbe3",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015740",
+        "ocr_boxes": [
+          216,
+          217,
+          218,
+          219,
+          220
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "417718161130139830": {
+        "draft_sha256": "d28f6e9a387b3cb23ed8723d60223be5c6a2ff44b46f39770c3489fed2968118",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015704",
+        "ocr_boxes": [
+          111,
+          112,
+          113
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "439516106627471155": {
+        "draft_sha256": "551eec3a520ab721adc48e6f08e0f3a5eabeb622069b5800120304f4a0d4a968",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015718",
+        "ocr_boxes": [
+          267,
+          266,
+          268,
+          269,
+          270
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "44289146270257319": {
+        "draft_sha256": "4cf26625790795d370a0d5923881160049c6c7f0769561a5f577d46905f1f6a5",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015708",
+        "ocr_boxes": [
+          137,
+          138,
+          139,
+          140,
+          141
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "449757852846031665": {
+        "draft_sha256": "ce37d7877ffc091195a05755bd5ccdb11513ff758035173eecf5e3c52427bdec",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015695",
+        "ocr_boxes": [
+          28,
+          26,
+          27,
+          29,
+          30
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "451258334012024327": {
+        "draft_sha256": "94b547bb731785ec93cd748649a96e7ae14fff7bd1b57c5f81f0b8d27022fa57",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015710",
+        "ocr_boxes": [
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "461195676805754553": {
+        "draft_sha256": "0c405e8226212192c636408346ceb380180970698ff8527a626c84bdb56dd205",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015696",
+        "ocr_boxes": [
+          31,
+          33,
+          32,
+          34,
+          35,
+          36,
+          38
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "468370676824558151": {
+        "draft_sha256": "a78e0652403528cf48383e8bf135dc40ad7c5bb46c8631b7e90b772febf7c25d",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015741",
+        "ocr_boxes": [
+          221,
+          222,
+          223
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "531600959757692835": {
+        "draft_sha256": "98ed4f843b7484e0a7fcc59f4ac39118755a8ce438f190f3ef4ee9bee4ceca2d",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015725",
+        "ocr_boxes": [
+          322,
+          323,
+          389,
+          324,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "585679204100468675": {
+        "draft_sha256": "15111396fb7b02789786e9ff6482a5092d92a13d2fa4696007a8f70cfba8504a",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015726",
+        "ocr_boxes": [
+          332,
+          333,
+          334,
+          335,
+          336
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "589503083423855604": {
+        "draft_sha256": "d4bef7e30e462f550ec47ef2dc563cfb8b59929caca90e49d89a6fef2c46c5d3",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015701",
+        "ocr_boxes": [
+          87,
+          85,
+          86,
+          90,
+          91,
+          93,
+          88,
+          89,
+          92,
+          94,
+          95,
+          96,
+          97,
+          98
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "597380318189388424": {
+        "draft_sha256": "81231623362307d0f2f0c49a5d61127917f0b61b59aa4242dea41566cf9069ea",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015703",
+        "ocr_boxes": [
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "599543683558218773": {
+        "draft_sha256": "edf33df6ac4c1b96db765f53a19d38bd9924f0ff6727590c13d380eaf9316fca",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015702",
+        "ocr_boxes": [
+          100,
+          99,
+          102,
+          103,
+          104,
+          101,
+          105
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "606247357919207841": {
+        "draft_sha256": "42a8ff28e3fa75b3aea0eafbac02c7e15a210102fec2c9b18b41801e4852cd0a",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015738",
+        "ocr_boxes": [
+          203,
+          204,
+          205,
+          206
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "62751550510372196": {
+        "draft_sha256": "e7a6406392d313b451baea0c3e0fa9192592c2b9e17cbf41f0739e6748fec97c",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015746",
+        "ocr_boxes": [
+          244,
+          245,
+          246,
+          247,
+          248,
+          249
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "632086963728915232": {
+        "draft_sha256": "f042f69c3774206b4e2e0085a23dbaf6d762ba0bd8d788e876e06314d91d401b",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015742",
+        "ocr_boxes": [
+          224,
+          225,
+          226
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "635737222399337944": {
+        "draft_sha256": "7ca3e11d3c8c06de709d2921599ba58eceba8da5bc51f022e1b23851098be8b2",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015721",
+        "ocr_boxes": [
+          294,
+          293,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "637349300735423093": {
+        "draft_sha256": "35313b5d27f039af78b22b0a54268a445f73e44f1391526bf3d636f279184be0",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015744",
+        "ocr_boxes": [
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "646611758961185339": {
+        "draft_sha256": "db11e3cd591c53ba31eaa3c33b2ab5a92728ac4cca1bdfcf13ad8f11617ece4a",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015739",
+        "ocr_boxes": [
+          208,
+          207,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "649087718282397209": {
+        "draft_sha256": "8843ba5f9fac41d085f3fb81290860511a497321f111419102be0ccba7b950d3",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015711",
+        "ocr_boxes": [
+          163,
+          164,
+          165
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "725656689581365195": {
+        "draft_sha256": "7e690deef2d8526d498813bc70d053b3d70809067de5a592f4322b5a14153f15",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015731",
+        "ocr_boxes": [
+          366,
+          367,
+          368,
+          369
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "741110574821556625": {
+        "draft_sha256": "23a205b81e8ab0ff4cf41726fd7e6eaf97c1b35ae270d754005befa6eb4e7968",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015714",
+        "ocr_boxes": [
+          178,
+          177,
+          179,
+          180,
+          181,
+          183
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "778606370518605150": {
+        "draft_sha256": "a668d3e4ba4789ad842643700fde1c2b8113cacaf6e35461e4f98705f5685e8c",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015729",
+        "ocr_boxes": [
+          348,
+          346,
+          347,
+          349,
+          350,
+          351
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "794600391673465168": {
+        "draft_sha256": "76ea16150b9ffac6475e20003ae17e910b9e12df4088b07878bbec7ee6e058d8",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015720",
+        "ocr_boxes": [
+          289,
+          287,
+          288,
+          290,
+          291,
+          292
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "830495857437252598": {
+        "draft_sha256": "e27436d10a8359aae6a6b7aad96c9c0982936b74e044577acfff566acee346a6",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015728",
+        "ocr_boxes": [
+          341,
+          342,
+          343,
+          344,
+          345
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "869063419140188018": {
+        "draft_sha256": "69973a533889f7fc0c7b400435ce7d9dc6b2f467388b9c9994317b99f823b7c2",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015736",
+        "ocr_boxes": [
+          194,
+          192,
+          193,
+          195,
+          196,
+          197,
+          198
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "884093137710357078": {
+        "draft_sha256": "15fefbc80bcf518ba48d8e11be1d21ae3e8b9854f5bbba7e67bfee3ea9f73163",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015737",
+        "ocr_boxes": [
+          199,
+          200,
+          201,
+          202
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "887594495706198780": {
+        "draft_sha256": "58291abc00c59c7bb47af07d533fc9b7bb3d5e74db88bd60037e427da78fc405",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015712",
+        "ocr_boxes": [
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "895156443316891881": {
+        "draft_sha256": "32050af1f4fb888389d816bc192b14de6a405494f432e96c40fcc0dbe954a938",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015724",
+        "ocr_boxes": [
+          317,
+          318,
+          319,
+          320,
+          321
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "92210345647753335": {
+        "draft_sha256": "1ce27f39cde24040938e93ae35207e9a9062f24aae3bb1064918f289b556a0a1",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015715",
+        "ocr_boxes": [
+          184,
+          185,
+          186,
+          182,
+          187,
+          188,
+          255,
+          256,
+          257,
+          258,
+          259
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "944771443878066080": {
+        "draft_sha256": "3aee86261a917a445ea115fdbce5c573f04bd13a57dd1f6a887af5de9149a427",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015709",
+        "ocr_boxes": [
+          142,
+          143,
+          144,
+          145
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "959908384655038588": {
+        "draft_sha256": "78646c37bd60f44c2bdb882854e65b7d6b4c8a315bb62e508aad9e84bd4ec4f4",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015700",
+        "ocr_boxes": [
+          82,
+          83,
+          84
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "963665991846355770": {
+        "draft_sha256": "77316fb2d739b645d9077500d18d547ae81eac19105f5edf42a3a1873bc0b242",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015722",
+        "ocr_boxes": [
+          303,
+          302,
+          304,
+          305,
+          306,
+          307,
+          308
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "983693538213434548": {
+        "draft_sha256": "d0ea61a5b1acfac7930d0f1f94b94d9556c3380e09fe874eb0d4828092f52942",
+        "image_sha256": "7e1c78a58abf3495cbc3c34405f0ae82fa972d104f99bca694fc137552ddf443",
+        "index_id": "GENKAI:015717",
+        "ocr_boxes": [
+          263,
+          264,
+          265
+        ],
+        "page": 285,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "48bd8bafd0b53f341d2d1041b8f624b43a9434db397d8464630f80f22abd3c77",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "89ace6957ed7cfa200ab75fb1c16fee81465bfc62941583d5283fe4530b8599f",
+    "redirects": {
+      "1054944389662813715": "417718161130139830",
+      "1088680954011960801": "646611758961185339",
+      "1111695803053221616": "589503083423855604",
+      "153867364317379962": "597380318189388424",
+      "178166874822364357": "1124547461708267507",
+      "179526809048423340": "461195676805754553",
+      "275506864635577844": "794600391673465168",
+      "349202499783413068": "983693538213434548",
+      "399943094267483536": "963665991846355770",
+      "694982821163289270": "44289146270257319",
+      "988514289300569943": "246818091619572982"
+    },
+    "review_status": "provisional",
+    "run_id": "850b05bc65391bbe66642f7a50931ccde9e43c06b373d91e31f675817db98aa6",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "850b05bc65391bbe66642f7a50931ccde9e43c06b373d91e31f675817db98aa6",
+    "successful_requests": 36,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 36,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 458.6838635809254,
+    "invocation_wall_seconds_measured": 33.73894033301622,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 103.70805856566729,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 36,
+    "request_seconds": 458.6838635809254,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "9e7eede0ae24c4fd5a22fd7d07f9101bcdd797af008ab08737a47f75e0da7ee9",
+  "rows": [
+    {
+      "index_id": "GENKAI:015691",
+      "location": "右頁上段",
+      "index_reading": "さる",
+      "index_spellings": [
+        "さる"
+      ],
+      "transcription": "さる(動)(一)然リ、ノ分詞法。ソノ如クニテアル、ソノヤウナル。「ー事ハアラジ」ー勇士ナレバ」(二)物事ヲ知レドモ、名ヲ指サヌ時ニ用ヰル語。「ー人」ー處」ー方」ー頃」或某",
+      "start": 0,
+      "end": 85,
+      "boxes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "d361ca900602fae95a8966baa4fce0b0f3bcdd12cb34b030cd0e1443e8cdbf35",
+      "publication_hold": {
+        "existing_ids": [
+          "320516830627799398"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:0f591a72e39821b0597aea0f7ed61d929dadd0ddb0fa7589c5b9f11976a6cd71"
+      }
+    },
+    {
+      "index_id": "GENKAI:015692",
+      "location": "右頁上段",
+      "index_reading": "ざる",
+      "index_spellings": [
+        "笊"
+      ],
+      "transcription": "ざる(名)【笊】〔笊籬ノ音轉ナラムト云、和名抄ニ笊籬トアリ、うんどんノあげざるナリ、下學集ニ笊籬、味噌漉ト注セリ〕竹ヲ削リテ編メル圓ク開キタル器ノ稱。カタミ。イカキ。",
+      "start": 87,
+      "end": 170,
+      "boxes": [
+        6,
+        7,
+        5,
+        9,
+        8,
+        10,
+        11,
+        12
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "9e62be0465a91c1f3e20101ae3619dec523b86d96e58986b28d5e9da401267d5",
+      "publication_hold": {
+        "existing_ids": [
+          "320516830627799398"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:a16f8d4bdbe67727e6d6775b2c3fc598e3649997ed29c650238c38c960c3cb32"
+      }
+    },
+    {
+      "index_id": "GENKAI:015693",
+      "location": "右頁上段",
+      "index_reading": "ざる",
+      "index_spellings": [
+        "戲"
+      ],
+      "transcription": "ざ-る(自動・規・二)【戲】あざるノ約。タハムル。「入リヌル殿ノト、口ズサビテ、口オホヒシ給ヘルサマ、イミジウザレテヲカシ」何事トモ聞キワカデ、ザレアリキ」年ノ程ヨリハ、ザレテヤアリケム、ヲカシト見ケリ」草ガチナドニモザレ〓カズ、メヤスウ書キスサビタリ」",
+      "start": 172,
+      "end": 299,
+      "boxes": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        19,
+        21
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の用例中の一字を保留。"
+      ]
+    },
+    {
+      "index_id": "GENKAI:015694",
+      "location": "右頁上段",
+      "index_reading": "サルカ",
+      "index_spellings": [
+        "サルカ"
+      ],
+      "transcription": "サルカ(名)〔蕃語ナラム〕鳥ノ名、きうくわんニ同ジ。秦吉了",
+      "start": 301,
+      "end": 330,
+      "boxes": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3f1e8f89deb76fafcdd06d4a0b07f2ac0f8ac070b4b2e7416631e2d049897313",
+      "entry_id": "1081820815826661954",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015695",
+      "location": "右頁上段",
+      "index_reading": "さるがう",
+      "index_spellings": [
+        "さるがう"
+      ],
+      "transcription": "さる-がう(名)散樂ノ條ヲ見ヨ。",
+      "start": 330,
+      "end": 346,
+      "boxes": [
+        28,
+        26,
+        27,
+        29,
+        30
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ca5be7b7ef64c425da68073237deae917d8aad397c40393db995ed98c047e210",
+      "entry_id": "449757852846031665",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015696",
+      "location": "右頁上段",
+      "index_reading": "さるがき",
+      "index_spellings": [
+        "猿柿"
+      ],
+      "transcription": "さる-がき(名)【猿柿】(一)澁柿ノ一種、形小クシテ、簇リ生ルモノ、はろがきトス、センナリガキ、ヤマガキ。猴棗(二)まめがきノ一名。(三)いぬびはノ一名。(駿州)",
+      "start": 348,
+      "end": 429,
+      "boxes": [
+        31,
+        33,
+        32,
+        34,
+        35,
+        36,
+        38
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b90a8157f0db2baab301c8252b128bc05dc69b8618bd793c992d5ce934f27219",
+      "entry_id": "461195676805754553",
+      "senses": 3
+    },
+    {
+      "index_id": "GENKAI:015697",
+      "location": "右頁上段",
+      "index_reading": "さるがく",
+      "index_spellings": [
+        "散樂"
+      ],
+      "transcription": "さる-がく(名)【散樂】〔散樂ノ音ノ轉、或ハ、神代紀ノ猨女ノ故事ニ起ルトイヒ、又ハ、戲樂ノ轉ナラムナドイフハ、イカガ〕散樂ノ轉、諧謔ノ事ヲ演ルモノ、音樂、舞曲、備ハレルニハアラデ、一時ノ戲レニ演ルモノノ如シ、(後ノ能ノ間ノ狂言、此道流ナルベシ)音便ニ、さるがうトモイフ。「世ニナキ程ノさるがくナリケリ」皆、人人、物ノ音、仕ウマツリ合ハセテ、願ノ舞、歌ウタヒ、さるがうセヌナシ」さるがうスル人ニテ、カメヲヒラ〓、上下、一タビニ、ホト笑フ」揭焉ナル火影ニ、さるがうガマシク、ワビシゲニ、人ワロゲナルナド、サマザマニ」殿ノ御さるがう言ニ、イミジク笑ヒテ」",
+      "start": 431,
+      "end": 705,
+      "boxes": [
+        39,
+        37,
+        40,
+        41,
+        42,
+        44,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "status": "held",
+      "reasons": [
+        "中段冒頭の用例と漢語を再照合。"
+      ]
+    },
+    {
+      "index_id": "GENKAI:015698",
+      "location": "右頁中段",
+      "index_reading": "さるがく",
+      "index_spellings": [
+        "猿樂",
+        "申樂"
+      ],
+      "transcription": "さる-がく(名)【猿樂】〈申樂〉〔散樂ノ轉〕散樂ヨリ轉ジテ、音樂歌舞備ハリテ、職業トシテ演ル戲藝。田樂、傀儡、品玉等、皆、コレナリ。後ノ能モコレニ起ル、四座ノーナドイフ、能ノ條ヲ見ヨ。",
+      "start": 707,
+      "end": 799,
+      "boxes": [
+        65,
+        63,
+        64,
+        66,
+        67,
+        68,
+        70,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "845f1e3e7ee16c5ddd941c05ec5c1a9e769a5b2f986c980c4a5b52696a75bd7a",
+      "publication_hold": {
+        "existing_ids": [
+          "121483297223120481"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:313ba3b218a91c9634300bd1fc5b4ba9853e1b28dfb03830c8ebe33c76391348"
+      }
+    },
+    {
+      "index_id": "GENKAI:015699",
+      "location": "右頁中段",
+      "index_reading": "さるがしこし",
+      "index_spellings": [
+        "さるがしこし"
+      ],
+      "transcription": "さる-がしこ-し(形・一)〔猿ノ如ク〓シノ意〕サカシラナリ。コザカシ。黠慧",
+      "start": 801,
+      "end": 838,
+      "boxes": [
+        78,
+        77,
+        79,
+        80,
+        81
+      ],
+      "status": "held",
+      "reasons": [
+        "カシコの傍訓の付いた字を再照合。"
+      ]
+    },
+    {
+      "index_id": "GENKAI:015700",
+      "location": "右頁中段",
+      "index_reading": "さるかせ",
+      "index_spellings": [
+        "さるかせ"
+      ],
+      "transcription": "さる-かせ(名)さるをがせニ同ジ。(南部)",
+      "start": 840,
+      "end": 861,
+      "boxes": [
+        82,
+        83,
+        84
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "58476643beb79f11eb6aba08f7128b0eab9227e64372f56da2529b748808d178",
+      "entry_id": "959908384655038588",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015701",
+      "location": "右頁中段",
+      "index_reading": "さるがふ",
+      "index_spellings": [
+        "さるがふ"
+      ],
+      "transcription": "さるが-ふ(自動・規・一)〔散樂ノ音ヲハタラカス〕散樂ヲナス。諧謔ヲナス。「徒然ナグサムル物、男ノ打チさるがひ物善ク言フガ來タルハ」",
+      "start": 861,
+      "end": 927,
+      "boxes": [
+        87,
+        85,
+        86,
+        90,
+        91,
+        93,
+        88,
+        89,
+        92,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "602997407cfdf475f921e1ff84dd948b348e0e7f0193b852db7c374b92416edc",
+      "entry_id": "589503083423855604",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015702",
+      "location": "右頁中段",
+      "index_reading": "さるぎ",
+      "index_spellings": [
+        "猿木"
+      ],
+      "transcription": "さる-ぎ(名)【猿木】〔猿ヲ廐ノ厭勝トスト云〕廐ニテ、馬ヲ繫グ木。",
+      "start": 927,
+      "end": 960,
+      "boxes": [
+        100,
+        99,
+        102,
+        103,
+        104,
+        101,
+        105
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c0dbcaf545f399e64b961a6884324c74c92e3ca888353f7982f3f7337efe8757",
+      "entry_id": "599543683558218773",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015703",
+      "location": "右頁中段",
+      "index_reading": "さるぐつわ",
+      "index_spellings": [
+        "猿轡"
+      ],
+      "transcription": "さる-ぐつわ(名)【猿轡】人ノ聲ヲ出サシメヌ爲ニ、口ニ食マセ、頸ニ約ムル具。鉗",
+      "start": 962,
+      "end": 1001,
+      "boxes": [
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "592ca2d29184fe982c576bb8cf98a3f28102ac8fe391d9b89715a70218b47fb2",
+      "entry_id": "597380318189388424",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015704",
+      "location": "右頁中段",
+      "index_reading": "さるこ",
+      "index_spellings": [
+        "猿子"
+      ],
+      "transcription": "さる-こ(名)【猿子】袖無シ羽織ノ綿入レタルモノ、猿廻シノ猿ニ着セ、常ニモ小兒ノ用トス。",
+      "start": 1001,
+      "end": 1045,
+      "boxes": [
+        111,
+        112,
+        113
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "23b28de6b616818c6d4ee52b21052eca2f36c9a205c47fca886217823371b883",
+      "entry_id": "417718161130139830",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015705",
+      "location": "右頁中段",
+      "index_reading": "さるじつこう",
+      "index_spellings": [
+        "さるじつこう"
+      ],
+      "transcription": "さる-じつこう(名)百日紅ノ訛。サルスベリ。",
+      "start": 1045,
+      "end": 1067,
+      "boxes": [
+        115,
+        114,
+        116,
+        117
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "081beadbbec4c4c842e7a44968590e5876b055b9fdcfe60598ec47e705e48979",
+      "entry_id": "357622945120707972",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015706",
+      "location": "右頁中段",
+      "index_reading": "さるしばゐ",
+      "index_spellings": [
+        "猿芝居"
+      ],
+      "transcription": "さる-しばゐ(名)【猿芝居】猿廻シヲ見世物トスルモノ。猴戲",
+      "start": 1069,
+      "end": 1098,
+      "boxes": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7fc0c460752e5af8edba73152728fc638e0cece6cc6c0b64f7d9146bcfb4b358",
+      "entry_id": "1036449098176646176",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015707",
+      "location": "右頁中段",
+      "index_reading": "さるすべり",
+      "index_spellings": [
+        "猿滑"
+      ],
+      "transcription": "さる-すべり(名)【猿滑】又、サルナメリ、樹ノ名、高サ、丈餘ニ及ブ、枝、幹、甚ダ屈曲シ、皮、薄ク滑ニシテ、猿モ攀ヂ難シトテ名アリ、葉ハ楕圓ニシテ對生シ、小花、樹梢ニ簇リテ開ク、瓣、皺ミテ色、紫紅ナリ、爛漫愛スベシ、花時、甚ダ長ク、夏ノ半ヨリ秋ノ半ニ亙ル、故ニ百日紅ノ名モアリ。紫薇百日紅",
+      "start": 1100,
+      "end": 1243,
+      "boxes": [
+        124,
+        125,
+        126,
+        127,
+        128,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "5180988f92247f075fd93b2edd33a96e65212bf7e43eea0b3beb85f098bfd98e",
+      "entry_id": "246818091619572982",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015708",
+      "location": "右頁下段",
+      "index_reading": "さるぢゑ",
+      "index_spellings": [
+        "猿智慧"
+      ],
+      "transcription": "さる-ぢゑ(名)【猿智慧】サカシラナル智。コザカシキヿ。サルリコウ。黠智",
+      "start": 1245,
+      "end": 1281,
+      "boxes": [
+        137,
+        138,
+        139,
+        140,
+        141
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "95f72a89e2be8b34e161c4d395fb65c34226a969c1d190f2076a0049b55313a5",
+      "entry_id": "44289146270257319",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015709",
+      "location": "右頁下段",
+      "index_reading": "さるつかひ",
+      "index_spellings": [
+        "猿遣"
+      ],
+      "transcription": "さる-つかひ(名)【猿遣】さるまはしニ同ジ。",
+      "start": 1281,
+      "end": 1303,
+      "boxes": [
+        142,
+        143,
+        144,
+        145
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c81dc530417f886c8a5d21dcd24c0434537709a1653809ba28fca2b54273f4f5",
+      "entry_id": "944771443878066080",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015710",
+      "location": "右頁下段",
+      "index_reading": "さるとり",
+      "index_spellings": [
+        "さるとり"
+      ],
+      "transcription": "さる-とり(名)〔此草、刺、多シ、猿モ登ルヿ能ハズシテ人ニ捕ヘラル、故ニ名トスト云〕蔓草ノ名、山野ニ多シ、蔓ハ、節每ニユガミテ、堅クシテ光リ、堅キ刺アリ、大ナルヲ箸トシ、楊枝トス、春、舊キ蔓ヨリ芽ヲ生ズ、葉ハ、互生シテ、葉每ニ二鬚アリテ物ニ絡フ、形、圓ク厚ク滑ニシテ、縱線アリ、新葉ノ間ニ、一寸餘ノ穗ヲ出シ、六瓣ノ花簇リ開ク、大サ二三分、淺黃微綠色ナリ、實ハ、正シク圓ク、大サむくろじノ如ク、熟スレバ赤シ、根ハところニ似テ、大クシテ凹凸多シ、藥用トス、藥舖ニ、和ノ山歸來ト呼ブ。ウグヒスノサルガキ。オホウバラ。サルトリイバラ。エビイバラ。カキムバラ。ガンダチイバラ。菝葜",
+      "start": 1305,
+      "end": 1590,
+      "boxes": [
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "85d7cbca17c6c7c4d0df6816f3319aba5e9f73ed93466c6c4efd9043fdcae73a",
+      "entry_id": "451258334012024327",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015711",
+      "location": "右頁下段",
+      "index_reading": "さるとりいばら",
+      "index_spellings": [
+        "さるとりいばら"
+      ],
+      "transcription": "さるとり-いばら(名)さるとりニ同ジ。",
+      "start": 1592,
+      "end": 1611,
+      "boxes": [
+        163,
+        164,
+        165
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "006cc0d55d6a730627697b921883985145594ddca1f67a680ac856a753865a0f",
+      "entry_id": "649087718282397209",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015712",
+      "location": "右頁下段",
+      "index_reading": "さるなめり",
+      "index_spellings": [
+        "猿滑"
+      ],
+      "transcription": "さる-なめり(名)【猿滑】木ノ名、さるすべりニ同ジ。「足引ノ、山ノ崖路ノ、さるなめり、スベラカニテモ、世ヲワタラバヤ」",
+      "start": 1611,
+      "end": 1670,
+      "boxes": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d2125a523ed0b33592d94d67fb8897ec9ee11c0096d60366dabd2d0285de0983",
+      "entry_id": "887594495706198780",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015713",
+      "location": "右頁下段",
+      "index_reading": "さるに",
+      "index_spellings": [
+        "然"
+      ],
+      "transcription": "さる-に(接)【然】然アルニ。シカルニ。",
+      "start": 1670,
+      "end": 1690,
+      "boxes": [
+        173,
+        174,
+        175,
+        176
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8cb5fe31ef5c0562cfb4c3d8d5481b1b1ea7a541f1eee38d79970e119e8938a1",
+      "entry_id": "143234410821524292",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015714",
+      "location": "右頁下段",
+      "index_reading": "さるのこしかけ",
+      "index_spellings": [
+        "猿腰掛"
+      ],
+      "transcription": "さる-の-こしかけ(名)【猿腰掛】靈芝ノ類、木ニ生ズ、莖無シ、大ナルハ四五尺ニ及ブ。胡孫眼",
+      "start": 1692,
+      "end": 1737,
+      "boxes": [
+        178,
+        177,
+        179,
+        180,
+        181,
+        183
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4a1b575dd3b5f027a32c35044c9a2506e487820756b2af76d8aabfcdd0c42a50",
+      "entry_id": "741110574821556625",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015715",
+      "location": "右頁下段",
+      "index_reading": "さるのまくら",
+      "index_spellings": [
+        "猿枕"
+      ],
+      "transcription": "さる-の-まくら(名)【猿枕】介ノ名、たこのまくらノ一種、大クシテ、徑、五六寸ニ至ル、面、稍、高ク、腹、平ニシテ、邊ニ、五ツノ長キ孔アリテ、面ニ通ル。海燕一種",
+      "start": 1739,
+      "end": 1818,
+      "boxes": [
+        184,
+        185,
+        186,
+        182,
+        187,
+        188,
+        255,
+        256,
+        257,
+        258,
+        259
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f8f5b047d454a589e116eca57a1e4c2611ad0721593b7382bb692479ceb34b8c",
+      "entry_id": "92210345647753335",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015716",
+      "location": "左頁上段",
+      "index_reading": "さるは",
+      "index_spellings": [
+        "さるは"
+      ],
+      "transcription": "さる-は(接)然アルハ。シカルハ。",
+      "start": 1820,
+      "end": 1837,
+      "boxes": [
+        260,
+        261,
+        262
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "85b89b0cf8fe0bde39c92f469ece9aa078e9e8a93c09861c608b5853e274cbfa",
+      "entry_id": "229583411332321302",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015717",
+      "location": "左頁上段",
+      "index_reading": "さるひき",
+      "index_spellings": [
+        "猿牽"
+      ],
+      "transcription": "さる-ひき(名)【猿牽】さるまはし、さるつかひニ同ジ。",
+      "start": 1837,
+      "end": 1864,
+      "boxes": [
+        263,
+        264,
+        265
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "5fb3583fa1cbf9ebfc0ed878cb1e19c3e8efc2716937d00ab8f1baf62b664f36",
+      "entry_id": "983693538213434548",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015718",
+      "location": "左頁上段",
+      "index_reading": "さるほどに",
+      "index_spellings": [
+        "去程"
+      ],
+      "transcription": "さる-ほど-に(接)【去程】然アル程ニ。然アルアヒダニ。",
+      "start": 1864,
+      "end": 1892,
+      "boxes": [
+        267,
+        266,
+        268,
+        269,
+        270
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f470fdd4058c0b1da9e0e70b14d2bdeda4a29718d2bd88b0383db2602faac50e",
+      "entry_id": "439516106627471155",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015719",
+      "location": "左頁上段",
+      "index_reading": "さるぼほ",
+      "index_spellings": [
+        "猿頰"
+      ],
+      "transcription": "さる-ぼほ(名)【猿頰】(一)猿ノ頰ノ内ノ食ヲ貯フル處。嗉囊(二)面頰ノ一種、頤ノミナルモノ。(めんぼほノ條ヲ見ヨ)(三)介ノ名、あかがひニ似テ小シ、大ナルハ一二寸、殼、圓ク厚クシテ、筋、深ク、甚ダ粗シ、肉、味、劣ル、(殼ノ裏面ノ形、猿ノ頰ニ似タレバイフカ)ツメキリガヒ、〓瓦壟子(四)小キ桶ノ柄アルモノ、水ヲ汲ムニ用ヰル、其形、圓クシテ、一方狹ク、一方廣ク、猿ノ面ニ似タリ。",
+      "start": 1894,
+      "end": 2082,
+      "boxes": [
+        271,
+        272,
+        275,
+        273,
+        274,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        283,
+        282,
+        284,
+        285,
+        286
+      ],
+      "status": "held",
+      "reasons": [
+        "第三義末の漢名の先頭を再確認。"
+      ]
+    },
+    {
+      "index_id": "GENKAI:015720",
+      "location": "左頁上段",
+      "index_reading": "さるまつ",
+      "index_spellings": [
+        "猿松"
+      ],
+      "transcription": "さる-まつ(名)【猿松】俗ニ、サカシラニテ、善ク口ヲタタクモノノ渾名。",
+      "start": 2084,
+      "end": 2119,
+      "boxes": [
+        289,
+        287,
+        288,
+        290,
+        291,
+        292
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "1e6c69a169eba5f3143d18d11bbde49875eb57f3f8d90f5f40f23fe2bd5a3283",
+      "entry_id": "794600391673465168",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015721",
+      "location": "左頁上段",
+      "index_reading": "さるまなこ",
+      "index_spellings": [
+        "猿眼"
+      ],
+      "transcription": "さる-まなこ(名)【猿眼】猿ノ眼ノ如キ眼。大キクテ凹ミテ睨ムガ如キ眼。「丈七尺許ナル男ノ、大力ノモノ、十餘人ガ力ニアタリト聞エシさるまなこノ赤髭ナルガ」",
+      "start": 2119,
+      "end": 2195,
+      "boxes": [
+        294,
+        293,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "22aa9c9aecc2545c9e2f195e6db367a3d6e67d616b66b144835ba9c994d6d447",
+      "entry_id": "635737222399337944",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015722",
+      "location": "左頁上段",
+      "index_reading": "さるまはし",
+      "index_spellings": [
+        "猿廻"
+      ],
+      "transcription": "さる-まはし(名)【猿廻】猿ニ種種ノ伎ヲ敎ヘテ、舞ハシメテ、錢ヲ乞フ者、サルツカヒ。サルヒキ。狙公狙翁",
+      "start": 2197,
+      "end": 2248,
+      "boxes": [
+        303,
+        302,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4fa85b9f9451e06f2d5f6fd0310db476990ee8262ad8fc590e82b43fd68ff3c8",
+      "entry_id": "963665991846355770",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015723",
+      "location": "左頁上段",
+      "index_reading": "さるまろ",
+      "index_spellings": [
+        "猿丸"
+      ],
+      "transcription": "さる-まろ(名)【猿丸】猿トイフニ同ジ。「サラヌダニ、猿丸ト、犬トハ、カタキナルニ」",
+      "start": 2248,
+      "end": 2290,
+      "boxes": [
+        310,
+        309,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "290575f45a17fea50c05e24b5d9fcbab053b699a43b0d19320749d840af9575c",
+      "entry_id": "1000214853397679574",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015724",
+      "location": "左頁上段",
+      "index_reading": "さるもの",
+      "index_spellings": [
+        "さるもの"
+      ],
+      "transcription": "さる-もの(名)名ノ、然、聞エタル者。「ーアリト聞エタル」彼レモー」",
+      "start": 2292,
+      "end": 2326,
+      "boxes": [
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7a49ffd5937936b1a7f4df8736a985ca00748f52dae79ab5054d9fda35f06e67",
+      "entry_id": "895156443316891881",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015725",
+      "location": "左頁上段",
+      "index_reading": "さるものにて",
+      "index_spellings": [
+        "さるものにて"
+      ],
+      "transcription": "さる-もの-にて(副)然アルモノトシテ、言フモサラナレバソレハソレトシテ。勿論トシテ。「マサトノ御學問ハさるものにて、琴笛ノ音モ雲居ヲヒビカシ」文才ヲバさるものにて言ハズ、心ニモ入レデ、タダさるものにて置キタリ」悲シキ事ヲバさるものにて」さる物ニシナシテ、永ク見ルヤウニ侍リナマシ」",
+      "start": 2328,
+      "end": 2469,
+      "boxes": [
+        322,
+        323,
+        389,
+        324,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d4153c7268358991541e38eeccffd0ef2e2917bcea1fced97ca0132497a19f3a",
+      "entry_id": "531600959757692835",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015726",
+      "location": "左頁中段",
+      "index_reading": "さるももひき",
+      "index_spellings": [
+        "猿股引"
+      ],
+      "transcription": "さる-ももひき(名)【猿股引】股引ノ、短クシテ纔ニ膝ニ至ルモノ。(猿廻シノ穿クニ起ルカ)褌袴",
+      "start": 2471,
+      "end": 2517,
+      "boxes": [
+        332,
+        333,
+        334,
+        335,
+        336
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "dc0a886899d094e877587d74681d8de82e3ba7b860bfcf59c03f566a066ae697",
+      "entry_id": "585679204100468675",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015727",
+      "location": "左頁中段",
+      "index_reading": "さるりこう",
+      "index_spellings": [
+        "猿利口"
+      ],
+      "transcription": "さる-りこう(名)【猿利口】さるぢゑニ同ジ。",
+      "start": 2517,
+      "end": 2539,
+      "boxes": [
+        337,
+        338,
+        339,
+        340
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8f5534742a98dae7e055396bec33dd73d21f6bc7594ead4564d62fc23f2f1708",
+      "entry_id": "123528008979397508",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015728",
+      "location": "左頁中段",
+      "index_reading": "さるわか",
+      "index_spellings": [
+        "猿若"
+      ],
+      "transcription": "さる-わか(名)【猿若】寛永中、中村勘三郞道順ノ始メタル歌舞伎ノ稱、猿樂ヨリ作リタレバ稱トシ、猿若ヲモ氏トス。",
+      "start": 2541,
+      "end": 2596,
+      "boxes": [
+        341,
+        342,
+        343,
+        344,
+        345
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "c990b1c36196564acdc840b6d7362403090c3509c080c81d00d1c70822129206",
+      "entry_id": "830495857437252598",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015729",
+      "location": "左頁中段",
+      "index_reading": "さるを",
+      "index_spellings": [
+        "猿尾"
+      ],
+      "transcription": "さる-を(名)【猿尾】三味線ノ名所ニテ、棹ノ胴ニ接ク處ノ稱、背、圓ク短ク曲リテ出デテ、猿ノ尾ノ如シ。",
+      "start": 2596,
+      "end": 2646,
+      "boxes": [
+        348,
+        346,
+        347,
+        349,
+        350,
+        351
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "9322fddda29749392cb6927d2a098518da27442c240c5da520746abf179fa791",
+      "entry_id": "778606370518605150",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015730",
+      "location": "左頁中段",
+      "index_reading": "さるをがせ",
+      "index_spellings": [
+        "猿麻桛"
+      ],
+      "transcription": "さる-をがせ(名)【猿麻桛】又、ヒカゲノカツラ。マツノコケ。サガリゴケ。苔ノ類、深山ノ松樹ナドノ幹ニ着キテ生ズ、皮ニ着ケル處ハ、一條ニシテ太ク、末ハ、多ク枝ヲ分チテ、長ク垂レ下ル、總ノ如シ、白クシテ綠ヲ帶ブ、細ソキハ絲ノ如ク、一二三寸、太キハ二三五尺ニ至ル、霧草。サルカセ。松蘿女蘿葛蘿",
+      "start": 2648,
+      "end": 2791,
+      "boxes": [
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0be9b8abfadd0c47bd3f473f4b320224170179725eba6dd8b9d7cb339f79ef2e",
+      "entry_id": "358923004987074026",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015731",
+      "location": "左頁中段",
+      "index_reading": "ざれ",
+      "index_spellings": [
+        "戲"
+      ],
+      "transcription": "ざれ(名)【戲】戲ルルヿ。タハムレ。",
+      "start": 2793,
+      "end": 2811,
+      "boxes": [
+        366,
+        367,
+        368,
+        369
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8a5285d36e1994f9cc0731eb9a6543e5b7441962a636cee380f8c47919dc26fa",
+      "entry_id": "725656689581365195",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015732",
+      "location": "左頁中段",
+      "index_reading": "ざれ",
+      "index_spellings": [
+        "ざれ"
+      ],
+      "transcription": "ざれ(名)砂利ニ同ジ。(九州)",
+      "start": 2811,
+      "end": 2826,
+      "boxes": [
+        370,
+        371,
+        372
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "15d1ea2a8ec0e2662f1f7d78317fed6542e99fb2860c203c94954a91bdbaca8e",
+      "entry_id": "1076722331050535257",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015733",
+      "location": "左頁中段",
+      "index_reading": "ざれうた",
+      "index_spellings": [
+        "戲歌"
+      ],
+      "transcription": "ざれ-うた(名)【戲歌】戲言ヲ詠ミタル和歌。",
+      "start": 2826,
+      "end": 2848,
+      "boxes": [
+        374,
+        373,
+        375,
+        376,
+        377
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b6bbd04b7ed9052ab79432c703beb8d687646e7c376ca29a5b4a360a0c463fbe",
+      "entry_id": "1124547461708267507",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015734",
+      "location": "左頁中段",
+      "index_reading": "されかうべ",
+      "index_spellings": [
+        "髑髏"
+      ],
+      "transcription": "され-かうべ(名)【髑髏】首ノ曝レテ骨ノミトナレルモノ。シヤリカウベ。シヤリツコツ。",
+      "start": 2850,
+      "end": 2892,
+      "boxes": [
+        379,
+        378,
+        380,
+        381,
+        382,
+        383
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "a0f7d6bceb5fb47aca408c152bc91130eab7634b4c8c1090a57ef5ff543de127",
+      "entry_id": "300857069652954977",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015735",
+      "location": "左頁中段",
+      "index_reading": "ざれくつがへる",
+      "index_spellings": [
+        "ざれくつがへる"
+      ],
+      "transcription": "ざれ-くつがへ-る(自動・規・一)甚シク戯ル。甚シクタハムル。「ざれくつがへる今樣ノヨシバミヨリハ、ヨヨ〓ナウ奧ユカシト、思シワタルニ」",
+      "start": 2894,
+      "end": 2962,
+      "boxes": [
+        385,
+        384,
+        386,
+        387,
+        190,
+        191
+      ],
+      "status": "held",
+      "reasons": [
+        "下段へ続く用例の段境を再照合。"
+      ]
+    },
+    {
+      "index_id": "GENKAI:015736",
+      "location": "左頁下段",
+      "index_reading": "ざれこと",
+      "index_spellings": [
+        "戲言"
+      ],
+      "transcription": "ざれ-こと(名)【戲言】戲ルル言葉。戲レ言ノヿ。ジヤウダン。",
+      "start": 2964,
+      "end": 2994,
+      "boxes": [
+        194,
+        192,
+        193,
+        195,
+        196,
+        197,
+        198
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "52d98361fee87eae75a65a06ebab347362778f2aab3b67664579f809b92dc37a",
+      "entry_id": "869063419140188018",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015737",
+      "location": "左頁下段",
+      "index_reading": "されど",
+      "index_spellings": [
+        "されど"
+      ],
+      "transcription": "され-ど(接)然アレドモ。サリナガラ。雖然",
+      "start": 2994,
+      "end": 3015,
+      "boxes": [
+        199,
+        200,
+        201,
+        202
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7d7add3faa4535f08a1cc4beeef0cf91e3af2df5c2bb680209a16884bac6000a",
+      "entry_id": "884093137710357078",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015738",
+      "location": "左頁下段",
+      "index_reading": "されば",
+      "index_spellings": [
+        "されば"
+      ],
+      "transcription": "され-ば(接)然アレバ。シカレバ。然則",
+      "start": 3015,
+      "end": 3034,
+      "boxes": [
+        203,
+        204,
+        205,
+        206
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f0ec6fd8e789a456ceae65b3fec1e7262f718d5a57379a1cf08a97c23858d4ae",
+      "entry_id": "606247357919207841",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015739",
+      "location": "左頁下段",
+      "index_reading": "ざればむ",
+      "index_spellings": [
+        "戲"
+      ],
+      "transcription": "ざれ-ば-む(自動・規・一)【戲】戲ルル狀ヲナス。戲ムレカカル。「アシゲナルヲマギラハシ、ざればみテ書タルサマ、品ナシ」若ヤカナルカタチ人ハヒタフルニ、ウチハヤギ、ざればめル、イト多ク數知ラズデゾト侍リツツ」",
+      "start": 3036,
+      "end": 3140,
+      "boxes": [
+        208,
+        207,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8cb8b5820085b6a9a3c461ed91b3107e686815b81a684aebd34f4bb7e5617691",
+      "entry_id": "646611758961185339",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015740",
+      "location": "左頁下段",
+      "index_reading": "されまつ",
+      "index_spellings": [
+        "曝松"
+      ],
+      "transcription": "され-まつ(名)【曝松】松ノ一種、低クシテ、枝、茂リテ、古木ノ如キモノ、鉢植トシテ弄ブ。天目松",
+      "start": 3142,
+      "end": 3189,
+      "boxes": [
+        216,
+        217,
+        218,
+        219,
+        220
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "06767922361d8e32118690a133e025c076d21a09a5616fcb229203492a56e6dd",
+      "entry_id": "363585088036366659",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015741",
+      "location": "左頁下段",
+      "index_reading": "ざれもの",
+      "index_spellings": [
+        "戲者"
+      ],
+      "transcription": "ざれ-もの(名)【戲者】好ミテ戲ルル人。オドケモノ。",
+      "start": 3189,
+      "end": 3215,
+      "boxes": [
+        221,
+        222,
+        223
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b650af4eba4265ab672d74f698fd413aa05e0f9b11efa6e987e5959c0826bd39",
+      "entry_id": "468370676824558151",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015742",
+      "location": "左頁下段",
+      "index_reading": "される",
+      "index_spellings": [
+        "される"
+      ],
+      "transcription": "される(動)曝ル、ノ訛。",
+      "start": 3215,
+      "end": 3227,
+      "boxes": [
+        224,
+        225,
+        226
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "a6c923bb487e608446e39b9c1db27403f66521afc90af339c8bb35814f2e1489",
+      "entry_id": "632086963728915232",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015743",
+      "location": "左頁下段",
+      "index_reading": "ざれる",
+      "index_spellings": [
+        "ざれる"
+      ],
+      "transcription": "ざれる(動)戲ル、ノ訛。",
+      "start": 3229,
+      "end": 3241,
+      "boxes": [
+        227,
+        228,
+        229,
+        230
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "77f64aeaa736e818909207df451d69bf1f5290e88b331eeb46c594a86d5a2036",
+      "entry_id": "253939680359887870",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015744",
+      "location": "左頁下段",
+      "index_reading": "ざろく",
+      "index_spellings": [
+        "ざろく"
+      ],
+      "transcription": "ざ-ろく(名)〔坐スル曲彔ノ略カト云〕椅子ノ類、背ヲ凭スルモノ、木ノ框ニ籐ヲ編ミツケテ作ル、ヨリカカリ。欹床靠背",
+      "start": 3241,
+      "end": 3297,
+      "boxes": [
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f7ce2c5cd6e3ec7b0aa7fddad6ed770214c5587478676294ddb053877a025757",
+      "entry_id": "637349300735423093",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015745",
+      "location": "左頁下段",
+      "index_reading": "ざろん",
+      "index_spellings": [
+        "ざろん"
+      ],
+      "transcription": "ざ-ろん(名)梅ノ一種、一朶ニ數花開クモノヲ花座論トイヒ、(鴛鴦梅)一花ニ數實ヲ結ブモノヲ實座論トイヒ、(品字梅)共ニ、八重、一重、紅、白ノ數種アリト云、",
+      "start": 3299,
+      "end": 3376,
+      "boxes": [
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "71ed9b2199887c5a9114aeca136dbc38586f74bc707a0b8b9bda31e5c8cc6eab",
+      "entry_id": "280769630412443467",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015746",
+      "location": "左頁下段",
+      "index_reading": "ざわう",
+      "index_spellings": [
+        "藏王"
+      ],
+      "transcription": "ざ-わう(名)【藏王】藏王菩薩。金剛藏王。天竺ノ神、忿怒降魔ノ相ヲナシ、右ニ三鈷ヲ持シ、右足ヲ擧グ。大和ノ金峯山ニ祀リテ、ー權現トイフ。",
+      "start": 3378,
+      "end": 3446,
+      "boxes": [
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "a71155cf9c648d25e15e2d5d600f1b0cbf5e8ec3c2eb94a3a8cffdab187eaba9",
+      "entry_id": "62751550510372196",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:015747",
+      "location": "左頁下段",
+      "index_reading": "さわがし",
+      "index_spellings": [
+        "さわがし"
+      ],
+      "transcription": "さわが-し(形・二)(一)用事多端タリ。「イデ、此返事ハ、サハガシケレドモ、我セムト宣ヒテ」(二)騷〓",
+      "start": 3448,
+      "end": 3499,
+      "boxes": [
+        250,
+        251,
+        252,
+        253
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義が286コマへ続く。"
+      ]
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 36,
+    "wall_seconds": 33.73894033301622,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  }
+}

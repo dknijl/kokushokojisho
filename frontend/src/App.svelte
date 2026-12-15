@@ -20,7 +20,6 @@
   } from "./lib/api";
   import { dictionaries, readLocation, searchUrl, ocrUrl } from "./lib/navigation";
   import OcrCollection from "./OcrCollection.svelte";
-  import Reader from "./Reader.svelte";
   import Highlight from "./Highlight.svelte";
 
   const initialLocation = readLocation(new URL(window.location.href));
@@ -117,6 +116,7 @@
     if (
       !link ||
       link.origin !== window.location.origin ||
+      link.pathname.startsWith("/docs/") ||
       link.target ||
       link.hash
     )
@@ -237,7 +237,10 @@
           <details>
             <summary>検索の使い方</summary>
             <div class="help">
-              通常検索は入力を文字列として扱います。詳細検索は、空白でAND、<code
+              ローマ字・ひらがな・カタカナのどれでも検索できます。
+              たとえば <code>yoroshi</code> と入力すると「よろし」「ヨロシ」「yoroshi」が見つかります。
+              複数の語や検索式では、入力した表記を使います。
+              詳細検索は、空白でAND、<code
                 >OR</code
               >でいずれか、<code>-</code
               >で除外、引用符でフレーズを指定できます。括弧は8段まで。例：<code
@@ -285,7 +288,13 @@
         </div>
       </aside>{/if}
   {:else if location.path === "/read"}
-    <Reader />
+    {#await import("./Reader.svelte")}
+      <p role="status">読解用の語彙を読み込んでいます…</p>
+    {:then { default: Reader }}
+      <Reader />
+    {:catch}
+      <p role="alert">読解画面を開けませんでした。ページを再読み込みしてください。</p>
+    {/await}
   {:else if location.path === "/ocr" || location.path.startsWith("/ocr-page/")}
     <OcrCollection {location} />
   {:else if location.path === "/search"}
@@ -395,18 +404,18 @@
                     <h3>{sense.extraction_status === 'structured_import' ? sense.source_label : '原辞書の語義'}</h3>
                     <blockquote><Highlight text={sense.definition_original} positions={sense.original_highlights} /></blockquote>
                   </div>
-                  <h3 class="evidence-title">{sense.extraction_status === 'structured_import' ? 'この翻刻の原本' : 'この語義の典拠'}</h3>
+                  <h3 class="evidence-title">{entry.source_transcription?.dataset==='kwrs' ? '翻字本文の出典' : sense.extraction_status === 'structured_import' ? 'この翻刻の原本' : 'この語義の典拠'}</h3>
                   {#each sense.citations as cite}<div class="citation">
                       <p class="citation-title">
                         {cite.title}
-                        <span>{cite.edition_label} · {cite.page}コマ</span>
+                        <span>{cite.edition_label}{#if entry.source_transcription?.dataset!=='kwrs'} · {cite.page}コマ{/if}</span>
                       </p>
                       <blockquote>{cite.quote}</blockquote>
                       <div class="citation-links">
                         <a
                           href={cite.source_url}
                           target="_blank"
-                          rel="noopener noreferrer">原本画像を開く ↗</a
+                          rel="noopener noreferrer">{entry.source_transcription?.dataset==='kwrs'?'翻字本文を開く':'原本画像を開く'} ↗</a
                         >{#if sense.extraction_status !== 'structured_import'}<a href={`/ocr-page/${cite.source_url.split("/pid/")[1]?.split("/")[0]}_${cite.page}?q=${encodeURIComponent(entry.headword)}&mode=literal`}>出典のOCR本文</a>{/if}<a href={cite.rights.url} target="_blank" rel="noopener noreferrer">{cite.rights.label}</a><span>{sense.extraction_status === 'structured_import' ? '翻刻データ' : sense.review_status === "human_verified" ? "人手照合" : entry.machine_extraction?.image_reference ? "AI補正翻刻・未校正" : "未校正OCR"}</span>
                       </div>
                     </div>{/each}
@@ -448,7 +457,7 @@
               </ul>
               <h2>引用するには</h2>
               <p>
-                見出し語・語義とともに、出典辞書の版・コマ、公開版の識別子を記載してください。
+                見出し語・語義とともに、出典辞書の版・所在、公開版の識別子を記載してください。
               </p>
               <small class="version">公開版：{release?.version}</small><a
                 href={searchUrl(entry.headword, "literal")}
@@ -470,15 +479,15 @@
       <p class="intro">辞書データと原資料の版・利用条件。翻刻データの項目数と、OCRのコマ数を分けて表示しています。</p>
       {#if !loading && !error}
         <h2>ライセンス・利用条件一覧</h2>
-        <p>原資料・OCRはNDLのPDM確認済み資料です。類聚名義抄の翻刻はKRM v1.2.7（CC BY-SA 4.0）を使用しています。言海の見出し索引は国立国語研究所 Ver.202510（CC BY 4.0）です。色葉字類抄・文明本節用集は辞書語彙データベースの公開翻刻（CC BY 4.0）を使用しています。各データのライセンスと、原本画像のPDM表示は別のものです。</p>
+        <p>原資料・OCRはNDLのPDM確認済み資料です。類聚名義抄の翻刻はKRM v1.2.7（CC BY-SA 4.0）を使用しています。言海の見出し索引（Ver.202510）と和名類聚抄の翻字本文（全20巻）は国立国語研究所の公開データ（CC BY 4.0）です。色葉字類抄・文明本節用集は辞書語彙データベースの公開翻刻（CC BY 4.0）を使用しています。各データのライセンスと、原本画像のPDM表示は別のものです。</p>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to scroll the wide table.) -->
         <div class="license-table" tabindex="0" role="region" aria-label="資料別ライセンス一覧">
           <table><thead><tr><th scope="col">資料・版巻</th><th scope="col">権利表示</th><th scope="col">出典・利用条件URL</th><th scope="col">確認日</th></tr></thead><tbody>
             {#each sources.filter(s=>['krm','ninjal','jisho_goi'].includes(s.provider)) as source}<tr>
               <th scope="row">{source.title}<br /><small>{source.edition_label}</small></th>
               <td>{source.rights.label}<br />{source.author}</td>
-              <td><a href={source.catalog_url} target="_blank" rel="noopener noreferrer">{source.provider==='krm'?'KRM固定版':source.provider==='ninjal'?'国語研見出しデータ':'辞書語彙データベース'}：{source.catalog_url}</a><br /><a href={source.rights.url} target="_blank" rel="noopener noreferrer">データ利用条件：{source.rights.url}</a><br />{source.processing_notice}</td>
-              <td>2026-12-11</td>
+              <td><a href={source.catalog_url} target="_blank" rel="noopener noreferrer">{source.provider==='krm'?'KRM固定版':source.provider==='ninjal'?(source.external_id==='kwrs'?'国語研翻字本文':'国語研見出しデータ'):'辞書語彙データベース'}：{source.catalog_url}</a><br /><a href={source.rights.url} target="_blank" rel="noopener noreferrer">データ利用条件：{source.rights.url}</a><br />{source.processing_notice}</td>
+              <td>{source.external_id==='kwrs'?'2026-12-15':'2026-12-11'}</td>
             </tr>{/each}
             {#each ocrSources as source}<tr>
               <th scope="row">{source.title}<br /><small>{source.edition_label}</small></th>
@@ -562,7 +571,12 @@
         検索順位は文字の一致度等によるもので、学術的な確信度ではありません。翻刻の自動抽出は登録語との一致候補であり、文脈に合う語義を確定する機能ではありません。未収録語や項目境界を切り分けられなかった語は結果に現れません。
       </p>
       <a href="/sources">収録資料と利用条件を見る →</a>
-      <p><a href="/docs/api.md" target="_blank" rel="noopener noreferrer">API仕様</a> · <a href="/docs/integration.md" target="_blank" rel="noopener noreferrer">外部サイトへの組み込み</a> · <a href="/docs/privacy.md" target="_blank" rel="noopener noreferrer">翻刻の送信とログ</a></p>
+      <h2 id="guides">APIと翻刻の取り扱い</h2>
+      <nav class="guide-links" aria-labelledby="guides">
+        <a href="/docs/api.html">API仕様</a>
+        <a href="/docs/integration.html">外部サイトへの組み込み</a>
+        <a href="/docs/privacy.html">翻刻の送信とログ</a>
+      </nav>
     </section>
   {:else}<div class="empty">
       <h1>ページが見つかりません</h1>

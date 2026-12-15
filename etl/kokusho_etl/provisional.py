@@ -5,7 +5,8 @@ import re
 from pathlib import Path
 from psycopg.types.json import Jsonb
 from .database import connect
-from .providers import source_config,batch_for,artifact,check_rights
+from .providers import source_config, check_rights
+from .ocr import checked_batch, read_ocr
 from .storage import canonical,digest,save_immutable
 from .structured import ADAPTERS,VERSION,extract_dictionary
 from .editorial import read_glosses,apply_glosses,all_citations,apply_forms,passage_entries
@@ -20,14 +21,9 @@ def evidence(row,quote,canvas,source):
 
 
 def prepare_source(pid):
-    source=source_config('ndl',pid);check_rights(source)
-    batch_id,batch=batch_for(source);check_rights(batch['source'])
-    manifest=json.loads(artifact(batch,'manifest.json'))
-    if manifest.get('@id')!=source['iiif_manifest_url']:
-        raise ValueError('Source manifest identity mismatch')
-    if source['rights']!='PDM' or [m['value'] for m in manifest.get('metadata',[]) if m['label']=='Access Restrictions']!=['PDM']:
-        raise ValueError('Only verified NDL PDM sources may be published')
-    rows=json.loads(artifact(batch,'fulltext.json'))['list']
+    source = source_config('ndl', pid)
+    batch_id, batch = checked_batch(source)
+    manifest, rows, _ = read_ocr(batch)
     entries,unresolved=extract_dictionary(pid,rows,manifest)
     apply_glosses(entries,read_glosses(pid))
     apply_forms(entries,pid)
@@ -99,15 +95,13 @@ def retained_source(pid,identity):
     raw=read_structured_artifact(Path('data/processed/structured'),identity)
     result=json.loads(raw)
     if result['source_id']!=pid:raise ValueError('Retained extraction belongs to another source')
-    source=source_config('ndl',pid);check_rights(source);check_rights(result['source'])
-    _,batch=batch_for(source)
-    fulltext=artifact(batch,'fulltext.json')
-    manifest=json.loads(artifact(batch,'manifest.json'))
-    if source['rights']!='PDM' or [m['value'] for m in manifest.get('metadata',[]) if m['label']=='Access Restrictions']!=['PDM']:
-        raise ValueError('Source no longer satisfies PDM policy')
-    if digest(fulltext)!=result['artifact_sha256']:
+    source = source_config('ndl', pid)
+    check_rights(result['source'])
+    _, batch = checked_batch(source)
+    _, raw_rows, _ = read_ocr(batch)
+    if batch['files']['fulltext.json']['sha256'] != result['artifact_sha256']:
         raise ValueError('Retained extraction needs its original OCR source')
-    rows={row['id']:row for row in json.loads(fulltext)['list']}
+    rows = {row['id']: row for row in raw_rows}
     for entry in result['entries']:
         for citation in all_citations(entry):
             if rows[citation['page_id']]['contents'][citation['start']:citation['end']]!=citation['quote']:

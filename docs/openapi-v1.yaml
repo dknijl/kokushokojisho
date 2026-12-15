@@ -287,7 +287,7 @@
     "/rpc/search_entries": {
       "post": {
         "operationId": "search_entries",
-        "description": "PGroonga query/literal search. Returns at most page_size+1 rows.",
+        "description": "PGroonga query/literal search. Single romaji or kana terms also match equivalent hiragana, katakana and romaji spellings. Returns at most page_size+1 rows.",
         "requestBody": {
           "required": true,
           "content": {
@@ -891,11 +891,11 @@
           },
           "span_start": {
             "type": "integer",
-            "description": "元のOCRページに対するUnicodeコードポイント位置。半開区間。"
+            "description": "元のOCRページまたは翻字本文に対するUnicodeコードポイント位置。半開区間。"
           },
           "span_end": {
             "type": "integer",
-            "description": "元のOCRページに対するUnicodeコードポイント位置。半開区間。"
+            "description": "元のOCRページまたは翻字本文に対するUnicodeコードポイント位置。半開区間。"
           },
           "quote": {
             "type": "string"
@@ -919,9 +919,16 @@
           "rights"
         ]
       },
+      "NdlPageUrl": {
+        "description": "NDL facsimile frame for an unambiguous KRM page. Absent or null if unresolved. No glyph verification is implied.",
+        "type": ["string", "null"],
+        "format": "uri",
+        "pattern": "^https://dl\\.ndl\\.go\\.jp/pid/[1-9][0-9]*/1/[1-9][0-9]*$"
+      },
       "Candidate": {
         "type": "object",
         "properties": {
+          "ndl_page_url": {"$ref": "#/components/schemas/NdlPageUrl"},
           "entry_id": {
             "type": "string"
           },
@@ -1305,6 +1312,7 @@
       "SearchRow": {
         "type": "object",
         "properties": {
+          "ndl_page_url": {"$ref": "#/components/schemas/NdlPageUrl"},
           "id": {
             "type": "string"
           },
@@ -1472,7 +1480,7 @@
       },
       "SourceTranscription": {
         "type": "object",
-        "description": "Work-specific CC BY 4.0 public Jisho-goi transcription. Empty notes remain absent; no modern definition is inferred. Full fields with original spelling are supplied only by get_entry.",
+        "description": "CC BY 4.0 public Jisho-goi or NINJAL transcription. For kwrs, page is the volume number and edition_label gives the printed location. Empty notes remain absent; no modern definition is inferred. Full fields with original spelling are supplied only by get_entry.",
         "properties": {
           "entry_id": {
             "type": "string"
@@ -1480,7 +1488,8 @@
           "dataset": {
             "enum": [
               "jiruisho",
-              "bunmei"
+              "bunmei",
+              "kwrs"
             ]
           },
           "title": {
@@ -1500,6 +1509,7 @@
             "type": "string",
             "format": "uri"
           },
+          "derived_headword": {"type": "boolean", "description": "Search name taken from the note when the supplied heading is empty."},
           "note_status": {
             "enum": [
               "present",

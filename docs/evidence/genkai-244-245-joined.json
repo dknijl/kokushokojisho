@@ -1,0 +1,394 @@
+{
+  "run_id": "f2932aefac35cf573c2f95e3968c4fe15bba1f7c9b11f464d52fb98af0362cb0",
+  "joined": {
+    "index_id": "GENKAI:012956",
+    "following_id": "GENKAI:012957",
+    "status": "provisional",
+    "headword": "故人",
+    "parts": [
+      {
+        "page": 244,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+        "image_sha256": "041db00bb17ae412578eeb872d7a52644d5f4f378260f3eed83a2fccd622ac8d",
+        "ocr_sha256": "5cb0ae591353f6893e489dcf08a910f43c0ae7684d5b6a5af61ef36913d4b9fe",
+        "xyxy": [
+          595,
+          2091,
+          658,
+          2923
+        ],
+        "ocr_ranges": [
+          {
+            "box": 414,
+            "char_start": 3108,
+            "char_end": 3112
+          },
+          {
+            "box": 415,
+            "char_start": 3112,
+            "char_end": 3136
+          }
+        ],
+        "ocr": "こ-ぶん(名)一故人(一)フルキトモダチ舊友。(二)死シ",
+        "text": "こ-じん(名)【故人】(一)フルキトモダチ。舊友。(二)死シ",
+        "start": 0,
+        "end": 30
+      },
+      {
+        "page": 245,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/245",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/245",
+        "image_sha256": "a76cc65419cf15988016123cd199c4fb35b722fb7c642d8377df67f2c53e7448",
+        "ocr_sha256": "10f9f2cdb4705e1a99d94a65f6ba686f27818ac4c8d34da235e3cb30c65d401a",
+        "xyxy": [
+          3993,
+          403,
+          4046,
+          526
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 7
+          }
+        ],
+        "ocr": "タル人。",
+        "text": "タル人。",
+        "start": 30,
+        "end": 34
+      }
+    ],
+    "note": "244コマの故人の第二義「死シ」に245コマ冒頭の「タル人。」が続く。吾人は次の項。",
+    "reading_sha256": "f14ea7d4fecfad59cb38033077c773c4cd0ea24e0415a05afe018e2700ad7dcb"
+  },
+  "audit": {
+    "index_id": "GENKAI:012956",
+    "following_id": "GENKAI:012957",
+    "previous_id": "783461392725797409",
+    "previous_sha256": "8a08fcf209ac6220ba37c2c82c09f475cea75cacb2967469f5f3f742cc7bb718",
+    "redirect_unindexed": true,
+    "record_sha256": "8bf34da4ae785b2fd978063e3d293b8259781355200f20c9c17ef8da4c2d97c9",
+    "boxes": [
+      [
+        414,
+        415
+      ],
+      [
+        1
+      ]
+    ],
+    "margin": [],
+    "following_boxes": [],
+    "note": "244コマの故人の第二義「死シ」に245コマ冒頭の「タル人。」が続く。吾人は次の項。",
+    "missing_tail": {
+      "page": 245,
+      "sha256": "289b057bc2b0410e00459ce22fc5edc9d1548b90f014b05c690f8ee386b32829"
+    },
+    "previous_sense_count": 2
+  },
+  "extraction": {
+    "source_entry_key": "lx:7747257872f19f0277431b4f6d2f8a92bd01a5a0b76b3e9c3ffa8b28ffb536e3",
+    "raw_text": "こ-じん(名)【故人】(一)フルキトモダチ。舊友。(二)死シタル人。",
+    "source_segments": [
+      {
+        "char_end": 30,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+        "image_region": [
+          595,
+          2091,
+          63,
+          832
+        ],
+        "ocr_ranges": [
+          {
+            "box": 414,
+            "char_start": 3108,
+            "char_end": 3112
+          },
+          {
+            "box": 415,
+            "char_start": 3112,
+            "char_end": 3136
+          }
+        ],
+        "page": 244,
+        "page_id": "992954_244_fragment_6ad045c1fb79a90880c2e2f5dcfd40dd54406db541e3634b9c45b6b8ab46c21a",
+        "raw_text": "こ-じん(名)【故人】(一)フルキトモダチ。舊友。(二)死シ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 4,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/245",
+        "image_region": [
+          3993,
+          403,
+          53,
+          123
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 7
+          }
+        ],
+        "page": 245,
+        "page_id": "992954_245_fragment_e8256cb814a8ad409b94b89d1de5c53ee92eac8ca6ad16851bcf5fb0ec1bff0c",
+        "raw_text": "タル人。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/245",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "フルキトモダチ。舊友。",
+          "source_segments": [
+            {
+              "char_end": 25,
+              "char_start": 14,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+              "image_region": [
+                595,
+                2091,
+                63,
+                832
+              ],
+              "page": 244,
+              "page_id": "992954_244_fragment_6ad045c1fb79a90880c2e2f5dcfd40dd54406db541e3634b9c45b6b8ab46c21a",
+              "raw_text": "フルキトモダチ。舊友。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+              "volume": "1-4"
+            }
+          ]
+        },
+        {
+          "text": "死シタル人。",
+          "source_segments": [
+            {
+              "char_end": 30,
+              "char_start": 28,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+              "image_region": [
+                595,
+                2091,
+                63,
+                832
+              ],
+              "page": 244,
+              "page_id": "992954_244_fragment_6ad045c1fb79a90880c2e2f5dcfd40dd54406db541e3634b9c45b6b8ab46c21a",
+              "raw_text": "死シ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 4,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/245",
+              "image_region": [
+                3993,
+                403,
+                53,
+                123
+              ],
+              "page": 245,
+              "page_id": "992954_245_fragment_e8256cb814a8ad409b94b89d1de5c53ee92eac8ca6ad16851bcf5fb0ec1bff0c",
+              "raw_text": "タル人。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/245",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "故人",
+          "source_segments": [
+            {
+              "char_end": 10,
+              "char_start": 8,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+              "image_region": [
+                595,
+                2091,
+                63,
+                832
+              ],
+              "page": 244,
+              "page_id": "992954_244_fragment_6ad045c1fb79a90880c2e2f5dcfd40dd54406db541e3634b9c45b6b8ab46c21a",
+              "raw_text": "故人",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "名",
+          "source_segments": [
+            {
+              "char_end": 6,
+              "char_start": 5,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+              "image_region": [
+                595,
+                2091,
+                63,
+                832
+              ],
+              "page": 244,
+              "page_id": "992954_244_fragment_6ad045c1fb79a90880c2e2f5dcfd40dd54406db541e3634b9c45b6b8ab46c21a",
+              "raw_text": "名",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "こ-じん",
+          "source_segments": [
+            {
+              "char_end": 4,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+              "image_region": [
+                595,
+                2091,
+                63,
+                832
+              ],
+              "page": 244,
+              "page_id": "992954_244_fragment_6ad045c1fb79a90880c2e2f5dcfd40dd54406db541e3634b9c45b6b8ab46c21a",
+              "raw_text": "こ-じん",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 244,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/244",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/244",
+          "image_sha256": "041db00bb17ae412578eeb872d7a52644d5f4f378260f3eed83a2fccd622ac8d",
+          "ocr_sha256": "5cb0ae591353f6893e489dcf08a910f43c0ae7684d5b6a5af61ef36913d4b9fe",
+          "xyxy": [
+            595,
+            2091,
+            658,
+            2923
+          ],
+          "ocr_ranges": [
+            {
+              "box": 414,
+              "char_start": 3108,
+              "char_end": 3112
+            },
+            {
+              "box": 415,
+              "char_start": 3112,
+              "char_end": 3136
+            }
+          ],
+          "ocr": "こ-ぶん(名)一故人(一)フルキトモダチ舊友。(二)死シ",
+          "text": "こ-じん(名)【故人】(一)フルキトモダチ。舊友。(二)死シ",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "page": 245,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/245",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/245",
+          "image_sha256": "a76cc65419cf15988016123cd199c4fb35b722fb7c642d8377df67f2c53e7448",
+          "ocr_sha256": "10f9f2cdb4705e1a99d94a65f6ba686f27818ac4c8d34da235e3cb30c65d401a",
+          "xyxy": [
+            3993,
+            403,
+            4046,
+            526
+          ],
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_start": 3,
+              "char_end": 7
+            }
+          ],
+          "ocr": "タル人。",
+          "text": "タル人。",
+          "start": 30,
+          "end": 34
+        }
+      ],
+      "index_id": "GENKAI:012956",
+      "transcription_sha256": "f14ea7d4fecfad59cb38033077c773c4cd0ea24e0415a05afe018e2700ad7dcb",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "8bf34da4ae785b2fd978063e3d293b8259781355200f20c9c17ef8da4c2d97c9"
+  },
+  "usage": {
+    "run_id": "f2932aefac35cf573c2f95e3968c4fe15bba1f7c9b11f464d52fb98af0362cb0",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 11.08621554193087,
+    "invocation_wall_seconds_measured": 11.100803208071738,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 3.0628414325260307,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "343465428949796535"
+    ],
+    "errors": [],
+    "import_id": "9b143ca65b72cde7bd5035f81368e1ef25d60768a80c434b2008b4a22efb4b1f",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "2b3937314c699f8b48b33a24b7a67a5dc282d9e1dcf57861213cc255ac70876c",
+    "redirects": {
+      "783461392725797409": "343465428949796535"
+    },
+    "review_status": "provisional",
+    "run_id": "f2932aefac35cf573c2f95e3968c4fe15bba1f7c9b11f464d52fb98af0362cb0",
+    "status": "published"
+  }
+}

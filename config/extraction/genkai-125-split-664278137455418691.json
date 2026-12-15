@@ -1,0 +1,76 @@
+{
+  "page": 125,
+  "source_id": "992954",
+  "image_sha256": "202971443932a9667e08b411392a4e8e0fbc37eb5d94874d8940a7db081b8e4b",
+  "status": "ai_unreviewed",
+  "run_id": "5b766f47ce0202fd731a3cd0324e5d9b31656a6b18bc5e5b8d071459e989cc24",
+  "checks": {},
+  "misbindings": [
+    {
+      "indexed_split": true,
+      "previous_id": "664278137455418691",
+      "previous_sha256": "dbad1bc094d97343628758b55d55d8dd39ee26b94258c8c713dfe86193a52577",
+      "assigned": {
+        "index_id": "GENKAI:004121",
+        "boxes": [
+          313,
+          314,
+          315
+        ],
+        "headword": "うとうと",
+        "record_sha256": "4e247459d609c70757d07f6ad7c281e1c8e898c15eb49571a2cc5c3b5878ca8e",
+        "quote_sha256": "6fcc1fde021068f95df74c90cf0a0f0f9b1c76d2be9f079873bc59b6227101b7"
+      },
+      "actual": {
+        "index_id": "GENKAI:004122",
+        "boxes": [
+          317,
+          316,
+          318,
+          319,
+          320,
+          321
+        ],
+        "headword": "踈踈",
+        "record_sha256": "746e614c6f981196db13597d2431c94db176c9c7fa959c6792a04a8996a04e32",
+        "quote_sha256": "85c1358e7d757d89ab1500992f6c9ce24a860bec62be153d6b161c3093e2823a"
+      },
+      "note": "副詞の「うとうと」はウツラウツラ。まで。隣の形容詞「うとうとし」は下段のシ。太踈まで。",
+      "additional_boxes": [
+        {
+          "box": 316,
+          "quote": "ロ",
+          "xyxy": [
+            810.0,
+            1984.0,
+            839.0,
+            2028.0
+          ],
+          "note": "踈の傍訓。"
+        },
+        {
+          "box": 317,
+          "quote": "うどうと·レ·シキ·シケレ·シク·シク",
+          "xyxy": [
+            770.0,
+            1239.0,
+            807.0,
+            1664.0
+          ],
+          "note": "うとうとしの仮名と活用表。"
+        },
+        {
+          "box": 318,
+          "quote": "(形、二)",
+          "xyxy": [
+            778.0,
+            1682.0,
+            815.0,
+            1781.0
+          ],
+          "note": "踈踈の形容詞の表示。"
+        }
+      ]
+    }
+  ]
+}

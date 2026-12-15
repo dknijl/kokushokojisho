@@ -1,0 +1,177 @@
+{
+  "scope": "v5 OCR hold decisions, offline only. Counts do not measure missing words.",
+  "parser_sha256": "ae968006e0ea262953b5903ecf538590354f035107b4a5aed71b0dae7f039d4e",
+  "baseline_parser_sha256": "052da695db5d2134b5b98c417e8fc96a16d84d2d9a442634a6aec35b1c4eb22e",
+  "volumes": [
+    {
+      "source_id": "863016",
+      "edition_label": "三省堂 · 1907",
+      "baseline": "ad8e048c2017cd5dc821cdd369753a0a56780e0c174c497a579bd9c0205bc621",
+      "artifact_id": "8f4cea52a1a334401b0a6be0ac17c3698d40466bfc1acbbfff3b97445c7c6848",
+      "batch_id": "2870f0831fcd39e8dfdddbe876544e39d6fa7df834e48cd94488d19689335aa8",
+      "ocr_sha256": "c04aaf3efc3c416739ae8f60f7043c3d03e7b853c348b957f6287954e066e8c3",
+      "pages": 877,
+      "old_entries": 32833,
+      "old_holds": 35156,
+      "candidates": 274,
+      "candidate_pages": 155,
+      "remaining_holds": 34882,
+      "hold_reasons": {
+        "previous_boundary": 426,
+        "unsupported_heading": 15848,
+        "no_local_support": 11241,
+        "ambiguous_boundary": 3716,
+        "ambiguous_body": 2311,
+        "unconfirmed_ocr": 1196,
+        "duplicate_pair": 22,
+        "existing_lx": 16,
+        "image_disagreement": 106
+      },
+      "corroboration": {
+        "dainihon_v5_pair": 270,
+        "image_key": 4
+      },
+      "citations": 653
+    },
+    {
+      "source_id": "1870620",
+      "edition_label": "修訂版・卷一（1940）",
+      "baseline": "c419837bd13dd85e7486696ac5c371f1adbf5e36a5b522e0caf0a0eceb4f6592",
+      "artifact_id": "bcb566a27444b425cb047659a2a8e383c86b83541a578a330a8599d33b933e2c",
+      "batch_id": "b17de7012d0857cc2eeeb5e39ecd747847ce3662229612c906f77890d99366ad",
+      "ocr_sha256": "60de577ccf13d403e93e6168dca3a513ecf12c48eede1c55fb1950fe47aaa4a8",
+      "pages": 538,
+      "old_entries": 22160,
+      "old_holds": 3091,
+      "candidates": 32,
+      "candidate_pages": 19,
+      "remaining_holds": 3059,
+      "hold_reasons": {
+        "previous_boundary": 13,
+        "unsupported_heading": 2639,
+        "no_local_support": 224,
+        "ambiguous_boundary": 120,
+        "ambiguous_body": 41,
+        "image_disagreement": 1,
+        "unconfirmed_ocr": 21
+      },
+      "corroboration": {
+        "image_key": 1,
+        "written_tail_repeated": 31
+      },
+      "citations": 284
+    },
+    {
+      "source_id": "1870644",
+      "edition_label": "卷二 · 富山房 · 1940",
+      "baseline": "bb31ab236faec66307d3babb28215d8e8f0102a3b7aa82efccf26515d78b083d",
+      "artifact_id": "02886eb5a950ebe4d86d0c3c4801efde0a2451944abde1cb09409c2f88c861ee",
+      "batch_id": "834f85b8ebb0073c1e7428a3da0591a4f4acd6728741b3b65896ac80de784c98",
+      "ocr_sha256": "2d330031aa67e886622377bf093fd5af6c4dd0496fc5e7ac69dc244b8898c767",
+      "pages": 525,
+      "old_entries": 26994,
+      "old_holds": 3023,
+      "candidates": 83,
+      "candidate_pages": 26,
+      "remaining_holds": 2940,
+      "hold_reasons": {
+        "previous_boundary": 15,
+        "unsupported_heading": 2429,
+        "no_local_support": 184,
+        "ambiguous_body": 62,
+        "ambiguous_boundary": 224,
+        "unconfirmed_ocr": 24,
+        "image_disagreement": 2
+      },
+      "corroboration": {
+        "written_tail_repeated": 82,
+        "image_key": 1
+      },
+      "citations": 767
+    },
+    {
+      "source_id": "1870670",
+      "edition_label": "卷三 · 富山房 · 1940",
+      "baseline": "ed4d368f4ae37c04cbc06ce59040d3839e224e12110e711ee49afe953a3a4d1e",
+      "artifact_id": "a9e6077129582a2b391b4407912cf2142d2793fd485e6f53903f47605e8dd0c6",
+      "batch_id": "60a991e424a0c636d32e67846881c3203b351833dcc9288572da15f96b3ad098",
+      "ocr_sha256": "aff51d8c2f306e8d79462d506e5f889fb14b039c2e2d52ed2b22e7061ff7a720",
+      "pages": 586,
+      "old_entries": 17348,
+      "old_holds": 2932,
+      "candidates": 44,
+      "candidate_pages": 24,
+      "remaining_holds": 2888,
+      "hold_reasons": {
+        "previous_boundary": 15,
+        "no_local_support": 300,
+        "unsupported_heading": 2344,
+        "ambiguous_body": 61,
+        "ambiguous_boundary": 148,
+        "unconfirmed_ocr": 19,
+        "image_disagreement": 1
+      },
+      "corroboration": {
+        "written_tail_repeated": 43,
+        "image_key": 1
+      },
+      "citations": 380
+    },
+    {
+      "source_id": "1870700",
+      "edition_label": "卷四 · 富山房 · 1940",
+      "baseline": "953f36e6beb0b431d2b5fc5dd85c18ad75e3a6d54a7d4dd6e604ce708a0f234f",
+      "artifact_id": "583f3d5949e5b5af6a13c905e10bd73356d8abbb3f006d84db93ea2247a3ec9f",
+      "batch_id": "dc8cfc743be2c6586ced787cad5001489f7146303ae078a326c88cf7f18b9c37",
+      "ocr_sha256": "97ee00b96294cb6019defd79b6603841a770501f7c58cbc30bc2f0fee50ef31f",
+      "pages": 556,
+      "old_entries": 24266,
+      "old_holds": 3448,
+      "candidates": 126,
+      "candidate_pages": 44,
+      "remaining_holds": 3322,
+      "hold_reasons": {
+        "previous_boundary": 24,
+        "unsupported_heading": 2467,
+        "ambiguous_body": 138,
+        "ambiguous_boundary": 293,
+        "no_local_support": 346,
+        "unconfirmed_ocr": 53,
+        "duplicate_pair": 1
+      },
+      "corroboration": {
+        "written_tail_repeated": 125,
+        "image_key": 1
+      },
+      "citations": 1172
+    },
+    {
+      "source_id": "1870727",
+      "edition_label": "卷五 · 富山房 · 1941",
+      "baseline": "993853e245f52f80c6238b0c7dccce950e18c2f8f1a4bf2fed813ca923eb5be4",
+      "artifact_id": "44436c3aa7079df285a8a2f1f050d2205bae43327a25e2aaca753a12cc9f0d27",
+      "batch_id": "54deae0476209b3af95c672265bdf6c718625be614d99b8439bc2395e1777e84",
+      "ocr_sha256": "d91b64c7b442dd1f690c1817f2b024de046d5808427613d66fd486e7345ccf25",
+      "pages": 544,
+      "old_entries": 19246,
+      "old_holds": 3019,
+      "candidates": 63,
+      "candidate_pages": 33,
+      "remaining_holds": 2956,
+      "hold_reasons": {
+        "previous_boundary": 22,
+        "unsupported_heading": 2226,
+        "ambiguous_boundary": 181,
+        "no_local_support": 410,
+        "ambiguous_body": 83,
+        "unconfirmed_ocr": 33,
+        "image_disagreement": 1
+      },
+      "corroboration": {
+        "written_tail_repeated": 62,
+        "image_key": 1
+      },
+      "citations": 551
+    }
+  ]
+}

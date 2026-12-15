@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="国書古辞書の読解支援API v1の使い方、入力の上限、応答の読み方、出典の扱いを説明します。">
+    <title>API仕様 — 国書古辞書</title>
+    <link rel="stylesheet" href="./docs.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="国書古辞書 ホーム">
+        <span class="seal" aria-hidden="true">文</span>
+        <span>国書古辞書<small>KOKUSHO KOJISHO</small></span>
+      </a>
+      <nav aria-label="利用ガイド">
+        <a href="./api.html" aria-current="page">API仕様</a>
+        <a href="./integration.html">外部サイトへの組み込み</a>
+        <a href="./privacy.html">翻刻の送信とログ</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <nav class="contents" aria-label="このページの目次">
+        <a href="/about">← この辞書について</a>
+        <a href="#request">接続とリクエスト例</a>
+        <a href="#lookup">辞書引き</a>
+        <a href="#search">検索と項目の取得</a>
+        <a href="#response">応答の読み方</a>
+        <a href="#limits">利用制限とエラー</a>
+        <a href="#sources">出典と公開翻刻</a>
+        <a href="#extraction">機械抽出と旧ID</a>
+      </nav>
+      <article>
+        <h1>API仕様</h1>
+        <p class="eyebrow">読解支援API v1</p>
+        <p class="intro">選択した語やカーソル位置から辞書を引き、語義と出典を取得できます。翻刻の文章から複数の語を探すこともできます。</p>
+
+        <h2 id="request">接続とリクエスト例</h2>
+        <p>ベースURLは <code>http://192.168.0.200:9090/api/v1</code> です。LAN内から認証なしで利用できる、読み取り専用のPostgREST APIです。インターネット向けのHTTPSドメインはありません。</p>
+        <p>各パスにJSONを <code>POST</code> します。次の例では「いとをかしきものなり」の4文字目「か」を含む語を探します。</p>
+        <pre tabindex="0" aria-label="curlで位置を指定して辞書を引く例"><code>curl 'http://192.168.0.200:9090/api/v1/rpc/lookup_at' \
+  -H 'Content-Type: application/json' \
+  -d '{"q":"いとをかしきものなり","position":3}'</code></pre>
+        <p><a href="/docs/openapi-v1.yaml" download>OpenAPI仕様をダウンロード（YAML）</a>　<a href="./integration.html#sdk">JavaScript SDKの使用例</a></p>
+
+        <h2 id="lookup">辞書引き</h2>
+        <p>検索する文字列を <code>q</code> に、候補数の上限を <code>max_candidates</code> に指定します。文字数はUnicodeコードポイントで数えます。</p>
+        <h3><code>/rpc/lookup_word</code>　単語</h3>
+        <p>見出し語、登録済みの異表記、読み、活用形を完全一致で探し、<code>candidates</code> に返します。入力は64文字まで、候補は通常10件、最大20件です。</p>
+        <h3><code>/rpc/lookup_at</code>　文字位置</h3>
+        <p><code>position</code> で指定した位置を含む語を探します。先頭が0で、省略すると0です。入力は128文字まで、候補は通常10件、最大20件です。結果は <code>candidates</code> に入ります。</p>
+        <h3><code>/rpc/lookup_text</code>　文章</h3>
+        <p>1,024文字までの文章から最大256か所の一致を探し、<code>matches</code> に返します。各範囲の候補は通常3件、最大5件です。応答全体の上限は250,000バイトです。</p>
+        <p>まず2文字以上の一致を長い順に、同じ長さなら開始位置が早い順に並べ、各範囲の第1候補を確保します。次に同じ順で第2候補以降を割り当て、最後に1文字の一致を扱います。応答では開始位置の早い順、同じ位置なら長い順に並べます。</p>
+        <h3><code>/rpc/lookup_batch</code>　一括検索</h3>
+        <p><code>items</code> に <code>key</code> と <code>q</code> を持つ項目を最大32件、合計2,048文字まで指定します。<code>position</code> を加えると位置検索になります。各項目に異なるキーを指定してください。</p>
+        <pre tabindex="0" aria-label="単語と位置をまとめて検索するJSON例"><code>{
+  "items": [
+    {"key": "word", "q": "をかしき"},
+    {"key": "at", "q": "いとをかしきものなり", "position": 3}
+  ],
+  "max_candidates": 5
+}</code></pre>
+        <p>全項目の検証後に検索し、入力順に <code>results</code> を返します。候補は通常5件で、各項目の候補を約7 KB以内に収めます。項目自体は削除しません。</p>
+
+        <h2 id="search">検索と項目の取得</h2>
+        <h3><code>/rpc/search_entries</code>　見出し語の検索</h3>
+        <p><code>query_mode</code> の初期値は <code>literal</code> です。<code>query</code> を指定するとPGroongaのAND・OR・NOTなどを使えます。<code>page_size</code> の初期値は50、<code>page_offset</code> は0です。応答は行の配列で、指定件数より1行多ければ次のページがあります。</p>
+        <p>資料を絞るには <code>get_sources</code> の資料IDを文字列の配列で1〜100件、<code>source_ids</code> に指定します。ページ分割の前に、いずれかの資料を出典に持つ項目を選びます。SDKの引数名は <code>sourceIds</code> です。</p>
+        <pre tabindex="0" aria-label="色葉字類抄に絞って検索するJSON例"><code>{"q":"樓閣","query_mode":"literal","source_ids":["3438234"]}</code></pre>
+        <h3><code>/rpc/get_entry</code>　項目の詳細</h3>
+        <p><code>entry_id</code> に安定IDを文字列で指定すると、全語義、原文、典拠、公開状態を取得できます。該当する項目がなければ <code>null</code> を返します。</p>
+        <dl>
+          <dt><code>get_sources</code></dt>
+          <dd>収録資料の一覧です。暫定公開資料には項目数 <code>entry_count</code> と現代語説明のある項目数 <code>modern_entry_count</code> が付く場合があります。いずれもOCRのコマ数や網羅率とは異なります。</dd>
+          <dt><code>search_ocr</code>・<code>get_ocr_page</code></dt>
+          <dd>OCRの検索とページの取得に使います。<code>q</code> と <code>query_mode</code> を指定すると、<code>highlights</code> に <code>[開始, 長さ]</code> の配列を返します。</dd>
+          <dt><code>search_examples</code>・<code>get_release_info</code></dt>
+          <dd>用例の検索、公開中のデータの版や件数の確認に使います。</dd>
+        </dl>
+
+        <h2 id="response">応答の読み方</h2>
+        <p>4つの辞書引きAPIはそれぞれ1つのJSONオブジェクトを返します。<code>api_version</code> は仕様の版（<code>"1"</code>）、<code>dataset_version</code> は辞書データの版です。互換性を保てない変更には別のAPI版を用意します。従来の <code>/api/rpc/</code> も利用できます。</p>
+        <h3>原文の位置と表記</h3>
+        <p>位置は原文の先頭を0とし、<code>[start, end)</code> は開始位置を含み終了位置を含みません。異体字セレクタや結合濁点もそれぞれ1文字に数えます。改行をまたぐ一致はありません。表示する原文と登録語形は元の表記を保ちます。</p>
+        <p>位置検索ではNFCと国書異体字表の1文字対応を使います。PGroongaのNFKCとは扱いが異なり、全角と半角を一律に同一視しません。</p>
+        <p>全角片仮名（ァ〜ヶ、ヽ、ヾ）と対応する平仮名は同じ読みとして扱います。「タミソ」と「たみそ」のどちらでも『色葉字類抄』の「畎」を引けます。「ゐ」と「い」や濁点の有無は区別します。</p>
+        <p><code>search_entries</code>・<code>search_examples</code>・<code>search_ocr</code> では、<code>yoroshi</code>・「よろし」・「ヨロシ」のどれを入力しても3表記を検索します。複数語や引用符付きの検索式は展開しません。</p>
+        <h3>候補の順序と省略</h3>
+        <p>同じ長さの語形では原表記が一致し、現代語説明や画像と照合した語義がある項目を優先します。仮名の照合では「たけ」に対する「嵩（タケ）」のような説明付きの項目も通常のOCR項目より先に返し、<code>match_type</code> は <code>normalized</code> とします。同順位では見出し語を優先し、安定ID順に並べます。</p>
+        <p><code>search_entries</code> でも表記・読み・登録語形が完全一致する項目を優先し、その中で現代語説明のある項目を先に返します。同音異義語や別品詞は別々の候補として残します。順位は文脈上の確信度を表しません。</p>
+        <p>位置検索と文章抽出では範囲が重なる候補も返します。文章全体の <code>truncated: true</code> は応答の上限による省略、各範囲の <code>truncated: true</code> はその語にほかの候補があることを示します。<a href="/read">翻刻を読む</a>では分かち書きをブラウザ内で推定します。文章抽出後は辞書の候補も使って文全体の区切りを見直します。重なる候補も一覧で確認できます。</p>
+        <h3>語義と典拠</h3>
+        <p>各候補には先頭の語義と典拠を1件ずつ含めます。すべての語義を確認するには <code>get_entry</code> を呼ぶか <code>entry_url</code> を開きます。<code>original_text</code> は選択した語義の範囲に切り詰める前の抽出本文です。</p>
+        <p><code>definition_kind</code> が <code>original</code> なら原辞書の記述、<code>modern</code> なら現代語説明です。<code>review_status</code> が <code>provisional</code> の項目は人による審査前です。AIによる説明案は原辞書の一部の語義を現代語にしたもので、未収録の意味を推測で補いません。検索時にAIモデルを呼び出すことはありません。</p>
+
+        <h2 id="limits">利用制限とエラー</h2>
+        <p>通常検索は毎秒10件、文章抽出と一括検索は合わせて毎秒2件、同時接続は文章抽出と一括検索で4本までです。同じIPアドレスの利用者で上限を共有します。DBの処理時間は最長2秒です。</p>
+        <dl>
+          <dt>200　該当なし</dt>
+          <dd>検索結果や候補は空の配列になります。</dd>
+          <dt>400・413　入力エラー</dt>
+          <dd>入力形式、文字数、位置を確認してください。413はリクエスト本文が大きすぎる場合です。</dd>
+          <dt>429　アクセス制限</dt>
+          <dd><code>Retry-After</code> で指定された時間を待ってから再試行してください。</dd>
+          <dt>57014・5xx　処理の中断や障害</dt>
+          <dd>DBの時間超過はPostgRESTのエラーコード <code>57014</code>、サーバー障害はHTTP 5xxで返します。</dd>
+        </dl>
+        <p>PostgRESTのエラーには <code>code</code>、<code>message</code>、<code>details</code>、<code>hint</code> があります。ゲートウェイの413・429・5xxの応答はJSONとは限りません。</p>
+        <p>CORSはNginxで <code>Access-Control-Allow-Origin: *</code> に設定しています。認証情報は送信しないでください。本文の扱いは<a href="./privacy.html">翻刻の送信とログ</a>をご覧ください。</p>
+
+        <h2 id="sources">出典と公開翻刻</h2>
+        <h3>『類聚名義抄』の公開翻刻（KRM v1.2.7）</h3>
+        <p><code>search_entries</code> の各行と <code>lookup_*</code> の各候補では、<code>ndl_page_url</code> がある場合に「原本を確認」のリンクとして使えます。項目の版や風間版の位置を照合できない場合は空になります。値が <code>null</code> または項目にこのフィールドがない場合も、検索結果はそのまま表示できます。</p>
+        <p><code>lookup_word</code> に <code>{"q":"F00001"}</code> を渡すと「人」を取得できます。公開翻刻の状態は <code>review_status: source_transcription</code>、<code>ocr_status: not_applicable</code>、<code>extraction_status: structured_import</code> です。</p>
+        <p>注文は <code>definition_kind: original</code> で返します。<code>get_entry</code> の <code>transcription</code> には全和訓・注記・字音・構成文字・項目ID・版・出典・ライセンスが入ります。</p>
+        <p><code>citations[].attribution</code> にクレジット、データ出典URL、加工内容があります。翻刻の利用条件（CC BY-SA 4.0）は <code>rights</code>、国立国会図書館の原本画像の利用条件は <code>image_rights</code> に入ります。表示・再利用時にはそれぞれの出典と条件を引き継いでください。</p>
+        <h3>『言海』の見出し索引</h3>
+        <p><code>GENKAI:000868</code> などの整理番号を <code>lookup_word</code> や <code>search_entries</code> で検索できます。項目と候補の <code>headword_index</code> に国立国語研究所の索引（Ver.202510、CC BY 4.0）の出典、原典リンク、元のフィールドがあります。</p>
+        <p><code>definition_status: unlinked</code> と <code>senses: []</code> の組み合わせは「語義未照合」と表示し、原典リンクを示してください。既存のOCR項目と一意に対応した <code>linked_ocr</code> は元の語義とIDを保ちます。</p>
+        <h3>『色葉字類抄』と『文明本節用集』の公開翻刻</h3>
+        <p>国立国語研究所の『和名類聚抄』全20巻は <code>source_ids: ["2606770"]</code> で絞り込めます。<code>KWRS:01:0005</code> は巻一の「望月」です。<code>source_transcription.dataset</code> が <code>kwrs</code> のとき、引用の <code>page</code> は巻番号、<code>edition_label</code> は翻字本文に記載された所在です。<code>derived_headword</code> が真なら、見出し欄が空のため注文の冒頭を検索名にしています。</p>
+        <p><code>JIRUISHO:2</code> や <code>BUNMEI:001_3_01</code> など公開元のIDでも検索できます。<code>source_transcription</code> には出典、作業者、CC BY 4.0の表示、加工内容、複数の底本へのリンクがあります。<code>get_entry</code> は原フィールド <code>fields</code> も返します。</p>
+        <p><code>note_status: not_in_dataset</code> と <code>senses: []</code> は公開データの注文欄が空であることを示します。<code>present</code> の注文は原文です。補読や朱書きの記号もそのまま残し、検索用の表記を別に登録します。<a href="/sources">収録資料と利用条件を見る</a></p>
+
+        <h2 id="extraction">機械抽出と旧ID</h2>
+        <p><code>machine_extraction</code> は未校正・未審査の抽出結果です。候補には <code>definition_status</code>、<code>review_status: provisional</code> と原典リンクが付きます。<code>not_extracted</code> は抽出で語義を取得できなかった状態です。原本には語義がある場合もあります。既存の説明もなければ <code>senses: []</code> を返します。</p>
+        <h3>原文と照合した値</h3>
+        <p><code>get_entry</code> の <code>machine_extraction.fields[]</code> は見出し、読み、歴史的仮名、品詞、語義、異表記、音訓、用例、引用文献、分類、注記を <code>values[]</code> に分けて保持します。各値の <code>citations[]</code> に原文引用、NDLのコマ、Manifest、Canvas、利用条件が付きます。複数コマにまたがる値にはすべての典拠が付きます。</p>
+        <p><code>span_start</code> と <code>span_end</code> は元のOCRページ上のコードポイント位置で、終了位置は含みません。<code>q</code> を指定すると各値の <code>highlights</code> と項目全体の <code>raw_highlights</code> に <code>[開始, 長さ]</code> を返します。</p>
+        <p>LangExtractによる抽出にはモデル、版、プロンプト版、入力ハッシュの記録があります。原文と文字列が一致しても、OCR・語義・項目の境界は未審査です。同一原文に確実に対応する既存項目はID、語義、現代語説明を保ち、抽出情報だけを追加します。重複や曖昧な対応は保留し、KRMや公開翻刻に推測で結び付けません。</p>
+        <p>『辞林』『言海』の仮名読みから印刷上の区切りを除いた語形では、<code>forms[].derivation</code> に元の表記と位置が残ります。長音「ー」は除きません。<code>machine_extraction.fields</code> は原表記のままです。</p>
+        <h3>『言海』の索引との照合</h3>
+        <p>固定版の索引とコマ・見出し・読み・品詞が相互に一意に対応した場合、<code>machine_extraction.index_binding</code> に索引の <code>entry_id</code>（<code>GENKAI:nnnnnn</code>）、<code>version</code>（<code>202510</code>）、配布TSVの <code>tsv_sha256</code> が入ります。根拠は <code>matched_headword</code>、<code>matched_reading</code>、<code>matched_part_of_speech</code>、<code>page</code>、<code>policy</code> にあります。</p>
+        <p>索引だけだった項目では、元のTSV原文は <code>original_text</code>、OCR本文は <code>machine_extraction.raw_text</code> に入ります。既存OCRと結合済みの項目は従来の <code>original_text</code> を保ちます。追加語義の典拠はNDL OCR（PDM）、索引の出典は国立国語研究所（CC BY 4.0）です。</p>
+        <p><code>policy</code> が <code>same_tier_image_order_pair_v1</code> なら同じ段に隣接する2件を掲載順で照合しています。<code>ordered_pair.parts</code> に右から左の順で索引番号 <code>index_id</code>、OCR領域番号 <code>boxes</code>、補正翻刻のSHA-256 <code>quote_sha256</code> が入り、<code>ordered_pair.note</code> に判読根拠があります。</p>
+        <p>たとえば<a href="https://dl.ndl.go.jp/pid/992954/1/108">原本の108コマ</a>にある「いぬる」は、<code>GENKAI:002833</code> が「寢ヌ」、<code>GENKAI:002834</code> が「往ヌ」です。検索順位は掲載順と異なる場合があります。</p>
+        <h3>旧OCR項目のID</h3>
+        <p>索引項目に統合した旧IDも <code>get_entry</code> で指定できます。応答の <code>id</code> が現行ID、<code>previous_entry_id</code> が指定した旧IDです。通常のIDには後者は付きません。たとえば『言海』の旧ID <code>864007241129206423</code> は「一葉」の <code>225118463729335080</code> を返します。</p>
+        <p>複数項目が混ざっていた場合は最初の訂正先を返し、<code>machine_extraction.image_correction.targets</code> にすべての訂正先を原典順に収めます。各要素は <code>id</code>、<code>headword</code>、<code>reading</code>、<code>part_of_speech</code>（品詞不明なら <code>null</code>）を持ちます。「一同」の名詞と副詞は別々のIDで取得できます。</p>
+        <a class="back" href="#main">ページの先頭へ ↑</a>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "run_id": "9316555da6a32059f37f894373e53cd5c7df64e9c2e7bf9ac4ac18874032ecf9",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/140",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 1
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "63094c3900240701797e9c122814c2b17bbf0f31b496f0a96a523afb9a7e848b",
+    "run_id": "9316555da6a32059f37f894373e53cd5c7df64e9c2e7bf9ac4ac18874032ecf9",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "486955260037945228"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "486955260037945228": {
+        "draft_sha256": "20ef58d3e6b8a05d9f662aff1a97b10b9494a38f97f738b4cbd845a10b613cf4",
+        "image_sha256": "322e8745aac2f7c573adc9c834be7eb887a72d829337e753f9b8485db3ef2a5b",
+        "index_id": "GENKAI:005242",
+        "ocr_boxes": [
+          103,
+          104,
+          105,
+          106,
+          102,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "page": 140,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "fee0e641bd00d7ddeeb00f5bc411004c5b3bc24923f9659a5417e795b1a4e2e5",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "209eeea4cd3c8c92309c89f15ce12c2a2224c987e7a393790cbf3394cc72891f",
+    "redirects": {
+      "391382407555536405": "486955260037945228"
+    },
+    "review_status": "provisional",
+    "run_id": "9316555da6a32059f37f894373e53cd5c7df64e9c2e7bf9ac4ac18874032ecf9",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "9316555da6a32059f37f894373e53cd5c7df64e9c2e7bf9ac4ac18874032ecf9",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 6.338792166905478,
+    "invocation_wall_seconds_measured": 6.352480208966881,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 11.33415573626943,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 1,
+    "request_seconds": 6.338792166905478,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "17aa40b00252bec536b6a2cc68a868fd88d9ca1ac2ff15e954aabc892d7fe5dd",
+  "rows": [
+    {
+      "index_id": "GENKAI:005242",
+      "location": "右頁中段",
+      "index_reading": "おこり",
+      "index_spellings": [
+        "瘧"
+      ],
+      "transcription": "おこり(名)【瘧】〔隔日ニ發ル故ノ名ト云〕古言、ワラハヤミ。熱病ノ、寒熱、日ヲ隔テテ、時ヲ定メテ發ルモノ。ギヤク。其發ルヲふるふトイフ。冷戰寒噤",
+      "start": 0,
+      "end": 72,
+      "boxes": [
+        103,
+        104,
+        105,
+        106,
+        102,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "e5f75bbdb781597375a4778897d9437e71bdccac88ce98d5e119860dccff8ec6",
+      "entry_id": "486955260037945228",
+      "senses": 1
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 1,
+    "wall_seconds": 6.352480208966881,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  },
+  "parent_interval": {
+    "end": 851,
+    "sha256": "e14fdae25fbb47d880b44a4572c3e8e70cb9dec8cf9d44b5c016f16bd176ef90",
+    "start": 779,
+    "version": "genkai-spread-140-1"
+  },
+  "reread": {
+    "boxes": [
+      103,
+      104,
+      105,
+      106,
+      102,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "definition": "〔隔日ニ發ル故ノ名ト云〕古言、ワラハヤミ。熱病ノ、寒熱、日ヲ隔テテ、時ヲ定メテ發ルモノ。ギヤク。其發ルヲふるふトイフ。冷戰寒噤",
+    "image_sha256": "322e8745aac2f7c573adc9c834be7eb887a72d829337e753f9b8485db3ef2a5b",
+    "note": "領域113、114の傍線付き二語を再読。末字は口偏に禁。国語研の同義字「冷戰」「寒噤」と一致。",
+    "parent_sha256": "e14fdae25fbb47d880b44a4572c3e8e70cb9dec8cf9d44b5c016f16bd176ef90",
+    "reason": "語釈末尾の漢字を再確認",
+    "status": "ai_unreviewed"
+  }
+}

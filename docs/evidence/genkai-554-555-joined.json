@@ -1,0 +1,484 @@
+{
+  "run_id": "d850d7d0fa7b09f3f70eaa17eee2f5fde45d1f72da2053cebe6c3f4bf7c889ca",
+  "joined": {
+    "index_id": "GENKAI:034164",
+    "following_id": "GENKAI:034165",
+    "status": "provisional",
+    "headword": "前",
+    "parts": [
+      {
+        "page": 554,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+        "image_sha256": "f5ffa18e65f1bacdd917e9e8e75479ced3714eb3fde9dd274f0d824f5ea3256f",
+        "ocr_sha256": "9ee07c268664ed55ffdc151ff1ccff6f136f551d1e26374e76e133800001a55d",
+        "xyxy": [
+          790,
+          2168,
+          924,
+          2995
+        ],
+        "ocr_ranges": [
+          {
+            "box": 327,
+            "char_start": 3242,
+            "char_end": 3244
+          },
+          {
+            "box": 324,
+            "char_start": 3217,
+            "char_end": 3218
+          },
+          {
+            "box": 325,
+            "char_start": 3219,
+            "char_end": 3223
+          },
+          {
+            "box": 326,
+            "char_start": 3223,
+            "char_end": 3242
+          },
+          {
+            "box": 328,
+            "char_start": 3244,
+            "char_end": 3267
+          }
+        ],
+        "ocr": "まへx(接尾)前(一)人目ニ觸ルル〓。「人!」世間-腕ー」技!」技ノ手ー」(二)物ノ前每ニ物ヲ割リ",
+        "text": "まへ(接尾)【前】(一)人目ニ觸ルルヿ。「人ー」世間ー」腕ー」技ー」技ノ手ー」(二)物ノ前每ニ物ヲ割リ",
+        "start": 0,
+        "end": 51
+      },
+      {
+        "page": 555,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/555",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/555",
+        "image_sha256": "2fcdbdfd8ec7533850f5e6bb4e42eadf5073f974e77fbe60f1b98c94bc41070d",
+        "ocr_sha256": "c238df972f6a462c2c031b6cd116ceb72edd9966282e356c250ce1f917d72f8b",
+        "xyxy": [
+          4225,
+          429,
+          4305,
+          998
+        ],
+        "ocr_ranges": [
+          {
+            "box": 2,
+            "char_start": 7,
+            "char_end": 25
+          },
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 7
+          }
+        ],
+        "ocr": "充ツル〓。宛。分。「一人-」二軒-」アテアン",
+        "text": "充ツルヿ。宛。分。「一人ー」二軒ー」",
+        "start": 51,
+        "end": 69
+      }
+    ],
+    "note": "554コマ左下末の接尾語「前」の第二義が割リで切れ、555コマ右上最初の列の充ツル以下に続く。宛と分の傍訓まで含め、前置のエを除く。",
+    "reading_sha256": "ff6be50fde027c857e6e21b3651297d46012f0d8666a41ffbd2220d93101caf8"
+  },
+  "audit": {
+    "index_id": "GENKAI:034164",
+    "following_id": "GENKAI:034165",
+    "record_sha256": "14da632d0270c7af061f78cbc7aff41dcbfc5a3530e92f36d5742b5b1b8f7b6b",
+    "boxes": [
+      [
+        327,
+        324,
+        325,
+        326,
+        328
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "note": "554コマ左下末の接尾語「前」の第二義が割リで切れ、555コマ右上最初の列の充ツル以下に続く。宛と分の傍訓まで含め、前置のエを除く。",
+    "previous_id": "110453489817485953",
+    "previous_sha256": "053b7ecb06e338d150e50a1571bb035f210f4c731a8d38fbcc16bf4c1cba8e50",
+    "margin": [
+      329
+    ],
+    "following_boxes": [],
+    "previous_sense_count": 2,
+    "redirect_unindexed": true,
+    "opening_ruby": [
+      {
+        "box": 324,
+        "main_box": 327,
+        "quote": "x",
+        "xyxy": [
+          900,
+          2205,
+          924,
+          2230
+        ],
+        "note": "見出しのエ。"
+      }
+    ],
+    "additional_ruby": [
+      {
+        "box": 1,
+        "main_box": 2,
+        "quote": "アテアン",
+        "xyxy": [
+          4262,
+          555,
+          4305,
+          670
+        ],
+        "note": "宛と分の傍訓。両方とも連結後に残す。"
+      }
+    ]
+  },
+  "extraction": {
+    "source_entry_key": "lx:076069fc9abc8eb31414f6f96e43657622d636c81c3e1a29975ff93ce11fe9ba",
+    "raw_text": "まへ(接尾)【前】(一)人目ニ觸ルルヿ。「人ー」世間ー」腕ー」技ー」技ノ手ー」(二)物ノ前每ニ物ヲ割リ充ツルヿ。宛。分。「一人ー」二軒ー」",
+    "source_segments": [
+      {
+        "char_end": 51,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+        "image_region": [
+          790,
+          2168,
+          134,
+          827
+        ],
+        "ocr_ranges": [
+          {
+            "box": 327,
+            "char_end": 3244,
+            "char_start": 3242
+          },
+          {
+            "box": 324,
+            "char_end": 3218,
+            "char_start": 3217
+          },
+          {
+            "box": 325,
+            "char_end": 3223,
+            "char_start": 3219
+          },
+          {
+            "box": 326,
+            "char_end": 3242,
+            "char_start": 3223
+          },
+          {
+            "box": 328,
+            "char_end": 3267,
+            "char_start": 3244
+          }
+        ],
+        "page": 554,
+        "page_id": "992954_554_fragment_85e1d2b186f11e1d39054b7813f4fd153d8f3942f4da320879f5b92c78d91a39",
+        "raw_text": "まへ(接尾)【前】(一)人目ニ觸ルルヿ。「人ー」世間ー」腕ー」技ー」技ノ手ー」(二)物ノ前每ニ物ヲ割リ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 18,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/555",
+        "image_region": [
+          4225,
+          429,
+          80,
+          569
+        ],
+        "ocr_ranges": [
+          {
+            "box": 2,
+            "char_end": 25,
+            "char_start": 7
+          },
+          {
+            "box": 1,
+            "char_end": 7,
+            "char_start": 3
+          }
+        ],
+        "page": 555,
+        "page_id": "992954_555_fragment_5ce95fdff97f0b02c9ca1a766171532951b3307beae80cf177ff94f4d598b95d",
+        "raw_text": "充ツルヿ。宛。分。「一人ー」二軒ー」",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/555",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "人目ニ觸ルルヿ。「人ー」世間ー」腕ー」技ー」技ノ手ー」",
+          "source_segments": [
+            {
+              "char_end": 39,
+              "char_start": 12,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+              "image_region": [
+                790,
+                2168,
+                134,
+                827
+              ],
+              "page": 554,
+              "page_id": "992954_554_fragment_85e1d2b186f11e1d39054b7813f4fd153d8f3942f4da320879f5b92c78d91a39",
+              "raw_text": "人目ニ觸ルルヿ。「人ー」世間ー」腕ー」技ー」技ノ手ー」",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+              "volume": "1-4"
+            }
+          ]
+        },
+        {
+          "text": "物ノ前每ニ物ヲ割リ充ツルヿ。宛。分。「一人ー」二軒ー」",
+          "source_segments": [
+            {
+              "char_end": 51,
+              "char_start": 42,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+              "image_region": [
+                790,
+                2168,
+                134,
+                827
+              ],
+              "page": 554,
+              "page_id": "992954_554_fragment_85e1d2b186f11e1d39054b7813f4fd153d8f3942f4da320879f5b92c78d91a39",
+              "raw_text": "物ノ前每ニ物ヲ割リ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 18,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/555",
+              "image_region": [
+                4225,
+                429,
+                80,
+                569
+              ],
+              "page": 555,
+              "page_id": "992954_555_fragment_5ce95fdff97f0b02c9ca1a766171532951b3307beae80cf177ff94f4d598b95d",
+              "raw_text": "充ツルヿ。宛。分。「一人ー」二軒ー」",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/555",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "前",
+          "source_segments": [
+            {
+              "char_end": 8,
+              "char_start": 7,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+              "image_region": [
+                790,
+                2168,
+                134,
+                827
+              ],
+              "page": 554,
+              "page_id": "992954_554_fragment_85e1d2b186f11e1d39054b7813f4fd153d8f3942f4da320879f5b92c78d91a39",
+              "raw_text": "前",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "接尾",
+          "source_segments": [
+            {
+              "char_end": 5,
+              "char_start": 3,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+              "image_region": [
+                790,
+                2168,
+                134,
+                827
+              ],
+              "page": 554,
+              "page_id": "992954_554_fragment_85e1d2b186f11e1d39054b7813f4fd153d8f3942f4da320879f5b92c78d91a39",
+              "raw_text": "接尾",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "まへ",
+          "source_segments": [
+            {
+              "char_end": 2,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+              "image_region": [
+                790,
+                2168,
+                134,
+                827
+              ],
+              "page": 554,
+              "page_id": "992954_554_fragment_85e1d2b186f11e1d39054b7813f4fd153d8f3942f4da320879f5b92c78d91a39",
+              "raw_text": "まへ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "index_id": "GENKAI:034164",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/554",
+          "end": 51,
+          "image_sha256": "f5ffa18e65f1bacdd917e9e8e75479ced3714eb3fde9dd274f0d824f5ea3256f",
+          "ocr": "まへx(接尾)前(一)人目ニ觸ルル〓。「人!」世間-腕ー」技!」技ノ手ー」(二)物ノ前每ニ物ヲ割リ",
+          "ocr_ranges": [
+            {
+              "box": 327,
+              "char_end": 3244,
+              "char_start": 3242
+            },
+            {
+              "box": 324,
+              "char_end": 3218,
+              "char_start": 3217
+            },
+            {
+              "box": 325,
+              "char_end": 3223,
+              "char_start": 3219
+            },
+            {
+              "box": 326,
+              "char_end": 3242,
+              "char_start": 3223
+            },
+            {
+              "box": 328,
+              "char_end": 3267,
+              "char_start": 3244
+            }
+          ],
+          "ocr_sha256": "9ee07c268664ed55ffdc151ff1ccff6f136f551d1e26374e76e133800001a55d",
+          "page": 554,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/554",
+          "start": 0,
+          "text": "まへ(接尾)【前】(一)人目ニ觸ルルヿ。「人ー」世間ー」腕ー」技ー」技ノ手ー」(二)物ノ前每ニ物ヲ割リ",
+          "xyxy": [
+            790,
+            2168,
+            924,
+            2995
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/555",
+          "end": 69,
+          "image_sha256": "2fcdbdfd8ec7533850f5e6bb4e42eadf5073f974e77fbe60f1b98c94bc41070d",
+          "ocr": "充ツル〓。宛。分。「一人-」二軒-」アテアン",
+          "ocr_ranges": [
+            {
+              "box": 2,
+              "char_end": 25,
+              "char_start": 7
+            },
+            {
+              "box": 1,
+              "char_end": 7,
+              "char_start": 3
+            }
+          ],
+          "ocr_sha256": "c238df972f6a462c2c031b6cd116ceb72edd9966282e356c250ce1f917d72f8b",
+          "page": 555,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/555",
+          "start": 51,
+          "text": "充ツルヿ。宛。分。「一人ー」二軒ー」",
+          "xyxy": [
+            4225,
+            429,
+            4305,
+            998
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "ff6be50fde027c857e6e21b3651297d46012f0d8666a41ffbd2220d93101caf8"
+    },
+    "record_sha256": "14da632d0270c7af061f78cbc7aff41dcbfc5a3530e92f36d5742b5b1b8f7b6b"
+  },
+  "usage": {
+    "run_id": "d850d7d0fa7b09f3f70eaa17eee2f5fde45d1f72da2053cebe6c3f4bf7c889ca",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 13.905898415949196,
+    "invocation_wall_seconds_measured": 13.915804875083268,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 4.9583908814032664,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "ddce776fd22f0196d9901a6e57a95369f8025292d4bf9d39e77daf4cc5e72ea4",
+    "run_id": "d850d7d0fa7b09f3f70eaa17eee2f5fde45d1f72da2053cebe6c3f4bf7c889ca",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "577913549984915104"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "redirects": {
+      "110453489817485953": "577913549984915104"
+    },
+    "preview_sha256": "22d399ae3bf58317a3bd8aa91ccbb4603034ff4ad693f26c0f2bb2c6d35d37db"
+  }
+}

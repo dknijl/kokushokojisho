@@ -1,0 +1,3431 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 354,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-354-1",
+    "image_sha256": "b9040bcd9aa6b2cf31236af2e4d05b53545765f3c699616abe67ee7fa87b9269",
+    "ocr_sha256": "f09295ba6188076e89f8290a129f18e753f3c6d98e706d8c8b7e4dbf84512f4d",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true,
+    "printed_variants": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "せん(名)【疝】大小腸、腰、腹ノ邊ノ病ノ泛稱、疝氣。",
+        "ranges": [
+          [
+            25,
+            51
+          ]
+        ],
+        "xyxy": [
+          3928,
+          392,
+          3998,
+          1219
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020552",
+        "fields": {
+          "headword": [
+            "疝"
+          ],
+          "reading": [
+            "せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "大小腸、腰、腹ノ邊ノ病ノ泛稱、疝氣。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん(名)【錢】(一)ゼニ。(二)舊キ錢ニ、貫ノ千分ノ一、文ニ同ジ。(三)匁ノ唐名。(四)新シキ錢ニ、一圓ノ百分ノ一。十厘。",
+        "ranges": [
+          [
+            51,
+            111
+          ]
+        ],
+        "xyxy": [
+          3735,
+          391,
+          3945,
+          1222
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020553",
+        "fields": {
+          "headword": [
+            "錢"
+          ],
+          "reading": [
+            "せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ゼニ。",
+            "舊キ錢ニ、貫ノ千分ノ一、文ニ同ジ。",
+            "匁ノ唐名。",
+            "新シキ錢ニ、一圓ノ百分ノ一。十厘。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん(名)【鏟】木ヲ削ル器。",
+        "ranges": [
+          [
+            111,
+            122
+          ]
+        ],
+        "xyxy": [
+          3667,
+          385,
+          3736,
+          818
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020554",
+        "fields": {
+          "headword": [
+            "鏟"
+          ],
+          "reading": [
+            "せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "木ヲ削ル器。"
+          ]
+        }
+      },
+      {
+        "quote": "せん(名)【仙】仙人ニ同ジ。",
+        "ranges": [
+          [
+            122,
+            162
+          ]
+        ],
+        "xyxy": [
+          3604,
+          383,
+          3690,
+          819
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020555",
+        "fields": {
+          "headword": [
+            "仙"
+          ],
+          "reading": [
+            "せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仙人ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん(名)【線】イトスヂ。スヂ。",
+        "ranges": [
+          [
+            162,
+            176
+          ]
+        ],
+        "xyxy": [
+          3537,
+          385,
+          3607,
+          812
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020556",
+        "fields": {
+          "headword": [
+            "線"
+          ],
+          "reading": [
+            "せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イトスヂ。スヂ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん(數)【千】チ。百ノ十倍。",
+        "ranges": [
+          [
+            176,
+            187
+          ]
+        ],
+        "xyxy": [
+          3476,
+          386,
+          3545,
+          828
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020557",
+        "fields": {
+          "headword": [
+            "千"
+          ],
+          "reading": [
+            "せん"
+          ],
+          "part_of_speech": [
+            "數"
+          ],
+          "definition": [
+            "チ。百ノ十倍。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん(名)【善】心、所行ノ正シク善キヿ。(惡ニ對ス)",
+        "ranges": [
+          [
+            187,
+            214
+          ]
+        ],
+        "xyxy": [
+          3416,
+          384,
+          3495,
+          1163
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020558",
+        "fields": {
+          "headword": [
+            "善"
+          ],
+          "reading": [
+            "ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心、所行ノ正シク善キヿ。(惡ニ對ス)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん(名)【膳】(一)飯菜ヲ具フルヿ。(二)轉ジテ、食事ノ器ヲ載スル盤、即チ折敷、脚アルヲモイフ。食盤",
+        "ranges": [
+          [
+            214,
+            264
+          ]
+        ],
+        "xyxy": [
+          3287,
+          384,
+          3416,
+          1216
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020559",
+        "fields": {
+          "headword": [
+            "膳"
+          ],
+          "reading": [
+            "ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "飯菜ヲ具フルヿ。",
+            "轉ジテ、食事ノ器ヲ載スル盤、即チ折敷、脚アルヲモイフ。食盤"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん(名)【前】サキ。マヘ。「其ノーニ」",
+        "ranges": [
+          [
+            264,
+            282
+          ]
+        ],
+        "xyxy": [
+          3228,
+          384,
+          3289,
+          912
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020560",
+        "fields": {
+          "headword": [
+            "前"
+          ],
+          "reading": [
+            "ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サキ。マヘ。「其ノーニ」"
+          ]
+        }
+      },
+      {
+        "quote": "ゼン(名)【禪】梵語、禪波羅密ノ略、定ノ義、斷結正觀、思惟修、明心達理ナドト義譯ス。",
+        "ranges": [
+          [
+            282,
+            325
+          ]
+        ],
+        "xyxy": [
+          3111,
+          384,
+          3241,
+          1212
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020561",
+        "fields": {
+          "headword": [
+            "禪"
+          ],
+          "reading": [
+            "ゼン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "梵語、禪波羅密ノ略、定ノ義、斷結正觀、思惟修、明心達理ナドト義譯ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん(接尾)【膳】(一)椀ニ盛レルモノヲ數フル語。「飯三ー」汁一ー」椀(二)箸、二本一對ノ稱。「箸、一ー」火箸、二ー」",
+        "ranges": [
+          [
+            325,
+            380
+          ]
+        ],
+        "xyxy": [
+          2894,
+          380,
+          3102,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020562",
+        "fields": {
+          "headword": [
+            "膳"
+          ],
+          "reading": [
+            "ぜん"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "椀ニ盛レルモノヲ數フル語。「飯三ー」汁一ー」椀",
+            "箸、二本一對ノ稱。「箸、一ー」火箸、二ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-あく(名)【善惡】善ト惡ト。「ー邪正」ーヲ擇バズ」",
+        "ranges": [
+          [
+            380,
+            408
+          ]
+        ],
+        "xyxy": [
+          2857,
+          381,
+          2957,
+          1212
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020563",
+        "fields": {
+          "headword": [
+            "善惡"
+          ],
+          "reading": [
+            "ぜん-あく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "善ト惡ト。「ー邪正」ーヲ擇バズ」"
+          ]
+        }
+      },
+      {
+        "quote": "せん-いう(名)【專有】專ラニ所有スルヿ。",
+        "ranges": [
+          [
+            408,
+            426
+          ]
+        ],
+        "xyxy": [
+          2794,
+          383,
+          2854,
+          1005
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020564",
+        "fields": {
+          "headword": [
+            "專有"
+          ],
+          "reading": [
+            "せん-いう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "專ラニ所有スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-いち(名)【專一】唯是レノミトスルヿ。",
+        "ranges": [
+          [
+            426,
+            445
+          ]
+        ],
+        "xyxy": [
+          2711,
+          378,
+          2790,
+          1013
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020565",
+        "fields": {
+          "headword": [
+            "專一"
+          ],
+          "reading": [
+            "せん-いち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "唯是レノミトスルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-えう(名)【專要】最モ要トスルトコロ。",
+        "ranges": [
+          [
+            445,
+            465
+          ]
+        ],
+        "xyxy": [
+          2668,
+          381,
+          2726,
+          1002
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020566",
+        "fields": {
+          "headword": [
+            "專要"
+          ],
+          "reading": [
+            "せん-えう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "最モ要トスルトコロ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-か(名)【泉下】黃泉ノ下。",
+        "ranges": [
+          [
+            465,
+            480
+          ]
+        ],
+        "xyxy": [
+          2605,
+          383,
+          2681,
+          864
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020567",
+        "fields": {
+          "headword": [
+            "泉下"
+          ],
+          "reading": [
+            "せん-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "黃泉ノ下。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-か(名)【全家】家族ノ總體。",
+        "ranges": [
+          [
+            480,
+            492
+          ]
+        ],
+        "xyxy": [
+          2551,
+          384,
+          2603,
+          904
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020568",
+        "fields": {
+          "headword": [
+            "全家"
+          ],
+          "reading": [
+            "ぜん-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "家族ノ總體。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-かい(名)【線鞋】履ノ、紐ニテ締メ又解クベク作レルモノナラム、つらぬきノ類カ。",
+        "ranges": [
+          [
+            492,
+            516
+          ],
+          [
+            517,
+            533
+          ]
+        ],
+        "xyxy": [
+          2498,
+          371,
+          4113,
+          1710
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020569",
+        "fields": {
+          "headword": [
+            "線鞋"
+          ],
+          "reading": [
+            "せん-かい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "履ノ、紐ニテ締メ又解クベク作レルモノナラム、つらぬきノ類カ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-かう(名)【淺香】沈香ノ甚ダ堅カラズシテ、水ニ入ルレバ、浮バズ沈マズ、水ト平ナルモノト云。「沈ノ箱ニ、ゼんかうノ下机」",
+        "ranges": [
+          [
+            533,
+            601
+          ]
+        ],
+        "xyxy": [
+          3862,
+          1244,
+          4056,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020570",
+        "fields": {
+          "headword": [
+            "淺香"
+          ],
+          "reading": [
+            "せん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "沈香ノ甚ダ堅カラズシテ、水ニ入ルレバ、浮バズ沈マズ、水ト平ナルモノト云。「沈ノ箱ニ、ゼんかうノ下机」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-かう(名)【線香】諸香料ヲ細末ニシ、糊ニテ固メ、線ノ如ク製セルモノ、端ニ火ヲ點ジテ、爐灰ニ立ツ、多ク佛前ニ供ス。炷香",
+        "ranges": [
+          [
+            601,
+            659
+          ]
+        ],
+        "xyxy": [
+          3674,
+          1263,
+          3860,
+          2089
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020571",
+        "fields": {
+          "headword": [
+            "線香"
+          ],
+          "reading": [
+            "せん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "諸香料ヲ細末ニシ、糊ニテ固メ、線ノ如ク製セルモノ、端ニ火ヲ點ジテ、爐灰ニ立ツ、多ク佛前ニ供ス。炷香"
+          ]
+        }
+      },
+      {
+        "quote": "せん-かう(名)【濳幸】隱ビテノ行幸。",
+        "ranges": [
+          [
+            659,
+            677
+          ]
+        ],
+        "xyxy": [
+          3608,
+          1262,
+          3687,
+          1825
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020572",
+        "fields": {
+          "headword": [
+            "濳幸"
+          ],
+          "reading": [
+            "せん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "隱ビテノ行幸。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-かう(名)【先考】子ノ、亡キ父ヲ稱スル語、考トイフニ同ジ。",
+        "ranges": [
+          [
+            677,
+            707
+          ]
+        ],
+        "xyxy": [
+          3482,
+          1262,
+          3603,
+          2090
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020573",
+        "fields": {
+          "headword": [
+            "先考"
+          ],
+          "reading": [
+            "せん-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "子ノ、亡キ父ヲ稱スル語、考トイフニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せんかう-はなび(名)【線香花火】紙捻ニ花火ノ藥ヲヒネリコミタルモノ、端ヨリ火ヲ點ジテ、小兒ノ玩トス。",
+        "ranges": [
+          [
+            707,
+            756
+          ]
+        ],
+        "xyxy": [
+          3350,
+          1260,
+          3478,
+          2087
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020574",
+        "fields": {
+          "headword": [
+            "線香花火"
+          ],
+          "reading": [
+            "せんかう-はなび"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "紙捻ニ花火ノ藥ヲヒネリコミタルモノ、端ヨリ火ヲ點ジテ、小兒ノ玩トス。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-かく(名)【先覺】先ニ覺レルヿ。(學問ニ、智識ニ)",
+        "ranges": [
+          [
+            756,
+            781
+          ]
+        ],
+        "xyxy": [
+          3285,
+          1260,
+          3361,
+          2057
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020575",
+        "fields": {
+          "headword": [
+            "先覺"
+          ],
+          "reading": [
+            "せん-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "先ニ覺レルヿ。(學問ニ、智識ニ)"
+          ]
+        }
+      },
+      {
+        "quote": "せん-がく(名)【淺學】淺ハカナル學問。",
+        "ranges": [
+          [
+            781,
+            799
+          ]
+        ],
+        "xyxy": [
+          3223,
+          1257,
+          3284,
+          1846
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020576",
+        "fields": {
+          "headword": [
+            "淺學"
+          ],
+          "reading": [
+            "せん-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "淺ハカナル學問。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-がじ-まゐり(名)【千箇寺參】日蓮宗ノ信者、諸國ノ千箇ノ寺院ヲ巡拜セムト旅立ツモノ、順禮ノ類ナリ。",
+        "ranges": [
+          [
+            799,
+            848
+          ]
+        ],
+        "xyxy": [
+          3040,
+          1257,
+          3223,
+          2081
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020577",
+        "fields": {
+          "headword": [
+            "千箇寺參"
+          ],
+          "reading": [
+            "せん-がじ-まゐり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "日蓮宗ノ信者、諸國ノ千箇ノ寺院ヲ巡拜セムト旅立ツモノ、順禮ノ類ナリ。"
+          ]
+        }
+      },
+      {
+        "quote": "せむ-かた-な-し(形・一)爲ベキ方法無シ。セムスベナシ。失措",
+        "ranges": [
+          [
+            848,
+            884
+          ]
+        ],
+        "xyxy": [
+          2923,
+          1255,
+          3029,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020578",
+        "fields": {
+          "headword": [
+            "せむ-かた-な-し"
+          ],
+          "reading": [
+            "せむ-かた-な-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "爲ベキ方法無シ。セムスベナシ。失措"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-かつ(名)【全蠍】サソリ。蟲ノ名、乾シテ舶來ス、長サ三寸許、蠶ノ蛹ノ如クニシテ、色靑ク、八足アリ、前ニ、別ニ、長キ兩手アリテ、端ニはさみアリ、尾細長ク、とんばうノ尾ノ如クニシテ、末ニ勾刺アリ、蜘蛛類ノ最モ毒アルモノニテ、藥用トス、全ク用ヰルハーニテ、尾ヲ用ヰルヲ蠍梢トイフ。蠍",
+        "ranges": [
+          [
+            884,
+            1025
+          ]
+        ],
+        "xyxy": [
+          2548,
+          1252,
+          2915,
+          2081
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020579",
+        "fields": {
+          "headword": [
+            "全蠍"
+          ],
+          "reading": [
+            "ぜん-かつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サソリ。蟲ノ名、乾シテ舶來ス、長サ三寸許、蠶ノ蛹ノ如クニシテ、色靑ク、八足アリ、前ニ、別ニ、長キ兩手アリテ、端ニはさみアリ、尾細長ク、とんばうノ尾ノ如クニシテ、末ニ勾刺アリ、蜘蛛類ノ最モ毒アルモノニテ、藥用トス、全ク用ヰルハーニテ、尾ヲ用ヰルヲ蠍梢トイフ。蠍"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ゼン-かふ(名)【禪閤】太閤ニテ佛門ニ入レル人ノ稱。",
+        "ranges": [
+          [
+            1025,
+            1048
+          ]
+        ],
+        "xyxy": [
+          2498,
+          1247,
+          2548,
+          2031
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020580",
+        "fields": {
+          "headword": [
+            "禪閤"
+          ],
+          "reading": [
+            "ゼン-かふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "太閤ニテ佛門ニ入レル人ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-がん(名)【扇眼】扇子ノカナメ。",
+        "ranges": [
+          [
+            1049,
+            1067
+          ]
+        ],
+        "xyxy": [
+          4059,
+          2139,
+          4115,
+          2697
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020581",
+        "fields": {
+          "headword": [
+            "扇眼"
+          ],
+          "reading": [
+            "せん-がん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "扇子ノカナメ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-き(名)【先規】先先ヨリノ規格。",
+        "ranges": [
+          [
+            1067,
+            1085
+          ]
+        ],
+        "xyxy": [
+          3992,
+          2135,
+          4055,
+          2710
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020582",
+        "fields": {
+          "headword": [
+            "先規"
+          ],
+          "reading": [
+            "せん-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "先先ヨリノ規格。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-き(名)【戰記】戰爭ノ事ヲ記シタルモノ。軍記。",
+        "ranges": [
+          [
+            1085,
+            1108
+          ]
+        ],
+        "xyxy": [
+          3927,
+          2133,
+          3993,
+          2917
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020583",
+        "fields": {
+          "headword": [
+            "戰記"
+          ],
+          "reading": [
+            "せん-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "戰爭ノ事ヲ記シタルモノ。軍記。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-き(名)【疝氣】疝トイフニ同ジ。",
+        "ranges": [
+          [
+            1108,
+            1127
+          ]
+        ],
+        "xyxy": [
+          3860,
+          2131,
+          3924,
+          2693
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020584",
+        "fields": {
+          "headword": [
+            "疝氣"
+          ],
+          "reading": [
+            "せん-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "疝トイフニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-ぎ(名)【僉議】衆人ノ評議。「院ノ殿上ニテ、俄ニ公卿ノーアリケリ」ーシタリケレバ、數千人ノ大衆云云、尤尤トゾ同ジケル」",
+        "ranges": [
+          [
+            1127,
+            1188
+          ]
+        ],
+        "xyxy": [
+          3674,
+          2136,
+          3857,
+          2963
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020585",
+        "fields": {
+          "headword": [
+            "僉議"
+          ],
+          "reading": [
+            "せん-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "衆人ノ評議。「院ノ殿上ニテ、俄ニ公卿ノーアリケリ」ーシタリケレバ、數千人ノ大衆云云、尤尤トゾ同ジケル」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ぎ(名)【詮議】〔前條ノ語ノ轉カ〕(一)評議シテ理ヲ明ラムルヿ。(二)罪人ノ糺問。吟味。按治",
+        "ranges": [
+          [
+            1188,
+            1240
+          ]
+        ],
+        "xyxy": [
+          3544,
+          2127,
+          3667,
+          2955
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020586",
+        "fields": {
+          "headword": [
+            "詮議"
+          ],
+          "reading": [
+            "せん-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "評議シテ理ヲ明ラムルヿ。",
+            "罪人ノ糺問。吟味。按治"
+          ],
+          "annotations": [
+            "〔前條ノ語ノ轉カ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ぎ(名)【僭僞】臣トシテ君ニナゾラフルヿ。帝王ノ事ヲ犯シテスルヿ。",
+        "ranges": [
+          [
+            1240,
+            1276
+          ]
+        ],
+        "xyxy": [
+          3414,
+          2131,
+          3536,
+          2957
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020587",
+        "fields": {
+          "headword": [
+            "僭僞"
+          ],
+          "reading": [
+            "せん-ぎ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "臣トシテ君ニナゾラフルヿ。帝王ノ事ヲ犯シテスルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-き(名)【前記】前ニ記シタル箇條。",
+        "ranges": [
+          [
+            1276,
+            1293
+          ]
+        ],
+        "xyxy": [
+          3348,
+          2125,
+          3409,
+          2733
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020588",
+        "fields": {
+          "headword": [
+            "前記"
+          ],
+          "reading": [
+            "ぜん-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "前ニ記シタル箇條。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-きん(名)【前金】マヘキン。マヘバラヒ。",
+        "ranges": [
+          [
+            1293,
+            1313
+          ]
+        ],
+        "xyxy": [
+          3279,
+          2127,
+          3346,
+          2722
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020589",
+        "fields": {
+          "headword": [
+            "前金"
+          ],
+          "reading": [
+            "ぜん-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マヘキン。マヘバラヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-きやう(名)【仙境】仙人ノ住メル境涯。",
+        "ranges": [
+          [
+            1313,
+            1334
+          ]
+        ],
+        "xyxy": [
+          3221,
+          2130,
+          3282,
+          2813
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020590",
+        "fields": {
+          "headword": [
+            "仙境"
+          ],
+          "reading": [
+            "せん-きやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仙人ノ住メル境涯。"
+          ]
+        }
+      },
+      {
+        "quote": "せんきやく-ばんらい(句)【千客萬來】千人ノ客、萬度來ル。(商家ノ商賣繁昌ヲ祝ヒテ記ス語)",
+        "ranges": [
+          [
+            1334,
+            1377
+          ]
+        ],
+        "xyxy": [
+          3106,
+          2128,
+          3220,
+          2952
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020591",
+        "fields": {
+          "headword": [
+            "千客萬來"
+          ],
+          "reading": [
+            "せんきやく-ばんらい"
+          ],
+          "part_of_speech": [
+            "句"
+          ],
+          "definition": [
+            "千人ノ客、萬度來ル。(商家ノ商賣繁昌ヲ祝ヒテ記ス語)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-きゆう(名)【川芎】〔本名、芎藭ナリ、蜀ノ川州ノ產ヲ上品トスレバ、特ニ名トス〕古名、ヲンナカヅラ。草ノ名、高サ、一二尺、葉ハ夏ノ芹葉ニ似テ枝多シ、莖葉、共ニ淺綠色ニシテ、香氣多シ、秋月、花實アリ、形狀、當歸ニ同ジ、根ヲ藥トシ、葉ヲ〓トイヒテ、藥用トス。",
+        "ranges": [
+          [
+            1377,
+            1502
+          ]
+        ],
+        "xyxy": [
+          2732,
+          2125,
+          3101,
+          2957
+        ],
+        "location": "右頁下段",
+        "hold": "葉の薬名を再照合",
+        "index_id": "GENKAI:020592",
+        "fields": {
+          "headword": [
+            "川芎"
+          ],
+          "reading": [
+            "せん-きゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔本名、芎藭ナリ、蜀ノ川州ノ產ヲ上品トスレバ、特ニ名トス〕古名、ヲンナカヅラ。草ノ名、高サ、一二尺、葉ハ夏ノ芹葉ニ似テ枝多シ、莖葉、共ニ淺綠色ニシテ、香氣多シ、秋月、花實アリ、形狀、當歸ニ同ジ、根ヲ藥トシ、葉ヲ〓トイヒテ、藥用トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-きよ(名)【選擧】人ヲ選ビアゲテ、役ニ就カスルヿ。",
+        "ranges": [
+          [
+            1502,
+            1525
+          ]
+        ],
+        "xyxy": [
+          2665,
+          2120,
+          2723,
+          2941
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020593",
+        "fields": {
+          "headword": [
+            "選擧"
+          ],
+          "reading": [
+            "せん-きよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ヲ選ビアゲテ、役ニ就カスルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-きよ(名)【船渠】どつくノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1525,
+            1543
+          ]
+        ],
+        "xyxy": [
+          2607,
+          2120,
+          2660,
+          2737
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020594",
+        "fields": {
+          "headword": [
+            "船渠"
+          ],
+          "reading": [
+            "せん-きよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "どつくノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-ぎよ(名)【鮮魚】アザヤカナル魚。アタラシキ魚。",
+        "ranges": [
+          [
+            1543,
+            1566
+          ]
+        ],
+        "xyxy": [
+          2548,
+          2117,
+          2599,
+          2891
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020595",
+        "fields": {
+          "headword": [
+            "鮮魚"
+          ],
+          "reading": [
+            "せん-ぎよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アザヤカナル魚。アタラシキ魚。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-く(名)【前驅】騎馬ノ先供。サキノリ。",
+        "ranges": [
+          [
+            1566,
+            1586
+          ]
+        ],
+        "xyxy": [
+          2491,
+          2111,
+          2545,
+          2758
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020596",
+        "fields": {
+          "headword": [
+            "前驅"
+          ],
+          "reading": [
+            "ぜん-く"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "騎馬ノ先供。サキノリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ぐう(名)【遷宮】神宮、新ニ造營アリテ、神靈ノワタマシアルヿ。",
+        "ranges": [
+          [
+            1587,
+            1617
+          ]
+        ],
+        "xyxy": [
+          2182,
+          372,
+          2292,
+          1197
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020597",
+        "fields": {
+          "headword": [
+            "遷宮"
+          ],
+          "reading": [
+            "せん-ぐう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神宮、新ニ造營アリテ、神靈ノワタマシアルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-くづ(名)【鏟屑】鐵砂。",
+        "ranges": [
+          [
+            1617,
+            1628
+          ]
+        ],
+        "xyxy": [
+          2121,
+          365,
+          2177,
+          815
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020598",
+        "fields": {
+          "headword": [
+            "鏟屑"
+          ],
+          "reading": [
+            "せん-くづ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鐵砂。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-くん(名)【先君】先代ノ君。亡キ主君。",
+        "ranges": [
+          [
+            1628,
+            1647
+          ]
+        ],
+        "xyxy": [
+          2057,
+          364,
+          2117,
+          1049
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020599",
+        "fields": {
+          "headword": [
+            "先君"
+          ],
+          "reading": [
+            "せん-くん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "先代ノ君。亡キ主君。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-くわ(名)【仙過】〈仙花〉紙ノ一種、厚クシテ極メテ強キモノ、色、純白ナラズ、伊豫ノ宇和島ニ產スルモノ名アリ。",
+        "ranges": [
+          [
+            1647,
+            1701
+          ]
+        ],
+        "xyxy": [
+          1877,
+          363,
+          2055,
+          1195
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020600",
+        "fields": {
+          "headword": [
+            "仙過"
+          ],
+          "reading": [
+            "せん-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "紙ノ一種、厚クシテ極メテ強キモノ、色、純白ナラズ、伊豫ノ宇和島ニ產スルモノ名アリ。"
+          ],
+          "variants": [
+            "仙花"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-くわい(名)【全快】病ノ全ク癒エタルヿ。",
+        "ranges": [
+          [
+            1701,
+            1720
+          ]
+        ],
+        "xyxy": [
+          1808,
+          357,
+          1869,
+          1041
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020601",
+        "fields": {
+          "headword": [
+            "全快"
+          ],
+          "reading": [
+            "ぜん-くわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "病ノ全ク癒エタルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-げ(名)【宣下】宣旨ノ下ルヿ。定レル除目ノ時ナラズシテ、臨時ニ官職ニ任セラルルニイフ。「兵仗ー」禁色ー」將軍ー」",
+        "ranges": [
+          [
+            1720,
+            1780
+          ]
+        ],
+        "xyxy": [
+          1625,
+          363,
+          1826,
+          1192
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020602",
+        "fields": {
+          "headword": [
+            "宣下"
+          ],
+          "reading": [
+            "せん-げ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "宣旨ノ下ルヿ。定レル除目ノ時ナラズシテ、臨時ニ官職ニ任セラルルニイフ。「兵仗ー」禁色ー」將軍ー」"
+          ]
+        }
+      },
+      {
+        "quote": "せん-げ(名)【遷化】死ヌルヿ。(多ク僧ニイフ)",
+        "ranges": [
+          [
+            1780,
+            1801
+          ]
+        ],
+        "xyxy": [
+          1558,
+          357,
+          1619,
+          1020
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020603",
+        "fields": {
+          "headword": [
+            "遷化"
+          ],
+          "reading": [
+            "せん-げ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "死ヌルヿ。(多ク僧ニイフ)"
+          ]
+        }
+      },
+      {
+        "quote": "ゼン-け(名)【禪家】禪宗ノ寺。",
+        "ranges": [
+          [
+            1801,
+            1815
+          ]
+        ],
+        "xyxy": [
+          1492,
+          355,
+          1556,
+          828
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020604",
+        "fields": {
+          "headword": [
+            "禪家"
+          ],
+          "reading": [
+            "ゼン-け"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "禪宗ノ寺。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-けうし(名)【宣教師】耶蘇敎ノ敎師。",
+        "ranges": [
+          [
+            1815,
+            1834
+          ]
+        ],
+        "xyxy": [
+          1425,
+          357,
+          1487,
+          1049
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020605",
+        "fields": {
+          "headword": [
+            "宣教師"
+          ],
+          "reading": [
+            "せん-けうし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "耶蘇敎ノ敎師。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-けつ(名)【鮮血】イキチ。ナマチ。",
+        "ranges": [
+          [
+            1834,
+            1851
+          ]
+        ],
+        "xyxy": [
+          1365,
+          357,
+          1426,
+          903
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020606",
+        "fields": {
+          "headword": [
+            "鮮血"
+          ],
+          "reading": [
+            "せん-けつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イキチ。ナマチ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-げつ(名)【先月】今ノ月ノ前ノ月。アトゲツ。去月。客月",
+        "ranges": [
+          [
+            1851,
+            1881
+          ]
+        ],
+        "xyxy": [
+          1245,
+          357,
+          1378,
+          1187
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020607",
+        "fields": {
+          "headword": [
+            "先月"
+          ],
+          "reading": [
+            "せん-げつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "今ノ月ノ前ノ月。アトゲツ。去月。客月"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-げつ(名)【前月】マヘノツキ。其月ノ前ノ月。",
+        "ranges": [
+          [
+            1881,
+            1900
+          ]
+        ],
+        "xyxy": [
+          1179,
+          349,
+          1250,
+          1067
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020608",
+        "fields": {
+          "headword": [
+            "前月"
+          ],
+          "reading": [
+            "ぜん-げつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マヘノツキ。其月ノ前ノ月。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-げふ(名)【專業】專ラニ營ム職業。",
+        "ranges": [
+          [
+            1900,
+            1914
+          ]
+        ],
+        "xyxy": [
+          1107,
+          355,
+          1185,
+          972
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020609",
+        "fields": {
+          "headword": [
+            "專業"
+          ],
+          "reading": [
+            "せん-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "專ラニ營ム職業。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-けん(名)【先見】事ニ先立チテ考ヘツクル意見、前以テ目ノツクヿ。",
+        "ranges": [
+          [
+            1914,
+            1949
+          ]
+        ],
+        "xyxy": [
+          993,
+          357,
+          1123,
+          1187
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020610",
+        "fields": {
+          "headword": [
+            "先見"
+          ],
+          "reading": [
+            "せん-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ニ先立チテ考ヘツクル意見、前以テ目ノツクヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-けん(名)【淺見】淺ハカナル意見。",
+        "ranges": [
+          [
+            1949,
+            1967
+          ]
+        ],
+        "xyxy": [
+          924,
+          357,
+          988,
+          948
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020611",
+        "fields": {
+          "headword": [
+            "淺見"
+          ],
+          "reading": [
+            "せん-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "淺ハカナル意見。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-けん(副)【嬋娟】女ノ美クシキ貌ニイフ語。",
+        "ranges": [
+          [
+            1967,
+            1990
+          ]
+        ],
+        "xyxy": [
+          857,
+          355,
+          934,
+          1078
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020612",
+        "fields": {
+          "headword": [
+            "嬋娟"
+          ],
+          "reading": [
+            "せん-けん"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "女ノ美クシキ貌ニイフ語。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-げん(名)【宣言】言ヒ述ブルヿ。イヒフラスヿ。",
+        "ranges": [
+          [
+            1990,
+            2012
+          ]
+        ],
+        "xyxy": [
+          795,
+          357,
+          858,
+          1072
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020613",
+        "fields": {
+          "headword": [
+            "宣言"
+          ],
+          "reading": [
+            "せん-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "言ヒ述ブルヿ。イヒフラスヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-けん(名)【全權】十分ニ威權ヲ持ツヿ。",
+        "ranges": [
+          [
+            2012,
+            2033
+          ]
+        ],
+        "xyxy": [
+          737,
+          354,
+          796,
+          1046
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020614",
+        "fields": {
+          "headword": [
+            "全權"
+          ],
+          "reading": [
+            "ぜん-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "十分ニ威權ヲ持ツヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-げん(名)【前言】前ニ述ベタル言。",
+        "ranges": [
+          [
+            2033,
+            2051
+          ]
+        ],
+        "xyxy": [
+          666,
+          352,
+          748,
+          948
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020615",
+        "fields": {
+          "headword": [
+            "前言"
+          ],
+          "reading": [
+            "ぜん-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "前ニ述ベタル言。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜんけん-こうし(名)【全權公使】公使ノ第一等ノモノ、特命ートイフ。其次ニ辨理公使、代理公使ナドアリ。",
+        "ranges": [
+          [
+            2052,
+            2101
+          ]
+        ],
+        "xyxy": [
+          2126,
+          1239,
+          2291,
+          2065
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020616",
+        "fields": {
+          "headword": [
+            "全權公使"
+          ],
+          "reading": [
+            "ぜんけん-こうし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "公使ノ第一等ノモノ、特命ートイフ。其次ニ辨理公使、代理公使ナドアリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-こ(名)【前胡】草ノ名、山ニ多シ、苗、二三葉ニシテ、漸ク長ズレバ、岐ヲ分チ、薹ヲ出ス、高サ七八寸、葉ハ互生シテ、きき〓ニ似タリ、秋、枝ノ端ニ紫黑ノ花ヲ開ク、形、胡蘿蔔ノ花ノ如ク、傘ノ狀ヲナス。",
+        "ranges": [
+          [
+            2101,
+            2197
+          ]
+        ],
+        "xyxy": [
+          1872,
+          1235,
+          2121,
+          2066
+        ],
+        "location": "左頁中段",
+        "hold": "比較対象の仮名を再確認",
+        "index_id": "GENKAI:020617",
+        "fields": {
+          "headword": [
+            "前胡"
+          ],
+          "reading": [
+            "ぜん-こ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草ノ名、山ニ多シ、苗、二三葉ニシテ、漸ク長ズレバ、岐ヲ分チ、薹ヲ出ス、高サ七八寸、葉ハ互生シテ、きき〓ニ似タリ、秋、枝ノ端ニ紫黑ノ花ヲ開ク、形、胡蘿蔔ノ花ノ如ク、傘ノ狀ヲナス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-ご(名)【前後】まへトうしろト。さきトのちト。アトサキ。",
+        "ranges": [
+          [
+            2197,
+            2223
+          ]
+        ],
+        "xyxy": [
+          1749,
+          1233,
+          1869,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020618",
+        "fields": {
+          "headword": [
+            "前後"
+          ],
+          "reading": [
+            "ぜん-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "まへトうしろト。さきトのちト。アトサキ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-ご(名)【善後】後日ノ爲ヲ謀ルヿ。「ーノ策」",
+        "ranges": [
+          [
+            2223,
+            2245
+          ]
+        ],
+        "xyxy": [
+          1680,
+          1231,
+          1755,
+          1986
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020619",
+        "fields": {
+          "headword": [
+            "善後"
+          ],
+          "reading": [
+            "ぜん-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "後日ノ爲ヲ謀ルヿ。「ーノ策」"
+          ]
+        }
+      },
+      {
+        "quote": "ぜんご(名)鰺ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2245,
+            2257
+          ]
+        ],
+        "xyxy": [
+          1622,
+          1233,
+          1694,
+          1654
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020620",
+        "fields": {
+          "headword": [
+            "ぜんご"
+          ],
+          "reading": [
+            "ぜんご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鰺ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-こう(名)【戰功】タタカヒノイサヲ。戰爭ノ手柄。",
+        "ranges": [
+          [
+            2257,
+            2280
+          ]
+        ],
+        "xyxy": [
+          1556,
+          1233,
+          1617,
+          2035
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020621",
+        "fields": {
+          "headword": [
+            "戰功"
+          ],
+          "reading": [
+            "せん-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タタカヒノイサヲ。戰爭ノ手柄。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-こう(名)【先後】アトサキ。前後。",
+        "ranges": [
+          [
+            2280,
+            2298
+          ]
+        ],
+        "xyxy": [
+          1487,
+          1233,
+          1548,
+          1821
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020622",
+        "fields": {
+          "headword": [
+            "先後"
+          ],
+          "reading": [
+            "せん-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アトサキ。前後。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-こく(名)【宣告】裁判ノ言渡シ。",
+        "ranges": [
+          [
+            2298,
+            2313
+          ]
+        ],
+        "xyxy": [
+          1426,
+          1236,
+          1487,
+          1824
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020623",
+        "fields": {
+          "headword": [
+            "宣告"
+          ],
+          "reading": [
+            "せん-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "裁判ノ言渡シ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-こく(副)【先刻】サキホド。イマシガタ。",
+        "ranges": [
+          [
+            2313,
+            2332
+          ]
+        ],
+        "xyxy": [
+          1357,
+          1229,
+          1421,
+          1887
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020624",
+        "fields": {
+          "headword": [
+            "先刻"
+          ],
+          "reading": [
+            "せん-こく"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "サキホド。イマシガタ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-ごく(名)【戰國】諸國互ニ戰フヿ。戰爭ニテ亂レタル世ノ中。",
+        "ranges": [
+          [
+            2332,
+            2362
+          ]
+        ],
+        "xyxy": [
+          1242,
+          1230,
+          1365,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020625",
+        "fields": {
+          "headword": [
+            "戰國"
+          ],
+          "reading": [
+            "せん-ごく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "諸國互ニ戰フヿ。戰爭ニテ亂レタル世ノ中。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-こく(名)【全國】國中ノ總體。",
+        "ranges": [
+          [
+            2362,
+            2376
+          ]
+        ],
+        "xyxy": [
+          1176,
+          1231,
+          1232,
+          1786
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020626",
+        "fields": {
+          "headword": [
+            "全國"
+          ],
+          "reading": [
+            "ぜん-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "國中ノ總體。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ごく-どほし(名)【千石通】簁ノ一種、上ニ大ナル匣アリ、下ニ斜ナル篩アリ、上ヨリ舂米ヲ下セバ、下ヨリ出デテ、糠ト米ト、自ラ相分ル、又、もみがらヲモ去リ、米ノ精粗ヲモ分ツ。又、萬石通シトイフハ風車ヲ用ヰル。",
+        "ranges": [
+          [
+            2376,
+            2476
+          ]
+        ],
+        "xyxy": [
+          855,
+          1233,
+          1173,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020627",
+        "fields": {
+          "headword": [
+            "千石通"
+          ],
+          "reading": [
+            "せん-ごく-どほし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "簁ノ一種、上ニ大ナル匣アリ、下ニ斜ナル篩アリ、上ヨリ舂米ヲ下セバ、下ヨリ出デテ、糠ト米ト、自ラ相分ル、又、もみがらヲモ去リ、米ノ精粗ヲモ分ツ。又、萬石通シトイフハ風車ヲ用ヰル。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ごく-ぶね(名)【千石船】親船ノ千石ホドノ荷ヲ積ムベキモノ。",
+        "ranges": [
+          [
+            2476,
+            2507
+          ]
+        ],
+        "xyxy": [
+          738,
+          1230,
+          852,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020628",
+        "fields": {
+          "headword": [
+            "千石船"
+          ],
+          "reading": [
+            "せん-ごく-ぶね"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "親船ノ千石ホドノ荷ヲ積ムベキモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜん-こん(名)【善根】佛敎ノ語、善果ヲ得ベキ所業。功德。",
+        "ranges": [
+          [
+            2507,
+            2530
+          ],
+          [
+            2531,
+            2536
+          ]
+        ],
+        "xyxy": [
+          666,
+          1225,
+          2296,
+          2243
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020629",
+        "fields": {
+          "headword": [
+            "善根"
+          ],
+          "reading": [
+            "ぜん-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛敎ノ語、善果ヲ得ベキ所業。功德。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ころ(副)【先頃】サキゴロ。",
+        "ranges": [
+          [
+            2536,
+            2548
+          ]
+        ],
+        "xyxy": [
+          2172,
+          2108,
+          2234,
+          2583
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020630",
+        "fields": {
+          "headword": [
+            "先頃"
+          ],
+          "reading": [
+            "せん-ころ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "サキゴロ。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-ざ(名)【遷座】座ヲ他ヘ遷シ奉ルヿ。(神ニ、天子ニ)",
+        "ranges": [
+          [
+            2548,
+            2575
+          ]
+        ],
+        "xyxy": [
+          2113,
+          2112,
+          2185,
+          2957
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020631",
+        "fields": {
+          "headword": [
+            "遷座"
+          ],
+          "reading": [
+            "せん-ざ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "座ヲ他ヘ遷シ奉ルヿ。(神ニ、天子ニ)"
+          ]
+        }
+      },
+      {
+        "quote": "せん-さい(名)【先妻】コナミ。前ノ妻。前妻",
+        "ranges": [
+          [
+            2575,
+            2596
+          ]
+        ],
+        "xyxy": [
+          2052,
+          2112,
+          2108,
+          2774
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020632",
+        "fields": {
+          "headword": [
+            "先妻"
+          ],
+          "reading": [
+            "せん-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "コナミ。前ノ妻。前妻"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ざい(名)【千歳】チトセ。千年。",
+        "ranges": [
+          [
+            2596,
+            2614
+          ]
+        ],
+        "xyxy": [
+          1988,
+          2112,
+          2047,
+          2655
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020633",
+        "fields": {
+          "headword": [
+            "千歳"
+          ],
+          "reading": [
+            "せん-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "チトセ。千年。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-ざい(名)【前栽】(一)庭前ニ栽エタル草木。(後園ニ對シテイフ)「前さいドモナド、小キ木ドモナリシモイト繁キ蔭トナリ」亭子院ノ御前ニ、前栽植ヱサセ給ヒテ」嵯峨ニ、前栽掘リニマカリテ」庭樹(二)又、其植込ノ地。「鈴蟲採リニヤリテ、ーノ中ニ放チ」元ヨリアリシー、イト茂ク荒レタリケルヲ」ーニ、竹ノ中ニ、櫻ノ咲キタルヲ見テ」前園(三)前栽物ノ略。野菜。アヲモノ。「ー賣リ」蔬菜",
+        "ranges": [
+          [
+            2614,
+            2799
+          ]
+        ],
+        "xyxy": [
+          1481,
+          2112,
+          1986,
+          2936
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020634",
+        "fields": {
+          "headword": [
+            "前栽"
+          ],
+          "reading": [
+            "せん-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "庭前ニ栽エタル草木。(後園ニ對シテイフ)「前さいドモナド、小キ木ドモナリシモイト繁キ蔭トナリ」亭子院ノ御前ニ、前栽植ヱサセ給ヒテ」嵯峨ニ、前栽掘リニマカリテ」庭樹",
+            "又、其植込ノ地。「鈴蟲採リニヤリテ、ーノ中ニ放チ」元ヨリアリシー、イト茂ク荒レタリケルヲ」ーニ、竹ノ中ニ、櫻ノ咲キタルヲ見テ」前園",
+            "前栽物ノ略。野菜。アヲモノ。「ー賣リ」蔬菜"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぜん-ざい(句)【善哉】善キ哉。「ー善哉」",
+        "ranges": [
+          [
+            2799,
+            2817
+          ]
+        ],
+        "xyxy": [
+          1420,
+          2102,
+          1479,
+          2751
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020635",
+        "fields": {
+          "headword": [
+            "善哉"
+          ],
+          "reading": [
+            "ぜん-ざい"
+          ],
+          "part_of_speech": [
+            "句"
+          ],
+          "definition": [
+            "善キ哉。「ー善哉」"
+          ]
+        }
+      },
+      {
+        "quote": "ぜんざい-もち(名)【善哉餠】汁粉ノつぶしあんナルモノノ稱。(畿內)",
+        "ranges": [
+          [
+            2817,
+            2847
+          ]
+        ],
+        "xyxy": [
+          1301,
+          2107,
+          1418,
+          2933
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020636",
+        "fields": {
+          "headword": [
+            "善哉餠"
+          ],
+          "reading": [
+            "ぜんざい-もち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "汁粉ノつぶしあんナルモノノ稱。(畿內)"
+          ]
+        }
+      },
+      {
+        "quote": "せん-さう(名)【戰爭】タタカヒ。イクサ。合戰。",
+        "ranges": [
+          [
+            2847,
+            2868
+          ]
+        ],
+        "xyxy": [
+          1234,
+          2107,
+          1290,
+          2777
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020637",
+        "fields": {
+          "headword": [
+            "戰爭"
+          ],
+          "reading": [
+            "せん-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タタカヒ。イクサ。合戰。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せん-さく(名)【穿鑿】アナグリモトムルヿ。",
+        "ranges": [
+          [
+            2868,
+            2886
+          ]
+        ],
+        "xyxy": [
+          1173,
+          2104,
+          1227,
+          2703
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020638",
+        "fields": {
+          "headword": [
+            "穿鑿"
+          ],
+          "reading": [
+            "せん-さく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アナグリモトムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せんざん-かふ(名)【穿山甲】鯪鯉ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2886,
+            2906
+          ]
+        ],
+        "xyxy": [
+          1110,
+          2106,
+          1172,
+          2838
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020639",
+        "fields": {
+          "headword": [
+            "穿山甲"
+          ],
+          "reading": [
+            "せんざん-かふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鯪鯉ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "せむし(名)【傴僂】〈蝺僂〉〔脊蟲ノ義カト云〕古言、クグセ。セグツ。クツマ。不具ノ名、脊屈リテ出デ、肩聳エ、仰グヿ能ハザルモノ。",
+        "ranges": [
+          [
+            2906,
+            2962
+          ]
+        ],
+        "xyxy": [
+          921,
+          2103,
+          1114,
+          2931
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020640",
+        "fields": {
+          "headword": [
+            "傴僂"
+          ],
+          "reading": [
+            "せむし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔脊蟲ノ義カト云〕古言、クグセ。セグツ。クツマ。不具ノ名、脊屈リテ出デ、肩聳エ、仰グヿ能ハザルモノ。"
+          ],
+          "variants": [
+            "蝺僂"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せむし(名)【瀬蟲】いさごむしニ同ジ。石蠶",
+        "ranges": [
+          [
+            2962,
+            2981
+          ]
+        ],
+        "xyxy": [
+          852,
+          2099,
+          919,
+          2803
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020641",
+        "fields": {
+          "headword": [
+            "瀬蟲"
+          ],
+          "reading": [
+            "せむし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いさごむしニ同ジ。石蠶"
+          ]
+        }
+      },
+      {
+        "quote": "せん-し(名)【戰死】戰ヒテ死ヌルヿ。討死。",
+        "ranges": [
+          [
+            2981,
+            2999
+          ]
+        ],
+        "xyxy": [
+          789,
+          2102,
+          852,
+          2745
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020642",
+        "fields": {
+          "headword": [
+            "戰死"
+          ],
+          "reading": [
+            "せん-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "戰ヒテ死ヌルヿ。討死。"
+          ]
+        }
+      },
+      {
+        "quote": "せん-し(名)【撰絲】羽二重ノ類、加賀、丹後、美濃等ニ產ズ。",
+        "ranges": [
+          [
+            2999,
+            3027
+          ]
+        ],
+        "xyxy": [
+          672,
+          2103,
+          790,
+          2933
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020643",
+        "fields": {
+          "headword": [
+            "撰絲"
+          ],
+          "reading": [
+            "せん-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "羽二重ノ類、加賀、丹後、美濃等ニ產ズ。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "せん(名)【疝】大小腸、腰、腹ノ邊ノ病ノ泛稱、疝氣。",
+    "せん(名)【錢】(一)ゼニ。(二)舊キ錢ニ、貫ノ千分ノ一、文ニ同ジ。(三)匁ノ唐名。(四)新シキ錢ニ、一圓ノ百分ノ一。十厘。",
+    "せん(名)【鏟】木ヲ削ル器。せん(名)【仙】仙人ニ同ジ。せん(名)【線】イトスヂ。スヂ。",
+    "せん(數)【千】チ。百ノ十倍。ぜん(名)【善】心、所行ノ正シク善キヿ。(惡ニ對ス)",
+    "ぜん(名)【膳】(一)飯菜ヲ具フルヿ。(二)轉ジテ、食事ノ器ヲ載スル盤、即チ折敷、脚アルヲモイフ。食盤",
+    "ぜん(名)【前】サキ。マヘ。「其ノーニ」ゼン(名)【禪】梵語、禪波羅密ノ略、定ノ義、斷結正觀、思惟修、明心達理ナドト義譯ス。",
+    "ぜん(接尾)【膳】(一)椀ニ盛レルモノヲ數フル語。「飯三ー」汁一ー」椀(二)箸、二本一對ノ稱。「箸、一ー」火箸、二ー」",
+    "ぜん-あく(名)【善惡】善ト惡ト。「ー邪正」ーヲ擇バズ」せん-いう(名)【專有】專ラニ所有スルヿ。せん-いち(名)【專一】唯是レノミトスルヿ。",
+    "せん-えう(名)【專要】最モ要トスルトコロ。せん-か(名)【泉下】黃泉ノ下。ぜん-か(名)【全家】家族ノ總體。",
+    "せん-かい(名)【線鞋】履ノ、紐ニテ締メ又解クベク作レルモノナラム、つらぬきノ類カ。",
+    "せん-かう(名)【淺香】沈香ノ甚ダ堅カラズシテ、水ニ入ルレバ、浮バズ沈マズ、水ト平ナルモノト云。「沈ノ箱ニ、ゼんかうノ下机」",
+    "せん-かう(名)【線香】諸香料ヲ細末ニシ、糊ニテ固メ、線ノ如ク製セルモノ、端ニ火ヲ點ジテ、爐灰ニ立ツ、多ク佛前ニ供ス。炷香せん-かう(名)【濳幸】隱ビテノ行幸。せん-かう(名)【先考】子ノ、亡キ父ヲ稱スル語、考トイフニ同ジ。",
+    "せんかう-はなび(名)【線香花火】紙捻ニ花火ノ藥ヲヒネリコミタルモノ、端ヨリ火ヲ點ジテ、小兒ノ玩トス。せん-かく(名)【先覺】先ニ覺レルヿ。(學問ニ、智識ニ)せん-がく(名)【淺學】淺ハカナル學問。",
+    "せん-がじ-まゐり(名)【千箇寺參】日蓮宗ノ信者、諸國ノ千箇ノ寺院ヲ巡拜セムト旅立ツモノ、順禮ノ類ナリ。せむ-かた-な-し(形・一)爲ベキ方法無シ。セムスベナシ。失措",
+    "ぜん-かつ(名)【全蠍】サソリ。蟲ノ名、乾シテ舶來ス、長サ三寸許、蠶ノ蛹ノ如クニシテ、色靑ク、八足アリ、前ニ、別ニ、長キ兩手アリテ、端ニはさみアリ、尾細長ク、とんばうノ尾ノ如クニシテ、末ニ勾刺アリ、蜘蛛類ノ最モ毒アルモノニテ、藥用トス、全ク用ヰルハーニテ、尾ヲ用ヰルヲ蠍梢トイフ。蠍",
+    "ゼン-かふ(名)【禪閤】太閤ニテ佛門ニ入レル人ノ稱。",
+    "せん-がん(名)【扇眼】扇子ノカナメ。せん-き(名)【先規】先先ヨリノ規格。せん-き(名)【戰記】戰爭ノ事ヲ記シタルモノ。軍記。",
+    "せん-き(名)【疝氣】疝トイフニ同ジ。せん-ぎ(名)【僉議】衆人ノ評議。「院ノ殿上ニテ、俄ニ公卿ノーアリケリ」ーシタリケレバ、數千人ノ大衆云云、尤尤トゾ同ジケル」",
+    "せん-ぎ(名)【詮議】〔前條ノ語ノ轉カ〕(一)評議シテ理ヲ明ラムルヿ。(二)罪人ノ糺問。吟味。按治",
+    "せん-ぎ(名)【僭僞】臣トシテ君ニナゾラフルヿ。帝王ノ事ヲ犯シテスルヿ。ぜん-き(名)【前記】前ニ記シタル箇條。ぜん-きん(名)【前金】マヘキン。マヘバラヒ。",
+    "せん-きやう(名)【仙境】仙人ノ住メル境涯。せんきやく-ばんらい(句)【千客萬來】千人ノ客、萬度來ル。(商家ノ商賣繁昌ヲ祝ヒテ記ス語)",
+    "せん-きゆう(名)【川芎】〔本名、芎藭ナリ、蜀ノ川州ノ產ヲ上品トスレバ、特ニ名トス〕古名、ヲンナカヅラ。草ノ名、高サ、一二尺、葉ハ夏ノ芹葉ニ似テ枝多シ、莖葉、共ニ淺綠色ニシテ、香氣多シ、秋月、花實アリ、形狀、當歸ニ同ジ、根ヲ藥トシ、葉ヲ〓トイヒテ、藥用トス。",
+    "せん-きよ(名)【選擧】人ヲ選ビアゲテ、役ニ就カスルヿ。せん-きよ(名)【船渠】どつくノ條ヲ見ヨ。せん-ぎよ(名)【鮮魚】アザヤカナル魚。アタラシキ魚。",
+    "ぜん-く(名)【前驅】騎馬ノ先供。サキノリ。",
+    "せん-ぐう(名)【遷宮】神宮、新ニ造營アリテ、神靈ノワタマシアルヿ。せん-くづ(名)【鏟屑】鐵砂。せん-くん(名)【先君】先代ノ君。亡キ主君。",
+    "せん-くわ(名)【仙過】〈仙花〉紙ノ一種、厚クシテ極メテ強キモノ、色、純白ナラズ、伊豫ノ宇和島ニ產スルモノ名アリ。ぜん-くわい(名)【全快】病ノ全ク癒エタルヿ。",
+    "せん-げ(名)【宣下】宣旨ノ下ルヿ。定レル除目ノ時ナラズシテ、臨時ニ官職ニ任セラルルニイフ。「兵仗ー」禁色ー」將軍ー」せん-げ(名)【遷化】死ヌルヿ。(多ク僧ニイフ)ゼン-け(名)【禪家】禪宗ノ寺。",
+    "せん-けうし(名)【宣教師】耶蘇敎ノ敎師。せん-けつ(名)【鮮血】イキチ。ナマチ。せん-げつ(名)【先月】今ノ月ノ前ノ月。アトゲツ。去月。客月",
+    "ぜん-げつ(名)【前月】マヘノツキ。其月ノ前ノ月。せん-げふ(名)【專業】專ラニ營ム職業。せん-けん(名)【先見】事ニ先立チテ考ヘツクル意見、前以テ目ノツクヿ。",
+    "せん-けん(名)【淺見】淺ハカナル意見。せん-けん(副)【嬋娟】女ノ美クシキ貌ニイフ語。せん-げん(名)【宣言】言ヒ述ブルヿ。イヒフラスヿ。",
+    "ぜん-けん(名)【全權】十分ニ威權ヲ持ツヿ。ぜん-げん(名)【前言】前ニ述ベタル言。",
+    "ぜんけん-こうし(名)【全權公使】公使ノ第一等ノモノ、特命ートイフ。其次ニ辨理公使、代理公使ナドアリ。",
+    "ぜん-こ(名)【前胡】草ノ名、山ニ多シ、苗、二三葉ニシテ、漸ク長ズレバ、岐ヲ分チ、薹ヲ出ス、高サ七八寸、葉ハ互生シテ、きき〓ニ似タリ、秋、枝ノ端ニ紫黑ノ花ヲ開ク、形、胡蘿蔔ノ花ノ如ク、傘ノ狀ヲナス。",
+    "ぜん-ご(名)【前後】まへトうしろト。さきトのちト。アトサキ。ぜん-ご(名)【善後】後日ノ爲ヲ謀ルヿ。「ーノ策」ぜんご(名)鰺ノ條ヲ見ヨ。",
+    "せん-こう(名)【戰功】タタカヒノイサヲ。戰爭ノ手柄。せん-こう(名)【先後】アトサキ。前後。せん-こく(名)【宣告】裁判ノ言渡シ。",
+    "せん-こく(副)【先刻】サキホド。イマシガタ。せん-ごく(名)【戰國】諸國互ニ戰フヿ。戰爭ニテ亂レタル世ノ中。ぜん-こく(名)【全國】國中ノ總體。",
+    "せん-ごく-どほし(名)【千石通】簁ノ一種、上ニ大ナル匣アリ、下ニ斜ナル篩アリ、上ヨリ舂米ヲ下セバ、下ヨリ出デテ、糠ト米ト、自ラ相分ル、又、もみがらヲモ去リ、米ノ精粗ヲモ分ツ。又、萬石通シトイフハ風車ヲ用ヰル。",
+    "せん-ごく-ぶね(名)【千石船】親船ノ千石ホドノ荷ヲ積ムベキモノ。ぜん-こん(名)【善根】佛敎ノ語、善果ヲ得ベキ所業。功德。",
+    "せん-ころ(副)【先頃】サキゴロ。せん-ざ(名)【遷座】座ヲ他ヘ遷シ奉ルヿ。(神ニ、天子ニ)せん-さい(名)【先妻】コナミ。前ノ妻。前妻",
+    "せん-ざい(名)【千歳】チトセ。千年。",
+    "せん-ざい(名)【前栽】(一)庭前ニ栽エタル草木。(後園ニ對シテイフ)「前さいドモナド、小キ木ドモナリシモイト繁キ蔭トナリ」亭子院ノ御前ニ、前栽植ヱサセ給ヒテ」嵯峨ニ、前栽掘リニマカリテ」庭樹(二)又、其植込ノ地。「鈴蟲採リニヤリテ、ーノ中ニ放チ」元ヨリアリシー、イト茂ク荒レタリケルヲ」ーニ、竹ノ中ニ、櫻ノ咲キタルヲ見テ」前園(三)前栽物ノ略。野菜。アヲモノ。「ー賣リ」蔬菜",
+    "ぜん-ざい(句)【善哉】善キ哉。「ー善哉」ぜんざい-もち(名)【善哉餠】汁粉ノつぶしあんナルモノノ稱。(畿內)せん-さう(名)【戰爭】タタカヒ。イクサ。合戰。",
+    "せん-さく(名)【穿鑿】アナグリモトムルヿ。せんざん-かふ(名)【穿山甲】鯪鯉ノ條ヲ見ヨ。せむし(名)【傴僂】〈蝺僂〉〔脊蟲ノ義カト云〕古言、クグセ。セグツ。クツマ。不具ノ名、脊屈リテ出デ、肩聳エ、仰グヿ能ハザルモノ。",
+    "せむし(名)【瀬蟲】いさごむしニ同ジ。石蠶せん-し(名)【戰死】戰ヒテ死ヌルヿ。討死。せん-し(名)【撰絲】羽二重ノ類、加賀、丹後、美濃等ニ產ズ。"
+  ],
+  "sheet_sha256": "a6225a460aadb7942ae66c93afed91af7d81518f163e1c85056e6fc99ba6d8e1",
+  "index_rows": 92,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「メ止ムルニ用ヰル具楔ノ用ヲナシテ、扱差スベシ。(學」は前コマ末項の続きとして別に保存。",
+  "leading_fragment": {
+    "index_id": "GENKAI:020551",
+    "end": 25,
+    "text": "メ止ムルニ用ヰル具楔ノ用ヲナシテ、扱差スベシ。(學",
+    "ocr_ranges": [
+      {
+        "box": 2,
+        "char_start": 3,
+        "char_end": 26
+      },
+      {
+        "box": 1,
+        "char_start": 2,
+        "char_end": 3
+      },
+      {
+        "box": 3,
+        "char_start": 26,
+        "char_end": 27
+      }
+    ]
+  }
+}

@@ -4,7 +4,9 @@ from pathlib import Path
 from .image_page import PROFILES, SECTIONS, verify_responses
 from html import escape
 from .runtime import ROOT, read_run, statistics, validate_run
+from ..genkai_scans import previous_spread
 from ..storage import canonical, digest, save_immutable
+from ..genkai_drafts import apply_margin_receipts
 
 
 def values(attrs,key):
@@ -125,6 +127,7 @@ def report(identity,root=ROOT):
         ledger=genkai_ledger(page)
         publication=json.loads(ledger.read_bytes()) if ledger.exists() else {}
         if publication.get('run_id')==identity:
+            apply_margin_receipts(ledger, publication)
             pointers=Path('docs/evidence/genkai-references.json')
             references={r['record_sha256']:r for r in json.loads(pointers.read_bytes())['rows']
                         if r['run_id']==identity and r.get('pending_review')} if pointers.exists() else {}
@@ -153,7 +156,7 @@ def report(identity,root=ROOT):
                 if (joint['index_id']!=page['lineage']['leading_fragment']['index_id']
                         or joint['following_id']!=data['rows'][0]['index_id']
                         or after['image_sha256']!=page['lineage']['image_sha256']
-                        or before['page']!=page['page']-1 or after['page']!=page['page']
+                        or before['page']!=previous_spread(page['page']) or after['page']!=page['page']
                         or digest((folder/f"{before['page']}.jpg").read_bytes())!=before['image_sha256']
                         or digest((before['text']+after['text']).encode())!=joint['reading_sha256']):
                     raise ValueError('Continuation evidence has changed')

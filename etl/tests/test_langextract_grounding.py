@@ -1,10 +1,83 @@
 import copy
 import unittest
 
-from kokusho_etl.langextract.grounding import validate_extraction
+from kokusho_etl.langextract.grounding import kana_explanation, validate_extraction
 
 
 class GroundingTests(unittest.TestCase):
+    def test_genkai_he_examples_keep_their_voice_and_boundary_at_532(self):
+        from pathlib import Path
+        sheet = Path('config/extraction/transcriptions/992954-532.txt').read_text().splitlines()
+        entries = [line.split(maxsplit=4) for line in sheet if not line.startswith('@previous')]
+        glosses = {kana: gloss for _,kana,pos,_,gloss in entries if pos == '-'}
+        self.assertEqual(set(glosses), set('へべぺ'))
+        for kana, voice, example in [('べ', '濁音', 'べう（廟）'), ('ぺ', '半濁音', 'いつぺう（一俵）')]:
+            gloss = glosses[kana]
+            self.assertIn('へノ' + voice, gloss)
+            self.assertTrue(gloss.endswith(example + 'ノ如シ。'))
+            self.assertTrue(kana_explanation(kana, gloss))
+            self.assertFalse(kana_explanation(kana, glosses['ぺ' if kana == 'べ' else 'べ']))
+            self.assertFalse(kana_explanation(kana, gloss.split('此音ハ')[0]))
+            self.assertFalse(kana_explanation(kana, gloss + 'へ(名)【舳】'))
+
+    def test_genkai_short_voice_references_at_518_and_536(self):
+        for kana, gloss in [('ぶ', 'ふノ濁音ノ假名、ばノ條ヲ見ヨ。'),
+                            ('ぷ', 'ふノ半濁音ノ假名、ぱノ條ヲ見ヨ。'),
+                            ('ぼ', 'ほノ濁音ノ假名、ばノ條ヲ見ヨ。'),
+                            ('ぽ', 'ほノ半濁音ノ假名、ぱノ條ヲ見ヨ。')]:
+            self.assertTrue(kana_explanation(kana, gloss))
+            for other in set('びぴぶぷぼぽ') - {kana}:
+                self.assertFalse(kana_explanation(other, gloss))
+            self.assertFalse(kana_explanation(kana, 'ひ' + gloss[1:]))
+            self.assertFalse(kana_explanation(kana, gloss.translate(str.maketrans('ばぱ', 'ぱば'))))
+            self.assertFalse(kana_explanation(kana, gloss + '別項'))
+
+    def test_genkai_bi_and_pi_references_at_500(self):
+        for kana, other, gloss in [('び', 'ぴ', 'ひノ濁音ノ假名、ばノ條ヲ見ヨ。'),
+                                   ('ぴ', 'び', 'ひノ半濁音ノ假名、ぱノ條ヲ見ヨ。')]:
+            self.assertTrue(kana_explanation(kana, gloss))
+            self.assertFalse(kana_explanation(other, gloss))
+            self.assertFalse(kana_explanation(kana, gloss.translate(str.maketrans('ばぱ', 'ぱば'))))
+            self.assertFalse(kana_explanation(kana, gloss + 'ひ(名)【日】'))
+
+    def test_genkai_ba_and_pa_rows_at_474(self):
+        from pathlib import Path
+        sheet = Path('config/extraction/transcriptions/992954-474.txt').read_text().splitlines()
+        glosses = {kana: gloss for _,kana,pos,_,gloss in (line.split(maxsplit=4) for line in sheet)
+                   if pos == '-'}
+        for kana,other in [('ば','ぱ'),('ぱ','ば')]:
+            gloss = glosses[kana]
+            self.assertTrue(kana_explanation(kana,gloss))
+            self.assertFalse(kana_explanation(other,gloss))
+            self.assertFalse(kana_explanation(kana,glosses[other][:7] + gloss[7:]))
+            self.assertFalse(kana_explanation(kana,gloss + 'は(名)【葉】'))
+
+    def test_genkai_tsu_entries_at_405(self):
+        gloss = 'つノ濁音ノ假名、だノ條ヲ見ヨ。'
+        self.assertTrue(kana_explanation('づ', gloss))
+        self.assertFalse(kana_explanation('ぢ', gloss))
+        self.assertFalse(kana_explanation('づ', gloss + 'つ'))
+        sokuon = ('五十音ノ外ノ一種ノ假名。此假名ノ聲ハ、他ノ音ノ間ニテ、促ルガ如クシテ發ス、'
+                  '故ニ之ヲ促聲ト名ク、もはら（專）ノもつぱらトナリ、もとも（最）ノもつともトナルガ如シ。'
+                  '或ハ他ノ音ヲ轉ジテ發スルヿアリ、かへりて（却）ノかへつてトナリ、'
+                  'をうと（夫）ノをつとトナリ、はふと（法度）ノはつとトナルガ如シ。')
+        self.assertTrue(kana_explanation('つ', sokuon))
+        self.assertFalse(kana_explanation('づ', sokuon))
+        self.assertFalse(kana_explanation('つ', sokuon + 'つ(名)【津】'))
+
+    def test_genkai_voiced_kana_with_inline_reference_at_391(self):
+        gloss = 'ちノ濁音ノ假名、だノ條ヲ見ヨ。'
+        self.assertTrue(kana_explanation('ぢ', gloss))
+        self.assertFalse(kana_explanation('ち', gloss))
+        self.assertFalse(kana_explanation('ぢ', gloss.replace('だノ', 'たノ')))
+        self.assertFalse(kana_explanation('ぢ', gloss + 'ち(名)【血】'))
+
+    def test_genkai_voiced_row_at_365(self):
+        gloss = 'ぢ、づ、で、どト共ニ、五十音圖、多行ノ濁音ノ假名。'
+        self.assertTrue(kana_explanation('だ', gloss))
+        self.assertFalse(kana_explanation('た', gloss))
+        self.assertFalse(kana_explanation('だ', gloss.replace('多行', '加行')))
+
     def extraction(self):
         # Exact NDL OCR at 辞林 863016, コマ50. No spelling repair.
         text = 'いで-まし[出座](名)天皇のみゆき。'

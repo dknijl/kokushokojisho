@@ -1,0 +1,3259 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 364,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-364-1",
+    "image_sha256": "b1bc6642ffacecb0e16c7735a09fdf3c7bad4f36f25dd87a7b71a84de8a8b74e",
+    "ocr_sha256": "27fda63c7f88c10b17a32b1bdf519f624fbff82625b2518332612ec78b811f90",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "printed_variants": true,
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "そん-けい(名)尊敬ニ同ジ。",
+        "ranges": [
+          [
+            0,
+            16
+          ]
+        ],
+        "xyxy": [
+          4059,
+          392,
+          4136,
+          847
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021357",
+        "fields": {
+          "headword": [
+            "そん-けい"
+          ],
+          "reading": [
+            "そん-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "尊敬ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-けい(名)【尊兄】他ノ兄ヲ呼ブ敬語。兄御。令兄",
+        "ranges": [
+          [
+            16,
+            39
+          ]
+        ],
+        "xyxy": [
+          3937,
+          395,
+          4060,
+          1190
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021358",
+        "fields": {
+          "headword": [
+            "尊兄"
+          ],
+          "reading": [
+            "そん-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ兄ヲ呼ブ敬語。兄御。令兄"
+          ]
+        }
+      },
+      {
+        "quote": "そむける(動)そむく(規・二)ノ訛。",
+        "ranges": [
+          [
+            39,
+            56
+          ]
+        ],
+        "xyxy": [
+          3873,
+          376,
+          3926,
+          908
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021359",
+        "fields": {
+          "headword": [
+            "そむける"
+          ],
+          "reading": [
+            "そむける"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "そむく(規・二)ノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-こう(代)【尊公】尊君ニ同ジ。",
+        "ranges": [
+          [
+            56,
+            73
+          ]
+        ],
+        "xyxy": [
+          3807,
+          394,
+          3884,
+          943
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021360",
+        "fields": {
+          "headword": [
+            "尊公"
+          ],
+          "reading": [
+            "そん-こう"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "尊君ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-ざい(名)【存在】ソノママニアルヿ。",
+        "ranges": [
+          [
+            73,
+            89
+          ]
+        ],
+        "xyxy": [
+          3741,
+          391,
+          3812,
+          952
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021361",
+        "fields": {
+          "headword": [
+            "存在"
+          ],
+          "reading": [
+            "そん-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソノママニアルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞん-ざい(名)〔存在ノママノ意カト云〕丁寧ニセヌヿ。粗略。",
+        "ranges": [
+          [
+            89,
+            119
+          ]
+        ],
+        "xyxy": [
+          3621,
+          379,
+          3750,
+          1219
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021362",
+        "fields": {
+          "headword": [
+            "ぞん-ざい"
+          ],
+          "reading": [
+            "ぞん-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔存在ノママノ意カト云〕丁寧ニセヌヿ。粗略。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-さう(名)【村莊】村里ニアル屋敷又ハ別莊。",
+        "ranges": [
+          [
+            119,
+            140
+          ]
+        ],
+        "xyxy": [
+          3557,
+          395,
+          3629,
+          1157
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021363",
+        "fields": {
+          "headword": [
+            "村莊"
+          ],
+          "reading": [
+            "そん-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "村里ニアル屋敷又ハ別莊。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-し(名)【尊師】師匠ヲ敬ヒ呼ブ語。",
+        "ranges": [
+          [
+            140,
+            157
+          ]
+        ],
+        "xyxy": [
+          3492,
+          396,
+          3553,
+          1017
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021364",
+        "fields": {
+          "headword": [
+            "尊師"
+          ],
+          "reading": [
+            "そん-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "師匠ヲ敬ヒ呼ブ語。"
+          ]
+        }
+      },
+      {
+        "quote": "そんじ(名)【損】ソンズルヿ。コハレ。イタミ。",
+        "ranges": [
+          [
+            157,
+            179
+          ]
+        ],
+        "xyxy": [
+          3430,
+          397,
+          3488,
+          974
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021365",
+        "fields": {
+          "headword": [
+            "損"
+          ],
+          "reading": [
+            "そんじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソンズルヿ。コハレ。イタミ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞんじ(名)【存】存ズルヿ。知ルヿ。オボエ。「御ーノ通」",
+        "ranges": [
+          [
+            179,
+            204
+          ]
+        ],
+        "xyxy": [
+          3361,
+          392,
+          3430,
+          1193
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021366",
+        "fields": {
+          "headword": [
+            "存"
+          ],
+          "reading": [
+            "ぞんじ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "存ズルヿ。知ルヿ。オボエ。「御ーノ通」"
+          ]
+        }
+      },
+      {
+        "quote": "ぞんじ-がけな-し(形・一)【無存懸】オモヒガケナシ。",
+        "ranges": [
+          [
+            204,
+            236
+          ]
+        ],
+        "xyxy": [
+          3240,
+          395,
+          3359,
+          1224
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021367",
+        "fields": {
+          "headword": [
+            "無存懸"
+          ],
+          "reading": [
+            "ぞんじ-がけな-し"
+          ],
+          "part_of_speech": [
+            "形・一"
+          ],
+          "definition": [
+            "オモヒガケナシ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-しつ(名)【損失】損亡ニ同ジ。",
+        "ranges": [
+          [
+            236,
+            252
+          ]
+        ],
+        "xyxy": [
+          3175,
+          393,
+          3235,
+          943
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021368",
+        "fields": {
+          "headword": [
+            "損失"
+          ],
+          "reading": [
+            "そん-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "損亡ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-しん(名)【尊信】尊ビ信向スルヿ。",
+        "ranges": [
+          [
+            252,
+            268
+          ]
+        ],
+        "xyxy": [
+          3117,
+          395,
+          3180,
+          985
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021369",
+        "fields": {
+          "headword": [
+            "尊信"
+          ],
+          "reading": [
+            "そん-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "尊ビ信向スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-しや(名)【村社】村村ニテ共ニ祭ル神社。",
+        "ranges": [
+          [
+            268,
+            286
+          ]
+        ],
+        "xyxy": [
+          3053,
+          392,
+          3115,
+          1115
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021370",
+        "fields": {
+          "headword": [
+            "村社"
+          ],
+          "reading": [
+            "そん-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "村村ニテ共ニ祭ル神社。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-じや(名)【尊者】(一)大饗ノ時ニ、旨ト立ツル人ノ稱。(二)佛ノ、德、行、智、具ハリテ尊ンベキモノノ稱。",
+        "ranges": [
+          [
+            286,
+            337
+          ]
+        ],
+        "xyxy": [
+          2928,
+          394,
+          3059,
+          1222
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021371",
+        "fields": {
+          "headword": [
+            "尊者"
+          ],
+          "reading": [
+            "そん-じや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "大饗ノ時ニ、旨ト立ツル人ノ稱。",
+            "佛ノ、德、行、智、具ハリテ尊ンベキモノノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞん-じやう(名)【存生】イキナガラヘテアルヿ。存命。生存",
+        "ranges": [
+          [
+            337,
+            368
+          ]
+        ],
+        "xyxy": [
+          2795,
+          392,
+          2939,
+          1179
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021372",
+        "fields": {
+          "headword": [
+            "存生"
+          ],
+          "reading": [
+            "ぞん-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イキナガラヘテアルヿ。存命。生存"
+          ]
+        }
+      },
+      {
+        "quote": "そん-しよ(名)【尊書】他ノ書狀ヲ呼ブ敬語。",
+        "ranges": [
+          [
+            368,
+            387
+          ]
+        ],
+        "xyxy": [
+          2732,
+          394,
+          2795,
+          1091
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021373",
+        "fields": {
+          "headword": [
+            "尊書"
+          ],
+          "reading": [
+            "そん-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ書狀ヲ呼ブ敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-しよう(名)【尊稱】タフトブトナヘ。",
+        "ranges": [
+          [
+            387,
+            405
+          ]
+        ],
+        "xyxy": [
+          2669,
+          394,
+          2734,
+          969
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021374",
+        "fields": {
+          "headword": [
+            "尊稱"
+          ],
+          "reading": [
+            "そん-しよう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タフトブトナヘ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞんじ-よらず(副)【不存寄】オモヒヨラズ。ハカラズ。",
+        "ranges": [
+          [
+            405,
+            427
+          ]
+        ],
+        "xyxy": [
+          2609,
+          393,
+          2667,
+          1134
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021375",
+        "fields": {
+          "headword": [
+            "不存寄"
+          ],
+          "reading": [
+            "ぞんじ-よらず"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "オモヒヨラズ。ハカラズ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞんじ-より(名)【存寄】オモヒヨリ。ミコミ。意見",
+        "ranges": [
+          [
+            427,
+            448
+          ]
+        ],
+        "xyxy": [
+          2554,
+          399,
+          2612,
+          1128
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021376",
+        "fields": {
+          "headword": [
+            "存寄"
+          ],
+          "reading": [
+            "ぞんじ-より"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オモヒヨリ。ミコミ。意見"
+          ]
+        }
+      },
+      {
+        "quote": "そんじる(動)損ズ、ノ訛。",
+        "ranges": [
+          [
+            448,
+            459
+          ]
+        ],
+        "xyxy": [
+          2503,
+          384,
+          2554,
+          780
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021377",
+        "fields": {
+          "headword": [
+            "そんじる"
+          ],
+          "reading": [
+            "そんじる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "損ズ、ノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-す(自動・不規・二)【存】ソノママニアリ。ノコル。ナガラフ。(亡ブ、ノ反)",
+        "ranges": [
+          [
+            460,
+            515
+          ]
+        ],
+        "xyxy": [
+          4003,
+          1268,
+          4128,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021378",
+        "fields": {
+          "headword": [
+            "存"
+          ],
+          "reading": [
+            "そん-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "ソノママニアリ。ノコル。ナガラフ。(亡ブ、ノ反)"
+          ]
+        }
+      },
+      {
+        "quote": "そん-す(他動・不規・二)【存】ソノママニアラシム。ノコス。保ツ。(無クス、ノ反)",
+        "ranges": [
+          [
+            515,
+            566
+          ]
+        ],
+        "xyxy": [
+          3873,
+          1268,
+          3998,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021379",
+        "fields": {
+          "headword": [
+            "存"
+          ],
+          "reading": [
+            "そん-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "ソノママニアラシム。ノコス。保ツ。(無クス、ノ反)"
+          ]
+        }
+      },
+      {
+        "quote": "そん-ず(自動・不規・二)【損】コハルル。ソコナハル。毀傷",
+        "ranges": [
+          [
+            566,
+            605
+          ]
+        ],
+        "xyxy": [
+          3748,
+          1267,
+          3871,
+          2092
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021380",
+        "fields": {
+          "headword": [
+            "損"
+          ],
+          "reading": [
+            "そん-ず"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "コハルル。ソコナハル。毀傷"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-ず(他動・不規・二)【損】(一)ソコナフ。コハス。イタムル。毀傷(二)アヤマル。ソコナフ。「聞キー」言ヒー」",
+        "ranges": [
+          [
+            605,
+            673
+          ]
+        ],
+        "xyxy": [
+          3561,
+          1269,
+          3751,
+          2100
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021381",
+        "fields": {
+          "headword": [
+            "損"
+          ],
+          "reading": [
+            "そん-ず"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "ソコナフ。コハス。イタムル。毀傷",
+            "アヤマル。ソコナフ。「聞キー」言ヒー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞん-ず(他動・不規・二)【存】(一)思フ。考フ。思惟(二)知ル。ココロウ。オボユ。識",
+        "ranges": [
+          [
+            673,
+            728
+          ]
+        ],
+        "xyxy": [
+          3435,
+          1268,
+          3560,
+          2084
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021382",
+        "fields": {
+          "headword": [
+            "存"
+          ],
+          "reading": [
+            "ぞん-ず"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "思フ。考フ。思惟",
+            "知ル。ココロウ。オボユ。識"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-そう(名)【尊崇】タフトビアガムルヿ。",
+        "ranges": [
+          [
+            728,
+            748
+          ]
+        ],
+        "xyxy": [
+          3363,
+          1263,
+          3422,
+          1874
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021383",
+        "fields": {
+          "headword": [
+            "尊崇"
+          ],
+          "reading": [
+            "そん-そう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タフトビアガムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-たい(名)【尊體】他ノ身體ヲ敬ヒテ呼ブ語。御身(書狀ナドニ)",
+        "ranges": [
+          [
+            748,
+            780
+          ]
+        ],
+        "xyxy": [
+          3239,
+          1262,
+          3361,
+          2092
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021384",
+        "fields": {
+          "headword": [
+            "尊體"
+          ],
+          "reading": [
+            "そん-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ身體ヲ敬ヒテ呼ブ語。御身(書狀ナドニ)"
+          ]
+        }
+      },
+      {
+        "quote": "そん-だい(名)【尊大】タカブルヿ。オホフウ。",
+        "ranges": [
+          [
+            780,
+            799
+          ]
+        ],
+        "xyxy": [
+          3178,
+          1265,
+          3233,
+          1898
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021385",
+        "fields": {
+          "headword": [
+            "尊大"
+          ],
+          "reading": [
+            "そん-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タカブルヿ。オホフウ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-たいじん(名)【尊大人】他ノ父ヲ尊ビテ呼ブ語。尊父。",
+        "ranges": [
+          [
+            799,
+            827
+          ]
+        ],
+        "xyxy": [
+          3058,
+          1265,
+          3178,
+          2092
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021386",
+        "fields": {
+          "headword": [
+            "尊大人"
+          ],
+          "reading": [
+            "そん-たいじん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ父ヲ尊ビテ呼ブ語。尊父。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-たく(名)【忖度】オモヒハカルヿ。他ノ心ヲ推察スルヿ。",
+        "ranges": [
+          [
+            827,
+            854
+          ]
+        ],
+        "xyxy": [
+          2936,
+          1263,
+          3053,
+          2089
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021387",
+        "fields": {
+          "headword": [
+            "忖度"
+          ],
+          "reading": [
+            "そん-たく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オモヒハカルヿ。他ノ心ヲ推察スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-ちやう(名)【尊長】メウヘ。",
+        "ranges": [
+          [
+            854,
+            866
+          ]
+        ],
+        "xyxy": [
+          2860,
+          1265,
+          2923,
+          1746
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021388",
+        "fields": {
+          "headword": [
+            "尊長"
+          ],
+          "reading": [
+            "そん-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "メウヘ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-ぢやう(名)【尊丈】書狀ナドノ宛名ノ下ニ記ス敬語。",
+        "ranges": [
+          [
+            866,
+            894
+          ]
+        ],
+        "xyxy": [
+          2737,
+          1261,
+          2869,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021389",
+        "fields": {
+          "headword": [
+            "尊丈"
+          ],
+          "reading": [
+            "そん-ぢやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "書狀ナドノ宛名ノ下ニ記ス敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞん-ねん(名)【存念】オモヒヨリ。カンガヘ。存慮。思慮",
+        "ranges": [
+          [
+            894,
+            919
+          ]
+        ],
+        "xyxy": [
+          2671,
+          1263,
+          2732,
+          2084
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021390",
+        "fields": {
+          "headword": [
+            "存念"
+          ],
+          "reading": [
+            "ぞん-ねん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オモヒヨリ。カンガヘ。存慮。思慮"
+          ]
+        }
+      },
+      {
+        "quote": "そん-のう(名)【尊王】そんわうノ連聲。",
+        "ranges": [
+          [
+            919,
+            934
+          ]
+        ],
+        "xyxy": [
+          2591,
+          1263,
+          2665,
+          1864
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021391",
+        "fields": {
+          "headword": [
+            "尊王"
+          ],
+          "reading": [
+            "そん-のう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "そんわうノ連聲。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-ばう(名)【存亡】のこるトほろぶるト。立ツト立タヌト。「國ノー」",
+        "ranges": [
+          [
+            934,
+            967
+          ]
+        ],
+        "xyxy": [
+          2505,
+          1264,
+          2607,
+          2089
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021392",
+        "fields": {
+          "headword": [
+            "存亡"
+          ],
+          "reading": [
+            "そん-ばう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "のこるトほろぶるト。立ツト立タヌト。「國ノー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-ぴ(名)【尊卑】たふときト、いやしきト。「貴賤ー」",
+        "ranges": [
+          [
+            968,
+            993
+          ]
+        ],
+        "xyxy": [
+          4062,
+          2133,
+          4123,
+          2963
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021393",
+        "fields": {
+          "headword": [
+            "尊卑"
+          ],
+          "reading": [
+            "そん-ぴ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "たふときト、いやしきト。「貴賤ー」"
+          ]
+        }
+      },
+      {
+        "quote": "そん-ぷ(名)【尊父】他ノ父ヲ呼ブ敬語。父御。尊大人",
+        "ranges": [
+          [
+            993,
+            1017
+          ]
+        ],
+        "xyxy": [
+          3939,
+          2132,
+          4061,
+          2899
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021394",
+        "fields": {
+          "headword": [
+            "尊父"
+          ],
+          "reading": [
+            "そん-ぷ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ父ヲ呼ブ敬語。父御。尊大人"
+          ]
+        }
+      },
+      {
+        "quote": "そん-ぷうし(名)【村夫子】田舍ノ學者ノ稱。",
+        "ranges": [
+          [
+            1017,
+            1038
+          ]
+        ],
+        "xyxy": [
+          3867,
+          2131,
+          3935,
+          2827
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021395",
+        "fields": {
+          "headword": [
+            "村夫子"
+          ],
+          "reading": [
+            "そん-ぷうし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "田舍ノ學者ノ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞん-ぶんに(副)【存分】オモヒノママニ。任意",
+        "ranges": [
+          [
+            1038,
+            1056
+          ]
+        ],
+        "xyxy": [
+          3811,
+          2133,
+          3871,
+          2811
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021396",
+        "fields": {
+          "headword": [
+            "存分"
+          ],
+          "reading": [
+            "ぞん-ぶんに"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "オモヒノママニ。任意"
+          ]
+        }
+      },
+      {
+        "quote": "そん-ぽう(名)【尊奉】タフトビマモルヿ。",
+        "ranges": [
+          [
+            1056,
+            1075
+          ]
+        ],
+        "xyxy": [
+          3748,
+          2133,
+          3807,
+          2699
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021397",
+        "fields": {
+          "headword": [
+            "尊奉"
+          ],
+          "reading": [
+            "そん-ぽう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タフトビマモルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-まう(名)【損亡】〈損毛〉利ヲ失フヿ。損失",
+        "ranges": [
+          [
+            1075,
+            1096
+          ]
+        ],
+        "xyxy": [
+          3685,
+          2133,
+          3753,
+          2874
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021398",
+        "fields": {
+          "headword": [
+            "損亡"
+          ],
+          "reading": [
+            "そん-まう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "利ヲ失フヿ。損失"
+          ],
+          "variants": [
+            "損毛"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-めい(名)【尊命】オホセ。貴命",
+        "ranges": [
+          [
+            1096,
+            1111
+          ]
+        ],
+        "xyxy": [
+          3621,
+          2133,
+          3679,
+          2692
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021399",
+        "fields": {
+          "headword": [
+            "尊命"
+          ],
+          "reading": [
+            "そん-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オホセ。貴命"
+          ]
+        }
+      },
+      {
+        "quote": "ぞん-めい(名)【存命】イキナガラヘテアルヿ。存生。生存",
+        "ranges": [
+          [
+            1111,
+            1142
+          ]
+        ],
+        "xyxy": [
+          3494,
+          2133,
+          3637,
+          2925
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021400",
+        "fields": {
+          "headword": [
+            "存命"
+          ],
+          "reading": [
+            "ぞん-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イキナガラヘテアルヿ。存生。生存"
+          ]
+        }
+      },
+      {
+        "quote": "そん-らく(名)【村落】ムラザト。",
+        "ranges": [
+          [
+            1142,
+            1154
+          ]
+        ],
+        "xyxy": [
+          3433,
+          2133,
+          3491,
+          2612
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021401",
+        "fields": {
+          "headword": [
+            "村落"
+          ],
+          "reading": [
+            "そん-らく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ムラザト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-り(名)【村里】ムラザト。",
+        "ranges": [
+          [
+            1154,
+            1168
+          ]
+        ],
+        "xyxy": [
+          3368,
+          2136,
+          3427,
+          2580
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021402",
+        "fields": {
+          "headword": [
+            "村里"
+          ],
+          "reading": [
+            "そん-り"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ムラザト。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-りよ(名)【尊慮】他ノ思慮ノ尊稱。オボシメシ。",
+        "ranges": [
+          [
+            1168,
+            1192
+          ]
+        ],
+        "xyxy": [
+          3300,
+          2136,
+          3363,
+          2940
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021403",
+        "fields": {
+          "headword": [
+            "尊慮"
+          ],
+          "reading": [
+            "そん-りよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ思慮ノ尊稱。オボシメシ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞん-りよ(名)【存慮】カンガヘ。ミコミ。存念。思慮",
+        "ranges": [
+          [
+            1192,
+            1217
+          ]
+        ],
+        "xyxy": [
+          3241,
+          2136,
+          3296,
+          2910
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021404",
+        "fields": {
+          "headword": [
+            "存慮"
+          ],
+          "reading": [
+            "ぞん-りよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カンガヘ。ミコミ。存念。思慮"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そん-れう(名)【損料】衣服調度ナドヲ貸シテ、其損ズル償トシテ收ムル錢。(商業トスルニイフ)",
+        "ranges": [
+          [
+            1217,
+            1258
+          ]
+        ],
+        "xyxy": [
+          3122,
+          2135,
+          3243,
+          2960
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021405",
+        "fields": {
+          "headword": [
+            "損料"
+          ],
+          "reading": [
+            "そん-れう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "衣服調度ナドヲ貸シテ、其損ズル償トシテ收ムル錢。(商業トスルニイフ)"
+          ]
+        }
+      },
+      {
+        "quote": "そん-わう(名)【尊王】帝王ヲ尊奉シテ、霸者、僭者、夷狄ナドヲ卻クルヿ。",
+        "ranges": [
+          [
+            1258,
+            1289
+          ]
+        ],
+        "xyxy": [
+          2997,
+          2136,
+          3114,
+          2960
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021406",
+        "fields": {
+          "headword": [
+            "尊王"
+          ],
+          "reading": [
+            "そん-わう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ヲ尊奉シテ、霸者、僭者、夷狄ナドヲ卻クルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そん-わう(名)【孫王】帝王ノ孫。皇子ノ子。",
+        "ranges": [
+          [
+            1289,
+            1309
+          ]
+        ],
+        "xyxy": [
+          2926,
+          2133,
+          2994,
+          2809
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021407",
+        "fields": {
+          "headword": [
+            "孫王"
+          ],
+          "reading": [
+            "そん-わう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ孫。皇子ノ子。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめ(名)【染】染ムルヿ。染色。",
+        "ranges": [
+          [
+            1309,
+            1324
+          ]
+        ],
+        "xyxy": [
+          2867,
+          2136,
+          2923,
+          2594
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021408",
+        "fields": {
+          "headword": [
+            "染"
+          ],
+          "reading": [
+            "そめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染ムルヿ。染色。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-いろ(名)【染色】染メ出シタル色合。",
+        "ranges": [
+          [
+            1324,
+            1343
+          ]
+        ],
+        "xyxy": [
+          2801,
+          2136,
+          2856,
+          2790
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021409",
+        "fields": {
+          "headword": [
+            "染色"
+          ],
+          "reading": [
+            "そめ-いろ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染メ出シタル色合。"
+          ]
+        }
+      },
+      {
+        "quote": "ソメイロ(名)【蘇迷盧】〔梵語〕須彌山ニ同ジ。",
+        "ranges": [
+          [
+            1343,
+            1366
+          ]
+        ],
+        "xyxy": [
+          2737,
+          2135,
+          2811,
+          2885
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021410",
+        "fields": {
+          "headword": [
+            "蘇迷盧"
+          ],
+          "reading": [
+            "ソメイロ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梵語〕須彌山ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめ-かは(名)【染革】染メタルつくりかは。イロガハ。",
+        "ranges": [
+          [
+            1366,
+            1391
+          ]
+        ],
+        "xyxy": [
+          2676,
+          2136,
+          2731,
+          2904
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021411",
+        "fields": {
+          "headword": [
+            "染革"
+          ],
+          "reading": [
+            "そめ-かは"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染メタルつくりかは。イロガハ。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-かへし(名)【染返】ソメカヘスヿ。改メテ染ムルヿ。",
+        "ranges": [
+          [
+            1391,
+            1416
+          ]
+        ],
+        "xyxy": [
+          2612,
+          2133,
+          2667,
+          2912
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021412",
+        "fields": {
+          "headword": [
+            "染返"
+          ],
+          "reading": [
+            "そめ-かへし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソメカヘスヿ。改メテ染ムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-かへ-す(他動・規・一)【染返】褪メタル色ヲ改メテ染ム。",
+        "ranges": [
+          [
+            1416,
+            1455
+          ]
+        ],
+        "xyxy": [
+          2505,
+          2136,
+          2608,
+          2958
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021413",
+        "fields": {
+          "headword": [
+            "染返"
+          ],
+          "reading": [
+            "そめ-かへ-す"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "褪メタル色ヲ改メテ染ム。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめ-がみ(名)【染紙】(一)染メタル紙。(二)齋宮ノ忌詞ニ、佛經ノ稱。(多ク黃蘗ニテ染ムレバイフ)",
+        "ranges": [
+          [
+            1456,
+            1507
+          ]
+        ],
+        "xyxy": [
+          2206,
+          400,
+          2313,
+          1213
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021414",
+        "fields": {
+          "headword": [
+            "染紙"
+          ],
+          "reading": [
+            "そめ-がみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染メタル紙。",
+            "齋宮ノ忌詞ニ、佛經ノ稱。(多ク黃蘗ニテ染ムレバイフ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめき(名)【騷】ソメクヿ。イソギサワグヿ。「丈夫ハ、友ノ騷ニナグサモル、心モアラムヲ、我ゾ苦シキ」戀ノそめきニ暇ナカリケリ」",
+        "ranges": [
+          [
+            1507,
+            1570
+          ]
+        ],
+        "xyxy": [
+          2027,
+          380,
+          2201,
+          1222
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021415",
+        "fields": {
+          "headword": [
+            "騷"
+          ],
+          "reading": [
+            "そめき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソメクヿ。イソギサワグヿ。「丈夫ハ、友ノ騷ニナグサモル、心モアラムヲ、我ゾ苦シキ」戀ノそめきニ暇ナカリケリ」"
+          ]
+        }
+      },
+      {
+        "quote": "ぞめき(名)ゾメクヿ。騷ギ遊ビアリクヿ。",
+        "ranges": [
+          [
+            1570,
+            1591
+          ]
+        ],
+        "xyxy": [
+          1957,
+          376,
+          2015,
+          982
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021416",
+        "fields": {
+          "headword": [
+            "ぞめき"
+          ],
+          "reading": [
+            "ぞめき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ゾメクヿ。騷ギ遊ビアリクヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめ-く(自動・規・一)【騷】そそめくニ同ジ。イソギサワグ。「二郎君、三郎君、ソメキテオハシテ」",
+        "ranges": [
+          [
+            1591,
+            1642
+          ]
+        ],
+        "xyxy": [
+          1834,
+          381,
+          1954,
+          1221
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021417",
+        "fields": {
+          "headword": [
+            "騷"
+          ],
+          "reading": [
+            "そめ-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "そそめくニ同ジ。イソギサワグ。「二郎君、三郎君、ソメキテオハシテ」"
+          ]
+        }
+      },
+      {
+        "quote": "ぞめ-く(自動・規・一)〔前條ノ語ノ轉〕騷ギテ遊ビ步ク。",
+        "ranges": [
+          [
+            1642,
+            1683
+          ]
+        ],
+        "xyxy": [
+          1710,
+          376,
+          1842,
+          1220
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021418",
+        "fields": {
+          "headword": [
+            "ぞめ-く"
+          ],
+          "reading": [
+            "ぞめ-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔前條ノ語ノ轉〕騷ギテ遊ビ步ク。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-くさ(名)【染種】物ニ色ヲ染メ付クル用トスルモノ。染料。染料",
+        "ranges": [
+          [
+            1683,
+            1711
+          ]
+        ],
+        "xyxy": [
+          1588,
+          389,
+          1699,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021419",
+        "fields": {
+          "headword": [
+            "染種"
+          ],
+          "reading": [
+            "そめ-くさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物ニ色ヲ染メ付クル用トスルモノ。染料。染料"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめ-つ-く(他動・規・二)【染付】染メテ其色トス。",
+        "ranges": [
+          [
+            1711,
+            1741
+          ]
+        ],
+        "xyxy": [
+          1460,
+          392,
+          1576,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021420",
+        "fields": {
+          "headword": [
+            "染付"
+          ],
+          "reading": [
+            "そめ-つ-く"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "染メテ其色トス。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-つけ(名)【染付】磁器ニイフ語、吳須ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1741,
+            1763
+          ]
+        ],
+        "xyxy": [
+          1394,
+          389,
+          1447,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021421",
+        "fields": {
+          "headword": [
+            "染付"
+          ],
+          "reading": [
+            "そめ-つけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "磁器ニイフ語、吳須ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-どの(名)【染殿】古ヘ、禁中ニアリテ、布帛ヲ染ムル處。",
+        "ranges": [
+          [
+            1763,
+            1789
+          ]
+        ],
+        "xyxy": [
+          1261,
+          376,
+          1383,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021422",
+        "fields": {
+          "headword": [
+            "染殿"
+          ],
+          "reading": [
+            "そめ-どの"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古ヘ、禁中ニアリテ、布帛ヲ染ムル處。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめ-ぬき(名)【染拔】ソメヌクヿ。地ヲ染メテ、模樣ノミ白ク存スヿ。雙鈎染",
+        "ranges": [
+          [
+            1789,
+            1826
+          ]
+        ],
+        "xyxy": [
+          1136,
+          387,
+          1250,
+          1213
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021423",
+        "fields": {
+          "headword": [
+            "染拔"
+          ],
+          "reading": [
+            "そめ-ぬき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソメヌクヿ。地ヲ染メテ、模樣ノミ白ク存スヿ。雙鈎染"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-ぬ-く(他動・規・一)【染拔】染拔ニ染ム。",
+        "ranges": [
+          [
+            1826,
+            1857
+          ]
+        ],
+        "xyxy": [
+          1011,
+          389,
+          1127,
+          1213
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021424",
+        "fields": {
+          "headword": [
+            "染拔"
+          ],
+          "reading": [
+            "そめ-ぬ-く"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "染拔ニ染ム。"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-もの(名)【染物】染ムベキ物。布帛ヲ染ムル業。",
+        "ranges": [
+          [
+            1857,
+            1880
+          ]
+        ],
+        "xyxy": [
+          939,
+          387,
+          998,
+          1168
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021425",
+        "fields": {
+          "headword": [
+            "染物"
+          ],
+          "reading": [
+            "そめ-もの"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染ムベキ物。布帛ヲ染ムル業。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そめもの-し(名)【染物師】染物ヲ業トスル工人。コンカキ。コウヤ。ソメヤ。染工",
+        "ranges": [
+          [
+            1880,
+            1914
+          ]
+        ],
+        "xyxy": [
+          814,
+          386,
+          932,
+          1213
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021426",
+        "fields": {
+          "headword": [
+            "染物師"
+          ],
+          "reading": [
+            "そめもの-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "染物ヲ業トスル工人。コンカキ。コウヤ。ソメヤ。染工"
+          ]
+        }
+      },
+      {
+        "quote": "そめ-や(名)【染屋】そめものしニ同ジ。",
+        "ranges": [
+          [
+            1914,
+            1932
+          ]
+        ],
+        "xyxy": [
+          748,
+          387,
+          807,
+          974
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021427",
+        "fields": {
+          "headword": [
+            "染屋"
+          ],
+          "reading": [
+            "そめ-や"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "そめものしニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "そめる(動)染ム、(規・二)初ム、等ノ訛。",
+        "ranges": [
+          [
+            1932,
+            1952
+          ]
+        ],
+        "xyxy": [
+          693,
+          363,
+          762,
+          958
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:021428",
+        "fields": {
+          "headword": [
+            "そめる"
+          ],
+          "reading": [
+            "そめる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "染ム、(規・二)初ム、等ノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そも(接)【抑】〔其亦ノ義〕上ヲ指シテ下ヲ起ス語。多クハ、意味ナク、文ノ首ニ用ヰル。",
+        "ranges": [
+          [
+            1953,
+            1994
+          ]
+        ],
+        "xyxy": [
+          2203,
+          1263,
+          2325,
+          2084
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021429",
+        "fields": {
+          "headword": [
+            "抑"
+          ],
+          "reading": [
+            "そも"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "〔其亦ノ義〕上ヲ指シテ下ヲ起ス語。多クハ、意味ナク、文ノ首ニ用ヰル。"
+          ]
+        }
+      },
+      {
+        "quote": "ソモサン(副)【什麼生】支那、宋ノ代ノ語、「如何ニ」トイフニ同ジ。",
+        "ranges": [
+          [
+            1994,
+            2025
+          ]
+        ],
+        "xyxy": [
+          2089,
+          1260,
+          2209,
+          2086
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021430",
+        "fields": {
+          "headword": [
+            "什麼生"
+          ],
+          "reading": [
+            "ソモサン"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "支那、宋ノ代ノ語、「如何ニ」トイフニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "そもじ(代)〔其文字ノ義、其方ノ略〕對稱ノ代名詞。(婦人ノ語)",
+        "ranges": [
+          [
+            2025,
+            2057
+          ]
+        ],
+        "xyxy": [
+          1954,
+          1261,
+          2097,
+          2089
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021431",
+        "fields": {
+          "headword": [
+            "そもじ"
+          ],
+          "reading": [
+            "そもじ"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "〔其文字ノ義、其方ノ略〕對稱ノ代名詞。(婦人ノ語)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そもそも(接)【抑】(一)抑ヲ重ネテ意ヲ强クイフ語。(二)アルヒハ。マタハ。タダシ。(漢籍讀ニ)「コレヲ求ムルカ、ーコレヲ與フルカ」",
+        "ranges": [
+          [
+            2057,
+            2122
+          ]
+        ],
+        "xyxy": [
+          1771,
+          1263,
+          1967,
+          2087
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021432",
+        "fields": {
+          "headword": [
+            "抑"
+          ],
+          "reading": [
+            "そもそも"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "抑ヲ重ネテ意ヲ强クイフ語。",
+            "アルヒハ。マタハ。タダシ。(漢籍讀ニ)「コレヲ求ムルカ、ーコレヲ與フルカ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そ-や(名)【征矢】〔直矢ノ轉ニテ、雁股、尖矢ナドニ對スル名ナリトイフ〕常ニ、戰陣ニ用ヰル矢ノ稱、三羽ニ矧グ。(上差、中差、ノ四羽ナルト異ナリ)",
+        "ranges": [
+          [
+            2122,
+            2196
+          ]
+        ],
+        "xyxy": [
+          1576,
+          1260,
+          1778,
+          2087
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021433",
+        "fields": {
+          "headword": [
+            "征矢"
+          ],
+          "reading": [
+            "そ-や"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔直矢ノ轉ニテ、雁股、尖矢ナドニ對スル名ナリトイフ〕常ニ、戰陣ニ用ヰル矢ノ稱、三羽ニ矧グ。(上差、中差、ノ四羽ナルト異ナリ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そ-や(名)【初夜】(一)初夜ニ同ジ。「そやト言ヒシカド、夜モイタウ更ケニケリ」(二)ーノ勤行。「そや、未ダ勤メ侍ラズ」寺寺ノそやモ皆行ヒ果テテ」",
+        "ranges": [
+          [
+            2196,
+            2268
+          ]
+        ],
+        "xyxy": [
+          1394,
+          1244,
+          1590,
+          2084
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021434",
+        "fields": {
+          "headword": [
+            "初夜"
+          ],
+          "reading": [
+            "そ-や"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "初夜ニ同ジ。「そやト言ヒシカド、夜モイタウ更ケニケリ」",
+            "ーノ勤行。「そや、未ダ勤メ侍ラズ」寺寺ノそやモ皆行ヒ果テテ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そ-やつ(代)【其奴】他稱ノ代名詞、罵リ呼ブニ用ヰル。",
+        "ranges": [
+          [
+            2268,
+            2291
+          ]
+        ],
+        "xyxy": [
+          1322,
+          1255,
+          1385,
+          2095
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021435",
+        "fields": {
+          "headword": [
+            "其奴"
+          ],
+          "reading": [
+            "そ-やつ"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "他稱ノ代名詞、罵リ呼ブニ用ヰル。"
+          ]
+        }
+      },
+      {
+        "quote": "そゆる(動)添フ、(規・二)ノ誤。",
+        "ranges": [
+          [
+            2291,
+            2309
+          ]
+        ],
+        "xyxy": [
+          1261,
+          1239,
+          1333,
+          1712
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021436",
+        "fields": {
+          "headword": [
+            "そゆる"
+          ],
+          "reading": [
+            "そゆる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "添フ、(規・二)ノ誤。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そよ(副)物ノ吹カレ、又搖ラレ、相觸レテ鳴ル音ニイフ語。「笹ノ葉ハ、深山モーニ、亂ルラム」楢ノ葉ニ、ーヤ秋風、ソヨグナリ」ート、鳴ル、秋ノ萩ダニ、ナカリセバ」稻葉ノート、言フ人ノナキ」(多ク、夫ヨ、ノ意ニ掛ク)颯然",
+        "ranges": [
+          [
+            2309,
+            2416
+          ]
+        ],
+        "xyxy": [
+          998,
+          1257,
+          1250,
+          2084
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021437",
+        "fields": {
+          "headword": [
+            "そよ"
+          ],
+          "reading": [
+            "そよ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "物ノ吹カレ、又搖ラレ、相觸レテ鳴ル音ニイフ語。「笹ノ葉ハ、深山モーニ、亂ルラム」楢ノ葉ニ、ーヤ秋風、ソヨグナリ」ート、鳴ル、秋ノ萩ダニ、ナカリセバ」稻葉ノート、言フ人ノナキ」(多ク、夫ヨ、ノ意ニ掛ク)颯然"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そよ-ぐ(自動・規・一)【戰】ソヨソヨト音立ツ。",
+        "ranges": [
+          [
+            2416,
+            2449
+          ]
+        ],
+        "xyxy": [
+          934,
+          1257,
+          1001,
+          2068
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021438",
+        "fields": {
+          "headword": [
+            "戰"
+          ],
+          "reading": [
+            "そよ-ぐ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "ソヨソヨト音立ツ。"
+          ]
+        }
+      },
+      {
+        "quote": "そよそよ(副)そよヲ重ネタル語。サヤサヤ。「秋風ノ、ー萩ノ葉ニ驚ク」風吹ケバ、楢ノ枯葉ノ、ート」人人、オビエサワギテ、ート、身ジロギ、サマヨフ氣色ドモ、衣ノ音ナヒ、耳カシマシキ心チス」颯颯",
+        "ranges": [
+          [
+            2449,
+            2545
+          ]
+        ],
+        "xyxy": [
+          689,
+          1255,
+          930,
+          2079
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:021439",
+        "fields": {
+          "headword": [
+            "そよそよ"
+          ],
+          "reading": [
+            "そよそよ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "そよヲ重ネタル語。サヤサヤ。「秋風ノ、ー萩ノ葉ニ驚ク」風吹ケバ、楢ノ枯葉ノ、ート」人人、オビエサワギテ、ート、身ジロギ、サマヨフ氣色ドモ、衣ノ音ナヒ、耳カシマシキ心チス」颯颯"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そよ-ふ-く(自動・規・一)風、ソヨソヨト吹ク。陣陣",
+        "ranges": [
+          [
+            2546,
+            2581
+          ]
+        ],
+        "xyxy": [
+          2203,
+          2133,
+          2307,
+          2952
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021440",
+        "fields": {
+          "headword": [
+            "そよ-ふ-く"
+          ],
+          "reading": [
+            "そよ-ふ-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "風、ソヨソヨト吹ク。陣陣"
+          ]
+        }
+      },
+      {
+        "quote": "そ-よみ(名)素讀ニ同ジ。",
+        "ranges": [
+          [
+            2581,
+            2594
+          ]
+        ],
+        "xyxy": [
+          2142,
+          2133,
+          2193,
+          2538
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021441",
+        "fields": {
+          "headword": [
+            "そ-よみ"
+          ],
+          "reading": [
+            "そ-よみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "素讀ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "そよ-め-く(自動・規・一)戰グ狀ナリ。ソヨソヨト音立ツ。「打チソヨメキテ、人人別ルル氣色スナリ」立寄レバ、袖ニー、風ノ音ニ、近クハ聞ケド、逢ヒモ見ヌ哉」",
+        "ranges": [
+          [
+            2594,
+            2683
+          ]
+        ],
+        "xyxy": [
+          1893,
+          2119,
+          2150,
+          2960
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021442",
+        "fields": {
+          "headword": [
+            "そよ-め-く"
+          ],
+          "reading": [
+            "そよ-め-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "戰グ狀ナリ。ソヨソヨト音立ツ。「打チソヨメキテ、人人別ルル氣色スナリ」立寄レバ、袖ニー、風ノ音ニ、近クハ聞ケド、逢ヒモ見ヌ哉」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そら(名)【空】〈虚〉〔梵語ニ、修羅トイフ、相似タリ〕(一)天地ノ間。虚空。「天津ー」久方ノー」大ー」(二)トキ。ヲリ。時節。「五月雨ノー」春雨ノー」小春ノー」天天時(三)差ス方。差掛ル場合。「草枕、旅寐ノ如ク、思フ空、安カラヌモノヲ、嘆ク空、過シ得ヌモノヲ」コレヲ、帝、御覽ジテ、イトド歸リ給ハムーモナク思サル」家ヲ離レ境ヲ去リテ、明ケ暮レ、安キーナク歎キ給フニ」群レヰル鳥ノ、立ツーゾナキ」玉鋒ノ、道ノーニテ、消エニセバ」旅ノー」(四)取リトメヌヿ。イタヅラナルヿ。ウハノソラ。「秋風ハ、身ヲワケテシモ、吹カナクニ、人ノ心ノ、ーニナルラム」春霞、立チツル方ヲ、ナガメツツ、ーナル戀モ、我ハスル哉」浮空(五)スベテ其實ナキヿ。「ー目」ー耳」ー燒」ー賴メ」虚(六)心ノ推シ量リノミナルヿ。「夫レ然アラジト、ーニイカガハ、推シハカリ思ヒクダサム」法華經ヲ受ケ習ヒテ、晝夜ニ讀誦ス、ーニウカベタリ」ーニ讀ム」諳(七)イツハリ。ウソ。「ー言」ー寐」ー泣」虚僞○足ヲーニス。浮キ立チ、落着カズ。",
+        "ranges": [
+          [
+            2683,
+            3123
+          ]
+        ],
+        "xyxy": [
+          746,
+          2131,
+          1880,
+          2955
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021443",
+        "fields": {
+          "headword": [
+            "空"
+          ],
+          "reading": [
+            "そら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天地ノ間。虚空。「天津ー」久方ノー」大ー」",
+            "トキ。ヲリ。時節。「五月雨ノー」春雨ノー」小春ノー」天天時",
+            "差ス方。差掛ル場合。「草枕、旅寐ノ如ク、思フ空、安カラヌモノヲ、嘆ク空、過シ得ヌモノヲ」コレヲ、帝、御覽ジテ、イトド歸リ給ハムーモナク思サル」家ヲ離レ境ヲ去リテ、明ケ暮レ、安キーナク歎キ給フニ」群レヰル鳥ノ、立ツーゾナキ」玉鋒ノ、道ノーニテ、消エニセバ」旅ノー」",
+            "取リトメヌヿ。イタヅラナルヿ。ウハノソラ。「秋風ハ、身ヲワケテシモ、吹カナクニ、人ノ心ノ、ーニナルラム」春霞、立チツル方ヲ、ナガメツツ、ーナル戀モ、我ハスル哉」浮空",
+            "スベテ其實ナキヿ。「ー目」ー耳」ー燒」ー賴メ」虚",
+            "心ノ推シ量リノミナルヿ。「夫レ然アラジト、ーニイカガハ、推シハカリ思ヒクダサム」法華經ヲ受ケ習ヒテ、晝夜ニ讀誦ス、ーニウカベタリ」ーニ讀ム」諳",
+            "イツハリ。ウソ。「ー言」ー寐」ー泣」虚僞○足ヲーニス。浮キ立チ、落着カズ。"
+          ],
+          "variants": [
+            "虚"
+          ],
+          "annotations": [
+            "〔梵語ニ、修羅トイフ、相似タリ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そら-いろ(名)【空色】大空ノ色、即チ、淡藍ノ色。",
+        "ranges": [
+          [
+            3123,
+            3146
+          ]
+        ],
+        "xyxy": [
+          682,
+          2123,
+          735,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:021444",
+        "fields": {
+          "headword": [
+            "空色"
+          ],
+          "reading": [
+            "そら-いろ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "大空ノ色、即チ、淡藍ノ色。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "そん-けい(名)尊敬ニ同ジ。そん-けい(名)【尊兄】他ノ兄ヲ呼ブ敬語。兄御。令兄そむける(動)そむく(規・二)ノ訛。",
+    "そん-こう(代)【尊公】尊君ニ同ジ。そん-ざい(名)【存在】ソノママニアルヿ。ぞん-ざい(名)〔存在ノママノ意カト云〕丁寧ニセヌヿ。粗略。",
+    "そん-さう(名)【村莊】村里ニアル屋敷又ハ別莊。そん-し(名)【尊師】師匠ヲ敬ヒ呼ブ語。そんじ(名)【損】ソンズルヿ。コハレ。イタミ。",
+    "ぞんじ(名)【存】存ズルヿ。知ルヿ。オボエ。「御ーノ通」ぞんじ-がけな-し(形・一)【無存懸】オモヒガケナシ。そん-しつ(名)【損失】損亡ニ同ジ。",
+    "そん-しん(名)【尊信】尊ビ信向スルヿ。そん-しや(名)【村社】村村ニテ共ニ祭ル神社。",
+    "そん-じや(名)【尊者】(一)大饗ノ時ニ、旨ト立ツル人ノ稱。(二)佛ノ、德、行、智、具ハリテ尊ンベキモノノ稱。",
+    "ぞん-じやう(名)【存生】イキナガラヘテアルヿ。存命。生存そん-しよ(名)【尊書】他ノ書狀ヲ呼ブ敬語。そん-しよう(名)【尊稱】タフトブトナヘ。",
+    "ぞんじ-よらず(副)【不存寄】オモヒヨラズ。ハカラズ。ぞんじ-より(名)【存寄】オモヒヨリ。ミコミ。意見そんじる(動)損ズ、ノ訛。",
+    "そん-す(自動・不規・二)【存】ソノママニアリ。ノコル。ナガラフ。(亡ブ、ノ反)そん-す(他動・不規・二)【存】ソノママニアラシム。ノコス。保ツ。(無クス、ノ反)そん-ず(自動・不規・二)【損】コハルル。ソコナハル。毀傷",
+    "そん-ず(他動・不規・二)【損】(一)ソコナフ。コハス。イタムル。毀傷(二)アヤマル。ソコナフ。「聞キー」言ヒー」",
+    "ぞん-ず(他動・不規・二)【存】(一)思フ。考フ。思惟(二)知ル。ココロウ。オボユ。識",
+    "そん-そう(名)【尊崇】タフトビアガムルヿ。そん-たい(名)【尊體】他ノ身體ヲ敬ヒテ呼ブ語。御身(書狀ナドニ)そん-だい(名)【尊大】タカブルヿ。オホフウ。",
+    "そん-たいじん(名)【尊大人】他ノ父ヲ尊ビテ呼ブ語。尊父。そん-たく(名)【忖度】オモヒハカルヿ。他ノ心ヲ推察スルヿ。そん-ちやう(名)【尊長】メウヘ。",
+    "そん-ぢやう(名)【尊丈】書狀ナドノ宛名ノ下ニ記ス敬語。ぞん-ねん(名)【存念】オモヒヨリ。カンガヘ。存慮。思慮そん-のう(名)【尊王】そんわうノ連聲。",
+    "そん-ばう(名)【存亡】のこるトほろぶるト。立ツト立タヌト。「國ノー」",
+    "そん-ぴ(名)【尊卑】たふときト、いやしきト。「貴賤ー」そん-ぷ(名)【尊父】他ノ父ヲ呼ブ敬語。父御。尊大人そん-ぷうし(名)【村夫子】田舍ノ學者ノ稱。",
+    "ぞん-ぶんに(副)【存分】オモヒノママニ。任意そん-ぽう(名)【尊奉】タフトビマモルヿ。そん-まう(名)【損亡】〈損毛〉利ヲ失フヿ。損失",
+    "そん-めい(名)【尊命】オホセ。貴命ぞん-めい(名)【存命】イキナガラヘテアルヿ。存生。生存そん-らく(名)【村落】ムラザト。",
+    "そん-り(名)【村里】ムラザト。そん-りよ(名)【尊慮】他ノ思慮ノ尊稱。オボシメシ。ぞん-りよ(名)【存慮】カンガヘ。ミコミ。存念。思慮",
+    "そん-れう(名)【損料】衣服調度ナドヲ貸シテ、其損ズル償トシテ收ムル錢。(商業トスルニイフ)そん-わう(名)【尊王】帝王ヲ尊奉シテ、霸者、僭者、夷狄ナドヲ卻クルヿ。そん-わう(名)【孫王】帝王ノ孫。皇子ノ子。",
+    "そめ(名)【染】染ムルヿ。染色。そめ-いろ(名)【染色】染メ出シタル色合。ソメイロ(名)【蘇迷盧】〔梵語〕須彌山ニ同ジ。",
+    "そめ-かは(名)【染革】染メタルつくりかは。イロガハ。そめ-かへし(名)【染返】ソメカヘスヿ。改メテ染ムルヿ。そめ-かへ-す(他動・規・一)【染返】褪メタル色ヲ改メテ染ム。",
+    "そめ-がみ(名)【染紙】(一)染メタル紙。(二)齋宮ノ忌詞ニ、佛經ノ稱。(多ク黃蘗ニテ染ムレバイフ)",
+    "そめき(名)【騷】ソメクヿ。イソギサワグヿ。「丈夫ハ、友ノ騷ニナグサモル、心モアラムヲ、我ゾ苦シキ」戀ノそめきニ暇ナカリケリ」ぞめき(名)ゾメクヿ。騷ギ遊ビアリクヿ。",
+    "そめ-く(自動・規・一)【騷】そそめくニ同ジ。イソギサワグ。「二郎君、三郎君、ソメキテオハシテ」ぞめ-く(自動・規・一)〔前條ノ語ノ轉〕騷ギテ遊ビ步ク。そめ-くさ(名)【染種】物ニ色ヲ染メ付クル用トスルモノ。染料。染料",
+    "そめ-つ-く(他動・規・二)【染付】染メテ其色トス。そめ-つけ(名)【染付】磁器ニイフ語、吳須ノ條ヲ見ヨ。そめ-どの(名)【染殿】古ヘ、禁中ニアリテ、布帛ヲ染ムル處。",
+    "そめ-ぬき(名)【染拔】ソメヌクヿ。地ヲ染メテ、模樣ノミ白ク存スヿ。雙鈎染そめ-ぬ-く(他動・規・一)【染拔】染拔ニ染ム。そめ-もの(名)【染物】染ムベキ物。布帛ヲ染ムル業。",
+    "そめもの-し(名)【染物師】染物ヲ業トスル工人。コンカキ。コウヤ。ソメヤ。染工そめ-や(名)【染屋】そめものしニ同ジ。そめる(動)染ム、(規・二)初ム、等ノ訛。",
+    "そも(接)【抑】〔其亦ノ義〕上ヲ指シテ下ヲ起ス語。多クハ、意味ナク、文ノ首ニ用ヰル。ソモサン(副)【什麼生】支那、宋ノ代ノ語、「如何ニ」トイフニ同ジ。そもじ(代)〔其文字ノ義、其方ノ略〕對稱ノ代名詞。(婦人ノ語)",
+    "そもそも(接)【抑】(一)抑ヲ重ネテ意ヲ强クイフ語。(二)アルヒハ。マタハ。タダシ。(漢籍讀ニ)「コレヲ求ムルカ、ーコレヲ與フルカ」",
+    "そ-や(名)【征矢】〔直矢ノ轉ニテ、雁股、尖矢ナドニ對スル名ナリトイフ〕常ニ、戰陣ニ用ヰル矢ノ稱、三羽ニ矧グ。(上差、中差、ノ四羽ナルト異ナリ)",
+    "そ-や(名)【初夜】(一)初夜ニ同ジ。「そやト言ヒシカド、夜モイタウ更ケニケリ」(二)ーノ勤行。「そや、未ダ勤メ侍ラズ」寺寺ノそやモ皆行ヒ果テテ」",
+    "そ-やつ(代)【其奴】他稱ノ代名詞、罵リ呼ブニ用ヰル。そゆる(動)添フ、(規・二)ノ誤。",
+    "そよ(副)物ノ吹カレ、又搖ラレ、相觸レテ鳴ル音ニイフ語。「笹ノ葉ハ、深山モーニ、亂ルラム」楢ノ葉ニ、ーヤ秋風、ソヨグナリ」ート、鳴ル、秋ノ萩ダニ、ナカリセバ」稻葉ノート、言フ人ノナキ」(多ク、夫ヨ、ノ意ニ掛ク)颯然",
+    "そよ-ぐ(自動・規・一)【戰】ソヨソヨト音立ツ。そよそよ(副)そよヲ重ネタル語。サヤサヤ。「秋風ノ、ー萩ノ葉ニ驚ク」風吹ケバ、楢ノ枯葉ノ、ート」人人、オビエサワギテ、ート、身ジロギ、サマヨフ氣色ドモ、衣ノ音ナヒ、耳カシマシキ心チス」颯颯",
+    "そよ-ふ-く(自動・規・一)風、ソヨソヨト吹ク。陣陣そ-よみ(名)素讀ニ同ジ。そよ-め-く(自動・規・一)戰グ狀ナリ。ソヨソヨト音立ツ。「打チソヨメキテ、人人別ルル氣色スナリ」立寄レバ、袖ニー、風ノ音ニ、近クハ聞ケド、逢ヒモ見ヌ哉」",
+    "そら(名)【空】〈虚〉〔梵語ニ、修羅トイフ、相似タリ〕(一)天地ノ間。虚空。「天津ー」久方ノー」大ー」(二)トキ。ヲリ。時節。「五月雨ノー」春雨ノー」小春ノー」天天時(三)差ス方。差掛ル場合。「草枕、旅寐ノ如ク、思フ空、安カラヌモノヲ、嘆ク空、過シ得ヌモノヲ」コレヲ、帝、御覽ジテ、イトド歸リ給ハムーモナク思サル」家ヲ離レ境ヲ去リテ、明ケ暮レ、安キーナク歎キ給フニ」群レヰル鳥ノ、立ツーゾナキ」玉鋒ノ、道ノーニテ、消エニセバ」旅ノー」(四)取リトメヌヿ。イタヅラナルヿ。ウハノソラ。「秋風ハ、身ヲワケテシモ、吹カナクニ、人ノ心ノ、ーニナルラム」春霞、立チツル方ヲ、ナガメツツ、ーナル戀モ、我ハスル哉」浮空(五)スベテ其實ナキヿ。「ー目」ー耳」ー燒」ー賴メ」虚(六)心ノ推シ量リノミナルヿ。「夫レ然アラジト、ーニイカガハ、推シハカリ思ヒクダサム」法華經ヲ受ケ習ヒテ、晝夜ニ讀誦ス、ーニウカベタリ」ーニ讀ム」諳(七)イツハリ。ウソ。「ー言」ー寐」ー泣」虚僞○足ヲーニス。浮キ立チ、落着カズ。",
+    "そら-いろ(名)【空色】大空ノ色、即チ、淡藍ノ色。"
+  ],
+  "sheet_sha256": "c827589dfbdc4f98e9181df34d787ac355ce812f00b510157532647a95e0615c",
+  "index_rows": 88,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

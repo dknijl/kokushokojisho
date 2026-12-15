@@ -1,8 +1,9 @@
 """Plan immutable OCR windows, retaining page boundaries and every codepoint."""
+from functools import lru_cache
 import json
 from pathlib import Path
-from ..providers import source_config, batch_for, artifact, check_rights
-from ..ocr import prepare_pages
+from ..providers import file_version, source_config
+from ..ocr import checked_batch, read_ocr
 from ..storage import canonical, digest
 from .grounding import validate_extraction
 from .early import VOLUMES, excluded_pages
@@ -53,7 +54,9 @@ def line_regions(text, layout, canvas):
             start = text.find(quote,cursor)
             if start < 0 or text[cursor:start].strip():
                 return []
-            x,y,right,bottom = (token[k] for k in ('xmin','ymin','xmax','ymax'))
+            x, y, right, bottom = token['xmin'], token['ymin'], token['xmax'], token['ymax']
+            if type(x) is bool or type(y) is bool or type(right) is bool or type(bottom) is bool:
+                return []
             if not (0 <= x < right <= canvas['width'] and 0 <= y < bottom <= canvas['height']):
                 return []
             cursor = start + len(quote)
@@ -72,38 +75,68 @@ def enclosing_region(page, start, end):
     return [x,y,max(r[4] for r in boxes)-x,max(r[5] for r in boxes)-y]
 
 
+REGION_CACHE_SIZE = 64
+
+
+def _object_versions(batch):
+    for name in ('manifest.json', 'fulltext.json'):
+        path = Path('data/raw/objects') / batch['files'][name]['sha256']
+        yield file_version(path.stat())
+
+
+@lru_cache(maxsize=1)
+def _volume(batch_json, versions):
+    manifest, raw, pages = read_ocr(json.loads(batch_json))
+    canvases = {c['@id']: c for c in manifest['sequences'][0]['canvases']}
+    index = {p[2]: p for p in pages}
+    layouts = {r['page']: r.get('coordjson') for r in raw}
+
+    def regions(n):
+        page = index[n]
+        return line_regions(page[3], layouts[n], canvases[page[5]])
+
+    cached = lru_cache(maxsize=REGION_CACHE_SIZE)(regions)
+
+    def page_regions(n, bulk):
+        # A scan larger than the cache would evict hot pages and copy every box.
+        if bulk:
+            return regions(n)
+        return [box.copy() for box in cached(n)]
+
+    return index, page_regions
+
+
 def source_pages(profile, selected=None, limit=None):
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError('--limit must be positive')
+    selected = tuple(selected or ())
     excluded = excluded_pages(profile, selected)
-    source = source_config('ndl', profile['source_id']); check_rights(source)
-    batch_id, batch = batch_for(source); check_rights(batch['source'])
-    manifest = json.loads(artifact(batch, 'manifest.json'))
-    if manifest.get('@id') != source['iiif_manifest_url']:
-        raise ValueError('Manifest identity mismatch')
-    restrictions = [m.get('value') for m in manifest.get('metadata', []) if m.get('label') == 'Access Restrictions']
-    if restrictions != ['PDM']: raise ValueError('OCR extraction requires a verified PDM source')
-    fulltext = json.loads(artifact(batch, 'fulltext.json'))
-    rows = prepare_pages(source, fulltext, manifest)
-    layouts = {r['page']:r.get('coordjson') for r in fulltext['list']}
-    canvases = {int(c['label']):c for c in manifest['sequences'][0]['canvases']}
-    by_number = {row[2]: row[3] for row in rows}
+    source = source_config('ndl', profile['source_id'])
+    batch_id, batch = checked_batch(source)
+    index, regions = _volume(canonical(batch), tuple(_object_versions(batch)))
     for example in profile['examples']:
-        text = by_number.get(example['page'])
-        if (example['source_id'] != profile['source_id'] or text is None or
-                digest(text.encode()) != example['input_sha256'] or
-                text[example['page_char_start']:example['page_char_end']] != example['text']):
+        n = example['page']
+        if type(n) is not int or n not in index:
             raise ValueError('Few-shot example does not match the retained source')
-    if selected and set(selected) - {row[2] for row in rows}:
+        text = index[n][3]
+        start, end = example['page_char_start'], example['page_char_end']
+        if (example['source_id'] != profile['source_id'] or
+                digest(text.encode()) != example['input_sha256'] or
+                type(start) is not int or type(end) is not int or
+                not 0 <= start < end <= len(text) or text[start:end] != example['text']):
+            raise ValueError('Few-shot example does not match the retained source')
+    if any(type(n) is not int or n not in index for n in selected):
         raise ValueError('Requested page is not available')
-    if limit is not None and limit < 1: raise ValueError('--limit must be positive')
-    result = [{'id': row[0], 'source_id': row[1], 'page': row[2], 'raw_text': row[3],
-               'source_url': row[4], 'iiif_canvas_id': row[5], 'image_region': None,
-               'line_regions': line_regions(row[3],layouts[row[2]],canvases[row[2]]),
-               'volume': profile['volume'], 'source': source,
-               'batch_id': batch_id, 'input_sha256': digest(row[3].encode()),
-               'has_previous': row[2] > 1, 'has_next': row[2] < len(rows)}
-              for row in sorted(rows, key=lambda r: r[2])
-              if row[2] not in excluded and (not selected or row[2] in selected)]
-    return result[:limit] if limit is not None else result
+    numbers = sorted(set(selected or index) - excluded)[:limit]
+    result = []
+    for n in numbers:
+        key, pid, _, text, url, canvas = index[n]
+        result.append(dict(id=key, source_id=pid, page=n, raw_text=text, source_url=url,
+                           iiif_canvas_id=canvas, image_region=None, volume=profile['volume'],
+                           line_regions=regions(n, len(numbers) > REGION_CACHE_SIZE), source=source,
+                           batch_id=batch_id, input_sha256=digest(text.encode()),
+                           has_previous=n > 1, has_next=n < len(index)))
+    return result
 
 
 def windows(pages, size, overlap):

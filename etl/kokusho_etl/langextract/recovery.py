@@ -110,11 +110,15 @@ def variant_sense_count(text):
         return 0
     markers=[f'({n})' for n in SENSE_NUMBERS]
     count=sum(text.count(m) for m in markers)
-    if not 2<=count<=len(markers) or any(m in text for m in ('(廿三)', '(二十一)', '(二十二)', '(二十三)')):
+    if (not 2 <= count <= len(markers) or '(廿七)' in text
+            or any(f'(二十{n})' in text for n in '一二三四五六七')):
         return 0
     positions=[text.find(m) for m in markers[:count]]
     if -1 in positions or positions!=sorted(positions):
         return 0
+    for i, (start, end) in enumerate(zip(positions, positions[1:] + [len(text)])):
+        if not text[start + len(markers[i]):end].strip():
+            return 0
     return count
 
 
@@ -219,6 +223,21 @@ def window_profile(plan,window):
         return {**profile,'required_fields':['annotations','definition'],
                 'prompt':profile['prompt']+' この行は割注を含む。又作から末尾までをannotationsの単一文字列に写す。'
                 'definitionには也で終わる漢文だけを一つ記録し、異体字注を重複させない。'}
+    if profile.get('unbracketed_preamble') and window['text'].partition('(一)')[0].endswith('。') and '(一)' in window['text']:
+        # A kana-only entry such as と (428) has a POS but no spelling frame.
+        heading = window['text'].partition('(一)')[0]
+        if profile.get('printed_variants') and '】〈' in heading and '〉' in heading:
+            start='異表記をvariantsに分け、番号のない総説は異表記枠の閉じ括弧〉'
+        elif '】' in heading:
+            start='見出し枠の後に番号のない総説がある。】'
+        else:
+            start='仮名見出しに続く品詞の後に番号のない総説がある。品詞の閉じ括弧)'
+        base=window_profile({**plan,'profile':{**profile,'unbracketed_preamble':False}},window)
+        prompt = base['prompt'].replace('語義は〉の次から。', '')
+        return {**base,'schema_fields':[*base['schema_fields'],'annotations'],
+                'required_fields':[*base.get('required_fields',[]),'annotations'],
+                'prompt':prompt+' '+start+'の直後から最初の(一)の前までを'
+                '句点も含めてannotationsに写し、definitionには番号別の各語義を順に記録する。'}
     if profile.get('introductory_notes') and '〕(一)' in window['text']:
         base=window_profile({**plan,'profile':{**profile,'introductory_notes':False}},window)
         return {**base,'schema_fields':[*base['schema_fields'],'annotations'],
@@ -339,10 +358,12 @@ def expected_windows(plan):
                     or any(f'chunks/{key}/raw.jsonl' not in split['hashes'] for key in reusable)):
                 raise ValueError('Invalid interrupted slot recovery')
             continue
-        if 'rebind_boxes' in split:
+        if 'rebind_boxes' in split or 'align_numbers' in split:
+            mode = 'align_numbers' if 'align_numbers' in split else 'rebind_boxes'
             ids={w['id'] for w in result}
-            if (plan['profile']['dictionary']!='genkai' or split['rebind_boxes'] is not True
-                    or set(split)!={'parent','rebind_boxes','hashes','reused'}
+            if (plan['profile']['dictionary']!='genkai' or split[mode] is not True
+                    or (mode=='align_numbers' and plan['profile'].get('numbered_alignment') is not True)
+                    or set(split)!={'parent',mode,'hashes','reused'}
                     or set(split['reused'])!=ids or len(split['reused'])!=len(ids)
                     or any(f'chunks/{key}/raw.jsonl' not in split['hashes'] for key in ids)):
                 raise ValueError('Invalid image box revision')
@@ -454,6 +475,14 @@ def recover(identity, settings, *, dry_run=False, resume=False, root=ROOT, split
     return {**info, **execute(run,settings,resume=True,root=root)}
 
 
+def numbered_replay(parent, profile, pages):
+    """Only the validation policy may change, including its version suffix."""
+    old = parent['profile']
+    return (old.get('dictionary') == 'genkai' and 'numbered_alignment' not in old
+            and profile == dict(old, version=old['version']+'-numbered', numbered_alignment=True)
+            and len(pages) == 1 and parent['pages'] == pages)
+
+
 def same_image_input(parent,profile,pages):
     """Allow reassigning OCR boxes only. No change to text, holds, labels or prompts."""
     if len(pages)!=1 or len(parent['pages'])!=1:
@@ -492,13 +521,14 @@ def retry_image(identity,profile,pages,settings,*,dry_run=False,resume=False,roo
     from .runtime import validate_run
     parent=read_run(identity,root)['plan']
     directory=root/identity
+    align = rebind and numbered_replay(parent,profile,pages)
     isolated=[step['isolated'] for step in parent.get('recovery',[]) if 'isolated' in step]
     resume_slots=bool(isolated and not isolate and not rebind and not (directory/'complete.json').is_file())
     if (profile.get('dictionary')!='genkai' or 'numbered_senses' not in profile or
-            (rebind and (isolate or parent['pages']==pages))
+            (rebind and (isolate or (not align and parent['pages']==pages)))
             or (not rebind and not resume_slots and parent.get('recovery')
                 and (not isolate or len(isolated)>=stage_limit(profile)))
-            or not same_image_input(parent,profile,pages) or
+            or (not align and not same_image_input(parent,profile,pages)) or
             parent['settings']!=settings.public()
             or parent['windows']!=expected_windows(parent)):
         raise ValueError('Expected a completed original Genkai image run with unchanged inputs')
@@ -546,7 +576,7 @@ def retry_image(identity,profile,pages,settings,*,dry_run=False,resume=False,roo
                   or (profile.get('printed_variants') and variant_frame(pages[0]['raw_text'][a:b]))]
         if isolate and len(isolated)==4:
             todo=[[a,b] for a,b in todo if final_retry(profile,pages[0]['raw_text'][a:b])]
-        if not todo and (isolate or parent['pages']==pages):
+        if not todo and not align and (isolate or parent['pages']==pages):
             raise NoRetryIntervals('No unresolved legible passages')
         plan=plan_run(profile,pages,settings)['plan']
         for stage,intervals in enumerate(isolated):
@@ -560,7 +590,7 @@ def retry_image(identity,profile,pages,settings,*,dry_run=False,resume=False,roo
             step.update(retry_slots=todo,prompt=SINGLE_RESULT_PROMPT)
         elif rebind:
             step.pop('image_examples')
-            step['rebind_boxes']=True
+            step['align_numbers' if align else 'rebind_boxes']=True
         elif isolate:
             step.update(isolated=todo,slot_prompt=SLOT_PROMPTS[len(isolated)])
             added=slot_windows(pages[0],todo,framed=bool(isolated),notes=len(isolated)==2,paired=len(isolated)==3,numbered=len(isolated)==4)
@@ -575,7 +605,8 @@ def retry_image(identity,profile,pages,settings,*,dry_run=False,resume=False,roo
         run=dict(id=digest(canonical(plan)),plan=plan)
         info=dict(run_id=run['id'],parent=identity,reused=len(reused),retry=len(todo))
         if rebind:
-            info.update(model_called=False,rebind_boxes=True)
+            info.update(model_called=False)
+            info['align_numbers' if align else 'rebind_boxes']=True
         if dry_run:
             return {**info,'model_called':False}
         target=root/run['id']

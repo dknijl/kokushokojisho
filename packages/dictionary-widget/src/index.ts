@@ -81,8 +81,8 @@ export class KokushoDictionary extends HTMLElement {
    }
    if(candidate.source_transcription){
     const source=candidate.source_transcription;
-    body.append(element('p',source.note_status==='not_in_dataset'?'公開翻刻。この項目の注文は公開データにありません。':'原辞書の公開翻刻'),element('p',`${source.title} · ${source.entry_id}`));
-    for(const citation of source.citations){const link=element('a',`${citation.edition_label} · ${citation.page}コマ · 原本画像`);link.href=safeLink(citation.source_url,base);link.target='_blank';link.rel='noopener noreferrer';body.append(element('p'),link);}
+    body.append(element('p',source.dataset==='kwrs'?'国語研翻字本文':source.note_status==='not_in_dataset'?'公開翻刻。この項目の注文は公開データにありません。':'原辞書の公開翻刻'),element('p',`${source.title} · ${source.entry_id}`));
+    for(const citation of source.citations){const link=element('a',source.dataset==='kwrs'?`${citation.edition_label} · 翻字本文`:`${citation.edition_label} · ${citation.page}コマ · 原本画像`);link.href=safeLink(citation.source_url,base);link.target='_blank';link.rel='noopener noreferrer';body.append(element('p'),link);}
     const credit=element('a',source.credit);credit.href=safeLink(source.url,base);credit.target='_blank';credit.rel='noopener noreferrer';
     const license=element('a',source.license.label);license.href=safeLink(source.license.url,base);license.target='_blank';license.rel='noopener noreferrer';
     body.append(element('p',source.changes),credit,element('p'),license);
@@ -99,7 +99,7 @@ export class KokushoDictionary extends HTMLElement {
     const transcribed=sense.review_status==='source_transcription';
     body.append(element('p',transcribed?'原辞書の注文（公開翻刻）':sense.definition_kind==='original'?'原辞書の語義（現代語説明は未作成）':'現代語の説明（AI説明案・未校正・未審査）'),element('p',sense.definition||'現代語の説明は未作成です。詳細の原辞書をご覧ください。'),element('p',transcribed?'出典の翻刻データを収録':sense.review_status==='human_verified'?'確認済み':'未審査・暫定公開'));
     for(const citation of sense.citations){
-     const link=element('a',`${citation.title} ${citation.edition_label??''} ${citation.page}コマ · ${citation.rights.label}`);link.href=safeLink(citation.source_url,base);link.target='_blank';link.rel='noopener noreferrer';body.append(link);
+     const link=element('a',`${citation.title} ${citation.edition_label??''} ${candidate.source_transcription?.dataset==='kwrs'?'翻字本文':citation.page+'コマ'} · ${citation.rights.label}`);link.href=safeLink(citation.source_url,base);link.target='_blank';link.rel='noopener noreferrer';body.append(link);
      if(citation.attribution){
       const credit=element('a',citation.attribution.credit);credit.href=safeLink(citation.attribution.url,base);credit.target='_blank';credit.rel='noopener noreferrer';
       const license=element('a',citation.rights.label);license.href=safeLink(citation.rights.url,base);license.target='_blank';license.rel='noopener noreferrer';

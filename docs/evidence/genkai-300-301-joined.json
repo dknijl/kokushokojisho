@@ -1,0 +1,496 @@
+{
+  "run_id": "0f4356b1e4df2ca016614bf761d5b5c82ce52d1c828db4251914a0dbb03d0664",
+  "joined": {
+    "index_id": "GENKAI:016719",
+    "following_id": "GENKAI:016720",
+    "status": "provisional",
+    "headword": "鎭",
+    "parts": [
+      {
+        "page": 300,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+        "image_sha256": "6ce1e458cd773a8b6ba4203e36d089ce0a63e07801190f8e6591bf3980ad0385",
+        "ocr_sha256": "7c0848e2b0a0765079e1dbf9dde7f9142af2d06150f9a9a399db0039a54987c2",
+        "xyxy": [
+          743,
+          2115,
+          802,
+          2923
+        ],
+        "ocr_ranges": [
+          {
+            "box": 365,
+            "char_start": 3224,
+            "char_end": 3240
+          },
+          {
+            "box": 366,
+            "char_start": 3240,
+            "char_end": 3257
+          }
+        ],
+        "ocr": "あつむ·ムル·ムレ·メ·メ·メヨ(他助)(現.二)〓(一)抑ヘテ治",
+        "text": "しづ-む(他動・規・二)【鎭】(一)抑ヘテ治",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "page": 301,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/301",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/301",
+        "image_sha256": "ae4b382ec42b38da0390f8cc83984f32efb896df7fdd926de5f7c19a8a05e0d8",
+        "ocr_sha256": "bb52cc785ac273777d99686d66822c16fcc0b8280ae724f34378c808e1788943",
+        "xyxy": [
+          3879,
+          460,
+          4083,
+          1257
+        ],
+        "ocr_ranges": [
+          {
+            "box": 3,
+            "char_start": 5,
+            "char_end": 31
+          },
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 4
+          },
+          {
+            "box": 2,
+            "char_start": 4,
+            "char_end": 5
+          },
+          {
+            "box": 4,
+            "char_start": 31,
+            "char_end": 61
+          },
+          {
+            "box": 5,
+            "char_start": 61,
+            "char_end": 62
+          },
+          {
+            "box": 6,
+            "char_start": 62,
+            "char_end": 77
+          }
+        ],
+        "ocr": "ム、部三定、(二)其處ニ止メ据ウ、調座セサス、(神ノトス靈ナド)(三)寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、ナ搔キ鳴ス琴ノ、音ニナカレケル」",
+        "text": "ム。靜ニ定ム。(二)其處ニ止メ据ウ。鎭座セサス。(神ノ靈ナド)(三)寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、搔キ鳴ス琴ノ、音ニナカレケル」",
+        "start": 22,
+        "end": 94
+      }
+    ],
+    "note": "300コマ左下の他動詞「鎭」の抑ヘテ治と301コマ右上のム。が続き、第三義の歌は實銘の前で終わる。",
+    "reading_sha256": "5da233662f09d582a7ab87e45557b3c608ea899f28f303673e022f847752c4d8"
+  },
+  "audit": {
+    "index_id": "GENKAI:016719",
+    "following_id": "GENKAI:016720",
+    "previous_id": "1106641346584160490",
+    "previous_sha256": "226685ff786f4e0f6c299088dacc39d9d5f2a74e448468c421ad41e82a517438",
+    "redirect_unindexed": true,
+    "record_sha256": "31495faf8875f36990ba4b06f844793840b44eeed889b3b56492cf5eef094a1b",
+    "boxes": [
+      [
+        365,
+        366
+      ],
+      [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    ],
+    "margin": [],
+    "following_boxes": [],
+    "note": "300コマ左下の他動詞「鎭」の抑ヘテ治と301コマ右上のム。が続き、第三義の歌は實銘の前で終わる。",
+    "missing_tail": {
+      "page": 301,
+      "sha256": "869f8e2e15b46c19d1577fbece718048135a0c2057217ac125fd0d616dcc5257"
+    }
+  },
+  "extraction": {
+    "source_entry_key": "lx:c1ef800d232130d67c7858e01ad3fc1e5b46f1bf40655a5cad4b1618f2664203",
+    "raw_text": "しづ-む(他動・規・二)【鎭】(一)抑ヘテ治ム。靜ニ定ム。(二)其處ニ止メ据ウ。鎭座セサス。(神ノ靈ナド)(三)寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、搔キ鳴ス琴ノ、音ニナカレケル」",
+    "source_segments": [
+      {
+        "char_end": 22,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+        "image_region": [
+          743,
+          2115,
+          59,
+          808
+        ],
+        "ocr_ranges": [
+          {
+            "box": 365,
+            "char_start": 3224,
+            "char_end": 3240
+          },
+          {
+            "box": 366,
+            "char_start": 3240,
+            "char_end": 3257
+          }
+        ],
+        "page": 300,
+        "page_id": "992954_300_fragment_451587c1a44ca17dbea2d51bb2d9ea29bb870ba934a7b9ecce274078f6d1f810",
+        "raw_text": "しづ-む(他動・規・二)【鎭】(一)抑ヘテ治",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 72,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/301",
+        "image_region": [
+          3879,
+          460,
+          204,
+          797
+        ],
+        "ocr_ranges": [
+          {
+            "box": 3,
+            "char_start": 5,
+            "char_end": 31
+          },
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 4
+          },
+          {
+            "box": 2,
+            "char_start": 4,
+            "char_end": 5
+          },
+          {
+            "box": 4,
+            "char_start": 31,
+            "char_end": 61
+          },
+          {
+            "box": 5,
+            "char_start": 61,
+            "char_end": 62
+          },
+          {
+            "box": 6,
+            "char_start": 62,
+            "char_end": 77
+          }
+        ],
+        "page": 301,
+        "page_id": "992954_301_fragment_9fdd0a59a867de9856e7c04d9b3aa8388810a94061294f5b9071511cdaf40d98",
+        "raw_text": "ム。靜ニ定ム。(二)其處ニ止メ据ウ。鎭座セサス。(神ノ靈ナド)(三)寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、搔キ鳴ス琴ノ、音ニナカレケル」",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/301",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "抑ヘテ治ム。靜ニ定ム。",
+          "source_segments": [
+            {
+              "char_end": 22,
+              "char_start": 18,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+              "image_region": [
+                743,
+                2115,
+                59,
+                808
+              ],
+              "page": 300,
+              "page_id": "992954_300_fragment_451587c1a44ca17dbea2d51bb2d9ea29bb870ba934a7b9ecce274078f6d1f810",
+              "raw_text": "抑ヘテ治",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 7,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/301",
+              "image_region": [
+                3879,
+                460,
+                204,
+                797
+              ],
+              "page": 301,
+              "page_id": "992954_301_fragment_9fdd0a59a867de9856e7c04d9b3aa8388810a94061294f5b9071511cdaf40d98",
+              "raw_text": "ム。靜ニ定ム。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/301",
+              "volume": "1-4"
+            }
+          ]
+        },
+        {
+          "text": "其處ニ止メ据ウ。鎭座セサス。(神ノ靈ナド)",
+          "source_segments": [
+            {
+              "char_end": 31,
+              "char_start": 10,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/301",
+              "image_region": [
+                3879,
+                460,
+                204,
+                797
+              ],
+              "page": 301,
+              "page_id": "992954_301_fragment_9fdd0a59a867de9856e7c04d9b3aa8388810a94061294f5b9071511cdaf40d98",
+              "raw_text": "其處ニ止メ据ウ。鎭座セサス。(神ノ靈ナド)",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/301",
+              "volume": "1-4"
+            }
+          ]
+        },
+        {
+          "text": "寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、搔キ鳴ス琴ノ、音ニナカレケル」",
+          "source_segments": [
+            {
+              "char_end": 72,
+              "char_start": 34,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/301",
+              "image_region": [
+                3879,
+                460,
+                204,
+                797
+              ],
+              "page": 301,
+              "page_id": "992954_301_fragment_9fdd0a59a867de9856e7c04d9b3aa8388810a94061294f5b9071511cdaf40d98",
+              "raw_text": "寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、搔キ鳴ス琴ノ、音ニナカレケル」",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/301",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "鎭",
+          "source_segments": [
+            {
+              "char_end": 14,
+              "char_start": 13,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+              "image_region": [
+                743,
+                2115,
+                59,
+                808
+              ],
+              "page": 300,
+              "page_id": "992954_300_fragment_451587c1a44ca17dbea2d51bb2d9ea29bb870ba934a7b9ecce274078f6d1f810",
+              "raw_text": "鎭",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "他動・規・二",
+          "source_segments": [
+            {
+              "char_end": 11,
+              "char_start": 5,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+              "image_region": [
+                743,
+                2115,
+                59,
+                808
+              ],
+              "page": 300,
+              "page_id": "992954_300_fragment_451587c1a44ca17dbea2d51bb2d9ea29bb870ba934a7b9ecce274078f6d1f810",
+              "raw_text": "他動・規・二",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "しづ-む",
+          "source_segments": [
+            {
+              "char_end": 4,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+              "image_region": [
+                743,
+                2115,
+                59,
+                808
+              ],
+              "page": 300,
+              "page_id": "992954_300_fragment_451587c1a44ca17dbea2d51bb2d9ea29bb870ba934a7b9ecce274078f6d1f810",
+              "raw_text": "しづ-む",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "parts": [
+        {
+          "page": 300,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/300",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/300",
+          "image_sha256": "6ce1e458cd773a8b6ba4203e36d089ce0a63e07801190f8e6591bf3980ad0385",
+          "ocr_sha256": "7c0848e2b0a0765079e1dbf9dde7f9142af2d06150f9a9a399db0039a54987c2",
+          "xyxy": [
+            743,
+            2115,
+            802,
+            2923
+          ],
+          "ocr_ranges": [
+            {
+              "box": 365,
+              "char_start": 3224,
+              "char_end": 3240
+            },
+            {
+              "box": 366,
+              "char_start": 3240,
+              "char_end": 3257
+            }
+          ],
+          "ocr": "あつむ·ムル·ムレ·メ·メ·メヨ(他助)(現.二)〓(一)抑ヘテ治",
+          "text": "しづ-む(他動・規・二)【鎭】(一)抑ヘテ治",
+          "start": 0,
+          "end": 22
+        },
+        {
+          "page": 301,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/301",
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/301",
+          "image_sha256": "ae4b382ec42b38da0390f8cc83984f32efb896df7fdd926de5f7c19a8a05e0d8",
+          "ocr_sha256": "bb52cc785ac273777d99686d66822c16fcc0b8280ae724f34378c808e1788943",
+          "xyxy": [
+            3879,
+            460,
+            4083,
+            1257
+          ],
+          "ocr_ranges": [
+            {
+              "box": 3,
+              "char_start": 5,
+              "char_end": 31
+            },
+            {
+              "box": 1,
+              "char_start": 3,
+              "char_end": 4
+            },
+            {
+              "box": 2,
+              "char_start": 4,
+              "char_end": 5
+            },
+            {
+              "box": 4,
+              "char_start": 31,
+              "char_end": 61
+            },
+            {
+              "box": 5,
+              "char_start": 61,
+              "char_end": 62
+            },
+            {
+              "box": 6,
+              "char_start": 62,
+              "char_end": 77
+            }
+          ],
+          "ocr": "ム、部三定、(二)其處ニ止メ据ウ、調座セサス、(神ノトス靈ナド)(三)寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、ナ搔キ鳴ス琴ノ、音ニナカレケル」",
+          "text": "ム。靜ニ定ム。(二)其處ニ止メ据ウ。鎭座セサス。(神ノ靈ナド)(三)寐サス。「秋ノ夜ハ、人ヲシヅメテ、ツレヅレト、搔キ鳴ス琴ノ、音ニナカレケル」",
+          "start": 22,
+          "end": 94
+        }
+      ],
+      "index_id": "GENKAI:016719",
+      "transcription_sha256": "5da233662f09d582a7ab87e45557b3c608ea899f28f303673e022f847752c4d8",
+      "review_status": "ai_unreviewed"
+    },
+    "record_sha256": "31495faf8875f36990ba4b06f844793840b44eeed889b3b56492cf5eef094a1b"
+  },
+  "usage": {
+    "run_id": "0f4356b1e4df2ca016614bf761d5b5c82ce52d1c828db4251914a0dbb03d0664",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 11.042576249921694,
+    "invocation_wall_seconds_measured": 11.06277683377266,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 8.496962508819212,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "832931900300362501"
+    ],
+    "errors": [],
+    "import_id": "56640a48254da2d5304834da61501524a9f1f034602caa219d9ca21aec2f4a1b",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "d3b871a973cf7ea33c9d54ec6c4b1eac067c9071e70f812b585f6bf5d96fe9d3",
+    "redirects": {
+      "1106641346584160490": "832931900300362501"
+    },
+    "review_status": "provisional",
+    "run_id": "0f4356b1e4df2ca016614bf761d5b5c82ce52d1c828db4251914a0dbb03d0664",
+    "status": "published"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "page": 515,
+  "scope": "lookup_text with up to five candidates. Test strings in mixed script, not quotations or sense disambiguation.",
+  "role": "kokusho_anon",
+  "checks": [
+    {
+      "text": "今日はよきひよりなり。",
+      "word": "ひより",
+      "matched": {
+        "GENKAI:031576": {
+          "id": "277437267704711162",
+          "start": 5,
+          "end": 8,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        },
+        "GENKAI:031577": {
+          "id": "918390360024984052",
+          "start": 5,
+          "end": 8,
+          "rank": 2,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "風ひえ、露おく。",
+      "word": "ひえ",
+      "matched": {
+        "GENKAI:031553": {
+          "id": "332578959170774256",
+          "start": 1,
+          "end": 3,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    },
+    {
+      "text": "ひやくしやうの声。",
+      "word": "ひやくしやう",
+      "matched": {
+        "GENKAI:031523": {
+          "id": "1123324818767930466",
+          "start": 0,
+          "end": 6,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 2
+        }
+      }
+    },
+    {
+      "text": "月の光ひよわく。",
+      "word": "ひよわく",
+      "matched": {
+        "GENKAI:031579": {
+          "id": "543103277382149969",
+          "start": 3,
+          "end": 7,
+          "rank": 1,
+          "senses_returned": 1,
+          "senses_in_entry": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "run_id": "d7c8fc030bdc44b9617655ea22cadbc881717b6da96fca0bc1e20970e7084e27",
+  "joined": {
+    "index_id": "GENKAI:029674",
+    "following_id": "GENKAI:029675",
+    "status": "provisional",
+    "headword": "働",
+    "parts": [
+      {
+        "page": 485,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+        "image_sha256": "415372aaa9c73669b0e298f7256a09230610ed816c812118b8ed7448375e3a54",
+        "ocr_sha256": "6593cf19ca1120d09734cf3c88992fb973fbd317d7f467e0288538bca98a88b5",
+        "xyxy": [
+          847,
+          2157,
+          913,
+          2989
+        ],
+        "ocr_ranges": [
+          {
+            "box": 340,
+            "char_start": 3200,
+            "char_end": 3216
+          },
+          {
+            "box": 341,
+            "char_start": 3216,
+            "char_end": 3233
+          }
+        ],
+        "ocr": "はたらか·す·ス·セ·サ·シ·セ(他動)(規、二)〓ハタラクヤウニ",
+        "text": "はたらか-す(他動・規・一)【働】ハタラクヤウニ",
+        "start": 0,
+        "end": 24
+      },
+      {
+        "page": 486,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/486",
+        "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/486",
+        "image_sha256": "fc701fafe4c9209f0ab7a3188091a75e2e298bf052f7aa86d43f445dbd7e1c54",
+        "ocr_sha256": "7701aa4a1bb473b2cb967ea9f0b8388178d0e453b12438d147cca52931f27ef0",
+        "xyxy": [
+          4201,
+          412,
+          4258,
+          606
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_start": 3,
+            "char_end": 11
+          }
+        ],
+        "ocr": "ナス。ウゴカス。",
+        "text": "ナス。ウゴカス。",
+        "start": 24,
+        "end": 32
+      }
+    ],
+    "note": "485コマの「働」の「ハタラクヤウニ」は486コマ冒頭「ナス。ウゴカス。」で完結。次は名詞「はたらき」。485コマ欄外の柱「はたら」は除外。",
+    "reading_sha256": "8dbe50b2be78ced38d95defdeeb8cd6c91ebf1564c7fbd283ba02b6bb3f40e92"
+  },
+  "audit": {
+    "index_id": "GENKAI:029674",
+    "following_id": "GENKAI:029675",
+    "record_sha256": "3ba1c321a1c212154c8c049552ef035c2331a930719b5fdb7d43d03bdca3e4de",
+    "boxes": [
+      [
+        340,
+        341
+      ],
+      [
+        1
+      ]
+    ],
+    "note": "485コマの「働」の「ハタラクヤウニ」は486コマ冒頭「ナス。ウゴカス。」で完結。次は名詞「はたらき」。485コマ欄外の柱「はたら」は除外。",
+    "previous_id": "192588780215538994",
+    "previous_sha256": "7a400af6f67a61bea0240340f65100eec768117d67db757fdaab938d38cbb3cd",
+    "redirect_unindexed": true,
+    "margin": [
+      342
+    ],
+    "following_boxes": []
+  },
+  "extraction": {
+    "source_entry_key": "lx:8b4dd566e12fef699c54ebff9b454e99cfb8a692edbbf8ca8ba8316fa8cd2b6b",
+    "raw_text": "はたらか-す(他動・規・一)【働】ハタラクヤウニナス。ウゴカス。",
+    "source_segments": [
+      {
+        "char_end": 24,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+        "image_region": [
+          847,
+          2157,
+          66,
+          832
+        ],
+        "ocr_ranges": [
+          {
+            "box": 340,
+            "char_end": 3216,
+            "char_start": 3200
+          },
+          {
+            "box": 341,
+            "char_end": 3233,
+            "char_start": 3216
+          }
+        ],
+        "page": 485,
+        "page_id": "992954_485_fragment_0cb7f2c62fa6b1ad0df583ccf631e4d9315a5a495d4ddc2095a03887aa519b1b",
+        "raw_text": "はたらか-す(他動・規・一)【働】ハタラクヤウニ",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+        "volume": "1-4"
+      },
+      {
+        "char_end": 8,
+        "char_start": 0,
+        "evidence_kind": "image_transcription_unreviewed",
+        "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/486",
+        "image_region": [
+          4201,
+          412,
+          57,
+          194
+        ],
+        "ocr_ranges": [
+          {
+            "box": 1,
+            "char_end": 11,
+            "char_start": 3
+          }
+        ],
+        "page": 486,
+        "page_id": "992954_486_fragment_df2f2841785f46a34f9b6f657a3230edbb5f103e84cabae5f2f50ef1b30d5baf",
+        "raw_text": "ナス。ウゴカス。",
+        "source_id": "992954",
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/486",
+        "volume": "1-4"
+      }
+    ],
+    "fields": {
+      "definition": [
+        {
+          "text": "ハタラクヤウニナス。ウゴカス。",
+          "source_segments": [
+            {
+              "char_end": 24,
+              "char_start": 17,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+              "image_region": [
+                847,
+                2157,
+                66,
+                832
+              ],
+              "page": 485,
+              "page_id": "992954_485_fragment_0cb7f2c62fa6b1ad0df583ccf631e4d9315a5a495d4ddc2095a03887aa519b1b",
+              "raw_text": "ハタラクヤウニ",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+              "volume": "1-4"
+            },
+            {
+              "char_end": 8,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/486",
+              "image_region": [
+                4201,
+                412,
+                57,
+                194
+              ],
+              "page": 486,
+              "page_id": "992954_486_fragment_df2f2841785f46a34f9b6f657a3230edbb5f103e84cabae5f2f50ef1b30d5baf",
+              "raw_text": "ナス。ウゴカス。",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/486",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "headword": [
+        {
+          "text": "働",
+          "source_segments": [
+            {
+              "char_end": 16,
+              "char_start": 15,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+              "image_region": [
+                847,
+                2157,
+                66,
+                832
+              ],
+              "page": 485,
+              "page_id": "992954_485_fragment_0cb7f2c62fa6b1ad0df583ccf631e4d9315a5a495d4ddc2095a03887aa519b1b",
+              "raw_text": "働",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "part_of_speech": [
+        {
+          "text": "他動・規・一",
+          "source_segments": [
+            {
+              "char_end": 13,
+              "char_start": 7,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+              "image_region": [
+                847,
+                2157,
+                66,
+                832
+              ],
+              "page": 485,
+              "page_id": "992954_485_fragment_0cb7f2c62fa6b1ad0df583ccf631e4d9315a5a495d4ddc2095a03887aa519b1b",
+              "raw_text": "他動・規・一",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "text": "はたらか-す",
+          "source_segments": [
+            {
+              "char_end": 6,
+              "char_start": 0,
+              "evidence_kind": "image_transcription_unreviewed",
+              "iiif_canvas_id": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+              "image_region": [
+                847,
+                2157,
+                66,
+                832
+              ],
+              "page": 485,
+              "page_id": "992954_485_fragment_0cb7f2c62fa6b1ad0df583ccf631e4d9315a5a495d4ddc2095a03887aa519b1b",
+              "raw_text": "はたらか-す",
+              "source_id": "992954",
+              "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+              "volume": "1-4"
+            }
+          ]
+        }
+      ]
+    },
+    "ocr_status": "image_transcription_unreviewed",
+    "boundary_status": "machine_unreviewed",
+    "image_reference": {
+      "index_id": "GENKAI:029674",
+      "parts": [
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/485",
+          "end": 24,
+          "image_sha256": "415372aaa9c73669b0e298f7256a09230610ed816c812118b8ed7448375e3a54",
+          "ocr": "はたらか·す·ス·セ·サ·シ·セ(他動)(規、二)〓ハタラクヤウニ",
+          "ocr_ranges": [
+            {
+              "box": 340,
+              "char_end": 3216,
+              "char_start": 3200
+            },
+            {
+              "box": 341,
+              "char_end": 3233,
+              "char_start": 3216
+            }
+          ],
+          "ocr_sha256": "6593cf19ca1120d09734cf3c88992fb973fbd317d7f467e0288538bca98a88b5",
+          "page": 485,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/485",
+          "start": 0,
+          "text": "はたらか-す(他動・規・一)【働】ハタラクヤウニ",
+          "xyxy": [
+            847,
+            2157,
+            913,
+            2989
+          ]
+        },
+        {
+          "canvas": "https://dl.ndl.go.jp/api/iiif/992954/canvas/486",
+          "end": 32,
+          "image_sha256": "fc701fafe4c9209f0ab7a3188091a75e2e298bf052f7aa86d43f445dbd7e1c54",
+          "ocr": "ナス。ウゴカス。",
+          "ocr_ranges": [
+            {
+              "box": 1,
+              "char_end": 11,
+              "char_start": 3
+            }
+          ],
+          "ocr_sha256": "7701aa4a1bb473b2cb967ea9f0b8388178d0e453b12438d147cca52931f27ef0",
+          "page": 486,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/486",
+          "start": 24,
+          "text": "ナス。ウゴカス。",
+          "xyxy": [
+            4201,
+            412,
+            4258,
+            606
+          ]
+        }
+      ],
+      "review_status": "ai_unreviewed",
+      "transcription_sha256": "8dbe50b2be78ced38d95defdeeb8cd6c91ebf1564c7fbd283ba02b6bb3f40e92"
+    },
+    "record_sha256": "3ba1c321a1c212154c8c049552ef035c2331a930719b5fdb7d43d03bdca3e4de"
+  },
+  "usage": {
+    "run_id": "d7c8fc030bdc44b9617655ea22cadbc881717b6da96fca0bc1e20970e7084e27",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 10.62833133386448,
+    "invocation_wall_seconds_measured": 10.64405058301054,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 3.0063742886638174,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "publication": {
+    "import_id": "161fd6b9380cee3d4b5b71effa507d4883720d434fa583ccb9ec84180d7f5f65",
+    "run_id": "d7c8fc030bdc44b9617655ea22cadbc881717b6da96fca0bc1e20970e7084e27",
+    "entries": 1,
+    "new_entries": 0,
+    "bound_entries": 1,
+    "errors": [],
+    "entry_ids": [
+      "651664415176860370"
+    ],
+    "status": "published",
+    "review_status": "provisional",
+    "database_written": true,
+    "model_called": false,
+    "redirects": {
+      "192588780215538994": "651664415176860370"
+    },
+    "preview_sha256": "b68139b303624a183566e51b25c5aa5a9ded9c086ab401380aebfb6f60782eef"
+  }
+}

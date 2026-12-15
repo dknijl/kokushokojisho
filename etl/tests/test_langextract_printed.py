@@ -19,6 +19,102 @@ from kokusho_etl.storage import digest
 
 
 class PrintedEvidence(unittest.TestCase):
+    def test_toru_printed_numbering_and_page_turn(self):
+        from kokusho_etl.langextract.recovery import variant_sense_count
+        data = json.loads(Path('docs/evidence/genkai-443-444-joined.json').read_bytes())
+        record = data['extraction']
+        text = record['raw_text']
+        senses = record['fields']['definition']
+        self.assertEqual(len(senses), 26)
+        self.assertEqual(variant_sense_count(text), 26)
+        self.assertEqual([[s['page'] for s in f['source_segments']] for f in senses],
+                         [[443]] * 2 + [[443, 444]] + [[444]] * 23)
+        self.assertTrue(senses[2]['text'].startswith('集メ收ム。'))
+        self.assertTrue(senses[10]['text'].startswith('奪フ。'))
+        self.assertTrue(senses[-1]['text'].endswith('○塲ヲー。塞ガル。'))
+        for bad in [text.replace('(廿三)', ''), text.replace('(廿六)', '(二十六)'),
+                    text.replace(senses[23]['text'], ''), text + '(廿七)']:
+            self.assertEqual(variant_sense_count(bad), 0)
+
+    @unittest.skipUnless(Path('data/processed/genkai-992954/444.jpg').exists(), 'needs Genkai 444')
+    def test_toru_cites_both_tiers_without_citing_the_separator(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.printed_layout import prepare
+        from scripts.prepare_genkai_spread import leading_fragment
+        profile = load_profile('genkai')
+        _, (page,) = prepare(profile, source_pages(profile, [444]))
+        carry = json.loads(SECTIONS['992954', 444][0].read_bytes())['leading_fragment']
+        raw = carry['text']
+        self.assertEqual(raw.count('\n'), 1)
+        args = (page, 'GENKAI:026822')
+        self.assertEqual(leading_fragment(*args, raw.replace('\n', r'\n'), len(raw)), carry)
+        self.assertEqual(len(carry['ocr_ranges']), 85)
+        with self.assertRaises(ValueError):
+            leading_fragment(*args, raw.replace('\n', ''), len(raw))
+        with self.assertRaisesRegex(ValueError, 'printed_tier_crossing'):
+            provider_ranges(page, 0, len(raw))
+
+    @unittest.skipUnless(Path('data/processed/genkai-992954/428.jpg').exists(), 'needs the と scan')
+    def test_genkai_428_particle_tiers_and_introductory_sentence(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_binding import load_catalog, distinct_printed_heading
+        profile = load_profile('genkai')
+        recipe, (page,) = prepare_section(profile, source_pages(profile, [428]))
+        ref = page['lineage']
+        keys = ['GENKAI:025783', 'GENKAI:025785']
+        entries = {e['key']: e for e in load_catalog(profile)['entries'] if e['key'] in keys}
+        slots = [s for s in ref['slots'] if s['index_id'] in keys]
+        self.assertEqual([len(s['definition']) for s in slots], [4, 1])
+        for key, slot in zip(keys, slots, strict=True):
+            a, b = slot['start'], slot['end']
+            raw = page['raw_text'][a:b]
+            if key == keys[0]:
+                spec = window_profile(dict(profile=recipe), dict(text=raw))
+                self.assertIn('annotations', spec['required_fields'])
+                self.assertIn('品詞の閉じ括弧', spec['prompt'])
+                self.assertEqual(slot['expected_fields']['annotations'],
+                                 [raw.split('(一)')[0].removeprefix('と(辭)')])
+            span = dict(page_id=page['id'], char_start=a, char_end=b, ocr_ranges=slot['ocr_ranges'])
+            record = dict(raw_text=raw, fields=dict(headword=[dict(text='と')]), source_segments=[span],
+                          image_reference=dict(image_sha256=ref['image_sha256'], ocr_boxes=slot['ocr_boxes']))
+            self.assertEqual(distinct_printed_heading(record, keys, entries, page), key)
+            span['ocr_ranges'] = []
+            self.assertIsNone(distinct_printed_heading(record, keys, entries, page))
+        span['ocr_ranges'] = slot['ocr_ranges']
+        entries[key]['row']['底本所在'] = '0703b'
+        self.assertIsNone(distinct_printed_heading(record, keys, entries, page))
+
+    def test_leading_fragment_ends_at_tier_boundary(self):
+        from scripts.prepare_genkai_spread import leading_fragment
+        fragment = '取ルバカリ。甚ダ近ク。'
+        end = len(fragment)
+        layout = dict(ocr='て'+fragment, ocr_regions=[[0,1],[1,end+1]],
+                      mapping=[dict(start=0,end=end,ocr_boxes=[1])])
+        for separator in ('', '\n'):
+            page = dict(raw_text=fragment+separator+'て', printed_layout=layout)
+            offset = end+len(separator)
+            carry = leading_fragment(page, 'GENKAI:025016', fragment, offset)
+            self.assertEqual(carry['end'], end)
+            self.assertEqual(carry['ocr_ranges'], [dict(box=1,char_start=1,char_end=end+1)])
+            for wrong in (fragment[:-1], fragment+'て', fragment.replace('甚', '其')):
+                with self.assertRaisesRegex(ValueError, 'Leading OCR fragment'):
+                    leading_fragment(page, 'GENKAI:025016', wrong, offset)
+
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').exists()
+                             for n in (418, 419)), 'needs both scans of 手')
+    def test_genkai_hand_crosses_full_tier_only_in_fifth_sense(self):
+        from kokusho_etl.genkai_joined_drafts import published_batch
+        row, = published_batch(Path('docs/evidence/genkai-joined-418-419.json'))
+        self.assertEqual((row['key'], row['reading']), ('GENKAI:025016', 'て'))
+        senses = row['senses']
+        self.assertEqual([s['page'] for s in senses], [418] * 5 + [419] * 12)
+        self.assertEqual([i for i, s in enumerate(senses, 1) if 'continuation' in s], [5])
+        tail = senses[4]['continuation']
+        self.assertEqual((tail['page'], tail['quote']), (419, '瓜ノー」'))
+        self.assertTrue(senses[4]['original'].endswith('「朝顏ノー」瓜ノー」'))
+        self.assertTrue(senses[-1]['original'].endswith('○手ニ取ルバカリ。甚ダ近ク。'))
+
     @unittest.skipUnless(Path('data/processed/genkai-992954/112.jpg').exists(),'needs the verb example scan')
     def test_unnumbered_kana_gloss_retry_uses_another_image(self):
         from kokusho_etl.langextract.recovery import slot_windows,final_retry
@@ -50,6 +146,19 @@ class PrintedEvidence(unittest.TestCase):
                 reviewed_boxes(page, leaves, dict(review, headings=[{**heading, **change}]))
         with self.assertRaises(ValueError):
             reviewed_boxes(page, leaves, dict(review, headings=[heading, heading]))
+
+    def test_genkai_186_suffix_keeps_etymology_and_preamble_outside_senses(self):
+        data=json.loads(SECTIONS['992954',186][0].read_bytes())
+        row,=[r for group in data['groups'] for r in group if r['index_id']=='GENKAI:008440']
+        note,=row['fields']['annotations']
+        self.assertEqual(note,'〔幹ノ義カ〕他語ニ屬キテ名詞トナル接尾語。')
+        senses=row['fields']['definition']
+        self.assertEqual([v.split('。')[0] for v in senses],['人倫ノツヅキ','科','相連レタル狀ニイフ語'])
+        self.assertEqual(row['quote'],'から(接尾)【柄】'+note+''.join(
+            f'({n}){v}' for n,v in zip('一二三',senses,strict=True)))
+        profile=window_profile(dict(profile=data['profile']),dict(text=row['quote']))
+        self.assertIn('annotations',profile['required_fields'])
+        self.assertNotIn(note,profile['prompt']+str(profile['examples']))
 
     def test_entry_notes_precede_numbered_definitions_without_leaking_the_note(self):
         from kokusho_etl.langextract.recovery import slot_windows
@@ -328,12 +437,15 @@ class PrintedEvidence(unittest.TestCase):
             self.assertEqual(attributes['properties']['annotations']['type'],expected)
 
     def test_index_coverage_rejects_duplicate_bindings(self):
-        entry,_=self.sample()
-        row=dict(key='test',page=51,headwords=['稻倉'],reading='いなぐら',part_of_speech='名')
+        entry=json.loads(Path('docs/evidence/genkai-192-193-joined.json').read_bytes())['extraction']
+        row=dict(key='GENKAI:008917',page=192,headwords=['菊綴'],reading='きくとぢ',part_of_speech='名')
         catalog=dict(sha256='sha',version='test',entries=[row])
-        self.assertEqual(index_coverage([entry],catalog,[51])['matched_keys'],['test'])
-        self.assertEqual(index_coverage([entry,entry],catalog,[51])['matched_keys'],[])
-        self.assertEqual(index_coverage([entry],catalog,[52])['index_entries'],0)
+        self.assertEqual(index_coverage([entry],catalog,[192])['matched_keys'],[row['key']])
+        self.assertEqual(index_coverage([entry,entry],catalog,[192])['matched_keys'],[])
+        self.assertEqual(index_coverage([entry],catalog,[193])['index_entries'],0)
+        other,_=self.sample()
+        other_row=dict(key='test',page=51,headwords=['稻倉'],reading='いなぐら',part_of_speech='名')
+        self.assertEqual(index_coverage([other],dict(catalog,entries=[other_row]),[51])['matched_keys'],[])
 
     def test_section_profiles_contain_only_other_page_examples(self):
         for (pid,n),(path,_,_,example_page,_,_) in SECTIONS.items():
@@ -403,6 +515,25 @@ class PrintedEvidence(unittest.TestCase):
         for text in (raw.replace('(二)',''),raw.replace('(二)','(三)'),raw+'童。'):
             self.assertIsNone(numbered_offsets(text,values))
 
+    def test_annotated_senses_require_exact_intro_and_complete_numbering(self):
+        data = json.loads(Path('config/extraction/genkai-253-section.json').read_bytes())
+        row, = [r for group in data['groups'] for r in group if r['index_id']=='GENKAI:013547']
+        raw, fields = row['quote'], row['fields']
+        pred = dict(extraction_class='entry', extraction_text=raw,
+                    char_interval=dict(start_pos=0, end_pos=len(raw)), attributes=fields)
+        with self.assertRaisesRegex(ValueError, 'attribute_ambiguous'):
+            validate_extraction(pred, raw, framed=True)
+        entry = validate_extraction(pred, raw, framed=True, numbered_alignment=True)
+        second = entry['fields']['definition'][1]
+        self.assertEqual(second['start'], raw.index('(二)') + 3)
+        self.assertEqual(raw[second['start']:second['end']], '馬。馬')
+        for change in [dict(annotations=[]), dict(annotations=['小馬']),
+                       dict(definition=fields['definition'][:-1]),
+                       dict(definition=fields['definition'][::-1])]:
+            with self.assertRaisesRegex(ValueError, 'attribute_ambiguous'):
+                validate_extraction(dict(pred,attributes={**fields, **change}), raw, framed=True,
+                                    numbered_alignment=True)
+
     def test_printed_spelling_only_on_pinned_image_and_row(self):
         from kokusho_etl.langextract.genkai_binding import image_spellings
         pin=json.loads(Path('config/extraction/transcriptions/992954-127-spellings.json').read_bytes())
@@ -417,8 +548,479 @@ class PrintedEvidence(unittest.TestCase):
     def test_genkai_139_preserves_index_and_printed_spellings(self):
         self.check_printed_spellings(139)
 
+    def test_genkai_195_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(195)
+
+    def test_genkai_209_sneeze_boundary_and_two_verb_classes(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_continuation import continuation
+        self.check_printed_spellings(209)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [209]))
+        slots = page['lineage']['slots']
+        self.assertEqual(len(slots), 70)
+        joined = continuation(page)
+        self.assertEqual(joined['index_id'], 'GENKAI:010127')
+        self.assertEqual(joined['parts'][1]['text'], '發ス。クシヤミ。')
+        self.assertEqual([r['box'] for r in joined['parts'][1]['ocr_ranges']], [129])
+        self.assertEqual(slots[0]['headword'], '草餅')
+        self.assertIn(130, slots[0]['ocr_boxes'])
+        self.assertEqual([s['headword'] for s in slots if s['reading']==['くし']],
+                         ['首', '髮', '櫛', '串', '奇'])
+        drafts = image_drafts(209)['entries']
+        for key, expected in [('GENKAI:010162', 'くじき'), ('GENKAI:010163', 'くじくる')]:
+            forms = {f['text'] for f in inflections(drafts[key], 'くじく', {})}
+            self.assertEqual(forms & {'くじき', 'くじくる'}, {expected})
+
+    def test_genkai_208_keeps_both_printed_spellings_in_index_order(self):
+        from kokusho_etl.langextract.genkai_binding import printed_headwords, index_spelling
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [208]))
+        ref = page['lineage']
+        self.assertEqual(len(ref['slots']), 70)
+        image = ref['image_sha256']
+        entry = dict(page=208, key='GENKAI:010108', headwords=['草緑', '苔緑'])
+        self.assertEqual(printed_headwords(entry, image), ['草綠', '苔綠'])
+        self.assertEqual(index_spelling(entry, image, '苔綠'), '苔緑')
+        self.assertEqual(entry['headwords'], ['草緑', '苔緑'])
+        for heads in [['苔緑', '草緑'], ['草緑'], ['草緑', '草緑']]:
+            with self.assertRaises(ValueError):
+                printed_headwords(dict(entry, headwords=heads), image)
+        with self.assertRaises(ValueError):
+            printed_headwords(entry, '0' * 64)
+
+    def test_genkai_207_split_edge_and_different_conjugations(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_homonyms import separate_columns
+        from kokusho_etl.langextract.genkai_reconciliation import review_spec
+        self.check_printed_spellings(207)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [207]))
+        ref = page['lineage']
+        slots = {s['index_id']: s for s in ref['slots']}
+        self.assertEqual(len(slots), 76)
+        self.assertEqual(ref['leading_fragment']['text'], '蔬菜ナド。')
+        self.assertEqual([s['headword'] for s in ref['slots'] if s['reading']==['くくむ']],
+                         ['包','銜','哺'])
+        pair = [slots[k] for k in ('GENKAI:010026','GENKAI:010027')]
+        audit = review_spec(207)['ordered_pairs']['GENKAI:010026']
+        self.assertTrue(separate_columns(pair, audit, ref))
+        for key, value in [('box', 205), ('xyxy', []), ('quote', '')]:
+            bad = copy.deepcopy(audit)
+            bad['split_edge'][1][key] = value
+            self.assertFalse(separate_columns(pair, bad, ref))
+        drafts = image_drafts(207)['entries']
+        for n in [10050,10051,10052]:
+            forms = inflections(drafts[f'GENKAI:{n:06}'], 'くくむ', {})
+            self.assertEqual('くくむる' in [f['text'] for f in forms], n==10052)
+
+    def test_genkai_206_homonyms_ruby_and_foreign_spelling(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from scripts.prepare_genkai_spread import transcription_fields
+        self.check_printed_spellings(206)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [206]))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 56)
+        self.assertEqual([k for k, s in slots.items() if s['hold']],
+                         [f'GENKAI:{n:06}' for n in (9938, 9965, 9971, 9973, 9981)])
+        for n, box in [(9928, 16), (9935, 50), (9941, 119), (9946, 185),
+                       (9946, 63), (9958, 179), (9958, 186), (9978, 301)]:
+            self.assertEqual([k for k, s in slots.items() if box in s['ocr_boxes']],
+                             [f'GENKAI:{n:06}'])
+        drafts = image_drafts(206)['entries']
+        line = Path('config/extraction/transcriptions/992954-206.txt').read_text().splitlines()[34]
+        gloss = drafts['GENKAI:009960']['senses'][0]['original']
+        self.assertIn('Kilo gramme.', gloss)
+        self.assertEqual(transcription_fields(line)[4:], [gloss])
+        self.assertEqual(transcription_fields(line+' ?確認 保留')[4:], [gloss, '?確認 保留'])
+        self.assertEqual([f['text'] for f in inflections(drafts['GENKAI:009978'], 'く', {})],
+                         ['くる', 'くれ', 'こ', 'き', 'こよ'])
+        self.assertTrue(drafts['GENKAI:009972']['quote'].startswith('く五十音圖'))
+
+    def test_genkai_205_gutter_ruby_and_homonyms(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(205)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [205]))
+        self.assertEqual(page['lineage']['leading_fragment']['index_id'], 'GENKAI:009856')
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 69)
+        self.assertEqual([k for k, s in slots.items() if s['hold']],
+                         [f'GENKAI:{n:06}' for n in (9912, 9915, 9920, 9923)])
+        for n, box in [(9862, 51), (9867, 104), (9877, 106), (9888, 172),
+                       (9902, 229), (9915, 293), (9920, 313), (9925, 344)]:
+            self.assertEqual([k for k, s in slots.items() if box in s['ocr_boxes']],
+                             [f'GENKAI:{n:06}'])
+        drafts = image_drafts(205)['entries']
+        self.assertEqual([drafts[f'GENKAI:{n:06}']['senses'][0]['original'][-2:]
+                          for n in (9870, 9871)], ['蟋蟀', '螽斯'])
+        self.assertEqual([[f['text'] for f in inflections(drafts[f'GENKAI:{n:06}'], 'きりぬく', {})]
+                          for n in (9905, 9906)],
+                         [['きりぬけ', 'きりぬか', 'きりぬき'],
+                          ['きりぬくる', 'きりぬくれ', 'きりぬけ', 'きりぬけよ']])
+
+    def test_genkai_204_leading_example_ruby_and_senses(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(204)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [204]))
+        carry = page['lineage']['leading_fragment']
+        self.assertEqual((carry['index_id'], carry['text']), ('GENKAI:009781', 'ン「寢ニー」'))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 75)
+        self.assertEqual([k for k, s in slots.items() if s['hold']],
+                         [f'GENKAI:{n:06}' for n in (9785, 9835, 9840, 9845, 9851, 9856)])
+        for n, box in [(9787, 22), (9788, 26), (9812, 130), (9825, 193),
+                       (9829, 211), (9833, 234), (9846, 329), (9848, 342)]:
+            self.assertEqual([k for k, s in slots.items() if box in s['ocr_boxes']],
+                             [f'GENKAI:{n:06}'])
+        drafts = image_drafts(204)['entries']
+        self.assertEqual([len(drafts[f'GENKAI:{n:06}']['senses']) for n in (9846, 9847, 9848)],
+                         [4, 1, 3])
+        self.assertEqual([f['text'] for f in inflections(drafts['GENKAI:009803'], 'きよむ', {})],
+                         ['きよむる', 'きよむれ', 'きよめ', 'きよめよ'])
+
+    def test_genkai_203_right_edge_ruby_and_homographs(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(203)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [203]))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 86)
+        self.assertEqual([k for k, s in slots.items() if s['hold']], ['GENKAI:009708'])
+        for n, box in [(9696, 1), (9702, 31), (9702, 32), (9704, 45), (9708, 67),
+                       (9722, 136), (9769, 384), (9775, 411), (9776, 416)]:
+            self.assertEqual([k for k, s in slots.items() if box in s['ocr_boxes']],
+                             [f'GENKAI:{n:06}'])
+        drafts = image_drafts(203)['entries']
+        self.assertEqual(len(drafts['GENKAI:009749']['senses']), 6)
+        self.assertEqual([len(drafts[key]['senses']) for key in ('GENKAI:009780', 'GENKAI:009781')], [3, 1])
+        self.assertNotIn('paradigm', drafts['GENKAI:009748'])
+        self.assertEqual([f['text'] for f in inflections(drafts['GENKAI:009771'], 'きよし', {})],
+                         ['きよき', 'きよけれ', 'きよく'])
+
+    def test_genkai_202_left_edge_and_two_verbs_for_kesu(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(202)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [202]))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 81)
+        self.assertEqual([k for k, s in slots.items() if s['hold']], ['GENKAI:009624'])
+        for n, box in [(9668, 279), (9684, 351)]:
+            self.assertIn(box, slots[f'GENKAI:{n:06}']['ocr_boxes'])
+        drafts = image_drafts(202)['entries']
+        for key, reading, expected in [
+                ('GENKAI:009672', 'きやす', ['きやせ', 'きやさ', 'きやし']),
+                ('GENKAI:009689', 'きゆ', ['きゆる', 'きゆれ', 'きえ', 'きえよ'])]:
+            self.assertEqual(slots[key]['headword'], '消')
+            self.assertEqual([f['text'] for f in inflections(drafts[key], reading, {})], expected)
+        self.assertEqual(len(drafts['GENKAI:009689']['senses']), 4)
+
+    def test_genkai_201_homonyms_ruby_and_adjective(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(201)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [201]))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 86)
+        for n, box in [(9536, 27), (9557, 199), (9586, 282), (9603, 370)]:
+            self.assertIn(box, slots[f'GENKAI:{n:06}']['ocr_boxes'])
+            self.assertNotIn(box, slots[f'GENKAI:{n-1:06}']['ocr_boxes'])
+        self.assertEqual(len(slots['GENKAI:009540']['definition']), 3)
+        self.assertEqual(len(slots['GENKAI:009589']['definition']), 4)
+        drafts = image_drafts(201)['entries']
+        self.assertNotIn('paradigm', drafts['GENKAI:009602'])
+        forms = inflections(drafts['GENKAI:009603'], 'ぎやうぎやうし', {})
+        self.assertEqual([f['text'] for f in forms],
+                         ['ぎやうぎやう'+s for s in ('しき', 'しけれ', 'しく')])
+
+    def test_genkai_200_parallel_readings_and_verb_tables(self):
+        from kokusho_etl.genkai_drafts import image_drafts, inflections
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [200]))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 81)
+        for n, first, second in [(9458, '禁色', '近日'), (9465, '今上', '謹上'),
+                                 (9490, '金錢花', '金盞花')]:
+            left, right = [slots[f'GENKAI:{i:06}'] for i in (n, n+1)]
+            self.assertEqual((left['headword'], right['headword']), (first, second))
+            self.assertFalse(set(left['ocr_boxes']).intersection(right['ocr_boxes']))
+        self.assertEqual(len(slots['GENKAI:009490']['definition']), 3)
+        drafts = image_drafts(200)['entries']
+        for key, stem in [('GENKAI:009476', 'きん'), ('GENKAI:009477', 'ぎん')]:
+            forms = inflections(drafts[key], stem+'ず', {})
+            self.assertEqual([f['text'] for f in forms],
+                             [stem+s for s in ('ずる', 'ずれ', 'ぜ', 'じ', 'ぜよ')])
+
+    def test_genkai_199_gutter_tier_breaks_and_repeated_ocr(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(199)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [199]))
+        ref = page['lineage']
+        slots = {s['index_id']: s for s in ref['slots']}
+        self.assertEqual(len(slots), 76)
+        self.assertTrue(slots['GENKAI:009397']['definition'][0].endswith('務メザルヲ得ザル事。'))
+        self.assertEqual(slots['GENKAI:009421']['definition'][1], '轉ジテ、快カラズ思フヿ。「ーニサハル」')
+        self.assertTrue(slots['GENKAI:009431']['definition'][0].endswith('「恐惶ー」'))
+        self.assertEqual(slots['GENKAI:009410']['definition'], ['チカメ。近視眼'])
+        for a, b in [(5, 192), (6, 193), (191, 194), (375, 389)]:
+            start, end, *coords = ref['ocr_regions'][a]
+            left, right, *other = ref['ocr_regions'][b]
+            self.assertEqual(coords, other)
+            self.assertNotEqual(start, left)
+            self.assertEqual(ref['ocr'][start:end], ref['ocr'][left:right])
+            owners = [s for s in slots.values() if {a, b}.intersection(s['ocr_boxes'])]
+            self.assertEqual(len(owners), 1)
+            self.assertTrue({a, b}.issubset(owners[0]['ocr_boxes']))
+        for n, box in [(9415, 215), (9415, 216), (9420, 245), (9439, 346), (9443, 366)]:
+            owners = [key for key, s in slots.items() if box in s['ocr_boxes']]
+            self.assertEqual(owners, [f'GENKAI:{n:06}'])
+
+    def test_genkai_198_kyubun_and_side_readings(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        self.check_printed_spellings(198)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [198]))
+        slots = {s['index_id']: s for s in page['lineage']['slots']}
+        self.assertEqual(len(slots), 88)
+        self.assertEqual(slots['GENKAI:009352']['definition'], ['給料ノ高。'])
+        self.assertEqual(slots['GENKAI:009352']['ocr_boxes'], [183, 184, 185, 182])
+        for n, box in [(9294, 51), (9294, 52), (9297, 76), (9363, 231), (9364, 235)]:
+            owners = [key for key, s in slots.items() if box in s['ocr_boxes']]
+            self.assertEqual(owners, [f'GENKAI:{n:06}'])
+
+    def test_genkai_197_keeps_kihai_columns_separate(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_homonyms import separate_columns
+        from kokusho_etl.langextract.genkai_reconciliation import review_spec
+        self.check_printed_spellings(197)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [197]))
+        ref = page['lineage']
+        pair = [s for s in ref['slots'] if s['headword'] == '氣配']
+        audit = review_spec(197)['ordered_pairs']['GENKAI:009280']
+        self.assertEqual(pair[0]['definition'], ['きくばりニ同ジ。'])
+        self.assertIn('相場', pair[1]['definition'][0])
+        self.assertTrue(separate_columns(pair, audit, ref))
+        self.assertFalse(separate_columns(pair[::-1], audit, ref))
+        self.assertFalse(separate_columns(pair, {}, ref))
+        changed = copy.deepcopy(audit)
+        changed['parallel_glosses'][8]['xyxy'][0] += 1
+        self.assertFalse(separate_columns(pair, changed, ref))
+        self.assertFalse(separate_columns(pair, audit, dict(ref, ocr='')))
+
+    def test_genkai_196_paired_kyudo_keeps_its_own_column(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_binding import load_catalog, distinct_printed_heading
+        self.check_printed_spellings(196)
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [196]))
+        ref = page['lineage']
+        slots = {s['index_id']: s for s in ref['slots']}
+        entries = {e['key']: e for e in load_catalog(profile)['entries'] if e['page'] == 196}
+        keys = ['GENKAI:009192', 'GENKAI:009193']
+        single, paired = (slots[k] for k in keys)
+        self.assertTrue(single['hold'])
+        a, b = paired['start'], paired['end']
+        record = dict(raw_text=page['raw_text'][a:b],
+                      source_segments=[dict(page_id=page['id'], char_start=a, char_end=b)],
+                      fields=dict(headword=[dict(text='急度')], variants=[dict(text='屹度')]),
+                      image_reference=dict(image_sha256=ref['image_sha256'], ocr_boxes=paired['ocr_boxes']))
+        self.assertEqual(distinct_printed_heading(record, keys, entries, page), keys[1])
+        record['fields'].pop('variants')
+        self.assertIsNone(distinct_printed_heading(record, keys, entries, page))
+        self.assertNotIn(265, slots['GENKAI:009195']['ocr_boxes'])
+        self.assertIn(265, slots['GENKAI:009196']['ocr_boxes'])
+        self.assertEqual(slots['GENKAI:009215']['ocr_boxes'][-2:], [384, 385])
+
+    @unittest.skipUnless(Path('data/processed/genkai-992954/302.jpg').exists(), 'needs the 品・科 scan')
+    def test_genkai_302_separates_variant_from_independent_tree_heading(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_binding import load_catalog, distinct_variant_siblings
+        profile = load_profile('genkai')
+        _, (page,) = prepare_section(profile, source_pages(profile, [302]))
+        ref = page['lineage']
+        entries = {e['key']: e for e in load_catalog(profile)['entries'] if e['page'] == 302}
+        keys = ['GENKAI:016790', 'GENKAI:016791']
+        first, second = [s for s in ref['slots'] if s['index_id'] in keys]
+        a, b = first['start'], first['end']
+        record = dict(raw_text=page['raw_text'][a:b],
+                      source_segments=[dict(page_id=page['id'], char_start=a, char_end=b)],
+                      fields=dict(headword=[dict(text='品')], variants=[dict(text='科')]),
+                      image_reference=dict(image_sha256=ref['image_sha256'], ocr_boxes=first['ocr_boxes']))
+        match = {(302, 'しな', '科', entries[keys[0]]['part_of_speech']): keys}
+        def siblings():
+            return distinct_variant_siblings(record, entries[keys[0]], match, entries, page)
+        self.assertEqual(siblings(), {keys[1]})
+        second['ocr_boxes'].append(first['ocr_boxes'][0])
+        self.assertFalse(siblings())
+        second['ocr_boxes'].pop()
+        record['fields']['variants'] = []
+        self.assertFalse(siblings())
+
+    def test_genkai_195_separates_single_headings_from_paired_variants(self):
+        from kokusho_etl.langextract.corpus import load_profile, source_pages
+        from kokusho_etl.langextract.image_page import prepare_section
+        from kokusho_etl.langextract.genkai_binding import load_catalog, distinct_printed_heading
+        profile = load_profile("genkai")
+        _, (page,) = prepare_section(profile, source_pages(profile, [195]))
+        ref = page['lineage']
+        entries = {e['key']: e for e in load_catalog(profile)['entries'] if e['page'] == 195}
+        slots = {s['index_id']: s for s in ref['slots']}
+        paired = 'GENKAI:009136'
+        for key in ('GENKAI:009134', 'GENKAI:009135'):
+            keys = [key, paired]
+            slot = slots[key]
+            a, b = slot['start'], slot['end']
+            record = dict(raw_text=page['raw_text'][a:b],
+                          source_segments=[dict(page_id=page['id'], char_start=a, char_end=b)],
+                          fields=dict(headword=[dict(text=slot['headword'])]),
+                          image_reference=dict(image_sha256=ref['image_sha256'], ocr_boxes=slot['ocr_boxes']))
+            self.assertEqual(distinct_printed_heading(record, keys, entries, page), key)
+            self.assertIsNone(distinct_printed_heading(record, keys[::-1], entries, page))
+            wrong = copy.deepcopy(record)
+            wrong['image_reference']['image_sha256'] = '0' * 64
+            self.assertIsNone(distinct_printed_heading(wrong, keys, entries, page))
+            wrong = copy.deepcopy(record)
+            wrong['fields']['variants'] = [dict(text='吉祥')]
+            self.assertIsNone(distinct_printed_heading(wrong, keys, entries, page))
+            for other in ([], [dict(slots[paired], ocr_boxes=slot['ocr_boxes'])]):
+                altered = dict(page, lineage=dict(ref, slots=[slot, *other]))
+                self.assertIsNone(distinct_printed_heading(record, keys, entries, altered))
+
+    def test_genkai_180_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(180)
+
+    def test_genkai_179_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(179)
+
     def test_genkai_140_preserves_index_and_printed_spellings(self):
         self.check_printed_spellings(140)
+
+    def test_genkai_141_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(141)
+
+    def test_genkai_145_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(145)
+
+    def test_genkai_146_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(146)
+
+    def test_genkai_148_preserves_index_and_printed_spellings(self):
+        self.check_printed_spellings(148)
+
+    def test_genkai_150_preserves_index_and_printed_spellings(self):
+        from kokusho_etl.langextract.genkai_binding import printed_headwords, index_spelling
+        self.check_printed_spellings(150)
+        pin=json.loads(Path('config/extraction/transcriptions/992954-150-spellings.json').read_bytes())
+        row=dict(page=150,key='GENKAI:006040',headwords=['趣','卦'])
+        self.assertEqual(printed_headwords(row,pin['image_sha256']),['趣','赴'])
+        self.assertEqual(index_spelling(row,pin['image_sha256'],'赴'),'卦')
+        self.assertEqual(printed_headwords(dict(row,key='GENKAI:006041'),pin['image_sha256']),['趣','卦'])
+        self.assertEqual(row['headwords'],['趣','卦'])
+
+    def test_genkai_155_and_156_keep_the_original_index(self):
+        from kokusho_etl.langextract.genkai_binding import printed_headwords
+        self.check_printed_spellings(155)
+        self.check_printed_spellings(156)
+        pin=json.loads(Path('config/extraction/transcriptions/992954-156-spellings.json').read_bytes())
+        other=dict(page=156,key='GENKAI:006313',headwords=['慷概'])
+        self.assertEqual(printed_headwords(other,pin['image_sha256']),['慷概'])
+
+    def test_genkai_159_kana_only_index_has_printed_frame(self):
+        from kokusho_etl.langextract.genkai_binding import image_spellings, index_spelling
+        self.check_printed_spellings(159)
+        pin=json.loads(Path('config/extraction/transcriptions/992954-159-spellings.json').read_bytes())
+        row=dict(page=159,key='GENKAI:006558',headwords=['かがりまつ'])
+        self.assertEqual(image_spellings(row,pin['image_sha256']),['かがりまつ','篝松'])
+        self.assertEqual(index_spelling(row,pin['image_sha256'],'篝松'),'かがりまつ')
+        with self.assertRaises(ValueError):
+            image_spellings(dict(row,headwords=['かがりまつ','松']),pin['image_sha256'])
+
+    def test_genkai_177_only_second_kahiwoke_has_missing_frame(self):
+        from kokusho_etl.langextract.genkai_binding import image_spellings
+        self.check_printed_spellings(177)
+        pin=json.loads(Path('config/extraction/transcriptions/992954-177-spellings.json').read_bytes())
+        first=dict(page=177,key='GENKAI:007830',headwords=['貝桶'])
+        self.assertEqual(image_spellings(first,pin['image_sha256']),['貝桶'])
+
+    def test_genkai_178_reply_frame_preserves_kana_index(self):
+        self.check_printed_spellings(178)
+
+    def test_chigyo_keeps_the_printed_kana_and_index_reading_distinct(self):
+        from kokusho_etl.langextract.genkai_binding import printed_reading
+        image = 'b0ab600e7a0d80263252f8b9d35065ec5444674b3a13c2de16b5727cebe08e91'
+        row = dict(key='GENKAI:023324', page=392, headwords=['知行'],
+                   part_of_speech='名', reading='ちぎよう')
+        self.assertEqual(printed_reading(row, image), 'ちぎやう')
+        self.assertEqual(row['reading'], 'ちぎよう')
+        self.assertEqual(printed_reading(row, None), 'ちぎよう')
+        self.assertEqual(printed_reading(dict(row, key='GENKAI:023325'), image), 'ちぎよう')
+        with self.assertRaises(ValueError):
+            printed_reading(row, '0'*64)
+        for change in (dict(page=391), dict(headwords=['持經']), dict(part_of_speech='副'),
+                       dict(reading='ちぎやう')):
+            with self.assertRaises(ValueError):
+                printed_reading(dict(row, **change), image)
+
+    def test_genkai_406_side_reading_does_not_rewrite_other_tsusho(self):
+        from kokusho_etl.langextract.genkai_binding import printed_reading
+        image = '289b29e7cd63cb1084cde876053c551a88aebe8893dca12b0b3767165608ba77'
+        row = dict(key='GENKAI:024234', page=406, headwords=['通商'],
+                   part_of_speech='名', reading='つうしよう')
+        self.assertEqual(printed_reading(row, image), 'つうしやう')
+        self.assertEqual(printed_reading(row, None), 'つうしよう')
+        other = dict(row, key='GENKAI:024236', headwords=['通稱'])
+        self.assertEqual(printed_reading(other, image), 'つうしよう')
+        with self.assertRaises(ValueError):
+            printed_reading(dict(row, headwords=['通稱']), image)
+        with self.assertRaises(ValueError):
+            printed_reading(row, '0' * 64)
+
+    def test_genkai_447_nakayama_reading_is_specific_to_the_scan(self):
+        from kokusho_etl.langextract.genkai_binding import printed_reading
+        image = '798fd627bdd6dadfb5d409a3a5886b476aaaec65477cee92f91fb97b6e71c1f0'
+        row = dict(key='GENKAI:027057', page=447, headwords=['中山菎蒻'],
+                   part_of_speech='名', reading='なかやまごんにやく')
+        self.assertEqual(printed_reading(row, image), 'なかやまどんにやく')
+        self.assertEqual(printed_reading(row, None), 'なかやまごんにやく')
+        with self.assertRaises(ValueError):
+            printed_reading(dict(row, reading='なかやまどんにやく'), image)
+        with self.assertRaises(ValueError):
+            printed_reading(row, '0' * 64)
+
+    def test_genkai_later_printed_and_index_spellings(self):
+        for page in (179, 180, 182, 183, 184, 185):
+            with self.subTest(page=page):
+                self.check_printed_spellings(page)
 
     def check_printed_spellings(self,page):
         from kokusho_etl.langextract.genkai_binding import image_spellings, index_spelling

@@ -1,0 +1,3760 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 475,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-475-1",
+    "image_sha256": "f8a4d9e313099f50bac33f43da8a10d9987d62ba6672ebde88dc13b09612890c",
+    "ocr_sha256": "56798534ab8664614274fc3b0e3b48ce664ff8a9f5c3b55c3f3389a4a5a416e8",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "printed_variants": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "はい(名)【拜】ヲガムヿ。頭ヲ低レテ禮スルヿ。「ーヲ行フ」",
+        "ranges": [
+          [
+            66,
+            94
+          ]
+        ],
+        "xyxy": [
+          4027,
+          403,
+          4083,
+          1245
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028882",
+        "fields": {
+          "headword": [
+            "拜"
+          ],
+          "reading": [
+            "はい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヲガムヿ。頭ヲ低レテ禮スルヿ。「ーヲ行フ」"
+          ]
+        }
+      },
+      {
+        "quote": "はい(名)【盃】〈杯〉サカヅキ。「ーヲ把ル」",
+        "ranges": [
+          [
+            94,
+            110
+          ]
+        ],
+        "xyxy": [
+          3961,
+          400,
+          4025,
+          1001
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028883",
+        "fields": {
+          "headword": [
+            "盃"
+          ],
+          "reading": [
+            "はい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サカヅキ。「ーヲ把ル」"
+          ],
+          "variants": [
+            "杯"
+          ]
+        }
+      },
+      {
+        "quote": "はい(接尾)【杯】水物ヲ器ニ盛レルヲ數フル語。「水一ー」酒三ー」",
+        "ranges": [
+          [
+            110,
+            141
+          ]
+        ],
+        "xyxy": [
+          3841,
+          397,
+          3958,
+          1229
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028884",
+        "fields": {
+          "headword": [
+            "杯"
+          ],
+          "reading": [
+            "はい"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "水物ヲ器ニ盛レルヲ數フル語。「水一ー」酒三ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい(感)應フル聲。唯",
+        "ranges": [
+          [
+            141,
+            153
+          ]
+        ],
+        "xyxy": [
+          3772,
+          403,
+          3849,
+          780
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028885",
+        "fields": {
+          "headword": [
+            "はい"
+          ],
+          "reading": [
+            "はい"
+          ],
+          "part_of_speech": [
+            "感"
+          ],
+          "definition": [
+            "應フル聲。唯"
+          ]
+        }
+      },
+      {
+        "quote": "ばい(名)〔貝ノ音カト云〕螺ノ類、海ニ產ス、春夏ノ交ニ多シ、形、たにしニ似テ、長ク厚ク、黑褐ニシテ旋文アリ、肉、食フベシ。黃螺小甲香兒童、此殼ノ頂尖ヲ碎キ去リテ、獨樂トス、ーごまトイフ。陀螺",
+        "ranges": [
+          [
+            153,
+            247
+          ]
+        ],
+        "xyxy": [
+          3520,
+          403,
+          3787,
+          1235
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028886",
+        "fields": {
+          "headword": [
+            "ばい"
+          ],
+          "reading": [
+            "ばい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔貝ノ音カト云〕螺ノ類、海ニ產ス、春夏ノ交ニ多シ、形、たにしニ似テ、長ク厚ク、黑褐ニシテ旋文アリ、肉、食フベシ。黃螺小甲香兒童、此殼ノ頂尖ヲ碎キ去リテ、獨樂トス、ーごまトイフ。陀螺"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい(名)【倍】物ノ、其數ニ同ジキ程、其數ヲ增スヿ。フタツマシ。バイマシ。一ートイヒ、二ートイフモ同義ナリ。「三ー」四ー」十ー」百ー」",
+        "ranges": [
+          [
+            247,
+            311
+          ]
+        ],
+        "xyxy": [
+          3337,
+          402,
+          3532,
+          1240
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028887",
+        "fields": {
+          "headword": [
+            "倍"
+          ],
+          "reading": [
+            "ばい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "物ノ、其數ニ同ジキ程、其數ヲ增スヿ。フタツマシ。バイマシ。一ートイヒ、二ートイフモ同義ナリ。「三ー」四ー」十ー」百ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい(名)【枚】〓",
+        "ranges": [
+          [
+            311,
+            366
+          ]
+        ],
+        "xyxy": [
+          3151,
+          405,
+          3340,
+          1243
+        ],
+        "location": "右頁上段",
+        "hold": "本文保留",
+        "index_id": "GENKAI:028888",
+        "fields": {
+          "headword": [
+            "枚"
+          ],
+          "reading": [
+            "ばい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ば-い(名)【馬醫】馬ノ病ヲ療スル醫師。伯樂。",
+        "ranges": [
+          [
+            366,
+            388
+          ]
+        ],
+        "xyxy": [
+          3079,
+          402,
+          3151,
+          1110
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028889",
+        "fields": {
+          "headword": [
+            "馬醫"
+          ],
+          "reading": [
+            "ば-い"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "馬ノ病ヲ療スル醫師。伯樂。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-いう(名)【俳優】(一)ワザヲキ。(二)能、狂言、歌舞妓、等ノ役者。",
+        "ranges": [
+          [
+            388,
+            422
+          ]
+        ],
+        "xyxy": [
+          2957,
+          400,
+          3079,
+          1232
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028890",
+        "fields": {
+          "headword": [
+            "俳優"
+          ],
+          "reading": [
+            "はい-いう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ワザヲキ。",
+            "能、狂言、歌舞妓、等ノ役者。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-う(名)【梅雨】〔梅實黃熟ノ候ニテ、黃梅雨ノ義ト云、或云、此候、衣物皆黴ヲ生ズ、黴雨ノ義ナリト〕ツユ。ツユイリ。サミダレ。夏時ノ霖雨ノ名、芒種ノ後、壬ノ日ニ逢フヲ入梅（つゆいり）トシ、夏至ノ後、庚ニ逢フヲ出梅（つゆあけ）トスト云、然レドモ、諸說、區區ナリ、大抵、芒種ノ後、降リ初メテ、凡ソ三十日間ニシテ、雷鳴アリテ絕ユ。",
+        "ranges": [
+          [
+            422,
+            547
+          ],
+          [
+            548,
+            585
+          ]
+        ],
+        "xyxy": [
+          2655,
+          403,
+          4269,
+          2103
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028891",
+        "fields": {
+          "headword": [
+            "梅雨"
+          ],
+          "reading": [
+            "ばい-う"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梅實黃熟ノ候ニテ、黃梅雨ノ義ト云、或云、此候、衣物皆黴ヲ生ズ、黴雨ノ義ナリト〕ツユ。ツユイリ。サミダレ。夏時ノ霖雨ノ名、芒種ノ後、壬ノ日ニ逢フヲ入梅（つゆいり）トシ、夏至ノ後、庚ニ逢フヲ出梅（つゆあけ）トスト云、然レドモ、諸說、區區ナリ、大抵、芒種ノ後、降リ初メテ、凡ソ三十日間ニシテ、雷鳴アリテ絕ユ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-えつ(名)【拜謁】會フヿ、ノ敬語。マミユルヿ。",
+        "ranges": [
+          [
+            585,
+            608
+          ]
+        ],
+        "xyxy": [
+          4086,
+          1268,
+          4152,
+          1994
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028892",
+        "fields": {
+          "headword": [
+            "拜謁"
+          ],
+          "reading": [
+            "はい-えつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "會フヿ、ノ敬語。マミユルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-か(名)【配下】支配ノ下。手下。",
+        "ranges": [
+          [
+            608,
+            625
+          ]
+        ],
+        "xyxy": [
+          4025,
+          1271,
+          4083,
+          1864
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028893",
+        "fields": {
+          "headword": [
+            "配下"
+          ],
+          "reading": [
+            "はい-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "支配ノ下。手下。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-が(名)【拜賀】喜ビ申シノ拜禮。",
+        "ranges": [
+          [
+            625,
+            641
+          ]
+        ],
+        "xyxy": [
+          3963,
+          1271,
+          4027,
+          1853
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028894",
+        "fields": {
+          "headword": [
+            "拜賀"
+          ],
+          "reading": [
+            "はい-が"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "喜ビ申シノ拜禮。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-かい(名)【誹諧】〈俳諧〉(一)和歌ノ一種、狂體ニ詠ムモノト云。又、ー歌。(二)後世、專ラ、連歌ノ發句ナル五七五ノ三句ノミニテ、一首ニ詠ミ成スモノノ稱、因テ、混ジテ、發句トモイフ。",
+        "ranges": [
+          [
+            641,
+            726
+          ]
+        ],
+        "xyxy": [
+          3714,
+          1271,
+          3962,
+          2106
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028895",
+        "fields": {
+          "headword": [
+            "誹諧"
+          ],
+          "reading": [
+            "はい-かい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "和歌ノ一種、狂體ニ詠ムモノト云。又、ー歌。",
+            "後世、專ラ、連歌ノ發句ナル五七五ノ三句ノミニテ、一首ニ詠ミ成スモノノ稱、因テ、混ジテ、發句トモイフ。"
+          ],
+          "variants": [
+            "俳諧"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-がい(名)【沛艾】〔沛艾姿容俊偉貌〕馬ノ勇ミテ騰驤ル狀ニイフ語。「ーノ馬」",
+        "ranges": [
+          [
+            726,
+            762
+          ]
+        ],
+        "xyxy": [
+          3584,
+          1268,
+          3711,
+          2103
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028896",
+        "fields": {
+          "headword": [
+            "沛艾"
+          ],
+          "reading": [
+            "はい-がい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔沛艾姿容俊偉貌〕馬ノ勇ミテ騰驤ル狀ニイフ語。「ーノ馬」"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-かい(名)【媒介】ナカダチ。ナカウド。媒妁。",
+        "ranges": [
+          [
+            762,
+            784
+          ]
+        ],
+        "xyxy": [
+          3524,
+          1273,
+          3581,
+          1980
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028897",
+        "fields": {
+          "headword": [
+            "媒介"
+          ],
+          "reading": [
+            "ばい-かい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ナカダチ。ナカウド。媒妁。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-がく(名)【廢學】學問ヲヤムルヿ。",
+        "ranges": [
+          [
+            784,
+            801
+          ]
+        ],
+        "xyxy": [
+          3456,
+          1268,
+          3517,
+          1853
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028898",
+        "fields": {
+          "headword": [
+            "廢學"
+          ],
+          "reading": [
+            "はい-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "學問ヲヤムルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-かひ(名)賣買ノ訛。ウリカヒ。",
+        "ranges": [
+          [
+            801,
+            820
+          ]
+        ],
+        "xyxy": [
+          3395,
+          1252,
+          3451,
+          1813
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028899",
+        "fields": {
+          "headword": [
+            "ばい-かひ"
+          ],
+          "reading": [
+            "ばい-かひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "賣買ノ訛。ウリカヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-がふ(名)【配合】添ヘ合ハスルヿ。妻アハスルヿ。",
+        "ranges": [
+          [
+            820,
+            842
+          ]
+        ],
+        "xyxy": [
+          3334,
+          1273,
+          3390,
+          2026
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028900",
+        "fields": {
+          "headword": [
+            "配合"
+          ],
+          "reading": [
+            "はい-がふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "添ヘ合ハスルヿ。妻アハスルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-かん(名)【肺肝】肺ト肝ト。心ノ底。「ーニ銘ス」ーヲ摧ク」ーヲ見ヌク」",
+        "ranges": [
+          [
+            842,
+            877
+          ]
+        ],
+        "xyxy": [
+          3192,
+          1271,
+          3329,
+          2103
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028901",
+        "fields": {
+          "headword": [
+            "肺肝"
+          ],
+          "reading": [
+            "はい-かん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "肺ト肝ト。心ノ底。「ーニ銘ス」ーヲ摧ク」ーヲ見ヌク」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-がん(名)【拜顏】會フヿ、ノ敬語。拜面。",
+        "ranges": [
+          [
+            877,
+            896
+          ]
+        ],
+        "xyxy": [
+          3148,
+          1271,
+          3210,
+          1950
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028902",
+        "fields": {
+          "headword": [
+            "拜顏"
+          ],
+          "reading": [
+            "はい-がん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "會フヿ、ノ敬語。拜面。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-き(名)【廢棄】止メ棄ツルヿ。",
+        "ranges": [
+          [
+            896,
+            911
+          ]
+        ],
+        "xyxy": [
+          3082,
+          1273,
+          3143,
+          1799
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028903",
+        "fields": {
+          "headword": [
+            "廢棄"
+          ],
+          "reading": [
+            "はい-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "止メ棄ツルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "パイキン(名)【牌金】親雲上ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            911,
+            931
+          ]
+        ],
+        "xyxy": [
+          3026,
+          1273,
+          3095,
+          1917
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028904",
+        "fields": {
+          "headword": [
+            "牌金"
+          ],
+          "reading": [
+            "パイキン"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "親雲上ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-きやく(名)【賣却】ウリハラフヿ。",
+        "ranges": [
+          [
+            931,
+            948
+          ]
+        ],
+        "xyxy": [
+          2958,
+          1276,
+          3023,
+          1848
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028905",
+        "fields": {
+          "headword": [
+            "賣却"
+          ],
+          "reading": [
+            "ばい-きやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウリハラフヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ぐう(名)【配偶】(一)添ヘアハスルヿ。(二)ツレアヒ。夫婦。",
+        "ranges": [
+          [
+            948,
+            975
+          ]
+        ],
+        "xyxy": [
+          2825,
+          1271,
+          2955,
+          2105
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028906",
+        "fields": {
+          "headword": [
+            "配偶"
+          ],
+          "reading": [
+            "はい-ぐう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "添ヘアハスルヿ。",
+            "ツレアヒ。夫婦。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ぐん(名)【敗軍】軍ノ敗ルルヿ。マケイクサ。",
+        "ranges": [
+          [
+            975,
+            997
+          ]
+        ],
+        "xyxy": [
+          2766,
+          1273,
+          2825,
+          1977
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028907",
+        "fields": {
+          "headword": [
+            "敗軍"
+          ],
+          "reading": [
+            "はい-ぐん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "軍ノ敗ルルヿ。マケイクサ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-くわい(名)【徘徊】ソゾロアリキ。何處ヘトモナク步キマハルヿ。",
+        "ranges": [
+          [
+            997,
+            1028
+          ]
+        ],
+        "xyxy": [
+          2660,
+          1273,
+          2764,
+          2100
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028908",
+        "fields": {
+          "headword": [
+            "徘徊"
+          ],
+          "reading": [
+            "はい-くわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソゾロアリキ。何處ヘトモナク步キマハルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-くわん(名)【稗官】小說ニ同ジ。稗史。「ー野乘」",
+        "ranges": [
+          [
+            1029,
+            1054
+          ]
+        ],
+        "xyxy": [
+          4212,
+          2141,
+          4276,
+          2984
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028909",
+        "fields": {
+          "headword": [
+            "稗官"
+          ],
+          "reading": [
+            "はい-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "小說ニ同ジ。稗史。「ー野乘」"
+          ]
+        }
+      },
+      {
+        "quote": "はい-けい(句)【拜啓】敬ミテ申ス。（手紙ノ語）",
+        "ranges": [
+          [
+            1054,
+            1076
+          ]
+        ],
+        "xyxy": [
+          4151,
+          2144,
+          4214,
+          2858
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028910",
+        "fields": {
+          "headword": [
+            "拜啓"
+          ],
+          "reading": [
+            "はい-けい"
+          ],
+          "part_of_speech": [
+            "句"
+          ],
+          "definition": [
+            "敬ミテ申ス。（手紙ノ語）"
+          ]
+        }
+      },
+      {
+        "quote": "はい-げふ(名)【廢業】職業ヲヤムルヿ。",
+        "ranges": [
+          [
+            1076,
+            1091
+          ]
+        ],
+        "xyxy": [
+          4086,
+          2141,
+          4147,
+          2724
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028911",
+        "fields": {
+          "headword": [
+            "廢業"
+          ],
+          "reading": [
+            "はい-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "職業ヲヤムルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-けん(名)【拜見】見ルヿ、ノ敬語。",
+        "ranges": [
+          [
+            1091,
+            1107
+          ]
+        ],
+        "xyxy": [
+          4027,
+          2144,
+          4083,
+          2721
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028912",
+        "fields": {
+          "headword": [
+            "拜見"
+          ],
+          "reading": [
+            "はい-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "見ルヿ、ノ敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ざい(名)【配劑】藥ノ調合。",
+        "ranges": [
+          [
+            1107,
+            1122
+          ]
+        ],
+        "xyxy": [
+          3961,
+          2141,
+          4026,
+          2660
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028913",
+        "fields": {
+          "headword": [
+            "配劑"
+          ],
+          "reading": [
+            "はい-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "藥ノ調合。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-し(名)【廢止】止ムルヿ。トドムルヿ。",
+        "ranges": [
+          [
+            1122,
+            1142
+          ]
+        ],
+        "xyxy": [
+          3900,
+          2141,
+          3958,
+          2746
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028914",
+        "fields": {
+          "headword": [
+            "廢止"
+          ],
+          "reading": [
+            "はい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "止ムルヿ。トドムルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-し(名)【背子】カラギヌ。",
+        "ranges": [
+          [
+            1142,
+            1156
+          ]
+        ],
+        "xyxy": [
+          3836,
+          2130,
+          3898,
+          2596
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028915",
+        "fields": {
+          "headword": [
+            "背子"
+          ],
+          "reading": [
+            "はい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カラギヌ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-し(名)【稗史】小說ニ同ジ。稗官。",
+        "ranges": [
+          [
+            1156,
+            1174
+          ]
+        ],
+        "xyxy": [
+          3772,
+          2141,
+          3834,
+          2756
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028916",
+        "fields": {
+          "headword": [
+            "稗史"
+          ],
+          "reading": [
+            "はい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "小說ニ同ジ。稗官。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-じ(名)【廢寺】廢レタル寺。",
+        "ranges": [
+          [
+            1174,
+            1190
+          ]
+        ],
+        "xyxy": [
+          3711,
+          2141,
+          3786,
+          2633
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028917",
+        "fields": {
+          "headword": [
+            "廢寺"
+          ],
+          "reading": [
+            "はい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "廢レタル寺。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-し(名)【倍蓰】〔蓰、五倍也〕數ノ幾倍ニモ增スヿ。",
+        "ranges": [
+          [
+            1190,
+            1220
+          ]
+        ],
+        "xyxy": [
+          3594,
+          2141,
+          3708,
+          2979
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028918",
+        "fields": {
+          "headword": [
+            "倍蓰"
+          ],
+          "reading": [
+            "ばい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔蓰、五倍也〕數ノ幾倍ニモ增スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-しつ(名)【廢疾】疾ニ因テ不具ナドトナレルヿ。",
+        "ranges": [
+          [
+            1220,
+            1244
+          ]
+        ],
+        "xyxy": [
+          3523,
+          2141,
+          3581,
+          2915
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028919",
+        "fields": {
+          "headword": [
+            "廢疾"
+          ],
+          "reading": [
+            "はい-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "疾ニ因テ不具ナドトナレルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-じん(名)【廢人】不具ナドニテ、世ニ用ヲナサヌ人。",
+        "ranges": [
+          [
+            1244,
+            1270
+          ]
+        ],
+        "xyxy": [
+          3456,
+          2139,
+          3520,
+          2968
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028920",
+        "fields": {
+          "headword": [
+            "廢人"
+          ],
+          "reading": [
+            "はい-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "不具ナドニテ、世ニ用ヲナサヌ人。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-しん(名)【陪臣】諸侯ノ臣ヲ、天子ノ朝ニ稱スル語。臣ノ臣。マタモノ。家臣。",
+        "ranges": [
+          [
+            1270,
+            1308
+          ]
+        ],
+        "xyxy": [
+          3337,
+          2141,
+          3454,
+          2971
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028921",
+        "fields": {
+          "headword": [
+            "陪臣"
+          ],
+          "reading": [
+            "ばい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "諸侯ノ臣ヲ、天子ノ朝ニ稱スル語。臣ノ臣。マタモノ。家臣。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-しんくわん(名)【陪審官】裁判ニ立チ合フ職。",
+        "ranges": [
+          [
+            1308,
+            1329
+          ]
+        ],
+        "xyxy": [
+          3269,
+          2143,
+          3332,
+          2947
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028922",
+        "fields": {
+          "headword": [
+            "陪審官"
+          ],
+          "reading": [
+            "ばい-しんくわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "裁判ニ立チ合フ職。"
+          ]
+        }
+      },
+      {
+        "quote": "は-いしや(名)【齒醫者】齒ノ病ヲ療スル醫師。牙醫",
+        "ranges": [
+          [
+            1329,
+            1352
+          ]
+        ],
+        "xyxy": [
+          3210,
+          2144,
+          3273,
+          2971
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028923",
+        "fields": {
+          "headword": [
+            "齒醫者"
+          ],
+          "reading": [
+            "は-いしや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "齒ノ病ヲ療スル醫師。牙醫"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-しや(名)【拜謝】辱ナシト禮ヲ述ブルヿ。",
+        "ranges": [
+          [
+            1352,
+            1373
+          ]
+        ],
+        "xyxy": [
+          3148,
+          2141,
+          3210,
+          2854
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028924",
+        "fields": {
+          "headword": [
+            "拜謝"
+          ],
+          "reading": [
+            "はい-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "辱ナシト禮ヲ述ブルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-しやく(名)【拜借】借ルヿ、ノ敬語。",
+        "ranges": [
+          [
+            1373,
+            1392
+          ]
+        ],
+        "xyxy": [
+          3087,
+          2144,
+          3146,
+          2756
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028925",
+        "fields": {
+          "headword": [
+            "拜借"
+          ],
+          "reading": [
+            "はい-しやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "借ルヿ、ノ敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-しやく(名)【杯酌】サカモリ。酒宴。",
+        "ranges": [
+          [
+            1392,
+            1412
+          ]
+        ],
+        "xyxy": [
+          3021,
+          2146,
+          3080,
+          2756
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028926",
+        "fields": {
+          "headword": [
+            "杯酌"
+          ],
+          "reading": [
+            "はい-しやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サカモリ。酒宴。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-しやく(名)【媒妁】ナカダチ。ナカウド。媒介。",
+        "ranges": [
+          [
+            1412,
+            1437
+          ]
+        ],
+        "xyxy": [
+          2960,
+          2144,
+          3024,
+          2885
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028927",
+        "fields": {
+          "headword": [
+            "媒妁"
+          ],
+          "reading": [
+            "ばい-しやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ナカダチ。ナカウド。媒介。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-じゆ(名)【拜受】受ケイタダクヿ。頂戴。",
+        "ranges": [
+          [
+            1437,
+            1458
+          ]
+        ],
+        "xyxy": [
+          2894,
+          2141,
+          2957,
+          2833
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028928",
+        "fields": {
+          "headword": [
+            "拜受"
+          ],
+          "reading": [
+            "はい-じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "受ケイタダクヿ。頂戴。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-じゆう(名)【陪從】ツキシタガフヿ。供ヲスルヿ。",
+        "ranges": [
+          [
+            1458,
+            1484
+          ]
+        ],
+        "xyxy": [
+          2827,
+          2141,
+          2891,
+          2907
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028929",
+        "fields": {
+          "headword": [
+            "陪從"
+          ],
+          "reading": [
+            "ばい-じゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツキシタガフヿ。供ヲスルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-しゆつ(名)【輩出】打續キテ出デ來ルヿ。「人才ー」",
+        "ranges": [
+          [
+            1484,
+            1508
+          ]
+        ],
+        "xyxy": [
+          2764,
+          2141,
+          2822,
+          2972
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028930",
+        "fields": {
+          "headword": [
+            "輩出"
+          ],
+          "reading": [
+            "はい-しゆつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "打續キテ出デ來ルヿ。「人才ー」"
+          ]
+        }
+      },
+      {
+        "quote": "はい-しよ(名)【配所】配流ノ地。流罪ノ地。「願ハクハ、罪無クシテ、ーノ月ヲ見ム」謫地",
+        "ranges": [
+          [
+            1508,
+            1534
+          ],
+          [
+            1535,
+            1550
+          ]
+        ],
+        "xyxy": [
+          2411,
+          442,
+          2705,
+          2960
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028931",
+        "fields": {
+          "headword": [
+            "配所"
+          ],
+          "reading": [
+            "はい-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "配流ノ地。流罪ノ地。「願ハクハ、罪無クシテ、ーノ月ヲ見ム」謫地"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-しよう(名)【拜承】ウケタマハルヿ。",
+        "ranges": [
+          [
+            1550,
+            1569
+          ]
+        ],
+        "xyxy": [
+          2341,
+          400,
+          2410,
+          991
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028932",
+        "fields": {
+          "headword": [
+            "拜承"
+          ],
+          "reading": [
+            "はい-しよう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウケタマハルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-じよう(名)【陪乘】貴人ノ車ニ合乘スルヿ。",
+        "ranges": [
+          [
+            1569,
+            1589
+          ]
+        ],
+        "xyxy": [
+          2283,
+          403,
+          2342,
+          1134
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028933",
+        "fields": {
+          "headword": [
+            "陪乘"
+          ],
+          "reading": [
+            "ばい-じよう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "貴人ノ車ニ合乘スルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-しよく(名)【陪食】食事ノ相伴。",
+        "ranges": [
+          [
+            1589,
+            1604
+          ]
+        ],
+        "xyxy": [
+          2225,
+          403,
+          2287,
+          993
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028934",
+        "fields": {
+          "headword": [
+            "陪食"
+          ],
+          "reading": [
+            "ばい-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "食事ノ相伴。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-す(自動・不規・二)【配】齊シクテアリ。當ル。「其德、天地ニー」",
+        "ranges": [
+          [
+            1604,
+            1655
+          ]
+        ],
+        "xyxy": [
+          2100,
+          405,
+          2227,
+          1224
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028935",
+        "fields": {
+          "headword": [
+            "配"
+          ],
+          "reading": [
+            "はい-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "齊シクテアリ。當ル。「其德、天地ニー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-す(他動・不規・二)【配】(一)クバル。添ヘ合ハス。(二)連レ添ハス。妻アハス。",
+        "ranges": [
+          [
+            1655,
+            1710
+          ]
+        ],
+        "xyxy": [
+          1962,
+          405,
+          2103,
+          1221
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028936",
+        "fields": {
+          "headword": [
+            "配"
+          ],
+          "reading": [
+            "はい-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "クバル。添ヘ合ハス。",
+            "連レ添ハス。妻アハス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-す(他動・不規・二)【廢】止ムル。棄ツ。不用トス。",
+        "ranges": [
+          [
+            1710,
+            1750
+          ]
+        ],
+        "xyxy": [
+          1850,
+          408,
+          1975,
+          1234
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028937",
+        "fields": {
+          "headword": [
+            "廢"
+          ],
+          "reading": [
+            "はい-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "止ムル。棄ツ。不用トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-す(他動・不規・二)【拜】(一)ヲガム。頭ヲ低レテ禮ス。(二)將軍ノ官ニ任ズ。（任ズノ條、見合ハスベシ）",
+        "ranges": [
+          [
+            1750,
+            1817
+          ]
+        ],
+        "xyxy": [
+          1657,
+          408,
+          1850,
+          1242
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028938",
+        "fields": {
+          "headword": [
+            "拜"
+          ],
+          "reading": [
+            "はい-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "ヲガム。頭ヲ低レテ禮ス。",
+            "將軍ノ官ニ任ズ。（任ズノ條、見合ハスベシ）"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-す(自動・不規・二)【倍】二ツ增シニナル。",
+        "ranges": [
+          [
+            1817,
+            1854
+          ]
+        ],
+        "xyxy": [
+          1532,
+          410,
+          1662,
+          1237
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028939",
+        "fields": {
+          "headword": [
+            "倍"
+          ],
+          "reading": [
+            "ばい-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "二ツ增シニナル。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-す(自動・不規・二)【陪】附キ從フ。伺候ス。",
+        "ranges": [
+          [
+            1854,
+            1891
+          ]
+        ],
+        "xyxy": [
+          1402,
+          410,
+          1529,
+          1233
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028940",
+        "fields": {
+          "headword": [
+            "陪"
+          ],
+          "reading": [
+            "ばい-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "附キ從フ。伺候ス。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-すう(名)【拜趨】走リ趣クヿ、ノ敬語。參上。",
+        "ranges": [
+          [
+            1891,
+            1912
+          ]
+        ],
+        "xyxy": [
+          1335,
+          410,
+          1393,
+          1163
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028941",
+        "fields": {
+          "headword": [
+            "拜趨"
+          ],
+          "reading": [
+            "はい-すう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "走リ趣クヿ、ノ敬語。參上。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ずみ(名)【掃墨】〔はきずみノ音便、俗、誤テ、灰墨ト記ス〕胡麻油、菜種油ノ油煙ヲ掃キ落シテ取リタルモノ、膠ニ和シテ墨ヲ製シ、又ハ、漆、澁、ナドニ和シテ塗料トス。一名、油煙墨。極メテ輕ケレバ藥店ニテハ、輕目ノ名モアリ。又、松ノ材ヲ燒キテ取ルモノアリ、下品トス、サレド、藥用ニハ、松烟ナルヲ良シトスト云。",
+        "ranges": [
+          [
+            1912,
+            2057
+          ]
+        ],
+        "xyxy": [
+          905,
+          410,
+          1331,
+          1243
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028942",
+        "fields": {
+          "headword": [
+            "掃墨"
+          ],
+          "reading": [
+            "はい-ずみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔はきずみノ音便、俗、誤テ、灰墨ト記ス〕胡麻油、菜種油ノ油煙ヲ掃キ落シテ取リタルモノ、膠ニ和シテ墨ヲ製シ、又ハ、漆、澁、ナドニ和シテ塗料トス。一名、油煙墨。極メテ輕ケレバ藥店ニテハ、輕目ノ名モアリ。又、松ノ材ヲ燒キテ取ルモノアリ、下品トス、サレド、藥用ニハ、松烟ナルヲ良シトスト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-せい(名)【陪星】衞星ニ同ジ。",
+        "ranges": [
+          [
+            2057,
+            2074
+          ]
+        ],
+        "xyxy": [
+          831,
+          410,
+          900,
+          969
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:028943",
+        "fields": {
+          "headword": [
+            "陪星"
+          ],
+          "reading": [
+            "ばい-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "衞星ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-せき(名)【敗績】敗北ニ同ジ。マケイクサ。",
+        "ranges": [
+          [
+            2075,
+            2097
+          ]
+        ],
+        "xyxy": [
+          2415,
+          1270,
+          2469,
+          1967
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028944",
+        "fields": {
+          "headword": [
+            "敗績"
+          ],
+          "reading": [
+            "はい-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "敗北ニ同ジ。マケイクサ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-せき(名)【排斥】押シテ退クルヿ。",
+        "ranges": [
+          [
+            2097,
+            2115
+          ]
+        ],
+        "xyxy": [
+          2352,
+          1268,
+          2424,
+          1862
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028945",
+        "fields": {
+          "headword": [
+            "排斥"
+          ],
+          "reading": [
+            "はい-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "押シテ退クルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-せき(名)【陪席】尊上ノ席ニ列ナルヿ。",
+        "ranges": [
+          [
+            2115,
+            2135
+          ]
+        ],
+        "xyxy": [
+          2289,
+          1270,
+          2355,
+          1927
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028946",
+        "fields": {
+          "headword": [
+            "陪席"
+          ],
+          "reading": [
+            "ばい-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "尊上ノ席ニ列ナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-せつ(名)【排泄】體ヨリ漏ラシ出スヿ。（吐瀉ナド）",
+        "ranges": [
+          [
+            2135,
+            2161
+          ]
+        ],
+        "xyxy": [
+          2232,
+          1270,
+          2291,
+          2103
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028947",
+        "fields": {
+          "headword": [
+            "排泄"
+          ],
+          "reading": [
+            "はい-せつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "體ヨリ漏ラシ出スヿ。（吐瀉ナド）"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ぜつ(名)【廢絶】スタレヤムヿ。",
+        "ranges": [
+          [
+            2161,
+            2178
+          ]
+        ],
+        "xyxy": [
+          2168,
+          1272,
+          2233,
+          1788
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028948",
+        "fields": {
+          "headword": [
+            "廢絶"
+          ],
+          "reading": [
+            "はい-ぜつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スタレヤムヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-せん(名)【盃洗】サカヅキアラヒ。",
+        "ranges": [
+          [
+            2178,
+            2196
+          ]
+        ],
+        "xyxy": [
+          2103,
+          1272,
+          2168,
+          1842
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028949",
+        "fields": {
+          "headword": [
+            "盃洗"
+          ],
+          "reading": [
+            "はい-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サカヅキアラヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ぜん(名)【陪膳】供御ヲ奉ル時ニ伺候スル人。",
+        "ranges": [
+          [
+            2196,
+            2219
+          ]
+        ],
+        "xyxy": [
+          2043,
+          1273,
+          2121,
+          2058
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028950",
+        "fields": {
+          "headword": [
+            "陪膳"
+          ],
+          "reading": [
+            "はい-ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "供御ヲ奉ル時ニ伺候スル人。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ぜん(名)【配膳】膳部ヲ客ニ配リ供フルヿ。",
+        "ranges": [
+          [
+            2219,
+            2241
+          ]
+        ],
+        "xyxy": [
+          1983,
+          1273,
+          2047,
+          2017
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028951",
+        "fields": {
+          "headword": [
+            "配膳"
+          ],
+          "reading": [
+            "はい-ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "膳部ヲ客ニ配リ供フルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ぜん(副)【沛然】廣大ナル狀ニイフ語。",
+        "ranges": [
+          [
+            2241,
+            2260
+          ]
+        ],
+        "xyxy": [
+          1918,
+          1275,
+          1981,
+          1930
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028952",
+        "fields": {
+          "headword": [
+            "沛然"
+          ],
+          "reading": [
+            "はい-ぜん"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "廣大ナル狀ニイフ語。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-そ(名)【敗訴】訴訟ニ負ケタルヿ。負ケ公事。",
+        "ranges": [
+          [
+            2260,
+            2282
+          ]
+        ],
+        "xyxy": [
+          1854,
+          1275,
+          1921,
+          2047
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028953",
+        "fields": {
+          "headword": [
+            "敗訴"
+          ],
+          "reading": [
+            "はい-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "訴訟ニ負ケタルヿ。負ケ公事。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-そう(名)【敗走】戰ニ敗レテ逃グルヿ。敗北。",
+        "ranges": [
+          [
+            2282,
+            2305
+          ]
+        ],
+        "xyxy": [
+          1789,
+          1273,
+          1856,
+          2014
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028954",
+        "fields": {
+          "headword": [
+            "敗走"
+          ],
+          "reading": [
+            "はい-そう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "戰ニ敗レテ逃グルヿ。敗北。"
+          ]
+        }
+      },
+      {
+        "quote": "ばいた(名)夜發ニ同ジ。",
+        "ranges": [
+          [
+            2305,
+            2318
+          ]
+        ],
+        "xyxy": [
+          1731,
+          1260,
+          1789,
+          1676
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028955",
+        "fields": {
+          "headword": [
+            "ばいた"
+          ],
+          "reading": [
+            "ばいた"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "夜發ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-たい(名)【胚胎】ミゴモルヿ。ネザスヿ。",
+        "ranges": [
+          [
+            2318,
+            2339
+          ]
+        ],
+        "xyxy": [
+          1659,
+          1274,
+          1726,
+          1898
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028956",
+        "fields": {
+          "headword": [
+            "胚胎"
+          ],
+          "reading": [
+            "はい-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ミゴモルヿ。ネザスヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-だい(名)【廢帝】位ヨリ廢セラレ給ヘル帝。",
+        "ranges": [
+          [
+            2339,
+            2360
+          ]
+        ],
+        "xyxy": [
+          1598,
+          1276,
+          1660,
+          1984
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028957",
+        "fields": {
+          "headword": [
+            "廢帝"
+          ],
+          "reading": [
+            "はい-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "位ヨリ廢セラレ給ヘル帝。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-たう(名)【配當】クバリアツルヿ。ワリワタシ。配分。",
+        "ranges": [
+          [
+            2360,
+            2385
+          ]
+        ],
+        "xyxy": [
+          1532,
+          1276,
+          1600,
+          2067
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028958",
+        "fields": {
+          "headword": [
+            "配當"
+          ],
+          "reading": [
+            "はい-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クバリアツルヿ。ワリワタシ。配分。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-たう(名)【佩刀】〓",
+        "ranges": [
+          [
+            2385,
+            2405
+          ]
+        ],
+        "xyxy": [
+          1471,
+          1279,
+          1531,
+          2042
+        ],
+        "location": "左頁中段",
+        "hold": "本文保留",
+        "index_id": "GENKAI:028959",
+        "fields": {
+          "headword": [
+            "佩刀"
+          ],
+          "reading": [
+            "はい-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      },
+      {
+        "quote": "はい-たう(名)【廢刀】〓",
+        "ranges": [
+          [
+            2405,
+            2421
+          ]
+        ],
+        "xyxy": [
+          1402,
+          1279,
+          1464,
+          1859
+        ],
+        "location": "左頁中段",
+        "hold": "本文保留",
+        "index_id": "GENKAI:028960",
+        "fields": {
+          "headword": [
+            "廢刀"
+          ],
+          "reading": [
+            "はい-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-だか(名)【鷂】はしだかノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2421,
+            2438
+          ]
+        ],
+        "xyxy": [
+          1346,
+          1281,
+          1403,
+          1893
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028961",
+        "fields": {
+          "headword": [
+            "鷂"
+          ],
+          "reading": [
+            "はい-だか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "はしだかノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-たつ(名)【配達】クバリトドクルヿ。",
+        "ranges": [
+          [
+            2438,
+            2455
+          ]
+        ],
+        "xyxy": [
+          1275,
+          1278,
+          1341,
+          1858
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028962",
+        "fields": {
+          "headword": [
+            "配達"
+          ],
+          "reading": [
+            "はい-たつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クバリトドクルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-だて(名)【膝甲】〓",
+        "ranges": [
+          [
+            2455,
+            2489
+          ]
+        ],
+        "xyxy": [
+          1156,
+          1282,
+          1286,
+          2120
+        ],
+        "location": "左頁中段",
+        "hold": "本文保留",
+        "index_id": "GENKAI:028963",
+        "fields": {
+          "headword": [
+            "膝甲"
+          ],
+          "reading": [
+            "はい-だて"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〓"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "バイタラ-えふ(名)【貝多羅葉】梵語、又ベイタラ。天竺ノ多羅樹（其條ヲ見ヨ）ノ葉、其國ニテ、此葉ヲ切リテ、紙ニ代ヘ、針ニテ經文ヲ刻リツク、葉ノ長サ四五尺、幅五六寸、固ク厚ク、二ツニ折レテ、萬年靑ノ葉ノ如ク、淡褐色ニシテ光ル、葉ノ背ノ中心ニ、一條ノ竪筋アリテ、高ク出デテ、方形ナリ。",
+        "ranges": [
+          [
+            2489,
+            2607
+          ],
+          [
+            2608,
+            2624
+          ]
+        ],
+        "xyxy": [
+          846,
+          1287,
+          2475,
+          2660
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:028964",
+        "fields": {
+          "headword": [
+            "貝多羅葉"
+          ],
+          "reading": [
+            "バイタラ-えふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "梵語、又ベイタラ。天竺ノ多羅樹（其條ヲ見ヨ）ノ葉、其國ニテ、此葉ヲ切リテ、紙ニ代ヘ、針ニテ經文ヲ刻リツク、葉ノ長サ四五尺、幅五六寸、固ク厚ク、二ツニ折レテ、萬年靑ノ葉ノ如ク、淡褐色ニシテ光ル、葉ノ背ノ中心ニ、一條ノ竪筋アリテ、高ク出デテ、方形ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ち(名)【配置】クバリツケテオクヿ。テクバリ。",
+        "ranges": [
+          [
+            2624,
+            2648
+          ]
+        ],
+        "xyxy": [
+          2365,
+          2139,
+          2427,
+          2833
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028965",
+        "fields": {
+          "headword": [
+            "配置"
+          ],
+          "reading": [
+            "はい-ち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "クバリツケテオクヿ。テクバリ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ちやう(名)【拜聽】聽クヿ、ノ敬語。",
+        "ranges": [
+          [
+            2648,
+            2668
+          ]
+        ],
+        "xyxy": [
+          2299,
+          2141,
+          2364,
+          2751
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028966",
+        "fields": {
+          "headword": [
+            "拜聽"
+          ],
+          "reading": [
+            "はい-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "聽クヿ、ノ敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ちやう(名)【蠅帳】はへちやうノ轉。",
+        "ranges": [
+          [
+            2668,
+            2687
+          ]
+        ],
+        "xyxy": [
+          2246,
+          2141,
+          2296,
+          2758
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028967",
+        "fields": {
+          "headword": [
+            "蠅帳"
+          ],
+          "reading": [
+            "はい-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "はへちやうノ轉。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ばい-ぢよ(名)【賣女】アソビ。遊女。賣人。",
+        "ranges": [
+          [
+            2687,
+            2707
+          ]
+        ],
+        "xyxy": [
+          2180,
+          2143,
+          2245,
+          2774
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028968",
+        "fields": {
+          "headword": [
+            "賣女"
+          ],
+          "reading": [
+            "ばい-ぢよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アソビ。遊女。賣人。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-てい(名)【拜呈】贈ルヿ、ノ敬語。進上。",
+        "ranges": [
+          [
+            2707,
+            2727
+          ]
+        ],
+        "xyxy": [
+          2116,
+          2141,
+          2185,
+          2838
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028969",
+        "fields": {
+          "headword": [
+            "拜呈"
+          ],
+          "reading": [
+            "はい-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "贈ルヿ、ノ敬語。進上。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-てう(名)【廢朝】主上ノ、御惱又ハ御障ハリナドニテ、朝政ニ臨マセラレヌヿ。又、輟朝。又、臨御モナク、諸司モ政ヲトドムル事アルヲ、廢務トイフ。",
+        "ranges": [
+          [
+            2727,
+            2797
+          ]
+        ],
+        "xyxy": [
+          1931,
+          2144,
+          2129,
+          2977
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028970",
+        "fields": {
+          "headword": [
+            "廢朝"
+          ],
+          "reading": [
+            "はい-てう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "主上ノ、御惱又ハ御障ハリナドニテ、朝政ニ臨マセラレヌヿ。又、輟朝。又、臨御モナク、諸司モ政ヲトドムル事アルヲ、廢務トイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-てん(名)【廢典】廢レタル儀式。",
+        "ranges": [
+          [
+            2797,
+            2813
+          ]
+        ],
+        "xyxy": [
+          1864,
+          2144,
+          1930,
+          2717
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028971",
+        "fields": {
+          "headword": [
+            "廢典"
+          ],
+          "reading": [
+            "はい-てん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "廢レタル儀式。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-でん(名)【拜殿】神社ノ前ニ設ケテアル拜禮ヲ行フ殿。",
+        "ranges": [
+          [
+            2813,
+            2839
+          ]
+        ],
+        "xyxy": [
+          1741,
+          2144,
+          1871,
+          2977
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028972",
+        "fields": {
+          "headword": [
+            "拜殿"
+          ],
+          "reading": [
+            "はい-でん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "神社ノ前ニ設ケテアル拜禮ヲ行フ殿。"
+          ]
+        }
+      },
+      {
+        "quote": "はいと(名)【隼人】はやびとノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2839,
+            2857
+          ]
+        ],
+        "xyxy": [
+          1672,
+          2148,
+          1737,
+          2761
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028973",
+        "fields": {
+          "headword": [
+            "隼人"
+          ],
+          "reading": [
+            "はいと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "はやびとノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-どく(名)【拜讀】讀ムヿ、ノ敬語。",
+        "ranges": [
+          [
+            2857,
+            2871
+          ]
+        ],
+        "xyxy": [
+          1609,
+          2147,
+          1679,
+          2729
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028974",
+        "fields": {
+          "headword": [
+            "拜讀"
+          ],
+          "reading": [
+            "はい-どく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "讀ムヿ、ノ敬語。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-とく(名)【賣得】賣リテ得タル利分。",
+        "ranges": [
+          [
+            2871,
+            2887
+          ]
+        ],
+        "xyxy": [
+          1542,
+          2149,
+          1610,
+          2804
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028975",
+        "fields": {
+          "headword": [
+            "賣得"
+          ],
+          "reading": [
+            "ばい-とく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "賣リテ得タル利分。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-どく(名)【黴毒】〈梅毒〉タウガサ。カサ。サウドク。一種ノ瘡ノ名、多クハ、交接ヨリ傳遷シテ、陰部ヨリ病ム、下疳、便毒等ノ別アリ。",
+        "ranges": [
+          [
+            2887,
+            2947
+          ]
+        ],
+        "xyxy": [
+          1354,
+          2147,
+          1545,
+          2979
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028976",
+        "fields": {
+          "headword": [
+            "黴毒"
+          ],
+          "reading": [
+            "ばい-どく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タウガサ。カサ。サウドク。一種ノ瘡ノ名、多クハ、交接ヨリ傳遷シテ、陰部ヨリ病ム、下疳、便毒等ノ別アリ。"
+          ],
+          "variants": [
+            "梅毒"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-とり(名)蠅捕ノ轉、かまきりニ同ジ。",
+        "ranges": [
+          [
+            2947,
+            2966
+          ]
+        ],
+        "xyxy": [
+          1295,
+          2152,
+          1354,
+          2798
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028977",
+        "fields": {
+          "headword": [
+            "はい-とり"
+          ],
+          "reading": [
+            "はい-とり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "蠅捕ノ轉、かまきりニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-にん(名)【賣人】賣女ニ同ジ。",
+        "ranges": [
+          [
+            2966,
+            2981
+          ]
+        ],
+        "xyxy": [
+          1226,
+          2149,
+          1291,
+          2703
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028978",
+        "fields": {
+          "headword": [
+            "賣人"
+          ],
+          "reading": [
+            "ばい-にん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "賣女ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ばい-ばい(名)【賣買】ウリカヒ。アキナヒ。",
+        "ranges": [
+          [
+            2981,
+            3001
+          ]
+        ],
+        "xyxy": [
+          1168,
+          2152,
+          1226,
+          2753
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028979",
+        "fields": {
+          "headword": [
+            "賣買"
+          ],
+          "reading": [
+            "ばい-ばい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウリカヒ。アキナヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ばん(名)【杯盤】酒席ノ上ノ杯ト皿鉢ト。「ー狼藉」",
+        "ranges": [
+          [
+            3001,
+            3026
+          ]
+        ],
+        "xyxy": [
+          1049,
+          2155,
+          1166,
+          2971
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028980",
+        "fields": {
+          "headword": [
+            "杯盤"
+          ],
+          "reading": [
+            "はい-ばん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酒席ノ上ノ杯ト皿鉢ト。「ー狼藉」"
+          ]
+        }
+      },
+      {
+        "quote": "はい-びやう(名)【肺病】肺ニ起ル病。ラウシヤウ。",
+        "ranges": [
+          [
+            3026,
+            3050
+          ]
+        ],
+        "xyxy": [
+          982,
+          2152,
+          1046,
+          2885
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028981",
+        "fields": {
+          "headword": [
+            "肺病"
+          ],
+          "reading": [
+            "はい-びやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "肺ニ起ル病。ラウシヤウ。"
+          ]
+        }
+      },
+      {
+        "quote": "はい-ふ(名)【配賦】ワリツケ。ワリワタシ。配分。",
+        "ranges": [
+          [
+            3050,
+            3073
+          ]
+        ],
+        "xyxy": [
+          919,
+          2152,
+          980,
+          2841
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028982",
+        "fields": {
+          "headword": [
+            "配賦"
+          ],
+          "reading": [
+            "はい-ふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ワリツケ。ワリワタシ。配分。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "はい-ぶつ(名)【廢物】スタレモノ。",
+        "ranges": [
+          [
+            3073,
+            3088
+          ]
+        ],
+        "xyxy": [
+          851,
+          2151,
+          919,
+          2637
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:028983",
+        "fields": {
+          "headword": [
+            "廢物"
+          ],
+          "reading": [
+            "はい-ぶつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スタレモノ。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "はい(名)【拜】ヲガムヿ。頭ヲ低レテ禮スルヿ。「ーヲ行フ」はい(名)【盃】〈杯〉サカヅキ。「ーヲ把ル」はい(接尾)【杯】水物ヲ器ニ盛レルヲ數フル語。「水一ー」酒三ー」",
+    "はい(感)應フル聲。唯ばい(名)〔貝ノ音カト云〕螺ノ類、海ニ產ス、春夏ノ交ニ多シ、形、たにしニ似テ、長ク厚ク、黑褐ニシテ旋文アリ、肉、食フベシ。黃螺小甲香兒童、此殼ノ頂尖ヲ碎キ去リテ、獨樂トス、ーごまトイフ。陀螺",
+    "ばい(名)【倍】物ノ、其數ニ同ジキ程、其數ヲ增スヿ。フタツマシ。バイマシ。一ートイヒ、二ートイフモ同義ナリ。「三ー」四ー」十ー」百ー」",
+    "ばい(名)【枚】〓",
+    "ば-い(名)【馬醫】馬ノ病ヲ療スル醫師。伯樂。",
+    "はい-いう(名)【俳優】(一)ワザヲキ。(二)能、狂言、歌舞妓、等ノ役者。",
+    "ばい-う(名)【梅雨】〔梅實黃熟ノ候ニテ、黃梅雨ノ義ト云、或云、此候、衣物皆黴ヲ生ズ、黴雨ノ義ナリト〕ツユ。ツユイリ。サミダレ。夏時ノ霖雨ノ名、芒種ノ後、壬ノ日ニ逢フヲ入梅（つゆいり）トシ、夏至ノ後、庚ニ逢フヲ出梅（つゆあけ）トスト云、然レドモ、諸說、區區ナリ、大抵、芒種ノ後、降リ初メテ、凡ソ三十日間ニシテ、雷鳴アリテ絕ユ。",
+    "はい-えつ(名)【拜謁】會フヿ、ノ敬語。マミユルヿ。はい-か(名)【配下】支配ノ下。手下。はい-が(名)【拜賀】喜ビ申シノ拜禮。",
+    "はい-かい(名)【誹諧】〈俳諧〉(一)和歌ノ一種、狂體ニ詠ムモノト云。又、ー歌。(二)後世、專ラ、連歌ノ發句ナル五七五ノ三句ノミニテ、一首ニ詠ミ成スモノノ稱、因テ、混ジテ、發句トモイフ。",
+    "はい-がい(名)【沛艾】〔沛艾姿容俊偉貌〕馬ノ勇ミテ騰驤ル狀ニイフ語。「ーノ馬」ばい-かい(名)【媒介】ナカダチ。ナカウド。媒妁。はい-がく(名)【廢學】學問ヲヤムルヿ。",
+    "ばい-かひ(名)賣買ノ訛。ウリカヒ。はい-がふ(名)【配合】添ヘ合ハスルヿ。妻アハスルヿ。はい-かん(名)【肺肝】肺ト肝ト。心ノ底。「ーニ銘ス」ーヲ摧ク」ーヲ見ヌク」",
+    "はい-がん(名)【拜顏】會フヿ、ノ敬語。拜面。はい-き(名)【廢棄】止メ棄ツルヿ。パイキン(名)【牌金】親雲上ノ條ヲ見ヨ。",
+    "ばい-きやく(名)【賣却】ウリハラフヿ。",
+    "はい-ぐう(名)【配偶】(一)添ヘアハスルヿ。(二)ツレアヒ。夫婦。",
+    "はい-ぐん(名)【敗軍】軍ノ敗ルルヿ。マケイクサ。はい-くわい(名)【徘徊】ソゾロアリキ。何處ヘトモナク步キマハルヿ。",
+    "はい-くわん(名)【稗官】小說ニ同ジ。稗史。「ー野乘」はい-けい(句)【拜啓】敬ミテ申ス。（手紙ノ語）はい-げふ(名)【廢業】職業ヲヤムルヿ。",
+    "はい-けん(名)【拜見】見ルヿ、ノ敬語。はい-ざい(名)【配劑】藥ノ調合。はい-し(名)【廢止】止ムルヿ。トドムルヿ。",
+    "はい-し(名)【背子】カラギヌ。はい-し(名)【稗史】小說ニ同ジ。稗官。はい-じ(名)【廢寺】廢レタル寺。",
+    "ばい-し(名)【倍蓰】〔蓰、五倍也〕數ノ幾倍ニモ增スヿ。はい-しつ(名)【廢疾】疾ニ因テ不具ナドトナレルヿ。はい-じん(名)【廢人】不具ナドニテ、世ニ用ヲナサヌ人。",
+    "ばい-しん(名)【陪臣】諸侯ノ臣ヲ、天子ノ朝ニ稱スル語。臣ノ臣。マタモノ。家臣。ばい-しんくわん(名)【陪審官】裁判ニ立チ合フ職。は-いしや(名)【齒醫者】齒ノ病ヲ療スル醫師。牙醫",
+    "はい-しや(名)【拜謝】辱ナシト禮ヲ述ブルヿ。はい-しやく(名)【拜借】借ルヿ、ノ敬語。はい-しやく(名)【杯酌】サカモリ。酒宴。",
+    "ばい-しやく(名)【媒妁】ナカダチ。ナカウド。媒介。はい-じゆ(名)【拜受】受ケイタダクヿ。頂戴。ばい-じゆう(名)【陪從】ツキシタガフヿ。供ヲスルヿ。",
+    "はい-しゆつ(名)【輩出】打續キテ出デ來ルヿ。「人才ー」はい-しよ(名)【配所】配流ノ地。流罪ノ地。「願ハクハ、罪無クシテ、ーノ月ヲ見ム」謫地",
+    "はい-しよう(名)【拜承】ウケタマハルヿ。ばい-じよう(名)【陪乘】貴人ノ車ニ合乘スルヿ。ばい-しよく(名)【陪食】食事ノ相伴。",
+    "はい-す(自動・不規・二)【配】齊シクテアリ。當ル。「其德、天地ニー」",
+    "はい-す(他動・不規・二)【配】(一)クバル。添ヘ合ハス。(二)連レ添ハス。妻アハス。",
+    "はい-す(他動・不規・二)【廢】止ムル。棄ツ。不用トス。",
+    "はい-す(他動・不規・二)【拜】(一)ヲガム。頭ヲ低レテ禮ス。(二)將軍ノ官ニ任ズ。（任ズノ條、見合ハスベシ）",
+    "ばい-す(自動・不規・二)【倍】二ツ增シニナル。ばい-す(自動・不規・二)【陪】附キ從フ。伺候ス。はい-すう(名)【拜趨】走リ趣クヿ、ノ敬語。參上。",
+    "はい-ずみ(名)【掃墨】〔はきずみノ音便、俗、誤テ、灰墨ト記ス〕胡麻油、菜種油ノ油煙ヲ掃キ落シテ取リタルモノ、膠ニ和シテ墨ヲ製シ、又ハ、漆、澁、ナドニ和シテ塗料トス。一名、油煙墨。極メテ輕ケレバ藥店ニテハ、輕目ノ名モアリ。又、松ノ材ヲ燒キテ取ルモノアリ、下品トス、サレド、藥用ニハ、松烟ナルヲ良シトスト云。",
+    "ばい-せい(名)【陪星】衞星ニ同ジ。",
+    "はい-せき(名)【敗績】敗北ニ同ジ。マケイクサ。はい-せき(名)【排斥】押シテ退クルヿ。ばい-せき(名)【陪席】尊上ノ席ニ列ナルヿ。",
+    "はい-せつ(名)【排泄】體ヨリ漏ラシ出スヿ。（吐瀉ナド）はい-ぜつ(名)【廢絶】スタレヤムヿ。はい-せん(名)【盃洗】サカヅキアラヒ。",
+    "はい-ぜん(名)【陪膳】供御ヲ奉ル時ニ伺候スル人。はい-ぜん(名)【配膳】膳部ヲ客ニ配リ供フルヿ。はい-ぜん(副)【沛然】廣大ナル狀ニイフ語。",
+    "はい-そ(名)【敗訴】訴訟ニ負ケタルヿ。負ケ公事。はい-そう(名)【敗走】戰ニ敗レテ逃グルヿ。敗北。ばいた(名)夜發ニ同ジ。",
+    "はい-たい(名)【胚胎】ミゴモルヿ。ネザスヿ。はい-だい(名)【廢帝】位ヨリ廢セラレ給ヘル帝。はい-たう(名)【配當】クバリアツルヿ。ワリワタシ。配分。",
+    "はい-たう(名)【佩刀】〓はい-たう(名)【廢刀】〓",
+    "はい-だか(名)【鷂】はしだかノ條ヲ見ヨ。はい-たつ(名)【配達】クバリトドクルヿ。",
+    "はい-だて(名)【膝甲】〓",
+    "バイタラ-えふ(名)【貝多羅葉】梵語、又ベイタラ。天竺ノ多羅樹（其條ヲ見ヨ）ノ葉、其國ニテ、此葉ヲ切リテ、紙ニ代ヘ、針ニテ經文ヲ刻リツク、葉ノ長サ四五尺、幅五六寸、固ク厚ク、二ツニ折レテ、萬年靑ノ葉ノ如ク、淡褐色ニシテ光ル、葉ノ背ノ中心ニ、一條ノ竪筋アリテ、高ク出デテ、方形ナリ。",
+    "はい-ち(名)【配置】クバリツケテオクヿ。テクバリ。はい-ちやう(名)【拜聽】聽クヿ、ノ敬語。はい-ちやう(名)【蠅帳】はへちやうノ轉。",
+    "ばい-ぢよ(名)【賣女】アソビ。遊女。賣人。はい-てい(名)【拜呈】贈ルヿ、ノ敬語。進上。はい-てう(名)【廢朝】主上ノ、御惱又ハ御障ハリナドニテ、朝政ニ臨マセラレヌヿ。又、輟朝。又、臨御モナク、諸司モ政ヲトドムル事アルヲ、廢務トイフ。",
+    "はい-てん(名)【廢典】廢レタル儀式。はい-でん(名)【拜殿】神社ノ前ニ設ケテアル拜禮ヲ行フ殿。はいと(名)【隼人】はやびとノ條ヲ見ヨ。",
+    "はい-どく(名)【拜讀】讀ムヿ、ノ敬語。ばい-とく(名)【賣得】賣リテ得タル利分。ばい-どく(名)【黴毒】〈梅毒〉タウガサ。カサ。サウドク。一種ノ瘡ノ名、多クハ、交接ヨリ傳遷シテ、陰部ヨリ病ム、下疳、便毒等ノ別アリ。",
+    "はい-とり(名)蠅捕ノ轉、かまきりニ同ジ。ばい-にん(名)【賣人】賣女ニ同ジ。ばい-ばい(名)【賣買】ウリカヒ。アキナヒ。",
+    "はい-ばん(名)【杯盤】酒席ノ上ノ杯ト皿鉢ト。「ー狼藉」はい-びやう(名)【肺病】肺ニ起ル病。ラウシヤウ。はい-ふ(名)【配賦】ワリツケ。ワリワタシ。配分。",
+    "はい-ぶつ(名)【廢物】スタレモノ。"
+  ],
+  "sheet_sha256": "7bbb3d8b5ad33c8546b218b89e5d012ca733a48fea35125380e0f0576d1db46d",
+  "index_rows": 102,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「クシテ海綿ノ如シ、心ノ臟ヨリ、暗赤不潔オ靜靜ノ血ヲ此送送バ、呼吸ニ因テ一新シ、鮮赤〓潔ナル血トナリ、再ビ心ノ臟へ還り、動脈血トナル。」は前コマ末項の続きとして別に保存。",
+  "leading_fragment": {
+    "index_id": "GENKAI:028881",
+    "end": 66,
+    "text": "クシテ海綿ノ如シ、心ノ臟ヨリ、暗赤不潔オ靜靜ノ血ヲ此送送バ、呼吸ニ因テ一新シ、鮮赤〓潔ナル血トナリ、再ビ心ノ臟へ還り、動脈血トナル。",
+    "ocr_ranges": [
+      {
+        "box": 0,
+        "char_start": 0,
+        "char_end": 22
+      },
+      {
+        "box": 1,
+        "char_start": 22,
+        "char_end": 45
+      },
+      {
+        "box": 2,
+        "char_start": 45,
+        "char_end": 66
+      }
+    ]
+  }
+}

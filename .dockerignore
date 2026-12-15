@@ -2,6 +2,11 @@
 .env
 .venv
 data
+!data/editorial/reading-vocabulary*.txt
+!data/editorial/genkai-image-*.json
+!data/editorial/paradigm-forms.json
+!data/editorial/reader-passages.json
+!data/editorial/modern-forms.tsv
 .runtime
 frontend/node_modules
 frontend/dist

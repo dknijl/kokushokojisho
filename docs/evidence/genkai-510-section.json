@@ -1,0 +1,2315 @@
+{
+  "run_id": "21f62af9a698796f22c2d2a7fdc0f80907125b19922f72abdb887ad5d6841ea6",
+  "metrics": {
+    "aligned": 60,
+    "clear": 50,
+    "definition_matches": 50,
+    "definitions": 50,
+    "eligible": 50,
+    "explicit_readings": 50,
+    "field_matches": 57,
+    "head_matches": 50,
+    "held": 10,
+    "missing": 0,
+    "outputs": 60,
+    "pair_matches": 50,
+    "reading_matches": 50,
+    "slots": 60,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/510",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 60,
+    "publication_holds": 3,
+    "published": 47,
+    "held": 13,
+    "published_senses": 54
+  },
+  "validation": {
+    "entries": 50,
+    "errors": 10,
+    "missing_chunks": 0,
+    "report_id": "74014edd5f5adefdf591693f86fe296749bfebedb3203ee0f6a737a278796c5c",
+    "run_id": "21f62af9a698796f22c2d2a7fdc0f80907125b19922f72abdb887ad5d6841ea6",
+    "status": "image_check_partial",
+    "uncovered_spans": 8
+  },
+  "publication": {
+    "bound_entries": 47,
+    "database_written": true,
+    "entries": 47,
+    "entry_ids": [
+      "161526422438025174",
+      "818180592666121252",
+      "643829698342397541",
+      "709639887609407735",
+      "1102287807641527510",
+      "698906360351386068",
+      "818962431930799743",
+      "24682531366611715",
+      "662886676654077127",
+      "703554541647428693",
+      "613631046290867070",
+      "725428093021204927",
+      "350487065738066809",
+      "980624194401977349",
+      "178734275770825117",
+      "92082390605920121",
+      "776520606524278222",
+      "1017160768903429474",
+      "645403418844846068",
+      "1051343233023650837",
+      "1042341140299996511",
+      "320618057376140988",
+      "374584741866335936",
+      "142499121359317473",
+      "675478478413360756",
+      "386989436380334438",
+      "246444917107335518",
+      "206859137128868879",
+      "1063195396921808395",
+      "916430130010883137",
+      "985142010247142040",
+      "734825942056111040",
+      "731768236309844717",
+      "740513164414636933",
+      "120476078385638400",
+      "656621606053395535",
+      "411116653900404497",
+      "228222385062192524",
+      "217935877964185487",
+      "558968850861642723",
+      "755811439997637799",
+      "987605664621268172",
+      "347749917588499545",
+      "305718791351330674",
+      "115378481818609286",
+      "881855451265005366",
+      "861541244105773230"
+    ],
+    "errors": [
+      {
+        "existing_ids": [
+          "235281303231484396"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:db6237af07489c3207b1b53a0a51ad9bbff3181425150e48fd6a7856ce419e30"
+      },
+      {
+        "existing_ids": [
+          "853891988396122574"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:0b9982d7dd7e242dbd936ad357b8d19ce9d8547ac691954e028f8a7763f53428"
+      },
+      {
+        "existing_ids": [
+          "426393283906567824"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:31201289a07b564850d7c4604f52cced101475194cadcffb037f14a203a7b123"
+      }
+    ],
+    "image_drafts": {
+      "1017160768903429474": {
+        "draft_sha256": "478841d1fa6fe7ff23db2be156928567b36ff83d84cb4afb3a6f940966cd7b7e",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031208",
+        "ocr_boxes": [
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1042341140299996511": {
+        "draft_sha256": "f7d67512a1ab2cbe991df4824fb5f7f41956440d256cb26e520ef878f63f9ac3",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031212",
+        "ocr_boxes": [
+          143,
+          144,
+          145,
+          146,
+          147
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1051343233023650837": {
+        "draft_sha256": "2353a5d2b56bd10e1790bcf8258c1078798e5db565621a281d9c3ddad1c2d806",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031211",
+        "ocr_boxes": [
+          138,
+          139,
+          140,
+          137,
+          141,
+          142
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1063195396921808395": {
+        "draft_sha256": "275b800e8e1cb4601ca1a2b1fd4ce80c163755132bec1413c1966829def580ed",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031223",
+        "ocr_boxes": [
+          253,
+          254,
+          255,
+          252,
+          251,
+          256
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "1102287807641527510": {
+        "draft_sha256": "6a1a6ac1bedcbf3ee373e4b3e673aeb1270edbedeb441295c15bb39fc77e0bc2",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031192",
+        "ocr_boxes": [
+          18,
+          19,
+          20
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "115378481818609286": {
+        "draft_sha256": "5670b6890a267739f705c5fe831d4dfc70a1dc677d798e8bf230f0affe741ef4",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031244",
+        "ocr_boxes": [
+          313,
+          314,
+          315,
+          316
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "120476078385638400": {
+        "draft_sha256": "55fe35bb4cbb1015df84f811a329a8905cebcc1d05c3d356edb9ab68c92b1466",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031232",
+        "ocr_boxes": [
+          195,
+          196,
+          197,
+          198
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "142499121359317473": {
+        "draft_sha256": "2673bd91337cafb8c841e86896e2ccb20e40b366169c4f79a1d4e1cd0b582aa0",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031218",
+        "ocr_boxes": [
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "161526422438025174": {
+        "draft_sha256": "50298485efdfbcacc862e89d1ee2d2be65d17b9a3d673429cfaed26b105224fb",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031188",
+        "ocr_boxes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "178734275770825117": {
+        "draft_sha256": "f3578832a5fc7b0cb477341d880b29aba63362ae453b023646490f26c436eede",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031204",
+        "ocr_boxes": [
+          102,
+          103,
+          104
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "206859137128868879": {
+        "draft_sha256": "5c06b64e710e5dfe0aff5ea3369d07c1b8a4e45077efa56c7907efdc9f760f7f",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031222",
+        "ocr_boxes": [
+          247,
+          248,
+          249,
+          250
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "217935877964185487": {
+        "draft_sha256": "bb776cf06e89da21d719f79419ffc87bc09bb4a3b9fe19386647984553a3ec1b",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031237",
+        "ocr_boxes": [
+          277,
+          278,
+          279
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "228222385062192524": {
+        "draft_sha256": "c0dea629357373f193cb8ca8446528a4603804ffd724d4188aa4737e7793a74b",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031236",
+        "ocr_boxes": [
+          273,
+          272,
+          274,
+          275,
+          276
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "246444917107335518": {
+        "draft_sha256": "603aa94a755a89b313e45041e78f5410ba323fa2a74a2672bff0e71c68810dda",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031221",
+        "ocr_boxes": [
+          244,
+          245,
+          246
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "24682531366611715": {
+        "draft_sha256": "c4d6945d3b422d46c509720d3e3f1dbe6c7382a2055a657fcac489c34ebd023e",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031195",
+        "ocr_boxes": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "305718791351330674": {
+        "draft_sha256": "df60d629800b0df503be6917e4421a2e41290b41943a40e5b7c87a5d3a423de4",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031243",
+        "ocr_boxes": [
+          307,
+          308,
+          309,
+          312,
+          310,
+          311
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "320618057376140988": {
+        "draft_sha256": "91b453dc2d780aad152b45f86aeddf180475aa437100ff968dd765c9fa343c09",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031213",
+        "ocr_boxes": [
+          148,
+          149,
+          150,
+          151,
+          152
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "347749917588499545": {
+        "draft_sha256": "f8cf5a0692f39f3693bea62212ace9701a409864e7a175036ab6e3ab6c9d5310",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031242",
+        "ocr_boxes": [
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "350487065738066809": {
+        "draft_sha256": "3344459b89000c77188a920d7efe2787d84f81fd8c3562831ff62f2bd8c64560",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031202",
+        "ocr_boxes": [
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "374584741866335936": {
+        "draft_sha256": "6b197f201c039de29cc95c156b1cde6eb0f36fec7354078c70b859b00130ac94",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031214",
+        "ocr_boxes": [
+          153,
+          154,
+          155
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "386989436380334438": {
+        "draft_sha256": "42a9c8d7d1bd9f7452d46d007ab477dccb85e2e3af0e19d6ec5cf109ed15e901",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031220",
+        "ocr_boxes": [
+          240,
+          241,
+          242,
+          243
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "411116653900404497": {
+        "draft_sha256": "72f84d95a16cc9154fbaf0c31a5a1e3bc986b81072e5b18aaa7fef0a3ab1bb04",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031235",
+        "ocr_boxes": [
+          213,
+          214,
+          215,
+          267,
+          268,
+          269,
+          270,
+          271
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "558968850861642723": {
+        "draft_sha256": "19031682bc61098c1690fb1dd6cf3a7db5a35dacc79a40a4627d5e063690e249",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031238",
+        "ocr_boxes": [
+          280,
+          281,
+          282,
+          283,
+          284
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "613631046290867070": {
+        "draft_sha256": "ad439364614736d7bf411f5e35516445e595bce5dd621037ba76533e2af250d2",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031200",
+        "ocr_boxes": [
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "643829698342397541": {
+        "draft_sha256": "40ee4f7cb107754d5d7a655ada8cf61e50551926cbdf89b0fd722ecc24ac4b5a",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031190",
+        "ocr_boxes": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "645403418844846068": {
+        "draft_sha256": "9ee3368bd852deafe9467cdfb44e4235baee06278a3176bb98c00554824fba39",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031210",
+        "ocr_boxes": [
+          135,
+          136
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "656621606053395535": {
+        "draft_sha256": "0df614216eefe0cb6f8f166b7ae0f6deeee9c057752384fbf7c5a0bf715948ad",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031234",
+        "ocr_boxes": [
+          209,
+          210,
+          211,
+          212
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "662886676654077127": {
+        "draft_sha256": "8a25a4ffbe5304271ae9fd31efbb3f40ba5c343fe8f668594c58156523abb523",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031197",
+        "ocr_boxes": [
+          52,
+          51,
+          54,
+          55,
+          56
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "675478478413360756": {
+        "draft_sha256": "579061ac7a3e015c03a594a4f30a00ef26271b0eabf822b07a5e39fd5949b9af",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031219",
+        "ocr_boxes": [
+          236,
+          237,
+          238,
+          239
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "698906360351386068": {
+        "draft_sha256": "4efc86254d5a0c4dffa89d9ae3532543fded02b35e08fa3c442f282b1b4d7ea7",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031193",
+        "ocr_boxes": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "703554541647428693": {
+        "draft_sha256": "06027131678f64dd30da1101de2d29c61a4467629b246dcdaaa87d099c99fcf9",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031198",
+        "ocr_boxes": [
+          57,
+          58,
+          59
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "709639887609407735": {
+        "draft_sha256": "95bbd15c48838b5ab9ca11c94ed3997b4ca476f943142a3d9fbf9d921853dcad",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031191",
+        "ocr_boxes": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "725428093021204927": {
+        "draft_sha256": "7443bbe8d4aa14d20851979ff5ecd5782852dd656bf6c7254cf550c5506132f8",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031201",
+        "ocr_boxes": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "731768236309844717": {
+        "draft_sha256": "26bee246912ae21fd908ae00aa6ff8f465bd1aaad341e2384eca278cca19d283",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031227",
+        "ocr_boxes": [
+          163,
+          164,
+          266,
+          160,
+          165,
+          158,
+          161,
+          159,
+          162,
+          166,
+          167
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "734825942056111040": {
+        "draft_sha256": "04515ff188e3d483502cc90d477b64c99179fb432c08034b82f96d9212fc3622",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031226",
+        "ocr_boxes": [
+          262,
+          263,
+          264,
+          265
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "740513164414636933": {
+        "draft_sha256": "19386da7781babc992f3787234be4fa2e1de6413ccded37e14a5dd422ebe2ed7",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031231",
+        "ocr_boxes": [
+          191,
+          192,
+          193,
+          194
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "755811439997637799": {
+        "draft_sha256": "b479c26edc94b1e1b4565d859a7b51dfb93e5000288ed993baf3d44a2f207e26",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031239",
+        "ocr_boxes": [
+          286,
+          285
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "776520606524278222": {
+        "draft_sha256": "d0e28deec7f22e5a7e389ce913dc70c4b30fed0ff2147cf61ddacaf3330a9106",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031207",
+        "ocr_boxes": [
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "818180592666121252": {
+        "draft_sha256": "dd61b7d2a8573df51848ecc00aaadd826b3a99a916f63bf60108f5da52747661",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031189",
+        "ocr_boxes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "818962431930799743": {
+        "draft_sha256": "d21821ff094c8a9973075ad33b66762aa9edce13b87991116e6c94e63e48fb77",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031194",
+        "ocr_boxes": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "861541244105773230": {
+        "draft_sha256": "7f66c83fc7463d4904eaa0efb6de8ac9ecb91c596b93d4c06e1a5674d450b9b0",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031246",
+        "ocr_boxes": [
+          322,
+          323,
+          324,
+          325,
+          326
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "881855451265005366": {
+        "draft_sha256": "f01dd6c1f0296d31acabd471cf0d58b78e48e419bdef5c5651d219c178d502b4",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031245",
+        "ocr_boxes": [
+          317,
+          318,
+          319,
+          320,
+          321
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "916430130010883137": {
+        "draft_sha256": "9fef510193ac43b5cb08e77e52a4470a60fdebdfb805f819d6c9772b9e35197f",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031224",
+        "ocr_boxes": [
+          257,
+          258,
+          259,
+          260
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "92082390605920121": {
+        "draft_sha256": "df4e14b9b6932f273c98a9d9bd777e8974a6b7a28c2c8a3c15d1c7f9b71b4c48",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031206",
+        "ocr_boxes": [
+          108,
+          109,
+          110,
+          111,
+          112
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "980624194401977349": {
+        "draft_sha256": "bb7c9f092a8a144fa22c009c6ebd2aabb887b94abdeebb81696902397891c421",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031203",
+        "ocr_boxes": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "985142010247142040": {
+        "draft_sha256": "d7a57d6baf79606004ed5a430b2604091f886e1d650886b9daf0223a13faffb5",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031225",
+        "ocr_boxes": [
+          261
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      },
+      "987605664621268172": {
+        "draft_sha256": "36572bf8bec1837558f0bb6a783d3f4649c6a3b4b0ffe12a30ff887af5d3cca8",
+        "image_sha256": "bfb2f402e8d43eafa96cc7ef9384ae4c27c4baf1a7f40095ba5e60ce8d9f4cb9",
+        "index_id": "GENKAI:031241",
+        "ocr_boxes": [
+          294,
+          295,
+          296,
+          297,
+          298
+        ],
+        "page": 510,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "81cf32c6caca054d99bc411ba4be08ab051850c3a6565f9be60c0fa02d98315c",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "23e350becccb01ad3937a822bc5e1125dd33270280bf21bab1dcdbdb1a189dd7",
+    "redirects": {
+      "1026889138569536980": "645403418844846068",
+      "1072290944109468841": "1051343233023650837",
+      "1131129035378769980": "161526422438025174",
+      "1141512590108355877": "386989436380334438",
+      "149737833646665898": "411116653900404497",
+      "152134586661663640": "1017160768903429474",
+      "188761167282823522": "916430130010883137",
+      "269265634304587790": "217935877964185487",
+      "272969904886289338": "24682531366611715",
+      "464012920178390421": "755811439997637799",
+      "655498098657080098": "734825942056111040",
+      "664075337148020012": "703554541647428693",
+      "736632907863185048": "980624194401977349",
+      "754497674354095795": "1063195396921808395",
+      "842931027384083749": "350487065738066809",
+      "843962932311172990": "740513164414636933",
+      "874323251026796009": "178734275770825117",
+      "893080280047243247": "228222385062192524",
+      "929164679364440183": "246444917107335518",
+      "936591326859636113": "818180592666121252"
+    },
+    "review_status": "provisional",
+    "run_id": "21f62af9a698796f22c2d2a7fdc0f80907125b19922f72abdb887ad5d6841ea6",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "21f62af9a698796f22c2d2a7fdc0f80907125b19922f72abdb887ad5d6841ea6",
+    "successful_requests": 43,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 43,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 718.655075580813,
+    "invocation_wall_seconds_measured": 52.335318125085905,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 61.29703830848232,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 43,
+    "request_seconds": 718.655075580813,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "aee8779fa5074d5e3df3d03c0659b15d9114d638add2833fc15a912e12ea4de0",
+  "rows": [
+    {
+      "index_id": "GENKAI:031188",
+      "location": "右頁上段",
+      "index_reading": "ひとらし",
+      "index_spellings": [
+        "ひとらし"
+      ],
+      "transcription": "ひとら-し(形・二)人ノ如シ。人メカシ。人ノ道アリ。（惡人ノ所業ヲ、禽獸ノ如シナドイフニ對ス）",
+      "start": 0,
+      "end": 47,
+      "boxes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "56b596bd4b0f6a5b4f496d3ed497e8375dd322b24c32624c4b99ce7cfd87b43a",
+      "entry_id": "161526422438025174",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031189",
+      "location": "右頁上段",
+      "index_reading": "ひとり",
+      "index_spellings": [
+        "薫爐"
+      ],
+      "transcription": "ひとり(名)【薫爐】〔火採ノ義〕香爐ノ類、外ハ木ニテ、內ニ、銅又陶ヲ塡メ、上ニ銅ノ籠ヲ葢ヘルモノト云。",
+      "start": 47,
+      "end": 98,
+      "boxes": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ec4b4a25e76c99713eccae68a3cfef87d12e1c7a8e33a5865bf324039b0dc635",
+      "entry_id": "818180592666121252",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031190",
+      "location": "右頁上段",
+      "index_reading": "ひとり",
+      "index_spellings": [
+        "一人"
+      ],
+      "transcription": "ひとり(名)【一人】〔一箇居ノ約カト云〕一ツノ人。伴ナキ人。",
+      "start": 100,
+      "end": 130,
+      "boxes": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "dd766d2b2bfcd3aa977bba945f7d9a85cb6f5756ec4fdca9c81720607d65300b",
+      "entry_id": "643829698342397541",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031191",
+      "location": "右頁上段",
+      "index_reading": "ひとり",
+      "index_spellings": [
+        "獨"
+      ],
+      "transcription": "ひとり(副)【獨】〔一人ノ義〕己レノミニテ。伴ナクテ。「ー行ク」ー思フ」ー住ム」",
+      "start": 130,
+      "end": 170,
+      "boxes": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "70fc14ce695ee2108da62027be11be6389244d454dad948845e687a670a42abc",
+      "entry_id": "709639887609407735",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031192",
+      "location": "右頁上段",
+      "index_reading": "ひどり",
+      "index_spellings": [
+        "日取"
+      ],
+      "transcription": "ひ-どり(名)【日取】ヒドルヿ。其日ヲ定ムルヿ。「旅立ノー」期日",
+      "start": 170,
+      "end": 202,
+      "boxes": [
+        18,
+        19,
+        20
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ec9197101ca30a6f6a507967702da3034913dbaa72b4ccb26969e5f07bf74fde",
+      "entry_id": "1102287807641527510",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031193",
+      "location": "右頁上段",
+      "index_reading": "ひとりごつ",
+      "index_spellings": [
+        "獨言"
+      ],
+      "transcription": "ひとりご-つ(自動・規・一)【獨言】〔次條ノ語ヲ活用シタル語〕獨言ヲ言フ。「哀レトモ、打チヒトリゴタルルニ」蟲ダニモ、時節ヲ知リタルト、ヒトリゴツニ」聞キ分クベウモナク、ヒトリゴチ給フヲ」獨語",
+      "start": 204,
+      "end": 300,
+      "boxes": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "7ff3834a55ca1430070d24ab94509f27f30e7f4bdb4af8eb761ede08df7f4067",
+      "entry_id": "698906360351386068",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031194",
+      "location": "右頁上段",
+      "index_reading": "ひとりごと",
+      "index_spellings": [
+        "獨言"
+      ],
+      "transcription": "ひとり-ごと(名)【獨言】相手ナク、獨リシテ語ルヿ。獨語",
+      "start": 302,
+      "end": 330,
+      "boxes": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "47662adb8a12297f6249497691a0beb8f826c7296922dd517517a7f1e3c7b132",
+      "entry_id": "818962431930799743",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031195",
+      "location": "右頁上段",
+      "index_reading": "ひとりだち",
+      "index_spellings": [
+        "獨立"
+      ],
+      "transcription": "ひとり-だち(名)【獨立】(一)他ヲ恃マズシテ、己レ一人ノ力ニテ事ヲナスヿ。(二)扶クル伴ナキヿ。孤立",
+      "start": 332,
+      "end": 383,
+      "boxes": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b208efbabb7e64e5225d9f28327c179cdd9faa9713c11e3bfe3eea9d0facd099",
+      "entry_id": "24682531366611715",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:031196",
+      "location": "右頁上段",
+      "index_reading": "ひとりむし",
+      "index_spellings": [
+        "火取蟲"
+      ],
+      "transcription": "ひ-とり-むし(名)【火取蟲】諸木ニ生ズル毛蟲ノ羽化セルモノ、大、小、類多シ、形、蠶ノ蛾ニ似テ、翅ハ灰褐色ニシテ粉アリ、腹、肥大ニシテ、赤キヿ紅ノ如シ、或ハ白キモアリ、雄ハ、形、小シ、雌ハ大ク、コレヲうちすずめ、又、ざしきすずめトモイフ、晝ハ暗キニ隱レ、夜、燈火ニ集リ、油ニ入リテ死ス。燈蛾",
+      "start": 385,
+      "end": 530,
+      "boxes": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "status": "held",
+      "reasons": [
+        "すずめの異名二つの濁点と仮名を要再読"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031197",
+      "location": "右頁上段",
+      "index_reading": "ひどる",
+      "index_spellings": [
+        "日取"
+      ],
+      "transcription": "ひど-る(自動・規・一)【日取】日ヲ擇ビ定ム。「四月ノ廿日ノ程ニひどりテ來ムトスル程ニ」此廿八日ニナム、舟ニ乘リナム日ドリタリケレバ」彼岸ノ程ニ、好キ日ヲ取リテ」",
+      "start": 532,
+      "end": 613,
+      "boxes": [
+        52,
+        51,
+        54,
+        55,
+        56
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3142f417e7e7756cc6439400ed146a7a88faf6d17e1e4b77775567948f5ee506",
+      "entry_id": "662886676654077127",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031198",
+      "location": "右頁中段",
+      "index_reading": "ひどる",
+      "index_spellings": [
+        "火取"
+      ],
+      "transcription": "ひど-る(他動・規・一)【火取】炙ル。",
+      "start": 615,
+      "end": 634,
+      "boxes": [
+        57,
+        58,
+        59
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "07ea96f2f61b1d0100657b0b6167a538fd2c78f3e954c2365ac7cb2077e99aa2",
+      "entry_id": "703554541647428693",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031199",
+      "location": "右頁中段",
+      "index_reading": "ひとるたま",
+      "index_spellings": [
+        "火取玉"
+      ],
+      "transcription": "ひ-とる-たま(名)【火取玉】南蠻西域等ニ產スル珠ニテ、潔白光明ニシテ、正午ニ、日ニ向テ艾ニテ燒ケバ、火ノ燃ユルモノナリト云。火珠火精水晶硝子ヲ中高ニ硏リテ、日光ヲ透シテ高キ處ニ聚ムレバ、火ヲ取ルベシ、コレナルカ。又、水取玉アリ、玻璃ノ類、透明ニシテ、月ノ水ヲ取ルベシト云、詳ナラズ。水玉水精",
+      "start": 636,
+      "end": 782,
+      "boxes": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "status": "held",
+      "reasons": [
+        "火珠と水取玉の間の本文及び漢名を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031200",
+      "location": "右頁中段",
+      "index_reading": "ひとわたり",
+      "index_spellings": [
+        "一應"
+      ],
+      "transcription": "ひと-わたり(副)【一應】〔一亙ノ義〕ヒトタビ。イチド。一回",
+      "start": 784,
+      "end": 814,
+      "boxes": [
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ce30f00c2a5c390c1ba0851edc3eb0895efd3c22141e122c072e9275a51065f8",
+      "entry_id": "613631046290867070",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031201",
+      "location": "右頁中段",
+      "index_reading": "ひとわらへ",
+      "index_spellings": [
+        "人笑"
+      ],
+      "transcription": "ひと-わらへ(名)【人笑】人笑ハレ、ノ約。他人ニ笑ハルルヿ。「戀ヒ死ナバ、人ワラヘニモ、ナリヌベシ」胡盧",
+      "start": 814,
+      "end": 866,
+      "boxes": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "573f7e219fd09f090badc9a45c5ed32c17cfae3f86c6810f5d39907a6ea6cf58",
+      "entry_id": "725428093021204927",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031202",
+      "location": "右頁中段",
+      "index_reading": "ひとわろし",
+      "index_spellings": [
+        "人惡"
+      ],
+      "transcription": "ひと-わろ-し(形・一)【人惡】人目ニ惡シ。外聞ワルシ。「ナマ人ワロク、爪食ハルレド」アナガチニ、カカヅラヒ、タドリヨラムモ、人ワロカルベク」",
+      "start": 868,
+      "end": 939,
+      "boxes": [
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2ff7df21c72de5e47feda94bacd7dbdbcde306bb7ea5fa1ffbb2607e4034253e",
+      "entry_id": "350487065738066809",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031203",
+      "location": "右頁中段",
+      "index_reading": "ひな",
+      "index_spellings": [
+        "雛"
+      ],
+      "transcription": "ひな(名)【雛】〔ひト鳴クヨリ名トスルカト云〕(一)鳥ノ子ノ小キモノ。ヒヨツコ。(二)スベテ、小キ物ニ被ラセテ呼ブ語。（大ナルヲ馬トイフニ對ス）「ー形」ー桔梗」(三)女兒ノ玩物、小ク人ノ形ヲ作レルモノ。（ひひなノ條ヲ見ヨ）",
+      "start": 941,
+      "end": 1052,
+      "boxes": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0f44372335d9e53cc37b81e1933f2b439914c63f7bb5094873eab0faa3a478b5",
+      "entry_id": "980624194401977349",
+      "senses": 3
+    },
+    {
+      "index_id": "GENKAI:031204",
+      "location": "右頁中段",
+      "index_reading": "ひな",
+      "index_spellings": [
+        "鄙"
+      ],
+      "transcription": "ひな(名)【鄙】〔日無ノ義、天皇ノ座シマス高日ノ國ニ對シテイフ、ト云〕都ノ外ノ地ノ稱。ヰナカ。邊鄙。",
+      "start": 1054,
+      "end": 1104,
+      "boxes": [
+        102,
+        103,
+        104
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "6d04ed5c6252bc0fe38a1d096c7733e5642525ec2718fc1a7248806c93bceb47",
+      "entry_id": "178734275770825117",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031205",
+      "location": "右頁中段",
+      "index_reading": "ひなが",
+      "index_spellings": [
+        "日永"
+      ],
+      "transcription": "ひ-なが(名)【日永】夏ナドノ、日ノ永キ時。",
+      "start": 1104,
+      "end": 1126,
+      "boxes": [
+        105,
+        106
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "a52b2ad4e76e32870ad881ff7de7b0087472d4206954c8dcb4583f25a4a034ed",
+      "publication_hold": {
+        "existing_ids": [
+          "235281303231484396"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:db6237af07489c3207b1b53a0a51ad9bbff3181425150e48fd6a7856ce419e30"
+      }
+    },
+    {
+      "index_id": "GENKAI:031206",
+      "location": "右頁下段",
+      "index_reading": "ひながた",
+      "index_spellings": [
+        "雛形"
+      ],
+      "transcription": "ひな-がた(名)【雛形】〔雛ハ小キ義〕物ヲ人ニ示スニ便ニセムガ爲ニ、其形ヲ別ニ更ニ小ク象リ造レル物。樣式",
+      "start": 1128,
+      "end": 1180,
+      "boxes": [
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fc4bea0b9f1cfa18c694299246c0cf760935c9fe52b243a07fcad4adcb092fdf",
+      "entry_id": "92082390605920121",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031207",
+      "location": "右頁下段",
+      "index_reading": "ひなぎきやう",
+      "index_spellings": [
+        "雛桔梗"
+      ],
+      "transcription": "ひな-ぎきやう(名)【雛桔梗】又、ヒメキキヤウ。宿根草、原野ニ多シ、莖細ソク、高サ七八寸、叢生シテ枝ヲ分ツ、葉ハ、なでしこニ似テ、短ク薄シ、枝ノ頂ニ花ヲ開ク、桔梗ニ似テ小シ、色モ同ジ、四時、花アリ。細葉沙參",
+      "start": 1182,
+      "end": 1285,
+      "boxes": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0d2955720c34444b9a127ed5c258628ccbc3b0c533ffeefd42c16478bbc468e6",
+      "entry_id": "776520606524278222",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031208",
+      "location": "右頁下段",
+      "index_reading": "ひなげし",
+      "index_spellings": [
+        "雛芥子"
+      ],
+      "transcription": "ひな-げし(名)【雛芥子】罌粟ノ一種、亦、秋、種ヲ下ス、苗、葉、共ニ小クシテ白毛アリ、高サ一尺許、花、小クシテ光ル、單瓣アリ、千瓣アリ、色モ數品アリテ、甚ダ美ナリ。一名、虞美人草。美人草。麗春花",
+      "start": 1287,
+      "end": 1384,
+      "boxes": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "94f68b0cf4f6a6906e6a4f130c609b9595f282df966a9634369ce38e8e53bad0",
+      "entry_id": "1017160768903429474",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031209",
+      "location": "右頁下段",
+      "index_reading": "ひなさき",
+      "index_spellings": [
+        "ひなさき"
+      ],
+      "transcription": "ひな-さき(名)〔雛尖ノ義カ〕(一)烏帽子ノ眉ノ中央ニ小ク尖リタル處。(二)女子陰部ノ溺孔ノ端ノ突肉。吉舌。陰挺",
+      "start": 1386,
+      "end": 1442,
+      "boxes": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "status": "held",
+      "reasons": [
+        "第二義末尾の漢字を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031210",
+      "location": "右頁下段",
+      "index_reading": "ひなし",
+      "index_spellings": [
+        "日濟"
+      ],
+      "transcription": "ひ-なし(名)【日濟】借錢ヲ日每ニ若干ヅツ濟シ行クヿ。",
+      "start": 1444,
+      "end": 1471,
+      "boxes": [
+        135,
+        136
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "08c9d61228ec327584d0d633ed033e68bbbdee49b2f930e07145b28bc779e331",
+      "entry_id": "645403418844846068",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031211",
+      "location": "右頁下段",
+      "index_reading": "びなし",
+      "index_spellings": [
+        "びなし"
+      ],
+      "transcription": "び-な-し(形・一)便無シ、ノ約。タヨリナシ。「イカデカ、びなしト思ボサザラム」身ニびなきハ、イト見苦シキヲ」",
+      "start": 1471,
+      "end": 1526,
+      "boxes": [
+        138,
+        139,
+        140,
+        137,
+        141,
+        142
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "ef45ba22d0f19015d6d7b86e22aabc8c4a8692e425f33ff3bc323196fd6619eb",
+      "entry_id": "1051343233023650837",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031212",
+      "location": "右頁下段",
+      "index_reading": "ひなた",
+      "index_spellings": [
+        "日向"
+      ],
+      "transcription": "ひなた(名)【日向】〔日ノ方、ノ約〕日ニ向ヘル方。日ノ、照ル處。（陰ニ對ス）陽",
+      "start": 1526,
+      "end": 1565,
+      "boxes": [
+        143,
+        144,
+        145,
+        146,
+        147
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "32ee92227f21fe53b97624aec3d9f3cac7ca40bb65095896c67283b3a975d007",
+      "entry_id": "1042341140299996511",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031213",
+      "location": "右頁下段",
+      "index_reading": "ひなたぼこり",
+      "index_spellings": [
+        "ひなたぼこり"
+      ],
+      "transcription": "ひなた-ぼこり(名)冬ノ日ナドニ、日向ニ出デテ暖マルヿ。負喧",
+      "start": 1567,
+      "end": 1597,
+      "boxes": [
+        148,
+        149,
+        150,
+        151,
+        152
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "f363d0f4c9ba1297c76daac9ef0494e911cb88ddaa4f92c3b2afd80a9cf306e9",
+      "entry_id": "320618057376140988",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031214",
+      "location": "右頁下段",
+      "index_reading": "ひなのみやこ",
+      "index_spellings": [
+        "鄙都"
+      ],
+      "transcription": "ひな-の-みやこ(名)【鄙都】諸國ノ國府ノ稱ト云。",
+      "start": 1597,
+      "end": 1622,
+      "boxes": [
+        153,
+        154,
+        155
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "54266b5f63a5a643b98870e67f81e54f5e3ecf4d5cf26038a87520b69827ff32",
+      "entry_id": "374584741866335936",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031215",
+      "location": "右頁下段",
+      "index_reading": "ひなは",
+      "index_spellings": [
+        "火繩"
+      ],
+      "transcription": "ひなは(名)【火繩】〓",
+      "start": 1624,
+      "end": 1635,
+      "boxes": [
+        156,
+        157,
+        217
+      ],
+      "status": "held",
+      "reasons": [
+        "本文保留",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031216",
+      "location": "左頁上段",
+      "index_reading": "ひなはづつ",
+      "index_spellings": [
+        "火繩筒"
+      ],
+      "transcription": "ひなは-づつ(名)【火繩筒】〓",
+      "start": 1637,
+      "end": 1652,
+      "boxes": [
+        218,
+        219,
+        220
+      ],
+      "status": "held",
+      "reasons": [
+        "本文保留",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031217",
+      "location": "左頁上段",
+      "index_reading": "ひなぶ",
+      "index_spellings": [
+        "鄙風"
+      ],
+      "transcription": "ひな-ぶ(自動・規・三)【鄙風】鄙ノ風ヲナス。田舍メク。（みやぶノ反）「歌サヘゾ、ヒナビタリケル」ヒナビタル心」ヒナビタル聲」",
+      "start": 1654,
+      "end": 1717,
+      "boxes": [
+        222,
+        223,
+        224,
+        221,
+        226,
+        225,
+        227
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "a6e5912e1077336b0c9dbfb3376f79f19e19e7903e3d962fe0719c63185c0dba",
+      "publication_hold": {
+        "existing_ids": [
+          "853891988396122574"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:0b9982d7dd7e242dbd936ad357b8d19ce9d8547ac691954e028f8a7763f53428"
+      }
+    },
+    {
+      "index_id": "GENKAI:031218",
+      "location": "左頁上段",
+      "index_reading": "ひなぶり",
+      "index_spellings": [
+        "夷振",
+        "夷曲"
+      ],
+      "transcription": "ひな-ぶり(名)【夷振】〈夷曲〉樂府ニテ、歌曲ヲ其節奏ノ風ニ因テ別チテ、何振某振トイフ、其一曲ノ名。神代紀ニ「天ザカル、鄙津女ノ、イワタラス、云云」ノ歌アリテ、夷曲トス、此歌ノ初ニ鄙トイフ語アルヲ採リテ總稱トスト云。（邊鄙ノ風情ノ歌ナドイフハ非ナリ）",
+      "start": 1719,
+      "end": 1844,
+      "boxes": [
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "9d36d0684bc1f48c8c10cc2a31c7734324b608be99adc69550086d8834b184fa",
+      "entry_id": "142499121359317473",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031219",
+      "location": "左頁上段",
+      "index_reading": "ひなみ",
+      "index_spellings": [
+        "日並",
+        "日次"
+      ],
+      "transcription": "ひ-なみ(名)【日並】〈日次〉日每ニモノスルヿ。",
+      "start": 1846,
+      "end": 1870,
+      "boxes": [
+        236,
+        237,
+        238,
+        239
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "9313b9b2f7214da4513fecc55f582a66acf4384a7db8ae8fa0d76472a9c16115",
+      "entry_id": "675478478413360756",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031220",
+      "location": "左頁上段",
+      "index_reading": "ひなん",
+      "index_spellings": [
+        "非難"
+      ],
+      "transcription": "ひ-なん(名)【非難】非ヲ難ズルヿ。過失ヲ詰ルヿ。非ヲ打ツヿ。批",
+      "start": 1870,
+      "end": 1902,
+      "boxes": [
+        240,
+        241,
+        242,
+        243
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4e2a95b24501c4b4ec30bcff018d124a6b3ed8667bd988152aa953ca4aa155de",
+      "entry_id": "386989436380334438",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031221",
+      "location": "左頁上段",
+      "index_reading": "びなん",
+      "index_spellings": [
+        "美男"
+      ],
+      "transcription": "び-なん(名)【美男】顏色ノ美シキ男。美男子",
+      "start": 1902,
+      "end": 1924,
+      "boxes": [
+        244,
+        245,
+        246
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "25d9dad0a608d1fb9b5b899ebb06fa43b25918d05dba357769218dba419bc313",
+      "entry_id": "246444917107335518",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031222",
+      "location": "左頁上段",
+      "index_reading": "びなんかづら",
+      "index_spellings": [
+        "美男葛"
+      ],
+      "transcription": "びなん-かづら(名)【美男葛】さねかづらニ同ジ。",
+      "start": 1926,
+      "end": 1950,
+      "boxes": [
+        247,
+        248,
+        249,
+        250
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "1253439c57d763c721b05ab8e40a456b7eb07d79e5d39315e1e04fc08477c0d6",
+      "entry_id": "206859137128868879",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031223",
+      "location": "左頁上段",
+      "index_reading": "ひにく",
+      "index_spellings": [
+        "皮肉"
+      ],
+      "transcription": "ひ-にく(名)【皮肉】(一)皮ト肉ト。(二)俗ニ、人ノ身ニ切ナルヿ。（打付ケナル非難ナド）「ーヲ言フ」",
+      "start": 1952,
+      "end": 2003,
+      "boxes": [
+        253,
+        254,
+        255,
+        252,
+        251,
+        256
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "568bdfcaf6d80d56af8a9e4391687b2c08163af40b884557c50e5dbd5638ff5f",
+      "entry_id": "1063195396921808395",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:031224",
+      "location": "左頁上段",
+      "index_reading": "ひにん",
+      "index_spellings": [
+        "非人"
+      ],
+      "transcription": "ひ-にん(名)【非人】〔人非人ノ意カ〕(一)罪人。「罪人、橘逸勢、除㆓本姓㆒賜㆓非人姓㆒」(二)後ニ、專ラ、乞食ノ稱。（貧人ノ轉カトモ云）",
+      "start": 2005,
+      "end": 2074,
+      "boxes": [
+        257,
+        258,
+        259,
+        260
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "1961cc9ecc4a3d92e42659718a7f09a2b84c2c0bb496adf980bb58800be6428b",
+      "entry_id": "916430130010883137",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:031225",
+      "location": "左頁上段",
+      "index_reading": "ひね",
+      "index_spellings": [
+        "晩稻"
+      ],
+      "transcription": "ひね(名)【晩稻】奧手ノ稻。和名抄「晩稻、比禰」",
+      "start": 2076,
+      "end": 2100,
+      "boxes": [
+        261
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "2e54f9e92adf08dde267871a03382812a20267598bc7d967f50b0ff99d179ece",
+      "entry_id": "985142010247142040",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031226",
+      "location": "左頁上段",
+      "index_reading": "ひね",
+      "index_spellings": [
+        "陳"
+      ],
+      "transcription": "ひね(名)【陳】〔前條ノ語ノ轉カ〕穀ノ去年以前ニ成熟セルヲイフ。（今年ノ新米ニ對ス）舊穀陳米他ノ穀ニモイフ。",
+      "start": 2100,
+      "end": 2154,
+      "boxes": [
+        262,
+        263,
+        264,
+        265
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "fc1459b39cfa300fa60288e8affddab0c2e783614723e4a1a9ad61fa7592900e",
+      "entry_id": "734825942056111040",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031227",
+      "location": "左頁中段",
+      "index_reading": "ひねくる",
+      "index_spellings": [
+        "ひねくる"
+      ],
+      "transcription": "ひねく-る(他動・規・一)拈リ轉ル。拈リテ弄ブ。把玩",
+      "start": 2156,
+      "end": 2182,
+      "boxes": [
+        163,
+        164,
+        266,
+        160,
+        165,
+        158,
+        161,
+        159,
+        162,
+        166,
+        167
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "449781343e020c41ce0770365e12680a08a6f30069603ee6fdc9b46f47c72ca4",
+      "entry_id": "731768236309844717",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031228",
+      "location": "左頁中段",
+      "index_reading": "ひねずみ",
+      "index_spellings": [
+        "火鼠"
+      ],
+      "transcription": "ひ-ねずみ(名)【火鼠】〔漢名ヲ文字讀ニシタル語〕火浣布ノ條ヲ見ヨ。",
+      "start": 2182,
+      "end": 2216,
+      "boxes": [
+        168,
+        169,
+        170,
+        171,
+        172
+      ],
+      "status": "held",
+      "reasons": [
+        "existing_publication_conflict"
+      ],
+      "record_sha256": "8a2f3c3a629cab9b562109991e035ce380db4a4cec21e7bb1f70caeec0577c71",
+      "publication_hold": {
+        "existing_ids": [
+          "426393283906567824"
+        ],
+        "reason": "existing_publication_conflict",
+        "source_entry_key": "lx:31201289a07b564850d7c4604f52cced101475194cadcffb037f14a203a7b123"
+      }
+    },
+    {
+      "index_id": "GENKAI:031229",
+      "location": "左頁中段",
+      "index_reading": "ひねもす",
+      "index_spellings": [
+        "終日",
+        "盡日"
+      ],
+      "transcription": "ひねもす(副)【終日】〈盡日〉〔日目モ盡ニ、ノ約略ト云、ひめもすトモイフ、夜モスガラニ對ス〕朝ヨリ夕マデ。日一日。又、ヒメモス。「比禰毛須ニ、見トモ厭クベキ、浦ニアラナクニ」斯ル程ニ、雪コボスガ如ク降リテ、ヒネモスニヤマズ」ヒメモスニ、己ガ鳴キ織ル、蟬ノ文ハ、ケニ百尋ニ、成リモシヌラム」（鶯ノ歌）",
+      "start": 2218,
+      "end": 2367,
+      "boxes": [
+        174,
+        175,
+        176,
+        177,
+        173,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183
+      ],
+      "status": "held",
+      "reasons": [
+        "末尾の和歌の蟬と注の鳥名を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031230",
+      "location": "左頁中段",
+      "index_reading": "ひねり",
+      "index_spellings": [
+        "拈"
+      ],
+      "transcription": "ひねり(名)【拈】〓",
+      "start": 2369,
+      "end": 2379,
+      "boxes": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190
+      ],
+      "status": "held",
+      "reasons": [
+        "本文保留",
+        "見出し・読み・語義・注記の不一致"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031231",
+      "location": "左頁中段",
+      "index_reading": "ひねりいだす",
+      "index_spellings": [
+        "拈出"
+      ],
+      "transcription": "ひねり-いだ-す(他動・規・一)【拈出】心ニ種種ニ案ジ出ス。（歌ナドニイフ）「辛クヒネリ出シテ善シト思ヘル事ヲ」アヤシキ歌ヒネリ出セリ」",
+      "start": 2381,
+      "end": 2449,
+      "boxes": [
+        191,
+        192,
+        193,
+        194
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0e05fc1daaa4f2e54c4fd97f1e09b01a8ff480b93b1043a0947c64338a7dd716",
+      "entry_id": "740513164414636933",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031232",
+      "location": "左頁中段",
+      "index_reading": "ひねりどめ",
+      "index_spellings": [
+        "拈止"
+      ],
+      "transcription": "ひねり-どめ(名)【拈止】いときりニ同ジ。",
+      "start": 2449,
+      "end": 2470,
+      "boxes": [
+        195,
+        196,
+        197,
+        198
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d682f35177397a35ff8324ca77147aeb6b52f78cc5e8db6aa314ff50e76d93fb",
+      "entry_id": "120476078385638400",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031233",
+      "location": "左頁中段",
+      "index_reading": "ひねりぶみ",
+      "index_spellings": [
+        "短籍"
+      ],
+      "transcription": "ひねり-ぶみ(名)【短籍】〔拈書ノ義〕數枚ノ短籍ニ、各、事ヲ記シテ折リ拈リ、圖トシ探リテ採リ當ツルモノ。今ノ揉鬮。「有間皇子與㆓蘇我臣赤兄㆒、云云、取㆓短籍㆒卜㆓謀反之事㆒」天平二年、宴、令㆑探㆓短籍㆒書以㆓仁義禮智信五字㆒隨㆓其字㆒而賜㆑物」",
+      "start": 2472,
+      "end": 2594,
+      "boxes": [
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ],
+      "status": "held",
+      "reasons": [
+        "揉鬮と漢文二例の返り点を要再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031234",
+      "location": "左頁中段",
+      "index_reading": "ひねりぶみ",
+      "index_spellings": [
+        "捻文"
+      ],
+      "transcription": "ひねり-ぶみ(名)【捻文】書狀ヲ卷キテ、其端ヲ拈リタルモノ、封トスルナリ。",
+      "start": 2596,
+      "end": 2633,
+      "boxes": [
+        209,
+        210,
+        211,
+        212
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "216c7fe45aebcb8fbe3efee7744a95913fbfd1e1d3f8620a05009bbf1c91415a",
+      "entry_id": "656621606053395535",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031235",
+      "location": "左頁中段",
+      "index_reading": "ひねる",
+      "index_spellings": [
+        "拈",
+        "撚",
+        "捻",
+        "捫"
+      ],
+      "transcription": "ひね-る(他動・規・一)【拈】〈撚・捻・捫〉〔引キ煉ル意カト云〕(一)指ノ頭ニ挾ミテ捩ヂマハス。ヨヂル。「紙捻ヲー」虱ヲー」(二)曲ゲメグラス。「身ヲー」體ヲー」首ヲー」回轉",
+      "start": 2635,
+      "end": 2722,
+      "boxes": [
+        213,
+        214,
+        215,
+        267,
+        268,
+        269,
+        270,
+        271
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "3bc7ea698179869e6635b3ceafda451b09f87ca58ae5912a715b95c5590989ef",
+      "entry_id": "411116653900404497",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:031236",
+      "location": "左頁下段",
+      "index_reading": "ひねる",
+      "index_spellings": [
+        "拈"
+      ],
+      "transcription": "ひね-る(自動・規・一)【拈】尋常ニ異ナリテネヂク。一風流ヲナス。拗",
+      "start": 2724,
+      "end": 2758,
+      "boxes": [
+        273,
+        272,
+        274,
+        275,
+        276
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "17e9cb124df811f14baa812db4d76bfa112d90e8a7f0d8b9752b9620a9db5441",
+      "entry_id": "228222385062192524",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031237",
+      "location": "左頁下段",
+      "index_reading": "ひのえ",
+      "index_spellings": [
+        "丙"
+      ],
+      "transcription": "ひのえ(名)【丙】えとノ條ヲ見ヨ。",
+      "start": 2758,
+      "end": 2775,
+      "boxes": [
+        277,
+        278,
+        279
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "d9ce3aecc63312d145b780aa6ce39c48eb2325b2576aacea10766c8b557434ef",
+      "entry_id": "217935877964185487",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031238",
+      "location": "左頁下段",
+      "index_reading": "ひのおまし",
+      "index_spellings": [
+        "晝御座"
+      ],
+      "transcription": "ひ-の-おまし(名)【晝御座】淸凉殿ニアリ、平敷ノ御座ニテ、主上、晝、コレニ座シマス。",
+      "start": 2775,
+      "end": 2818,
+      "boxes": [
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0d79f463b111312c3995dc0c9928d2b3e48120c4f04cd6fbf1acb537fe47d637",
+      "entry_id": "558968850861642723",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031239",
+      "location": "左頁下段",
+      "index_reading": "ひのき",
+      "index_spellings": [
+        "檜木"
+      ],
+      "transcription": "ひ-の-き(名)【檜木】檜ニ同ジ。",
+      "start": 2820,
+      "end": 2837,
+      "boxes": [
+        286,
+        285
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "b547a5197f8f57fa84ccc77b584151ceb83152f2af47dc655e1da8f8dc5ecb66",
+      "entry_id": "755811439997637799",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031240",
+      "location": "左頁下段",
+      "index_reading": "ひのくち",
+      "index_spellings": [
+        "樋口"
+      ],
+      "transcription": "ひ-の-くち(名)【樋口】古クハ、樋。又、樋堰ノ口、戶アリテ、水ヲ出シ又ハ塞グ。水門。閘",
+      "start": 2839,
+      "end": 2883,
+      "boxes": [
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293
+      ],
+      "status": "held",
+      "reasons": [
+        "傍訓ヒとイセに対応する字を再確認"
+      ]
+    },
+    {
+      "index_id": "GENKAI:031241",
+      "location": "左頁下段",
+      "index_reading": "ひのくちまもり",
+      "index_spellings": [
+        "ひのくちまもり"
+      ],
+      "transcription": "ひ-の-くち-まもり(名)〔樋口守ノ義〕鳥ノ名、みぞごゐニ同ジ。",
+      "start": 2885,
+      "end": 2917,
+      "boxes": [
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "74c7bdc20d330b391799a22a8aa25d36cf1aeb6275b588a476ae3e83171f2bc8",
+      "entry_id": "987605664621268172",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031242",
+      "location": "左頁下段",
+      "index_reading": "ひのくるま",
+      "index_spellings": [
+        "火車"
+      ],
+      "transcription": "ひ-の-くるま(名)【火車】(一)地獄ニアリトイフ火ノ燃エツキタル車、惡人ノ亡魂ヲ載セテ苛責スト云。(二)俗ニ、極貧ニ苦シムヿ。飢火",
+      "start": 2919,
+      "end": 2985,
+      "boxes": [
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "0737f88a429e151b8ca9e833cf4279d5aafcc1f9e38997ffcd014bb1e05a71c5",
+      "entry_id": "347749917588499545",
+      "senses": 2
+    },
+    {
+      "index_id": "GENKAI:031243",
+      "location": "左頁下段",
+      "index_reading": "ひのこ",
+      "index_spellings": [
+        "火粉"
+      ],
+      "transcription": "ひ-の-こ(名)【火粉】火災ナドノ火ノ飛ビ散ルモノ。飛火。火花。火星火片",
+      "start": 2987,
+      "end": 3023,
+      "boxes": [
+        307,
+        308,
+        309,
+        312,
+        310,
+        311
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "336fb312aa2978e19b576d6df3378f5c754147855c046ba614b6285ae80ae630",
+      "entry_id": "305718791351330674",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031244",
+      "location": "左頁下段",
+      "index_reading": "ひのさうぞく",
+      "index_spellings": [
+        "晝裝束"
+      ],
+      "transcription": "ひ-の-さうぞく(名)【晝裝束】又、晝裝。束帶スルヿ。（衣冠又ハ直衣ナルヲ、とのゐ裝束、トイフニ對ス）",
+      "start": 3023,
+      "end": 3074,
+      "boxes": [
+        313,
+        314,
+        315,
+        316
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "250519fa877df9ea8e299c09663e961ea657902105a2fe12cc8f32000bf1fcff",
+      "entry_id": "115378481818609286",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031245",
+      "location": "左頁下段",
+      "index_reading": "ひのし",
+      "index_spellings": [
+        "熨斗"
+      ],
+      "transcription": "ひのし(名)【熨斗】古クハノシ。布帛ノ縮ミナドヲ熨ス具、銅製、杓ノ如ク、火ヲ盛リテ、其底ノ熱ニテ壓ス。",
+      "start": 3076,
+      "end": 3127,
+      "boxes": [
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "4d090ea709f2b21998a3803750155b14cd4d0da757b0815f99929137fe192706",
+      "entry_id": "881855451265005366",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031246",
+      "location": "左頁下段",
+      "index_reading": "ひのした",
+      "index_spellings": [
+        "日下"
+      ],
+      "transcription": "ひ-の-した(名)【日下】天ガ下。世界。地球ノ上。「ー開山」",
+      "start": 3127,
+      "end": 3157,
+      "boxes": [
+        322,
+        323,
+        324,
+        325,
+        326
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "8a3caab20612be589406b27356b2ef7765f5390298f9769a08a9a71cedaba44b",
+      "entry_id": "861541244105773230",
+      "senses": 1
+    },
+    {
+      "index_id": "GENKAI:031247",
+      "location": "左頁下段",
+      "index_reading": "ひのためし",
+      "index_spellings": [
+        "氷樣"
+      ],
+      "transcription": "ひ-の-ためし(名)【氷樣】古ヘ、元日ニ、宮內省ヨリ禁中ヘ、去年ノ氷室ノ氷ノ厚薄ノ程ヲ奏スルヿ、石",
+      "start": 3159,
+      "end": 3208,
+      "boxes": [
+        329,
+        327,
+        328,
+        330
+      ],
+      "status": "held",
+      "reasons": [
+        "次コマへ続く"
+      ]
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 43,
+    "wall_seconds": 52.335318125085905,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  }
+}

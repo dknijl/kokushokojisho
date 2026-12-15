@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="翻刻を読む画面で辞書サーバーに送る文字の範囲と、保存するログの内容を説明します。">
+    <title>翻刻の送信とログ — 国書古辞書</title>
+    <link rel="stylesheet" href="./docs.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="国書古辞書 ホーム">
+        <span class="seal" aria-hidden="true">文</span>
+        <span>国書古辞書<small>KOKUSHO KOJISHO</small></span>
+      </a>
+      <nav aria-label="利用ガイド">
+        <a href="./api.html">API仕様</a>
+        <a href="./integration.html">外部サイトへの組み込み</a>
+        <a href="./privacy.html" aria-current="page">翻刻の送信とログ</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <nav class="contents" aria-label="このページの目次">
+        <a href="/about">← この辞書について</a>
+        <a href="#scope">送信する範囲</a>
+        <a href="#storage">本文の保存とキャッシュ</a>
+        <a href="#logs">アクセスログ</a>
+        <a href="#external">外部サイトでの注意点</a>
+      </nav>
+      <article>
+        <h1>翻刻の送信とログ</h1>
+        <p class="intro">「翻刻を読む」で辞書を引くと、操作に応じて翻刻の一部または全文を国書古辞書のサーバーに送ります。受け取った本文はデータベースに保存せず、外部のAIにも送りません。</p>
+
+        <h2 id="scope">送信する範囲</h2>
+        <dl>
+          <dt>翻刻を貼り付ける</dt>
+          <dd>ブラウザ内で分かち書きを推定します。本文は送信しません。</dd>
+          <dt>入力欄で語を選ぶ、または分かち書きの語を押す</dt>
+          <dd>選択した語だけを送ります。</dd>
+          <dt>カーソルの位置で引く</dt>
+          <dd>対象の文字とその前後各31文字まで、合わせて最大63文字を送ります。</dd>
+          <dt>文章から辞書候補を抽出する</dt>
+          <dd>「文章から辞書候補を抽出」ボタンを押したときだけ、入力した全文を送ります。上限は1,024文字です。</dd>
+        </dl>
+        <p>文字数はUnicodeコードポイントで数えます。異体字セレクタや結合濁点はそれぞれ1文字に数えます。</p>
+
+        <h2 id="storage">本文の保存とキャッシュ</h2>
+        <p>ブラウザでは、選択語とカーソル位置の検索結果をメモリ内に最長15秒、最大64件まで保持します。ローカルストレージには書き込みません。文章抽出と一括検索の結果はキャッシュしません。</p>
+
+        <h2 id="logs">アクセスログ</h2>
+        <p>辞書やOCRの検索結果のURLには、検索語がクエリ文字列（q）として含まれます。「翻刻を読む」の「全文から探す」も同じです。検索語はブラウザの履歴に残ることがあります。このURLを直接開いたり、ページを再読み込みしたりすると、検索語もGETリクエストでサーバーに送られます。</p>
+        <p>このサイトの設定では、Nginxのアクセスログに、IPアドレス、HTTPメソッド、パス、ステータスコード、処理時間を記録します。クエリ文字列とリクエスト本文はこのログには含めませんが、エラーログやリバースプロキシのログには検索語を含むURLが残ることがあります。</p>
+        <p>Webコンテナのログは1ファイル10 MB、最大3世代まで保持します。保存日数は決まっておらず、容量の上限に達すると古いログから順に入れ替わります。</p>
+        <p>PostgreSQLでは、翻刻がエラーの詳細に残らないよう、SQL文やパラメーター、通常のエラー本文の記録を抑えています。</p>
+
+        <h2 id="external">外部サイトでの注意点</h2>
+        <p>ブラウザの開発者ツール、独自のリバースプロキシ、クライアント側のエラー収集には、この設定は適用されません。組み込み先でも本文を記録しない設定にしてください。翻刻はURLに含めず、<code>POST</code> の本文に入れて送ります。</p>
+        <p><a href="./integration.html">外部サイトへの組み込み方を見る</a>　<a href="/read">翻刻を読む</a></p>
+        <a class="back" href="#main">ページの先頭へ ↑</a>
+      </article>
+    </main>
+  </body>
+</html>

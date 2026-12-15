@@ -6,8 +6,11 @@ import time
 import unittest
 import urllib.error
 import urllib.request
+from pathlib import Path
 from unittest.mock import patch
+from psycopg.types.json import Jsonb
 from kokusho_etl.database import connect, stage_run, validate_run, export_review, import_review
+from kokusho_etl.krm import build_entries, public_entry
 from kokusho_etl.storage import digest,canonical
 from kokusho_etl.parsers import parse_layout,extract_genkai
 from kokusho_etl.publishing import publish,rollback
@@ -87,6 +90,96 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(len(tail),101)
         again=rpc('search_entries',{'q':'ページング','page_size':50})[1]
         self.assertEqual([r['id'] for r in rows],[r['id'] for r in again])
+
+
+class KrmPageTests(unittest.TestCase):
+    """Two rows from Zenodo 22164768, exercised through the normal TSV join."""
+    url = 'https://dl.ndl.go.jp/pid/2586891/1/6'
+
+    def setUp(self):
+        tables = json.loads(Path('etl/tests/fixtures/krm-f00001.json').read_text())['tables']
+        tables['krm_main.tsv'].append({
+            **tables['krm_main.tsv'][0], 'entry_id':'F00002', 'hanzi_id':'S00002',
+            'kazama_location':'K01001331', 'tenri_location':'Ta023331',
+            'hanzi_entry':'一／人', 'original_entry':'〇／〇', 'definition':'ヒトリ（LH_）',
+        })
+        entries, errors = build_entries(tables)
+        self.assertEqual(errors, [])
+        artifact = json.loads(Path('docs/evidence/krm-full-comparison.json').read_text())['artifact']
+        canvases = {('2586891',6):'https://dl.ndl.go.jp/api/iiif/2586891/canvas/6'}
+        self.docs = {e['entry_id']:public_entry(e, canvases, artifact) for e in entries}
+        with connect(publisher=True) as conn:
+            for key, doc in self.docs.items():
+                conn.execute("""INSERT INTO published.entry_documents VALUES
+                    (%s,%s,NULL,NULL,%s,'KRM',%s,%s,1)""",
+                    (doc['id'], doc['headword'], [key], key, key))
+                conn.execute('INSERT INTO published.entry_details VALUES (%s,%s)', (doc['id'], Jsonb(doc)))
+                conn.execute("""INSERT INTO published.lookup_forms(lexeme_id,surface,match_key,form_type)
+                    VALUES (%s,%s,published.word_key(%s),'source_entry_id')""", (doc['id'],key,key))
+        self.addCleanup(self.remove_entries)
+
+    def remove_entries(self):
+        with connect(publisher=True) as conn:
+            for doc in self.docs.values():
+                conn.execute('DELETE FROM published.entry_documents WHERE lexeme_id=%s', (doc['id'],))
+
+    def check_links(self, key, expected):
+        doc = self.docs[key]
+        status, rows = rpc('search_entries', {'q':key, 'query_mode':'literal', 'source_ids':['2586891']})
+        self.assertEqual(status, 200)
+        self.assertEqual([(r['id'],r['headword'],r.get('ndl_page_url')) for r in rows],
+                         [(doc['id'],doc['headword'],expected)])
+        status, result = rpc('lookup_word', {'q':key})
+        self.assertEqual(status, 200)
+        self.assertEqual([(r['entry_id'],r['headword'],r.get('ndl_page_url')) for r in result['candidates']],
+                         [(doc['id'],doc['headword'],expected)])
+
+    def test_shared_frame_preserves_two_ids(self):
+        self.assertNotEqual(self.docs['F00001']['id'], self.docs['F00002']['id'])
+        for key in self.docs:
+            self.check_links(key, self.url)
+        status, rows = rpc('search_entries', {'q':'F00001 OR F00002'})
+        self.assertEqual(status, 200)
+        self.assertCountEqual([(r['headword'], r['ndl_page_url']) for r in rows],
+                              [('人', self.url), ('一／人', self.url)])
+        self.assertIsNone(rpc('search_entries', {'q':'筆道'})[1][0].get('ndl_page_url'))
+
+    def test_position_text_and_batch_candidates(self):
+        self.assertEqual(rpc('lookup_at', {'q':'F00001', 'position':2})[1]
+                         ['candidates'][0]['ndl_page_url'], self.url)
+        self.assertEqual(rpc('lookup_text', {'q':'F00002'})[1]
+                         ['matches'][0]['candidates'][0]['ndl_page_url'], self.url)
+        items = [{'key':key, 'q':key} for key in self.docs]
+        status, batch = rpc('lookup_batch', {'items':items})
+        self.assertEqual(status, 200)
+        self.assertEqual([item['candidates'][0]['ndl_page_url'] for item in batch['results']],
+                         [self.url, self.url])
+
+    def test_unresolved_pages_keep_search_hits(self):
+        for field, value in [
+            ('transcription,version','1.2.24'),
+            ('artifact_id','another-release'),
+            ('transcription,entry_id',None),
+            ('senses,0,citations,0,transcription_location,entry_id','F00002'),
+            ('senses,0,citations,0,transcription_location,kazama_location',None),
+            ('senses,0,citations,0,source_url',None),
+        ]:
+            with self.subTest(field=field), connect(publisher=True) as conn:
+                doc = self.docs['F00001']
+                conn.execute('UPDATE published.entry_details SET detail=jsonb_set(%s,%s,%s) WHERE lexeme_id=%s',
+                             (Jsonb(doc),field.split(','),Jsonb(value),doc['id']))
+                conn.commit()
+                self.check_links('F00001', None)
+
+    def test_conflicting_kazama_page_suppresses_both_links(self):
+        doc = copy.deepcopy(self.docs['F00002'])
+        citation = doc['senses'][0]['citations'][0]
+        citation.update(page=7,source_url=self.url[:-1]+'7',canvas_id=citation['canvas_id'][:-1]+'7')
+        with connect(publisher=True) as conn:
+            conn.execute('UPDATE published.entry_details SET detail=%s WHERE lexeme_id=%s',
+                         (Jsonb(doc),doc['id']))
+        for key in self.docs:
+            self.check_links(key, None)
 
 
 class PublicationTests(unittest.TestCase):

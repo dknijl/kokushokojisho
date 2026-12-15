@@ -1,0 +1,4271 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 346,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-346-1",
+    "image_sha256": "49defcea2f43067c5568ba0435b309c0a06b4cfc9655968fe344a678cfb01e3e",
+    "ocr_sha256": "a4885f008a107e128bc08b817b669efcc9dac9ba09600973bb4eb6059409dae4",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    }
+  },
+  "groups": [
+    [
+      {
+        "quote": "せい-き(名)【旌旗】ハタ。",
+        "ranges": [
+          [
+            0,
+            10
+          ]
+        ],
+        "xyxy": [
+          3985,
+          413,
+          4042,
+          791
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019914",
+        "fields": {
+          "headword": [
+            "旌旗"
+          ],
+          "reading": [
+            "せい-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハタ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-き(名)【生氣】氣アリテ生キテアルヿ。",
+        "ranges": [
+          [
+            10,
+            30
+          ]
+        ],
+        "xyxy": [
+          3913,
+          408,
+          3987,
+          1070
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019915",
+        "fields": {
+          "headword": [
+            "生氣"
+          ],
+          "reading": [
+            "せい-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "氣アリテ生キテアルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-き(名)【世紀】(一)時代。(二)百年ヲ一期トスル稱。",
+        "ranges": [
+          [
+            30,
+            56
+          ]
+        ],
+        "xyxy": [
+          3794,
+          410,
+          3911,
+          1235
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019916",
+        "fields": {
+          "headword": [
+            "世紀"
+          ],
+          "reading": [
+            "せい-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "時代。",
+            "百年ヲ一期トスル稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-き(名)【成規】定メテアル規則。",
+        "ranges": [
+          [
+            56,
+            72
+          ]
+        ],
+        "xyxy": [
+          3715,
+          408,
+          3790,
+          983
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019917",
+        "fields": {
+          "headword": [
+            "成規"
+          ],
+          "reading": [
+            "せい-き"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "定メテアル規則。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-きう(名)【請求】コヒモトムルヿ。",
+        "ranges": [
+          [
+            72,
+            91
+          ]
+        ],
+        "xyxy": [
+          3661,
+          408,
+          3725,
+          940
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019918",
+        "fields": {
+          "headword": [
+            "請求"
+          ],
+          "reading": [
+            "せい-きう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "コヒモトムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-きふ(名)【性急】氣ノ急クヿ。氣ノ短キヿ。短氣。",
+        "ranges": [
+          [
+            91,
+            113
+          ]
+        ],
+        "xyxy": [
+          3590,
+          405,
+          3658,
+          1206
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019919",
+        "fields": {
+          "headword": [
+            "性急"
+          ],
+          "reading": [
+            "せい-きふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "氣ノ急クヿ。氣ノ短キヿ。短氣。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-きん(名)【精勤】職ヲ勵ミ勤ムルヿ。",
+        "ranges": [
+          [
+            113,
+            132
+          ]
+        ],
+        "xyxy": [
+          3528,
+          408,
+          3592,
+          1038
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019920",
+        "fields": {
+          "headword": [
+            "精勤"
+          ],
+          "reading": [
+            "せい-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "職ヲ勵ミ勤ムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-きん(名)【制禁】禁制ニ同ジ。",
+        "ranges": [
+          [
+            132,
+            148
+          ]
+        ],
+        "xyxy": [
+          3467,
+          405,
+          3533,
+          948
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019921",
+        "fields": {
+          "headword": [
+            "制禁"
+          ],
+          "reading": [
+            "せい-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "禁制ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-きん(名)【生擒】イケドリ。",
+        "ranges": [
+          [
+            148,
+            162
+          ]
+        ],
+        "xyxy": [
+          3403,
+          405,
+          3469,
+          889
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019922",
+        "fields": {
+          "headword": [
+            "生擒"
+          ],
+          "reading": [
+            "せい-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イケドリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-きよ(名)【逝去】死ヌルヿ。(敬語ニ)逝",
+        "ranges": [
+          [
+            162,
+            183
+          ]
+        ],
+        "xyxy": [
+          3334,
+          402,
+          3405,
+          1078
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019923",
+        "fields": {
+          "headword": [
+            "逝去"
+          ],
+          "reading": [
+            "せい-きよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "死ヌルヿ。(敬語ニ)逝"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ぎよ(名)【制御】抑ヘテ統ベ治ムルヿ。",
+        "ranges": [
+          [
+            183,
+            200
+          ]
+        ],
+        "xyxy": [
+          3276,
+          400,
+          3337,
+          1039
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019924",
+        "fields": {
+          "headword": [
+            "制御"
+          ],
+          "reading": [
+            "せい-ぎよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "抑ヘテ統ベ治ムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ぎよ(名)【青魚】カド。ニシン。",
+        "ranges": [
+          [
+            200,
+            214
+          ]
+        ],
+        "xyxy": [
+          3219,
+          400,
+          3275,
+          911
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019925",
+        "fields": {
+          "headword": [
+            "青魚"
+          ],
+          "reading": [
+            "せい-ぎよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カド。ニシン。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "セイクル(名)〔蘭語、原字未詳〕海馬ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            214,
+            236
+          ]
+        ],
+        "xyxy": [
+          3147,
+          395,
+          3212,
+          1206
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019926",
+        "fields": {
+          "headword": [
+            "セイクル"
+          ],
+          "reading": [
+            "セイクル"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔蘭語、原字未詳〕海馬ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せいぐわ(名)【清華】又、華族。三公ニ任セラルルヲ先途トスル家筋ノ稱、即チ、源氏ノ久我、藤原氏ノ三條、(轉法輪)西園寺、德大寺、花山院、大炊御門、今出川、(菊亭)ノ七家ニ、後ニ、源氏ノ廣幡、藤原氏ノ醍醐ヲ加ヘラレテ、合九家ナリ。",
+        "ranges": [
+          [
+            236,
+            347
+          ]
+        ],
+        "xyxy": [
+          2839,
+          397,
+          3154,
+          1221
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019927",
+        "fields": {
+          "headword": [
+            "清華"
+          ],
+          "reading": [
+            "せいぐわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "又、華族。三公ニ任セラルルヲ先途トスル家筋ノ稱、即チ、源氏ノ久我、藤原氏ノ三條、(轉法輪)西園寺、德大寺、花山院、大炊御門、今出川、(菊亭)ノ七家ニ、後ニ、源氏ノ廣幡、藤原氏ノ醍醐ヲ加ヘラレテ、合九家ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ぐわい(名)【制外】オキテノホカ。法度ノ咎メヌヿ。",
+        "ranges": [
+          [
+            347,
+            371
+          ]
+        ],
+        "xyxy": [
+          2770,
+          389,
+          2835,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019928",
+        "fields": {
+          "headword": [
+            "制外"
+          ],
+          "reading": [
+            "せい-ぐわい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オキテノホカ。法度ノ咎メヌヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-くわつ(名)【生活】(一)生キテアルヿ。(二)スギハヒ。クラシ。",
+        "ranges": [
+          [
+            371,
+            403
+          ]
+        ],
+        "xyxy": [
+          2663,
+          392,
+          2780,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019929",
+        "fields": {
+          "headword": [
+            "生活"
+          ],
+          "reading": [
+            "せい-くわつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "生キテアルヿ。",
+            "スギハヒ。クラシ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ぐわん(名)【誓願】誓ヒテ願ヲ立ツルヿ。",
+        "ranges": [
+          [
+            403,
+            426
+          ]
+        ],
+        "xyxy": [
+          2585,
+          389,
+          2668,
+          1070
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019930",
+        "fields": {
+          "headword": [
+            "誓願"
+          ],
+          "reading": [
+            "せい-ぐわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "誓ヒテ願ヲ立ツルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ぐわん(名)【請願】コヒネガフヿ。",
+        "ranges": [
+          [
+            426,
+            441
+          ]
+        ],
+        "xyxy": [
+          2527,
+          384,
+          2586,
+          940
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019931",
+        "fields": {
+          "headword": [
+            "請願"
+          ],
+          "reading": [
+            "せい-ぐわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "コヒネガフヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜい-くわん(名)【税關】開港場ニアリテ、輸出輸入ノ稅ヲ收ムル官廳。",
+        "ranges": [
+          [
+            441,
+            470
+          ]
+        ],
+        "xyxy": [
+          2424,
+          387,
+          2525,
+          1203
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019932",
+        "fields": {
+          "headword": [
+            "税關"
+          ],
+          "reading": [
+            "ぜい-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "開港場ニアリテ、輸出輸入ノ稅ヲ收ムル官廳。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-けい(名)【生計】生活ノ手段。スギ。",
+        "ranges": [
+          [
+            471,
+            491
+          ]
+        ],
+        "xyxy": [
+          3966,
+          1276,
+          4035,
+          1949
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019933",
+        "fields": {
+          "headword": [
+            "生計"
+          ],
+          "reading": [
+            "せい-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "生活ノ手段。スギ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-けい(名)【世系】代代相續ノ血系。",
+        "ranges": [
+          [
+            491,
+            511
+          ]
+        ],
+        "xyxy": [
+          3897,
+          1276,
+          3979,
+          1919
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019934",
+        "fields": {
+          "headword": [
+            "世系"
+          ],
+          "reading": [
+            "せい-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "代代相續ノ血系。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-けつ(名)【清潔】キヨク、イサギヨキヿ。汚レナキヿ。",
+        "ranges": [
+          [
+            511,
+            539
+          ]
+        ],
+        "xyxy": [
+          3832,
+          1279,
+          3897,
+          2068
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019935",
+        "fields": {
+          "headword": [
+            "清潔"
+          ],
+          "reading": [
+            "せい-けつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キヨク、イサギヨキヿ。汚レナキヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-けつ(名)【生血】イキチ。",
+        "ranges": [
+          [
+            539,
+            552
+          ]
+        ],
+        "xyxy": [
+          3778,
+          1276,
+          3835,
+          1727
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019936",
+        "fields": {
+          "headword": [
+            "生血"
+          ],
+          "reading": [
+            "せい-けつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イキチ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-げふ(名)【生業】ナリハヒ。スギハヒ。",
+        "ranges": [
+          [
+            552,
+            570
+          ]
+        ],
+        "xyxy": [
+          3710,
+          1273,
+          3772,
+          1835
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019937",
+        "fields": {
+          "headword": [
+            "生業"
+          ],
+          "reading": [
+            "せい-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ナリハヒ。スギハヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-げふ(名)【成業】業ヲ成就シタルヿ。",
+        "ranges": [
+          [
+            570,
+            587
+          ]
+        ],
+        "xyxy": [
+          3645,
+          1268,
+          3721,
+          1910
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019938",
+        "fields": {
+          "headword": [
+            "成業"
+          ],
+          "reading": [
+            "せい-げふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "業ヲ成就シタルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-けん(名)【生絹】(一)キギヌ。(二)スズシ。",
+        "ranges": [
+          [
+            587,
+            612
+          ]
+        ],
+        "xyxy": [
+          3584,
+          1273,
+          3646,
+          1922
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019939",
+        "fields": {
+          "headword": [
+            "生絹"
+          ],
+          "reading": [
+            "せい-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キギヌ。",
+            "スズシ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-けん(名)【政權】政事ヲ執リ行フ權力。",
+        "ranges": [
+          [
+            612,
+            629
+          ]
+        ],
+        "xyxy": [
+          3515,
+          1268,
+          3581,
+          1973
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019940",
+        "fields": {
+          "headword": [
+            "政權"
+          ],
+          "reading": [
+            "せい-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政事ヲ執リ行フ權力。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-けん(名)【聖賢】聖人ト賢人ト。",
+        "ranges": [
+          [
+            629,
+            646
+          ]
+        ],
+        "xyxy": [
+          3453,
+          1270,
+          3521,
+          1867
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019941",
+        "fields": {
+          "headword": [
+            "聖賢"
+          ],
+          "reading": [
+            "せい-けん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "聖人ト賢人ト。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-げん(名)【聲言】イヒフラスヿ。",
+        "ranges": [
+          [
+            646,
+            661
+          ]
+        ],
+        "xyxy": [
+          3390,
+          1266,
+          3458,
+          1787
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019942",
+        "fields": {
+          "headword": [
+            "聲言"
+          ],
+          "reading": [
+            "せい-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イヒフラスヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-げん(名)【制限】定メテアル限リ。",
+        "ranges": [
+          [
+            661,
+            678
+          ]
+        ],
+        "xyxy": [
+          3322,
+          1265,
+          3390,
+          1864
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019943",
+        "fields": {
+          "headword": [
+            "制限"
+          ],
+          "reading": [
+            "せい-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "定メテアル限リ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜい-げん(名)【贅言】無用ノ言。",
+        "ranges": [
+          [
+            678,
+            692
+          ]
+        ],
+        "xyxy": [
+          3263,
+          1265,
+          3323,
+          1776
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019944",
+        "fields": {
+          "headword": [
+            "贅言"
+          ],
+          "reading": [
+            "ぜい-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "無用ノ言。"
+          ]
+        }
+      },
+      {
+        "quote": "せいご(名)鱸ノ小キモノ。",
+        "ranges": [
+          [
+            692,
+            708
+          ]
+        ],
+        "xyxy": [
+          3206,
+          1265,
+          3279,
+          1659
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019945",
+        "fields": {
+          "headword": [
+            "せいご"
+          ],
+          "reading": [
+            "せいご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鱸ノ小キモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ご(名)【正誤】誤リヲ正スヿ。ナホシ。",
+        "ranges": [
+          [
+            708,
+            728
+          ]
+        ],
+        "xyxy": [
+          3139,
+          1263,
+          3215,
+          1891
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019946",
+        "fields": {
+          "headword": [
+            "正誤"
+          ],
+          "reading": [
+            "せい-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "誤リヲ正スヿ。ナホシ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜいご(名)鯵ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            728,
+            742
+          ]
+        ],
+        "xyxy": [
+          3077,
+          1263,
+          3155,
+          1679
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019947",
+        "fields": {
+          "headword": [
+            "ぜいご"
+          ],
+          "reading": [
+            "ぜいご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鯵ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-こう(名)【成功】功ヲ成シタルヿ。仕事ノ仕上リ。",
+        "ranges": [
+          [
+            742,
+            764
+          ]
+        ],
+        "xyxy": [
+          3005,
+          1258,
+          3078,
+          2092
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019948",
+        "fields": {
+          "headword": [
+            "成功"
+          ],
+          "reading": [
+            "せい-こう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "功ヲ成シタルヿ。仕事ノ仕上リ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-こく(名)【正鵠】的ノ黑星。",
+        "ranges": [
+          [
+            764,
+            778
+          ]
+        ],
+        "xyxy": [
+          2952,
+          1261,
+          3018,
+          1772
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019949",
+        "fields": {
+          "headword": [
+            "正鵠"
+          ],
+          "reading": [
+            "せい-こく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "的ノ黑星。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-こつ(名)【整骨】ホネツギ。",
+        "ranges": [
+          [
+            778,
+            792
+          ]
+        ],
+        "xyxy": [
+          2888,
+          1257,
+          2948,
+          1739
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019950",
+        "fields": {
+          "headword": [
+            "整骨"
+          ],
+          "reading": [
+            "せい-こつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホネツギ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-こん(名)【精根】精力。根氣。",
+        "ranges": [
+          [
+            792,
+            808
+          ]
+        ],
+        "xyxy": [
+          2821,
+          1257,
+          2888,
+          1798
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019951",
+        "fields": {
+          "headword": [
+            "精根"
+          ],
+          "reading": [
+            "せい-こん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "精力。根氣。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ごん(名)【誓言】チカヒノコトバ。矢言",
+        "ranges": [
+          [
+            808,
+            828
+          ]
+        ],
+        "xyxy": [
+          2758,
+          1257,
+          2825,
+          1909
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019952",
+        "fields": {
+          "headword": [
+            "誓言"
+          ],
+          "reading": [
+            "せい-ごん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "チカヒノコトバ。矢言"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ざ(名)【星座】ホシノヤドリ。天文學ニテ、天ノ某恒星ハ、某地位ニアリトイフヿヲ定メムガ爲ニ、一方ノ衆星ヲ集メ見テ、各各、種種ノ形象ニ擬ヘテ呼ブ稱、二十八宿、十二宮、ナド、コレナリ。星宿。",
+        "ranges": [
+          [
+            828,
+            922
+          ]
+        ],
+        "xyxy": [
+          2506,
+          1257,
+          2764,
+          2079
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019953",
+        "fields": {
+          "headword": [
+            "星座"
+          ],
+          "reading": [
+            "せい-ざ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホシノヤドリ。天文學ニテ、天ノ某恒星ハ、某地位ニアリトイフヿヲ定メムガ爲ニ、一方ノ衆星ヲ集メ見テ、各各、種種ノ形象ニ擬ヘテ呼ブ稱、二十八宿、十二宮、ナド、コレナリ。星宿。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-さい(名)【精細】手際ノ、クハシクコマカキヿ。",
+        "ranges": [
+          [
+            922,
+            947
+          ]
+        ],
+        "xyxy": [
+          2452,
+          1252,
+          2511,
+          1973
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019954",
+        "fields": {
+          "headword": [
+            "精細"
+          ],
+          "reading": [
+            "せい-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手際ノ、クハシクコマカキヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-さい(名)【制裁】オサヘテアツカフヿ。",
+        "ranges": [
+          [
+            947,
+            965
+          ]
+        ],
+        "xyxy": [
+          2405,
+          1251,
+          2454,
+          1864
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019955",
+        "fields": {
+          "headword": [
+            "制裁"
+          ],
+          "reading": [
+            "せい-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オサヘテアツカフヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-さう(名)【星霜】トシツキ。年月。「百年ノーヲ歷テ」",
+        "ranges": [
+          [
+            966,
+            993
+          ]
+        ],
+        "xyxy": [
+          3897,
+          2141,
+          4019,
+          2966
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019956",
+        "fields": {
+          "headword": [
+            "星霜"
+          ],
+          "reading": [
+            "せい-さう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トシツキ。年月。「百年ノーヲ歷テ」"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ざう(名)【製造】ツクリ。コシラヘ。製作。",
+        "ranges": [
+          [
+            993,
+            1013
+          ]
+        ],
+        "xyxy": [
+          3820,
+          2141,
+          3884,
+          2785
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019957",
+        "fields": {
+          "headword": [
+            "製造"
+          ],
+          "reading": [
+            "せい-ざう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツクリ。コシラヘ。製作。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ざう(名)【聖像】孔子ノ像。",
+        "ranges": [
+          [
+            1013,
+            1028
+          ]
+        ],
+        "xyxy": [
+          3759,
+          2140,
+          3821,
+          2649
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019958",
+        "fields": {
+          "headword": [
+            "聖像"
+          ],
+          "reading": [
+            "せい-ざう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "孔子ノ像。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-さく(名)【製作】製造ニ同ジ。",
+        "ranges": [
+          [
+            1028,
+            1043
+          ]
+        ],
+        "xyxy": [
+          3693,
+          2136,
+          3762,
+          2684
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019959",
+        "fields": {
+          "headword": [
+            "製作"
+          ],
+          "reading": [
+            "せい-さく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "製造ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-さつ(名)【制札】禁制法度ノ旨ヲ札ニ記シテ、路傍ナドニ建テ置クモノ。高札。榜文",
+        "ranges": [
+          [
+            1043,
+            1082
+          ]
+        ],
+        "xyxy": [
+          3565,
+          2136,
+          3698,
+          2958
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019960",
+        "fields": {
+          "headword": [
+            "制札"
+          ],
+          "reading": [
+            "せい-さつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "禁制法度ノ旨ヲ札ニ記シテ、路傍ナドニ建テ置クモノ。高札。榜文"
+          ]
+        }
+      },
+      {
+        "quote": "せい-さつ(名)【生殺】活カスト、殺スト。「ーノ權」ー與奪」",
+        "ranges": [
+          [
+            1082,
+            1108
+          ]
+        ],
+        "xyxy": [
+          3448,
+          2135,
+          3569,
+          2947
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019961",
+        "fields": {
+          "headword": [
+            "生殺"
+          ],
+          "reading": [
+            "せい-さつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "活カスト、殺スト。「ーノ權」ー與奪」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-さん(名)【清算】勘定ノ仕上ゲ。決算。",
+        "ranges": [
+          [
+            1108,
+            1126
+          ]
+        ],
+        "xyxy": [
+          3370,
+          2131,
+          3440,
+          2815
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019962",
+        "fields": {
+          "headword": [
+            "清算"
+          ],
+          "reading": [
+            "せい-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "勘定ノ仕上ゲ。決算。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-さん(名)【生産】ナリハヒ。クラシ。",
+        "ranges": [
+          [
+            1126,
+            1144
+          ]
+        ],
+        "xyxy": [
+          3312,
+          2130,
+          3375,
+          2684
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019963",
+        "fields": {
+          "headword": [
+            "生産"
+          ],
+          "reading": [
+            "せい-さん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ナリハヒ。クラシ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-し(名)【世子】諸侯ノ嫡子ノ稱。(漢文ニ)",
+        "ranges": [
+          [
+            1144,
+            1165
+          ]
+        ],
+        "xyxy": [
+          3247,
+          2129,
+          3314,
+          2848
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019964",
+        "fields": {
+          "headword": [
+            "世子"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "諸侯ノ嫡子ノ稱。(漢文ニ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-し(名)【誓詞】誓約ノ文言。誓文。起請。誓書",
+        "ranges": [
+          [
+            1165,
+            1188
+          ]
+        ],
+        "xyxy": [
+          3184,
+          2128,
+          3248,
+          2954
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019965",
+        "fields": {
+          "headword": [
+            "誓詞"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "誓約ノ文言。誓文。起請。誓書"
+          ]
+        }
+      },
+      {
+        "quote": "せい-し(名)【誓紙】誓詞ノ文書。",
+        "ranges": [
+          [
+            1188,
+            1203
+          ]
+        ],
+        "xyxy": [
+          3126,
+          2128,
+          3188,
+          2653
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019966",
+        "fields": {
+          "headword": [
+            "誓紙"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "誓詞ノ文書。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-し(名)【勢至】菩薩ノ名、大勢至力アリ、智慧光ヲ以テ一切ヲ照ラストイフ。",
+        "ranges": [
+          [
+            1203,
+            1238
+          ]
+        ],
+        "xyxy": [
+          2995,
+          2128,
+          3125,
+          2952
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019967",
+        "fields": {
+          "headword": [
+            "勢至"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "菩薩ノ名、大勢至力アリ、智慧光ヲ以テ一切ヲ照ラストイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-し(名)【政始】政事ヲ始ムル式。(一月四日)",
+        "ranges": [
+          [
+            1238,
+            1260
+          ]
+        ],
+        "xyxy": [
+          2928,
+          2125,
+          2998,
+          2900
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019968",
+        "fields": {
+          "headword": [
+            "政始"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政事ヲ始ムル式。(一月四日)"
+          ]
+        }
+      },
+      {
+        "quote": "せい-し(名)【制止】イマシメトドムルヿ。",
+        "ranges": [
+          [
+            1260,
+            1277
+          ]
+        ],
+        "xyxy": [
+          2878,
+          2125,
+          2935,
+          2708
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019969",
+        "fields": {
+          "headword": [
+            "制止"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イマシメトドムルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-し(名)【青史】記錄。歷史ノ異名。",
+        "ranges": [
+          [
+            1277,
+            1295
+          ]
+        ],
+        "xyxy": [
+          2807,
+          2122,
+          2873,
+          2740
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019970",
+        "fields": {
+          "headword": [
+            "青史"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "記錄。歷史ノ異名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-し(名)【製絲】繭ヲ生絲ニ、綿ヲ木綿絲ニ引クヿ。",
+        "ranges": [
+          [
+            1295,
+            1320
+          ]
+        ],
+        "xyxy": [
+          2705,
+          2120,
+          2810,
+          2947
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019971",
+        "fields": {
+          "headword": [
+            "製絲"
+          ],
+          "reading": [
+            "せい-し"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "繭ヲ生絲ニ、綿ヲ木綿絲ニ引クヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-じ(名)【政事】マツリゴト。政治ノワザ。",
+        "ranges": [
+          [
+            1320,
+            1341
+          ]
+        ],
+        "xyxy": [
+          2625,
+          2119,
+          2687,
+          2745
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019972",
+        "fields": {
+          "headword": [
+            "政事"
+          ],
+          "reading": [
+            "せい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マツリゴト。政治ノワザ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-じ(名)【青磁】磁器ノ製ニ、文ナクシテ淡綠、又ハ淡藍ノ釉ヲ全體ニカケタルモノ。青瓷",
+        "ranges": [
+          [
+            1341,
+            1385
+          ]
+        ],
+        "xyxy": [
+          2495,
+          2116,
+          2627,
+          2947
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019973",
+        "fields": {
+          "headword": [
+            "青磁"
+          ],
+          "reading": [
+            "せい-じ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "磁器ノ製ニ、文ナクシテ淡綠、又ハ淡藍ノ釉ヲ全體ニカケタルモノ。青瓷"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せいしごゑ(名)【制聲】貴人ノ通行ノ時、路行ク人ヲ警ムル聲。喝道",
+        "ranges": [
+          [
+            1385,
+            1415
+          ]
+        ],
+        "xyxy": [
+          2395,
+          2116,
+          2499,
+          2932
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:019974",
+        "fields": {
+          "headword": [
+            "制聲"
+          ],
+          "reading": [
+            "せいしごゑ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "貴人ノ通行ノ時、路行ク人ヲ警ムル聲。喝道"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しつ(名)【性質】ウマレツキ。サガ。タチ。性。",
+        "ranges": [
+          [
+            1416,
+            1437
+          ]
+        ],
+        "xyxy": [
+          2225,
+          387,
+          2278,
+          1070
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019975",
+        "fields": {
+          "headword": [
+            "性質"
+          ],
+          "reading": [
+            "せい-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウマレツキ。サガ。タチ。性。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-しつ(名)【青漆】漆ニもえぎノ色ヲ加ヘタルモノ。",
+        "ranges": [
+          [
+            1437,
+            1460
+          ]
+        ],
+        "xyxy": [
+          2166,
+          384,
+          2225,
+          1155
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019976",
+        "fields": {
+          "headword": [
+            "青漆"
+          ],
+          "reading": [
+            "せい-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "漆ニもえぎノ色ヲ加ヘタルモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-じつ(名)【誠實】マゴコロナルヿ。僞リナキヿ。",
+        "ranges": [
+          [
+            1460,
+            1484
+          ]
+        ],
+        "xyxy": [
+          2100,
+          376,
+          2169,
+          1068
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019977",
+        "fields": {
+          "headword": [
+            "誠實"
+          ],
+          "reading": [
+            "せい-じつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マゴコロナルヿ。僞リナキヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しふ(名)【世襲】役目、身分、財產等、家柄ニ屬キテ、代代承ケ續グヿ。",
+        "ranges": [
+          [
+            1484,
+            1518
+          ]
+        ],
+        "xyxy": [
+          1977,
+          373,
+          2103,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019978",
+        "fields": {
+          "headword": [
+            "世襲"
+          ],
+          "reading": [
+            "せい-しふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "役目、身分、財產等、家柄ニ屬キテ、代代承ケ續グヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しん(名)【精神】(一)心ノハタラキ。タマシヒ。(二)氣力。根氣。",
+        "ranges": [
+          [
+            1518,
+            1552
+          ]
+        ],
+        "xyxy": [
+          1852,
+          372,
+          1976,
+          1197
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019979",
+        "fields": {
+          "headword": [
+            "精神"
+          ],
+          "reading": [
+            "せい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心ノハタラキ。タマシヒ。",
+            "氣力。根氣。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しん(名)【星辰】星トイフニ同ジ。",
+        "ranges": [
+          [
+            1552,
+            1569
+          ]
+        ],
+        "xyxy": [
+          1792,
+          373,
+          1850,
+          953
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019980",
+        "fields": {
+          "headword": [
+            "星辰"
+          ],
+          "reading": [
+            "せい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "星トイフニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-しん(名)【誠心】眞實ノ心。マゴコロ。",
+        "ranges": [
+          [
+            1569,
+            1587
+          ]
+        ],
+        "xyxy": [
+          1731,
+          371,
+          1786,
+          980
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019981",
+        "fields": {
+          "headword": [
+            "誠心"
+          ],
+          "reading": [
+            "せい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "眞實ノ心。マゴコロ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-しん(名)【生辰】生レタル日。誕生ノ日。",
+        "ranges": [
+          [
+            1587,
+            1605
+          ]
+        ],
+        "xyxy": [
+          1664,
+          368,
+          1727,
+          1054
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019982",
+        "fields": {
+          "headword": [
+            "生辰"
+          ],
+          "reading": [
+            "せい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "生レタル日。誕生ノ日。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しん(名)【世臣】譜第ノ臣下。",
+        "ranges": [
+          [
+            1605,
+            1619
+          ]
+        ],
+        "xyxy": [
+          1603,
+          368,
+          1661,
+          926
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019983",
+        "fields": {
+          "headword": [
+            "世臣"
+          ],
+          "reading": [
+            "せい-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "譜第ノ臣下。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-じん(名)【聖人】ヒジリ。智德勝レテ神ノ如ク、萬事ニ通ゼザルヿナキ人。支那ニテ、古代ノ堯、舜、禹、湯、文王、武王、周公、孔子等ノ稱トス。",
+        "ranges": [
+          [
+            1619,
+            1688
+          ]
+        ],
+        "xyxy": [
+          1403,
+          368,
+          1601,
+          1187
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019984",
+        "fields": {
+          "headword": [
+            "聖人"
+          ],
+          "reading": [
+            "せい-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒジリ。智德勝レテ神ノ如ク、萬事ニ通ゼザルヿナキ人。支那ニテ、古代ノ堯、舜、禹、湯、文王、武王、周公、孔子等ノ稱トス。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-じん(名)【正人】心、所行ノ正シキ人。「ー君子」",
+        "ranges": [
+          [
+            1688,
+            1714
+          ]
+        ],
+        "xyxy": [
+          1346,
+          363,
+          1407,
+          1206
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019985",
+        "fields": {
+          "headword": [
+            "正人"
+          ],
+          "reading": [
+            "せい-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心、所行ノ正シキ人。「ー君子」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-じん(名)【成人】(一)人ト成ルヿ。大人トナルヿ。(二)生ヒ立ツヿ。「ーノ上」",
+        "ranges": [
+          [
+            1714,
+            1755
+          ]
+        ],
+        "xyxy": [
+          1226,
+          363,
+          1361,
+          1190
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019986",
+        "fields": {
+          "headword": [
+            "成人"
+          ],
+          "reading": [
+            "せい-じん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "人ト成ルヿ。大人トナルヿ。",
+            "生ヒ立ツヿ。「ーノ上」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せいじん-す(自動・不規・二)【成人】大人トナル。オヒタツ。成長ス。",
+        "ranges": [
+          [
+            1755,
+            1802
+          ]
+        ],
+        "xyxy": [
+          1097,
+          367,
+          1229,
+          1184
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019987",
+        "fields": {
+          "headword": [
+            "成人"
+          ],
+          "reading": [
+            "せいじん-す"
+          ],
+          "part_of_speech": [
+            "自動・不規・二"
+          ],
+          "definition": [
+            "大人トナル。オヒタツ。成長ス。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-じやう(名)【聖上】天子ヲ尊ビテ呼ビ奉ル語。",
+        "ranges": [
+          [
+            1802,
+            1823
+          ]
+        ],
+        "xyxy": [
+          1022,
+          360,
+          1093,
+          1140
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019988",
+        "fields": {
+          "headword": [
+            "聖上"
+          ],
+          "reading": [
+            "せい-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天子ヲ尊ビテ呼ビ奉ル語。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜい-じやく(名)【脆弱】モロクヨワキヿ。",
+        "ranges": [
+          [
+            1823,
+            1839
+          ]
+        ],
+        "xyxy": [
+          969,
+          357,
+          1027,
+          924
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019989",
+        "fields": {
+          "headword": [
+            "脆弱"
+          ],
+          "reading": [
+            "ぜい-じやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "モロクヨワキヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しゆ(名)【聖主】聰明叡智ナル君主。",
+        "ranges": [
+          [
+            1839,
+            1857
+          ]
+        ],
+        "xyxy": [
+          902,
+          357,
+          964,
+          1020
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019990",
+        "fields": {
+          "headword": [
+            "聖主"
+          ],
+          "reading": [
+            "せい-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "聰明叡智ナル君主。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-しゆ(名)【清酒】濁酒ナラヌ常ノ清ミタル酒。",
+        "ranges": [
+          [
+            1857,
+            1879
+          ]
+        ],
+        "xyxy": [
+          836,
+          357,
+          911,
+          1113
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019991",
+        "fields": {
+          "headword": [
+            "清酒"
+          ],
+          "reading": [
+            "せい-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "濁酒ナラヌ常ノ清ミタル酒。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-しゆく(名)【星宿】ホシノヤドリ。星座。",
+        "ranges": [
+          [
+            1879,
+            1897
+          ]
+        ],
+        "xyxy": [
+          777,
+          357,
+          836,
+          1017
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019992",
+        "fields": {
+          "headword": [
+            "星宿"
+          ],
+          "reading": [
+            "せい-しゆく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ホシノヤドリ。星座。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-しよ(名)【清書】キヨガキ。淨書",
+        "ranges": [
+          [
+            1897,
+            1914
+          ]
+        ],
+        "xyxy": [
+          714,
+          355,
+          778,
+          948
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019993",
+        "fields": {
+          "headword": [
+            "清書"
+          ],
+          "reading": [
+            "せい-しよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キヨガキ。淨書"
+          ]
+        }
+      },
+      {
+        "quote": "せい-しよく(名)【正色】いろノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1914,
+            1932
+          ]
+        ],
+        "xyxy": [
+          645,
+          352,
+          714,
+          975
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:019994",
+        "fields": {
+          "headword": [
+            "正色"
+          ],
+          "reading": [
+            "せい-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いろノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-す(他動・不規・二)【制】(一)定ム。立ツ。(掟ヲ)(二)爲ルヿ勿レト警ム。禁止ス。",
+        "ranges": [
+          [
+            1933,
+            1978
+          ]
+        ],
+        "xyxy": [
+          2161,
+          1247,
+          2268,
+          2048
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019995",
+        "fields": {
+          "headword": [
+            "制"
+          ],
+          "reading": [
+            "せい-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "定ム。立ツ。(掟ヲ)",
+            "爲ルヿ勿レト警ム。禁止ス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-す(他動・不規・二)【征】謀叛ノ軍ヲ攻メ討ツ。征伐ス。",
+        "ranges": [
+          [
+            1978,
+            2021
+          ]
+        ],
+        "xyxy": [
+          2036,
+          1247,
+          2159,
+          2058
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019996",
+        "fields": {
+          "headword": [
+            "征"
+          ],
+          "reading": [
+            "せい-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "謀叛ノ軍ヲ攻メ討ツ。征伐ス。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-す(他動・不規・二)【製】ツクル。コシラフ。",
+        "ranges": [
+          [
+            2021,
+            2058
+          ]
+        ],
+        "xyxy": [
+          1919,
+          1244,
+          2028,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019997",
+        "fields": {
+          "headword": [
+            "製"
+          ],
+          "reading": [
+            "せい-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "ツクル。コシラフ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-すゐ(名)【盛衰】盛ルト衰フルト。「世ノー」人ノー」",
+        "ranges": [
+          [
+            2058,
+            2085
+          ]
+        ],
+        "xyxy": [
+          1792,
+          1241,
+          1918,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019998",
+        "fields": {
+          "headword": [
+            "盛衰"
+          ],
+          "reading": [
+            "せい-すゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "盛ルト衰フルト。「世ノー」人ノー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-すゐ(名)【清水】キヨキミヅ。シミヅ。",
+        "ranges": [
+          [
+            2085,
+            2103
+          ]
+        ],
+        "xyxy": [
+          1723,
+          1239,
+          1779,
+          1834
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:019999",
+        "fields": {
+          "headword": [
+            "清水"
+          ],
+          "reading": [
+            "せい-すゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "キヨキミヅ。シミヅ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-せい(名)【精製】殊ニ丁寧ニ製リ出スヿ。",
+        "ranges": [
+          [
+            2103,
+            2126
+          ]
+        ],
+        "xyxy": [
+          1652,
+          1236,
+          1731,
+          1941
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020000",
+        "fields": {
+          "headword": [
+            "精製"
+          ],
+          "reading": [
+            "せい-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "殊ニ丁寧ニ製リ出スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ぜい(副)【精精】力ノ及ブタケ。竭力",
+        "ranges": [
+          [
+            2126,
+            2146
+          ]
+        ],
+        "xyxy": [
+          1595,
+          1233,
+          1657,
+          1898
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020001",
+        "fields": {
+          "headword": [
+            "精精"
+          ],
+          "reading": [
+            "せい-ぜい"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "力ノ及ブタケ。竭力"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-せいと(副)【清清】爽カニ快ク。「心ースル」",
+        "ranges": [
+          [
+            2146,
+            2169
+          ]
+        ],
+        "xyxy": [
+          1532,
+          1236,
+          1590,
+          1959
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020002",
+        "fields": {
+          "headword": [
+            "清清"
+          ],
+          "reading": [
+            "せい-せいと"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "爽カニ快ク。「心ースル」"
+          ]
+        }
+      },
+      {
+        "quote": "せい-せき(名)【成績】成就ノアトカタ。デキバエ。",
+        "ranges": [
+          [
+            2169,
+            2193
+          ]
+        ],
+        "xyxy": [
+          1464,
+          1233,
+          1542,
+          1949
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020003",
+        "fields": {
+          "headword": [
+            "成績"
+          ],
+          "reading": [
+            "せい-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "成就ノアトカタ。デキバエ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-せん(名)【精選】スグリタルヿ。エリヌキ。",
+        "ranges": [
+          [
+            2193,
+            2216
+          ]
+        ],
+        "xyxy": [
+          1404,
+          1233,
+          1460,
+          1872
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020004",
+        "fields": {
+          "headword": [
+            "精選"
+          ],
+          "reading": [
+            "せい-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スグリタルヿ。エリヌキ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ぜん(副)【整然】善ク整ヒテ。",
+        "ranges": [
+          [
+            2216,
+            2229
+          ]
+        ],
+        "xyxy": [
+          1341,
+          1231,
+          1399,
+          1755
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020005",
+        "fields": {
+          "headword": [
+            "整然"
+          ],
+          "reading": [
+            "せい-ぜん"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "善ク整ヒテ。"
+          ]
+        }
+      },
+      {
+        "quote": "せいソウ(名)【清僧】肉食妻帶セヌ僧。",
+        "ranges": [
+          [
+            2229,
+            2246
+          ]
+        ],
+        "xyxy": [
+          1280,
+          1233,
+          1335,
+          1850
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020006",
+        "fields": {
+          "headword": [
+            "清僧"
+          ],
+          "reading": [
+            "せいソウ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "肉食妻帶セヌ僧。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-そく(名)【正則】本筋ノ法則。(變則ニ對ス)",
+        "ranges": [
+          [
+            2246,
+            2266
+          ]
+        ],
+        "xyxy": [
+          1213,
+          1225,
+          1274,
+          1980
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020007",
+        "fields": {
+          "headword": [
+            "正則"
+          ],
+          "reading": [
+            "せい-そく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "本筋ノ法則。(變則ニ對ス)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-そく(名)【聲息】オトヅレ。音信。「ー通ゼズ」",
+        "ranges": [
+          [
+            2266,
+            2290
+          ]
+        ],
+        "xyxy": [
+          1150,
+          1224,
+          1214,
+          1955
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020008",
+        "fields": {
+          "headword": [
+            "聲息"
+          ],
+          "reading": [
+            "せい-そく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オトヅレ。音信。「ー通ゼズ」"
+          ]
+        }
+      },
+      {
+        "quote": "せい-そん(名)【生存】イキナガラフルヿ。イキノコルヿ。",
+        "ranges": [
+          [
+            2290,
+            2314
+          ]
+        ],
+        "xyxy": [
+          1088,
+          1225,
+          1155,
+          1983
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020009",
+        "fields": {
+          "headword": [
+            "生存"
+          ],
+          "reading": [
+            "せい-そん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イキナガラフルヿ。イキノコルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せいぞろへ(名)【勢揃】軍勢ヲ集メ揃フルヿ。整軍",
+        "ranges": [
+          [
+            2314,
+            2335
+          ]
+        ],
+        "xyxy": [
+          1017,
+          1225,
+          1080,
+          2036
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020010",
+        "fields": {
+          "headword": [
+            "勢揃"
+          ],
+          "reading": [
+            "せいぞろへ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "軍勢ヲ集メ揃フルヿ。整軍"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せいた(名)【脊板】(一)圓キ材ヲ方ニ挽割リテ殘レル凸ナル板。(二)腹卷ノ一部。(其條ヲ見ヨ)",
+        "ranges": [
+          [
+            2335,
+            2385
+          ]
+        ],
+        "xyxy": [
+          891,
+          1223,
+          1030,
+          2051
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020011",
+        "fields": {
+          "headword": [
+            "脊板"
+          ],
+          "reading": [
+            "せいた"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "圓キ材ヲ方ニ挽割リテ殘レル凸ナル板。",
+            "腹卷ノ一部。(其條ヲ見ヨ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-たい(名)【政體】政治ノタテカタ。「立憲ノー」共和ノー」",
+        "ranges": [
+          [
+            2385,
+            2411
+          ]
+        ],
+        "xyxy": [
+          775,
+          1223,
+          890,
+          2048
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020012",
+        "fields": {
+          "headword": [
+            "政體"
+          ],
+          "reading": [
+            "せい-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政治ノタテカタ。「立憲ノー」共和ノー」"
+          ]
+        }
+      },
+      {
+        "quote": "せい-だい(名)【盛大】極メテ盛ンナルヿ。",
+        "ranges": [
+          [
+            2411,
+            2428
+          ]
+        ],
+        "xyxy": [
+          703,
+          1220,
+          767,
+          1832
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020013",
+        "fields": {
+          "headword": [
+            "盛大"
+          ],
+          "reading": [
+            "せい-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "極メテ盛ンナルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-たう(名)【政道】政事ノ道。マツリゴト。",
+        "ranges": [
+          [
+            2428,
+            2447
+          ]
+        ],
+        "xyxy": [
+          635,
+          1220,
+          711,
+          1875
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020014",
+        "fields": {
+          "headword": [
+            "政道"
+          ],
+          "reading": [
+            "せい-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政事ノ道。マツリゴト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-たう(名)【政黨】政治ノ道ニ、一ツノ主義ヲ立ツル一群ノ仲間。",
+        "ranges": [
+          [
+            2448,
+            2477
+          ]
+        ],
+        "xyxy": [
+          2153,
+          2099,
+          2259,
+          2915
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020015",
+        "fields": {
+          "headword": [
+            "政黨"
+          ],
+          "reading": [
+            "せい-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政治ノ道ニ、一ツノ主義ヲ立ツル一群ノ仲間。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-たう(名)【征討】征伐ニ同ジ。",
+        "ranges": [
+          [
+            2477,
+            2492
+          ]
+        ],
+        "xyxy": [
+          2082,
+          2105,
+          2146,
+          2650
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020016",
+        "fields": {
+          "headword": [
+            "征討"
+          ],
+          "reading": [
+            "せい-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "征伐ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-だう(名)【聖堂】孔子ヲ祀ル祠。聖廟。",
+        "ranges": [
+          [
+            2492,
+            2514
+          ]
+        ],
+        "xyxy": [
+          2020,
+          2104,
+          2092,
+          2798
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020017",
+        "fields": {
+          "headword": [
+            "聖堂"
+          ],
+          "reading": [
+            "せい-だう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "孔子ヲ祀ル祠。聖廟。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "セイタカ(名)【制吒迦】〔梵語〕不動明王ノ脇士ノ名、左ニ三鈷ヲ握リ、右ニ金剛棒ヲ杖ツク。",
+        "ranges": [
+          [
+            2514,
+            2556
+          ]
+        ],
+        "xyxy": [
+          1892,
+          2100,
+          2026,
+          2925
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020018",
+        "fields": {
+          "headword": [
+            "制吒迦"
+          ],
+          "reading": [
+            "セイタカ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梵語〕不動明王ノ脇士ノ名、左ニ三鈷ヲ握リ、右ニ金剛棒ヲ杖ツク。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜい-たく(名)【贅澤】衣服住ノ無益ノ奢。奢靡",
+        "ranges": [
+          [
+            2556,
+            2577
+          ]
+        ],
+        "xyxy": [
+          1828,
+          2083,
+          1893,
+          2883
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020019",
+        "fields": {
+          "headword": [
+            "贅澤"
+          ],
+          "reading": [
+            "ぜい-たく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "衣服住ノ無益ノ奢。奢靡"
+          ]
+        }
+      },
+      {
+        "quote": "せい-だん(名)【政談】政事ニ就キテノ話。",
+        "ranges": [
+          [
+            2577,
+            2595
+          ]
+        ],
+        "xyxy": [
+          1771,
+          2104,
+          1829,
+          2740
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020020",
+        "fields": {
+          "headword": [
+            "政談"
+          ],
+          "reading": [
+            "せい-だん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政事ニ就キテノ話。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ぢ(名)【政治】政事ヲ施シ行フヿ。",
+        "ranges": [
+          [
+            2595,
+            2613
+          ]
+        ],
+        "xyxy": [
+          1704,
+          2101,
+          1774,
+          2722
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020021",
+        "fields": {
+          "headword": [
+            "政治"
+          ],
+          "reading": [
+            "せい-ぢ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "政事ヲ施シ行フヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぜい-ちく(名)【筮竹】めどぎノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2613,
+            2632
+          ]
+        ],
+        "xyxy": [
+          1646,
+          2099,
+          1707,
+          2718
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020022",
+        "fields": {
+          "headword": [
+            "筮竹"
+          ],
+          "reading": [
+            "ぜい-ちく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "めどぎノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ちや(名)【製茶】茶ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2632,
+            2648
+          ]
+        ],
+        "xyxy": [
+          1585,
+          2099,
+          1657,
+          2668
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020023",
+        "fields": {
+          "headword": [
+            "製茶"
+          ],
+          "reading": [
+            "せい-ちや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "茶ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ちやう(名)【成長】生ヒ立ツヿ。育チアガルヿ。",
+        "ranges": [
+          [
+            2648,
+            2672
+          ]
+        ],
+        "xyxy": [
+          1516,
+          2099,
+          1580,
+          2854
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020024",
+        "fields": {
+          "headword": [
+            "成長"
+          ],
+          "reading": [
+            "せい-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "生ヒ立ツヿ。育チアガルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ちゆう(名)【正中】タダナカ。マンナカ。",
+        "ranges": [
+          [
+            2672,
+            2693
+          ]
+        ],
+        "xyxy": [
+          1452,
+          2099,
+          1512,
+          2716
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020025",
+        "fields": {
+          "headword": [
+            "正中"
+          ],
+          "reading": [
+            "せい-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "タダナカ。マンナカ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ちゆう(名)【誠忠】忠義一途ナルヿ。",
+        "ranges": [
+          [
+            2693,
+            2710
+          ]
+        ],
+        "xyxy": [
+          1391,
+          2099,
+          1449,
+          2737
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020026",
+        "fields": {
+          "headword": [
+            "誠忠"
+          ],
+          "reading": [
+            "せい-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "忠義一途ナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-ちゆう(名)【精蟲】精液ノ中ニ含メル一種ノ活動物、能ク自ラ運動ス、頭、豐大ニ、身、稍、扁平ニシテ、尾ハ細微ナリ、絕エズ尾ヲ振ヒテ動ク、動物ノ子ヲ生ズル種子ナリ。",
+        "ranges": [
+          [
+            2710,
+            2791
+          ]
+        ],
+        "xyxy": [
+          1144,
+          2097,
+          1388,
+          2918
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020027",
+        "fields": {
+          "headword": [
+            "精蟲"
+          ],
+          "reading": [
+            "せい-ちゆう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "精液ノ中ニ含メル一種ノ活動物、能ク自ラ運動ス、頭、豐大ニ、身、稍、扁平ニシテ、尾ハ細微ナリ、絕エズ尾ヲ振ヒテ動ク、動物ノ子ヲ生ズル種子ナリ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-ちよく(名)【正直】心、所行ノ正シク直キヿ。シヤウヂキ。",
+        "ranges": [
+          [
+            2791,
+            2822
+          ]
+        ],
+        "xyxy": [
+          1017,
+          2091,
+          1155,
+          2913
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020028",
+        "fields": {
+          "headword": [
+            "正直"
+          ],
+          "reading": [
+            "せい-ちよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "心、所行ノ正シク直キヿ。シヤウヂキ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-てい(名)【制定】作リ定メテ掟ト立ツルヿ。",
+        "ranges": [
+          [
+            2822,
+            2841
+          ]
+        ],
+        "xyxy": [
+          943,
+          2088,
+          1006,
+          2825
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020029",
+        "fields": {
+          "headword": [
+            "制定"
+          ],
+          "reading": [
+            "せい-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "作リ定メテ掟ト立ツルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-てい(名)【蜻蜒】ヤンマ。",
+        "ranges": [
+          [
+            2841,
+            2852
+          ]
+        ],
+        "xyxy": [
+          881,
+          2088,
+          945,
+          2517
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020030",
+        "fields": {
+          "headword": [
+            "蜻蜒"
+          ],
+          "reading": [
+            "せい-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヤンマ。"
+          ]
+        }
+      },
+      {
+        "quote": "せい-てい(名)【成丁】法律ノ上ニ、成人シテ一人前ノ分際ニ達シタル稱、即チ、滿二十年ナリ、古制ニテハ、二十歲タリ。",
+        "ranges": [
+          [
+            2852,
+            2906
+          ]
+        ],
+        "xyxy": [
+          698,
+          2086,
+          879,
+          2912
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020031",
+        "fields": {
+          "headword": [
+            "成丁"
+          ],
+          "reading": [
+            "せい-てい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "法律ノ上ニ、成人シテ一人前ノ分際ニ達シタル稱、即チ、滿二十年ナリ、古制ニテハ、二十歲タリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "せい-てん(名)【晴天】晴レタル空合。(雨天ニ對ス)",
+        "ranges": [
+          [
+            2906,
+            2930
+          ]
+        ],
+        "xyxy": [
+          624,
+          2088,
+          696,
+          2846
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020032",
+        "fields": {
+          "headword": [
+            "晴天"
+          ],
+          "reading": [
+            "せい-てん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "晴レタル空合。(雨天ニ對ス)"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "せい-き(名)【旌旗】ハタ。せい-き(名)【生氣】氣アリテ生キテアルヿ。",
+    "せい-き(名)【世紀】(一)時代。(二)百年ヲ一期トスル稱。",
+    "せい-き(名)【成規】定メテアル規則。せい-きう(名)【請求】コヒモトムルヿ。せい-きふ(名)【性急】氣ノ急クヿ。氣ノ短キヿ。短氣。",
+    "せい-きん(名)【精勤】職ヲ勵ミ勤ムルヿ。せい-きん(名)【制禁】禁制ニ同ジ。せい-きん(名)【生擒】イケドリ。",
+    "せい-きよ(名)【逝去】死ヌルヿ。(敬語ニ)逝せい-ぎよ(名)【制御】抑ヘテ統ベ治ムルヿ。せい-ぎよ(名)【青魚】カド。ニシン。",
+    "セイクル(名)〔蘭語、原字未詳〕海馬ノ條ヲ見ヨ。",
+    "せいぐわ(名)【清華】又、華族。三公ニ任セラルルヲ先途トスル家筋ノ稱、即チ、源氏ノ久我、藤原氏ノ三條、(轉法輪)西園寺、德大寺、花山院、大炊御門、今出川、(菊亭)ノ七家ニ、後ニ、源氏ノ廣幡、藤原氏ノ醍醐ヲ加ヘラレテ、合九家ナリ。",
+    "せい-ぐわい(名)【制外】オキテノホカ。法度ノ咎メヌヿ。",
+    "せい-くわつ(名)【生活】(一)生キテアルヿ。(二)スギハヒ。クラシ。",
+    "せい-ぐわん(名)【誓願】誓ヒテ願ヲ立ツルヿ。せい-ぐわん(名)【請願】コヒネガフヿ。ぜい-くわん(名)【税關】開港場ニアリテ、輸出輸入ノ稅ヲ收ムル官廳。",
+    "せい-けい(名)【生計】生活ノ手段。スギ。せい-けい(名)【世系】代代相續ノ血系。せい-けつ(名)【清潔】キヨク、イサギヨキヿ。汚レナキヿ。",
+    "せい-けつ(名)【生血】イキチ。せい-げふ(名)【生業】ナリハヒ。スギハヒ。せい-げふ(名)【成業】業ヲ成就シタルヿ。",
+    "せい-けん(名)【生絹】(一)キギヌ。(二)スズシ。",
+    "せい-けん(名)【政權】政事ヲ執リ行フ權力。せい-けん(名)【聖賢】聖人ト賢人ト。せい-げん(名)【聲言】イヒフラスヿ。",
+    "せい-げん(名)【制限】定メテアル限リ。ぜい-げん(名)【贅言】無用ノ言。せいご(名)鱸ノ小キモノ。",
+    "せい-ご(名)【正誤】誤リヲ正スヿ。ナホシ。ぜいご(名)鯵ノ條ヲ見ヨ。せい-こう(名)【成功】功ヲ成シタルヿ。仕事ノ仕上リ。",
+    "せい-こく(名)【正鵠】的ノ黑星。せい-こつ(名)【整骨】ホネツギ。せい-こん(名)【精根】精力。根氣。",
+    "せい-ごん(名)【誓言】チカヒノコトバ。矢言せい-ざ(名)【星座】ホシノヤドリ。天文學ニテ、天ノ某恒星ハ、某地位ニアリトイフヿヲ定メムガ爲ニ、一方ノ衆星ヲ集メ見テ、各各、種種ノ形象ニ擬ヘテ呼ブ稱、二十八宿、十二宮、ナド、コレナリ。星宿。",
+    "せい-さい(名)【精細】手際ノ、クハシクコマカキヿ。せい-さい(名)【制裁】オサヘテアツカフヿ。",
+    "せい-さう(名)【星霜】トシツキ。年月。「百年ノーヲ歷テ」せい-ざう(名)【製造】ツクリ。コシラヘ。製作。せい-ざう(名)【聖像】孔子ノ像。",
+    "せい-さく(名)【製作】製造ニ同ジ。せい-さつ(名)【制札】禁制法度ノ旨ヲ札ニ記シテ、路傍ナドニ建テ置クモノ。高札。榜文せい-さつ(名)【生殺】活カスト、殺スト。「ーノ權」ー與奪」",
+    "せい-さん(名)【清算】勘定ノ仕上ゲ。決算。せい-さん(名)【生産】ナリハヒ。クラシ。せい-し(名)【世子】諸侯ノ嫡子ノ稱。(漢文ニ)",
+    "せい-し(名)【誓詞】誓約ノ文言。誓文。起請。誓書せい-し(名)【誓紙】誓詞ノ文書。せい-し(名)【勢至】菩薩ノ名、大勢至力アリ、智慧光ヲ以テ一切ヲ照ラストイフ。",
+    "せい-し(名)【政始】政事ヲ始ムル式。(一月四日)せい-し(名)【制止】イマシメトドムルヿ。せい-し(名)【青史】記錄。歷史ノ異名。",
+    "せい-し(名)【製絲】繭ヲ生絲ニ、綿ヲ木綿絲ニ引クヿ。せい-じ(名)【政事】マツリゴト。政治ノワザ。せい-じ(名)【青磁】磁器ノ製ニ、文ナクシテ淡綠、又ハ淡藍ノ釉ヲ全體ニカケタルモノ。青瓷",
+    "せいしごゑ(名)【制聲】貴人ノ通行ノ時、路行ク人ヲ警ムル聲。喝道",
+    "せい-しつ(名)【性質】ウマレツキ。サガ。タチ。性。せい-しつ(名)【青漆】漆ニもえぎノ色ヲ加ヘタルモノ。せい-じつ(名)【誠實】マゴコロナルヿ。僞リナキヿ。",
+    "せい-しふ(名)【世襲】役目、身分、財產等、家柄ニ屬キテ、代代承ケ續グヿ。",
+    "せい-しん(名)【精神】(一)心ノハタラキ。タマシヒ。(二)氣力。根氣。",
+    "せい-しん(名)【星辰】星トイフニ同ジ。せい-しん(名)【誠心】眞實ノ心。マゴコロ。せい-しん(名)【生辰】生レタル日。誕生ノ日。",
+    "せい-しん(名)【世臣】譜第ノ臣下。せい-じん(名)【聖人】ヒジリ。智德勝レテ神ノ如ク、萬事ニ通ゼザルヿナキ人。支那ニテ、古代ノ堯、舜、禹、湯、文王、武王、周公、孔子等ノ稱トス。せい-じん(名)【正人】心、所行ノ正シキ人。「ー君子」",
+    "せい-じん(名)【成人】(一)人ト成ルヿ。大人トナルヿ。(二)生ヒ立ツヿ。「ーノ上」",
+    "せいじん-す(自動・不規・二)【成人】大人トナル。オヒタツ。成長ス。せい-じやう(名)【聖上】天子ヲ尊ビテ呼ビ奉ル語。ぜい-じやく(名)【脆弱】モロクヨワキヿ。",
+    "せい-しゆ(名)【聖主】聰明叡智ナル君主。せい-しゆ(名)【清酒】濁酒ナラヌ常ノ清ミタル酒。せい-しゆく(名)【星宿】ホシノヤドリ。星座。",
+    "せい-しよ(名)【清書】キヨガキ。淨書せい-しよく(名)【正色】いろノ條ヲ見ヨ。",
+    "せい-す(他動・不規・二)【制】(一)定ム。立ツ。(掟ヲ)(二)爲ルヿ勿レト警ム。禁止ス。",
+    "せい-す(他動・不規・二)【征】謀叛ノ軍ヲ攻メ討ツ。征伐ス。せい-す(他動・不規・二)【製】ツクル。コシラフ。せい-すゐ(名)【盛衰】盛ルト衰フルト。「世ノー」人ノー」",
+    "せい-すゐ(名)【清水】キヨキミヅ。シミヅ。せい-せい(名)【精製】殊ニ丁寧ニ製リ出スヿ。せい-ぜい(副)【精精】力ノ及ブタケ。竭力",
+    "せい-せいと(副)【清清】爽カニ快ク。「心ースル」せい-せき(名)【成績】成就ノアトカタ。デキバエ。せい-せん(名)【精選】スグリタルヿ。エリヌキ。",
+    "せい-ぜん(副)【整然】善ク整ヒテ。せいソウ(名)【清僧】肉食妻帶セヌ僧。せい-そく(名)【正則】本筋ノ法則。(變則ニ對ス)",
+    "せい-そく(名)【聲息】オトヅレ。音信。「ー通ゼズ」せい-そん(名)【生存】イキナガラフルヿ。イキノコルヿ。せいぞろへ(名)【勢揃】軍勢ヲ集メ揃フルヿ。整軍",
+    "せいた(名)【脊板】(一)圓キ材ヲ方ニ挽割リテ殘レル凸ナル板。(二)腹卷ノ一部。(其條ヲ見ヨ)",
+    "せい-たい(名)【政體】政治ノタテカタ。「立憲ノー」共和ノー」せい-だい(名)【盛大】極メテ盛ンナルヿ。せい-たう(名)【政道】政事ノ道。マツリゴト。",
+    "せい-たう(名)【政黨】政治ノ道ニ、一ツノ主義ヲ立ツル一群ノ仲間。せい-たう(名)【征討】征伐ニ同ジ。せい-だう(名)【聖堂】孔子ヲ祀ル祠。聖廟。",
+    "セイタカ(名)【制吒迦】〔梵語〕不動明王ノ脇士ノ名、左ニ三鈷ヲ握リ、右ニ金剛棒ヲ杖ツク。ぜい-たく(名)【贅澤】衣服住ノ無益ノ奢。奢靡せい-だん(名)【政談】政事ニ就キテノ話。",
+    "せい-ぢ(名)【政治】政事ヲ施シ行フヿ。ぜい-ちく(名)【筮竹】めどぎノ條ヲ見ヨ。せい-ちや(名)【製茶】茶ノ條ヲ見ヨ。",
+    "せい-ちやう(名)【成長】生ヒ立ツヿ。育チアガルヿ。せい-ちゆう(名)【正中】タダナカ。マンナカ。せい-ちゆう(名)【誠忠】忠義一途ナルヿ。",
+    "せい-ちゆう(名)【精蟲】精液ノ中ニ含メル一種ノ活動物、能ク自ラ運動ス、頭、豐大ニ、身、稍、扁平ニシテ、尾ハ細微ナリ、絕エズ尾ヲ振ヒテ動ク、動物ノ子ヲ生ズル種子ナリ。せい-ちよく(名)【正直】心、所行ノ正シク直キヿ。シヤウヂキ。",
+    "せい-てい(名)【制定】作リ定メテ掟ト立ツルヿ。せい-てい(名)【蜻蜒】ヤンマ。せい-てい(名)【成丁】法律ノ上ニ、成人シテ一人前ノ分際ニ達シタル稱、即チ、滿二十年ナリ、古制ニテハ、二十歲タリ。",
+    "せい-てん(名)【晴天】晴レタル空合。(雨天ニ對ス)"
+  ],
+  "sheet_sha256": "e358d55fc9513fd423fa5cffbdf6e841cfc84b308d938601e3f2fcbe91d99103",
+  "index_rows": 119,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

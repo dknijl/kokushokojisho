@@ -58,8 +58,9 @@ def run(page, publish):
         check_candidate(conn, detail, snapshot)
         base = verify_extension(detail)
         updated = extend(base, draft, pin, snapshot)
-        sense, = updated['senses']
-        old, = base['senses']
+        sense = updated['senses'][-1]
+        old = base['senses'][-1]
+        summary = updated['senses'][0]['definition_modern'][:240]
         report = dict(entry_id=pin['entry_id'], index_id=draft['index_id'], run_id=draft['run_id'],
                       import_id=snapshot['id'], record_sha256=draft['record_sha256'],
                       previous_detail_sha256=draft['previous_detail_sha256'],
@@ -70,33 +71,42 @@ def run(page, publish):
         if prior:
             if prior['detail']!=report or prior['artifact_id']!=snapshot['id'] or detail!=updated:
                 raise ValueError('Published extension drift')
-        elif detail!=base or row['summary']!=old['definition_modern'][:240]:
+        elif detail!=base or row['summary']!=base['senses'][0]['definition_modern'][:240]:
             raise ValueError('Missing prior release or unexpected summary')
         elif not publish:
             return dict(report, status='preview')
         else:
-            text = row['search_text']
+            lines = row['search_text'].split('\n')
             for field in ('definition_original','definition_modern'):
-                if old[field] not in text or sense[field] in text:
+                if (old[field] not in lines or sense[field] in lines
+                        or any(s[field]==old[field] for s in base['senses'][:-1])):
                     raise ValueError('Unexpected opening search document')
-                text = text.replace(old[field],sense[field])
+                lines = [sense[field] if line==old[field] else line for line in lines]
+            text = '\n'.join(lines)
             conn.execute('UPDATE published.entry_details SET detail=%s WHERE lexeme_id=%s',
                          (Jsonb(updated),entry))
             conn.execute('UPDATE published.entry_documents SET summary=%s,search_text=%s WHERE lexeme_id=%s',
-                         (sense['definition_modern'][:240],text,entry))
+                         (summary,text,entry))
             conn.execute('INSERT INTO published.provisional_releases VALUES(%s,%s,%s)',
                          (release,snapshot['id'],Jsonb(report)))
             versions = conn.execute('SELECT source_id,artifact_id FROM published.provisional_releases ORDER BY source_id').fetchall()
             conn.execute("""UPDATE published.release_info SET detail=detail||jsonb_build_object(
                             'version',%s::text,'published_at',now()) WHERE singleton""",
                          (digest(canonical(versions)),))
+        # PGroonga may not match an opening bracket in context (「ーノ才」
+        # or the parenthetical note on scan 553). Search the enclosed text
+        # and still require both complete, unmodified lines below.
+        query = draft['original']
+        if query[1:-1].strip() and (query[0], query[-1]) in (('「', '」'), ('（', '）')):
+            query = query[1:-1]
         found = conn.execute("""SELECT e.detail, d.summary, d.search_text FROM published.entry_documents d
             JOIN published.entry_details e USING(lexeme_id) WHERE d.lexeme_id=%s
             AND d.search_text OPERATOR(public.&@~) public.pgroonga_condition(
               public.pgroonga_query_escape(%s),schema_name=>'published',index_name=>'published.entry_documents_pgroonga_idx')""",
-            (entry,draft['original'])).fetchone()
-        if (not found or found['detail']!=updated or found['summary']!=sense['definition_modern'][:240]
-                or any(sense[k] not in found['search_text'] for k in ('definition_original','definition_modern'))):
+            (entry,query)).fetchone()
+        if (not found or found['detail']!=updated or found['summary']!=summary
+                or any(sense[k] not in found['search_text'].split('\n')
+                       for k in ('definition_original','definition_modern'))):
             raise ValueError('Extended entry not retrievable with its full definition')
         return dict(report, status='verified', replayed=bool(prior))
 

@@ -1,4 +1,4 @@
-"""Check the two retained source fragments of the 興米 continuation."""
+"""Verify the retained source fragments of 興米, 傾 and 粥."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -28,6 +28,41 @@ class ExtensionEvidence(TestCase):
         self.receipt['citations'][1]['quote'] += 'おこす'
         with self.assertRaises(ValueError):
             append_continuation(self.senses,self.receipt,self.key)
+
+    def test_kayu_extension_stops_before_kayushi(self):
+        receipt=json.loads(Path('docs/evidence/genkai-186-extension.json').read_bytes())
+        key='GENKAI:008420'
+        first,tail=receipt['citations']
+        section=json.loads(Path('config/extraction/genkai-186-section.json').read_bytes())
+        prefix=section['leading_fragment']
+        following=section['groups'][0][0]
+        self.assertEqual(prefix['index_id'],key)
+        self.assertEqual(following['index_id'],'GENKAI:008421')
+        self.assertEqual(prefix['end'],following['ranges'][0][0])
+        self.assertEqual([r['box'] for r in prefix['ocr_ranges']],list(range(1,10)))
+        initial,=image_drafts(185)['entries'][key]['senses']
+        prior=dict(initial,page=185,source_id='992954',url=first['source_url'])
+        aid,=append_continuation([prior],receipt,key)
+        self.assertEqual(aid['original'],first['quote']+tail['quote'])
+        self.assertTrue(aid['original'].endswith('今、ーノ名ヲ專ラニス。'))
+        self.assertIn('固粥',aid['modern'])
+        self.assertIn('液粥',aid['modern'])
+
+    def test_only_last_numbered_sense_continues(self):
+        receipt = json.loads(Path('docs/evidence/genkai-170-extension.json').read_bytes())
+        key = receipt['index_id']
+        first, last = receipt['citations']
+        senses = [dict(s, page=169, source_id='992954', url=first['source_url'])
+                  for s in image_drafts(169)['entries'][key]['senses']]
+        before = deepcopy(senses)
+        result = append_continuation(senses, receipt, key)
+        self.assertEqual(senses, before)
+        self.assertEqual(len(result), 3)
+        self.assertEqual(result[:2], before[:2])
+        self.assertEqual(result[2]['original'], first['quote'] + '覆滅')
+        self.assertEqual(result[2]['continuation']['url'], last['source_url'])
+        with self.assertRaises(ValueError):
+            append_continuation(senses[:2], receipt, key)
 
     @skipUnless(Path('data/processed/langextract/040c45e55dfe0a4fb55ce4c81ea9002dfeffebe6840a634908c8c83c7855579b/plan.json').is_file(),
                 'requires local 139–140 inference evidence')

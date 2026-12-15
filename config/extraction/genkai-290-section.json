@@ -1,0 +1,3658 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 290,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-290-1",
+    "image_sha256": "a40894639a36a225dcf186f8fc36263c617fe24eef5da104485a6b1eeb3063b6",
+    "ocr_sha256": "5fd6385c628e6d1053544d944c45c611bdc4c41d57f26b8a9f7f33dcf36eda6a",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "しう-しやう(名)【愁傷】ウレヘイタムヿ。ナゲキ。カナシミ。(多ク死ニイフ)",
+        "ranges": [
+          [
+            6,
+            41
+          ]
+        ],
+        "xyxy": [
+          3825,
+          465,
+          3942,
+          1243
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015879",
+        "fields": {
+          "headword": [
+            "愁傷"
+          ],
+          "reading": [
+            "しう-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウレヘイタムヿ。ナゲキ。カナシミ。(多ク死ニイフ)"
+          ]
+        }
+      },
+      {
+        "quote": "しう-しやう(名)【周章】アワツルヿ。",
+        "ranges": [
+          [
+            41,
+            57
+          ]
+        ],
+        "xyxy": [
+          3756,
+          462,
+          3817,
+          956
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015880",
+        "fields": {
+          "headword": [
+            "周章"
+          ],
+          "reading": [
+            "しう-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アワツルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "じう-じやく(名)【柔弱】にうじやくニ同ジ。",
+        "ranges": [
+          [
+            57,
+            78
+          ]
+        ],
+        "xyxy": [
+          3695,
+          456,
+          3755,
+          1075
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015881",
+        "fields": {
+          "headword": [
+            "柔弱"
+          ],
+          "reading": [
+            "じう-じやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "にうじやくニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-しゆ(名)【袖手】手ヲ袖ニ入レテアルヿ。フトコロデ。(骨折ラヌ意ニイフ)「ー傍觀」",
+        "ranges": [
+          [
+            78,
+            120
+          ]
+        ],
+        "xyxy": [
+          3575,
+          458,
+          3697,
+          1242
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015882",
+        "fields": {
+          "headword": [
+            "袖手"
+          ],
+          "reading": [
+            "しう-しゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "手ヲ袖ニ入レテアルヿ。フトコロデ。(骨折ラヌ意ニイフ)「ー傍觀」"
+          ]
+        }
+      },
+      {
+        "quote": "じう-じゆつ(名)【柔術】やはらノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            120,
+            140
+          ]
+        ],
+        "xyxy": [
+          3509,
+          459,
+          3568,
+          1077
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015883",
+        "fields": {
+          "headword": [
+            "柔術"
+          ],
+          "reading": [
+            "じう-じゆつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "やはらノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "じう-じゆん(名)【柔順】スナホナルヿ。",
+        "ranges": [
+          [
+            140,
+            156
+          ]
+        ],
+        "xyxy": [
+          3447,
+          456,
+          3512,
+          972
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015884",
+        "fields": {
+          "headword": [
+            "柔順"
+          ],
+          "reading": [
+            "じう-じゆん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スナホナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-しよく(名)【秋色】秋ノ景色。",
+        "ranges": [
+          [
+            156,
+            169
+          ]
+        ],
+        "xyxy": [
+          3387,
+          456,
+          3446,
+          973
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015885",
+        "fields": {
+          "headword": [
+            "秋色"
+          ],
+          "reading": [
+            "しう-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秋ノ景色。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-しよく(名)【修飾】ツクロヒカザルヿ。",
+        "ranges": [
+          [
+            169,
+            186
+          ]
+        ],
+        "xyxy": [
+          3326,
+          459,
+          3382,
+          1021
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015886",
+        "fields": {
+          "headword": [
+            "修飾"
+          ],
+          "reading": [
+            "しう-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツクロヒカザルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-しよく(名)【就職】職ニツクヿ。",
+        "ranges": [
+          [
+            186,
+            201
+          ]
+        ],
+        "xyxy": [
+          3265,
+          456,
+          3337,
+          961
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015887",
+        "fields": {
+          "headword": [
+            "就職"
+          ],
+          "reading": [
+            "しう-しよく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "職ニツクヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-せい(名)【修正】ヲサメタダスヿ。ナホシ。",
+        "ranges": [
+          [
+            201,
+            222
+          ]
+        ],
+        "xyxy": [
+          3199,
+          456,
+          3267,
+          1094
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015888",
+        "fields": {
+          "headword": [
+            "修正"
+          ],
+          "reading": [
+            "しう-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヲサメタダスヿ。ナホシ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-せい(名)【醜聲】恥トナルウハサ。「ー、外ニ聞ユ」",
+        "ranges": [
+          [
+            222,
+            249
+          ]
+        ],
+        "xyxy": [
+          3138,
+          454,
+          3199,
+          1198
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015889",
+        "fields": {
+          "headword": [
+            "醜聲"
+          ],
+          "reading": [
+            "しう-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "恥トナルウハサ。「ー、外ニ聞ユ」"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ぜい(名)【收税】稅ヲ取立ツルヿ。",
+        "ranges": [
+          [
+            249,
+            266
+          ]
+        ],
+        "xyxy": [
+          3077,
+          456,
+          3140,
+          1021
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015890",
+        "fields": {
+          "headword": [
+            "收税"
+          ],
+          "reading": [
+            "しう-ぜい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "稅ヲ取立ツルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-せん(名)【周旋】(一)事ヲ行フニ、アチコチト立チマハルヿ。奔走。(二)セワスルヿ。トリモチ。",
+        "ranges": [
+          [
+            266,
+            313
+          ]
+        ],
+        "xyxy": [
+          2952,
+          454,
+          3076,
+          1234
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015891",
+        "fields": {
+          "headword": [
+            "周旋"
+          ],
+          "reading": [
+            "しう-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ヲ行フニ、アチコチト立チマハルヿ。奔走。",
+            "セワスルヿ。トリモチ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-せん(名)【鞦韆】支那ニテ、綱ニ縋リテスル戲レ、輕捷ヲ習フモノ。",
+        "ranges": [
+          [
+            313,
+            344
+          ]
+        ],
+        "xyxy": [
+          2830,
+          454,
+          2963,
+          1237
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015892",
+        "fields": {
+          "headword": [
+            "鞦韆"
+          ],
+          "reading": [
+            "しう-せん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "支那ニテ、綱ニ縋リテスル戲レ、輕捷ヲ習フモノ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ぜん(名)【修繕】家作ノツクロヒ。修復。",
+        "ranges": [
+          [
+            344,
+            365
+          ]
+        ],
+        "xyxy": [
+          2765,
+          454,
+          2832,
+          1070
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015893",
+        "fields": {
+          "headword": [
+            "修繕"
+          ],
+          "reading": [
+            "しう-ぜん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "家作ノツクロヒ。修復。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-そ(名)【愁訴】ウレヘウツタフルヿ。歎キ告グルヿ。",
+        "ranges": [
+          [
+            365,
+            389
+          ]
+        ],
+        "xyxy": [
+          2705,
+          451,
+          2769,
+          1181
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015894",
+        "fields": {
+          "headword": [
+            "愁訴"
+          ],
+          "reading": [
+            "しう-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウレヘウツタフルヿ。歎キ告グルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-たい(名)【醜體】恥ヅベキ爲體。",
+        "ranges": [
+          [
+            389,
+            404
+          ]
+        ],
+        "xyxy": [
+          2625,
+          449,
+          2702,
+          997
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015895",
+        "fields": {
+          "headword": [
+            "醜體"
+          ],
+          "reading": [
+            "しう-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "恥ヅベキ爲體。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-たう(名)【周到】アマネクトドキワタルヿ。",
+        "ranges": [
+          [
+            404,
+            424
+          ]
+        ],
+        "xyxy": [
+          2575,
+          447,
+          2639,
+          1086
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015896",
+        "fields": {
+          "headword": [
+            "周到"
+          ],
+          "reading": [
+            "しう-たう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アマネクトドキワタルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-たん(名)【愁歎】ウレヘナゲクヿ。",
+        "ranges": [
+          [
+            424,
+            443
+          ]
+        ],
+        "xyxy": [
+          2517,
+          454,
+          2575,
+          966
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015897",
+        "fields": {
+          "headword": [
+            "愁歎"
+          ],
+          "reading": [
+            "しう-たん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウレヘナゲクヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-うち(名)【仕打】シカタ。フルマヒ。狀。擧動",
+        "ranges": [
+          [
+            443,
+            465
+          ]
+        ],
+        "xyxy": [
+          2461,
+          454,
+          2525,
+          1107
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015898",
+        "fields": {
+          "headword": [
+            "仕打"
+          ],
+          "reading": [
+            "し-うち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "シカタ。フルマヒ。狀。擧動"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ちく(名)【修築】ヲサメキヅクヿ。家作ノツクロヒ。",
+        "ranges": [
+          [
+            465,
+            488
+          ]
+        ],
+        "xyxy": [
+          2413,
+          456,
+          2461,
+          1176
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015899",
+        "fields": {
+          "headword": [
+            "修築"
+          ],
+          "reading": [
+            "しう-ちく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヲサメキヅクヿ。家作ノツクロヒ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-ちん(名)【袖珍】〔袖ニ入ルベキ義〕携フルニ便ニセムトテ、甚ダ小ク製セル書物ノ稱。",
+        "ranges": [
+          [
+            489,
+            530
+          ]
+        ],
+        "xyxy": [
+          3884,
+          1283,
+          4003,
+          2063
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015900",
+        "fields": {
+          "headword": [
+            "袖珍"
+          ],
+          "reading": [
+            "しう-ちん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔袖ニ入ルベキ義〕携フルニ便ニセムトテ、甚ダ小ク製セル書物ノ稱。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ちやう(名)【酋長】魁帥。蠻民ナドノ長。",
+        "ranges": [
+          [
+            530,
+            554
+          ]
+        ],
+        "xyxy": [
+          3815,
+          1278,
+          3892,
+          1946
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015901",
+        "fields": {
+          "headword": [
+            "酋長"
+          ],
+          "reading": [
+            "しう-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "魁帥。蠻民ナドノ長。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ちやく(名)【祝着】祝ヒオモフヿ。ヨロコブヿ。慶賀",
+        "ranges": [
+          [
+            554,
+            578
+          ]
+        ],
+        "xyxy": [
+          3751,
+          1281,
+          3815,
+          2059
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015902",
+        "fields": {
+          "headword": [
+            "祝着"
+          ],
+          "reading": [
+            "しう-ちやく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "祝ヒオモフヿ。ヨロコブヿ。慶賀"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-てき(名)【讎敵】アタカタキ。",
+        "ranges": [
+          [
+            578,
+            591
+          ]
+        ],
+        "xyxy": [
+          3690,
+          1281,
+          3748,
+          1773
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015903",
+        "fields": {
+          "headword": [
+            "讎敵"
+          ],
+          "reading": [
+            "しう-てき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アタカタキ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-てん(名)【周天】行星ノ軌道ヲヒトメグリ、メグルヿ。",
+        "ranges": [
+          [
+            591,
+            623
+          ]
+        ],
+        "xyxy": [
+          3579,
+          1278,
+          3709,
+          2061
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015904",
+        "fields": {
+          "headword": [
+            "周天"
+          ],
+          "reading": [
+            "しう-てん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "行星ノ軌道ヲヒトメグリ、メグルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-と(名)【舅】〔しひとノ音便〕(一)又、シヒト。夫ノ父。(二)又、妻ノ父。外舅婦翁岳父",
+        "ranges": [
+          [
+            623,
+            670
+          ]
+        ],
+        "xyxy": [
+          3446,
+          1281,
+          3581,
+          2066
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015905",
+        "fields": {
+          "headword": [
+            "舅"
+          ],
+          "reading": [
+            "しう-と"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "又、シヒト。夫ノ父。",
+            "又、妻ノ父。外舅婦翁岳父"
+          ],
+          "annotations": [
+            "〔しひとノ音便〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-と(名)【囚徒】メシウド。",
+        "ranges": [
+          [
+            670,
+            684
+          ]
+        ],
+        "xyxy": [
+          3385,
+          1278,
+          3443,
+          1707
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015906",
+        "fields": {
+          "headword": [
+            "囚徒"
+          ],
+          "reading": [
+            "しう-と"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "メシウド。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-とく(名)【宿徳】(一)身ニ德ヲ積ミタル人。「しうとくノ僧都僧正ノ際ハ、世ニイトマナク、比叡ノ山ニ、云云、しうとくニテマシマシケル大德ノ、ハヤウ死ニケルガ室ノ前ニ」延ニ諸宗宿德僧百人〓(二)沈着キテ威望アルヿ。「イトしうとくニ、面持步行ナド、大臣ト言ハムニ足ラセ給ヘリ」見シヨリモ、イトしうとくニ、淸ゲニモナリニタルカナ」",
+        "ranges": [
+          [
+            684,
+            851
+          ]
+        ],
+        "xyxy": [
+          2949,
+          1262,
+          3379,
+          2059
+        ],
+        "location": "右頁中段",
+        "hold": "第一義の漢文用例を再判読。",
+        "index_id": "GENKAI:015907",
+        "fields": {
+          "headword": [
+            "宿徳"
+          ],
+          "reading": [
+            "しう-とく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "身ニ德ヲ積ミタル人。「しうとくノ僧都僧正ノ際ハ、世ニイトマナク、比叡ノ山ニ、云云、しうとくニテマシマシケル大德ノ、ハヤウ死ニケルガ室ノ前ニ」延ニ諸宗宿德僧百人〓",
+            "沈着キテ威望アルヿ。「イトしうとくニ、面持步行ナド、大臣ト言ハムニ足ラセ給ヘリ」見シヨリモ、イトしうとくニ、淸ゲニモナリニタルカナ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しうと-め(名)【姑】〔しひとめノ音便〕(一)又、シヒトメ。夫ノ母。(二)又、妻ノ母。外姑",
+        "ranges": [
+          [
+            851,
+            891
+          ]
+        ],
+        "xyxy": [
+          2827,
+          1274,
+          2949,
+          2049
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015908",
+        "fields": {
+          "headword": [
+            "姑"
+          ],
+          "reading": [
+            "しうと-め"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "又、シヒトメ。夫ノ母。",
+            "又、妻ノ母。外姑"
+          ],
+          "annotations": [
+            "〔しひとめノ音便〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-なふ(名)收納ニ同ジ。",
+        "ranges": [
+          [
+            891,
+            903
+          ]
+        ],
+        "xyxy": [
+          2766,
+          1273,
+          2822,
+          1688
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015909",
+        "fields": {
+          "headword": [
+            "しう-なふ"
+          ],
+          "reading": [
+            "しう-なふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "收納ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-にふ(名)【收入】ヲサメイルルヿ。トリイレ。",
+        "ranges": [
+          [
+            903,
+            927
+          ]
+        ],
+        "xyxy": [
+          2702,
+          1270,
+          2764,
+          1925
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015910",
+        "fields": {
+          "headword": [
+            "收入"
+          ],
+          "reading": [
+            "しう-にふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヲサメイルルヿ。トリイレ。"
+          ]
+        }
+      },
+      {
+        "quote": "しうねし(形)【執念】しふねしノ音便、其條ヲ見ヨ。",
+        "ranges": [
+          [
+            927,
+            951
+          ]
+        ],
+        "xyxy": [
+          2632,
+          1254,
+          2697,
+          2008
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015911",
+        "fields": {
+          "headword": [
+            "執念"
+          ],
+          "reading": [
+            "しうねし"
+          ],
+          "part_of_speech": [
+            "形"
+          ],
+          "definition": [
+            "しふねしノ音便、其條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-は(名)【秋波】(一)アキノナミ。(二)ヨコメヅカヒ。イロメ。",
+        "ranges": [
+          [
+            951,
+            983
+          ]
+        ],
+        "xyxy": [
+          2525,
+          1271,
+          2637,
+          2046
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015912",
+        "fields": {
+          "headword": [
+            "秋波"
+          ],
+          "reading": [
+            "しう-は"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アキノナミ。",
+            "ヨコメヅカヒ。イロメ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-び(名)【愁眉】ウレヘノマユ。愁フル面持。「ーヲ開ク」",
+        "ranges": [
+          [
+            983,
+            1011
+          ]
+        ],
+        "xyxy": [
+          2442,
+          1270,
+          2511,
+          2043
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015913",
+        "fields": {
+          "headword": [
+            "愁眉"
+          ],
+          "reading": [
+            "しう-び"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ウレヘノマユ。愁フル面持。「ーヲ開ク」"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ふ(名)【醜婦】容貌ノミニクキ女。アクヂヨ。",
+        "ranges": [
+          [
+            1011,
+            1033
+          ]
+        ],
+        "xyxy": [
+          2408,
+          1273,
+          2458,
+          1930
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015914",
+        "fields": {
+          "headword": [
+            "醜婦"
+          ],
+          "reading": [
+            "しう-ふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "容貌ノミニクキ女。アクヂヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-ぶん(名)【秋分】二十四氣ノ一、秋ノ中ニシテ、春分ト同ジク、晝夜平分ノ時ナリ、今、大抵、九月ノ二十三日ニアタル。",
+        "ranges": [
+          [
+            1034,
+            1092
+          ]
+        ],
+        "xyxy": [
+          3812,
+          2105,
+          4009,
+          2882
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015915",
+        "fields": {
+          "headword": [
+            "秋分"
+          ],
+          "reading": [
+            "しう-ぶん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "二十四氣ノ一、秋ノ中ニシテ、春分ト同ジク、晝夜平分ノ時ナリ、今、大抵、九月ノ二十三日ニアタル。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-へん(名)【周邊】メグリノフチ。マハリ。",
+        "ranges": [
+          [
+            1092,
+            1112
+          ]
+        ],
+        "xyxy": [
+          3746,
+          2102,
+          3804,
+          2669
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015916",
+        "fields": {
+          "headword": [
+            "周邊"
+          ],
+          "reading": [
+            "しう-へん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "メグリノフチ。マハリ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-み(名)【臭味】ニホヒ。カグサミ。",
+        "ranges": [
+          [
+            1112,
+            1131
+          ]
+        ],
+        "xyxy": [
+          3684,
+          2102,
+          3743,
+          2615
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015917",
+        "fields": {
+          "headword": [
+            "臭味"
+          ],
+          "reading": [
+            "しう-み"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ニホヒ。カグサミ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じ-うん(名)【時運】トキノメグリアハセ。",
+        "ranges": [
+          [
+            1131,
+            1150
+          ]
+        ],
+        "xyxy": [
+          3624,
+          2097,
+          3687,
+          2642
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015918",
+        "fields": {
+          "headword": [
+            "時運"
+          ],
+          "reading": [
+            "じ-うん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トキノメグリアハセ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-めい(名)【醜名】恥トナル外聞。",
+        "ranges": [
+          [
+            1150,
+            1166
+          ]
+        ],
+        "xyxy": [
+          3558,
+          2102,
+          3621,
+          2633
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015919",
+        "fields": {
+          "headword": [
+            "醜名"
+          ],
+          "reading": [
+            "しう-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "恥トナル外聞。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-らん(名)【秋蘭】蘭ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1166,
+            1183
+          ]
+        ],
+        "xyxy": [
+          3499,
+          2098,
+          3557,
+          2633
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015920",
+        "fields": {
+          "headword": [
+            "秋蘭"
+          ],
+          "reading": [
+            "しう-らん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "蘭ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-らん(名)【周覽】歷巡リテ覽ルヿ。",
+        "ranges": [
+          [
+            1183,
+            1201
+          ]
+        ],
+        "xyxy": [
+          3437,
+          2098,
+          3494,
+          2671
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015921",
+        "fields": {
+          "headword": [
+            "周覽"
+          ],
+          "reading": [
+            "しう-らん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "歷巡リテ覽ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-りう(名)【周流】(一)メグリナガルルヿ。(二)ヘメグルヿ。",
+        "ranges": [
+          [
+            1201,
+            1230
+          ]
+        ],
+        "xyxy": [
+          3326,
+          2098,
+          3435,
+          2877
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015922",
+        "fields": {
+          "headword": [
+            "周流"
+          ],
+          "reading": [
+            "しう-りう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "メグリナガルルヿ。",
+            "ヘメグルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じう-りん(名)【蹂躪】フミニジルヿ。",
+        "ranges": [
+          [
+            1230,
+            1247
+          ]
+        ],
+        "xyxy": [
+          3257,
+          2097,
+          3310,
+          2583
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015923",
+        "fields": {
+          "headword": [
+            "蹂躪"
+          ],
+          "reading": [
+            "じう-りん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "フミニジルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "じう-るゐ(名)【獸類】ケダモノノタヒ。",
+        "ranges": [
+          [
+            1247,
+            1265
+          ]
+        ],
+        "xyxy": [
+          3191,
+          2094,
+          3252,
+          2633
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015924",
+        "fields": {
+          "headword": [
+            "獸類"
+          ],
+          "reading": [
+            "じう-るゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ケダモノノタヒ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-れい(名)【秀靈】秀デスグレタルヿ。",
+        "ranges": [
+          [
+            1265,
+            1283
+          ]
+        ],
+        "xyxy": [
+          3130,
+          2094,
+          3188,
+          2647
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015925",
+        "fields": {
+          "headword": [
+            "秀靈"
+          ],
+          "reading": [
+            "しう-れい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "秀デスグレタルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しう-れん(名)【聚歛】アツメヲサムルヿ。苛ク租稅ヲ取立ツルヿ。",
+        "ranges": [
+          [
+            1283,
+            1313
+          ]
+        ],
+        "xyxy": [
+          3010,
+          2094,
+          3127,
+          2868
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015926",
+        "fields": {
+          "headword": [
+            "聚歛"
+          ],
+          "reading": [
+            "しう-れん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アツメヲサムルヿ。苛ク租稅ヲ取立ツルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ろ(名)【袖爐】ソデガウロ。",
+        "ranges": [
+          [
+            1313,
+            1328
+          ]
+        ],
+        "xyxy": [
+          2941,
+          2094,
+          3000,
+          2535
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015927",
+        "fields": {
+          "headword": [
+            "袖爐"
+          ],
+          "reading": [
+            "しう-ろ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ソデガウロ。"
+          ]
+        }
+      },
+      {
+        "quote": "しう-ゐ(名)【周圍】マハリ。メグリ。四面ノアタリ。",
+        "ranges": [
+          [
+            1328,
+            1351
+          ]
+        ],
+        "xyxy": [
+          2878,
+          2089,
+          2936,
+          2766
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015928",
+        "fields": {
+          "headword": [
+            "周圍"
+          ],
+          "reading": [
+            "しう-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "マハリ。メグリ。四面ノアタリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-え(名)【紫衣】僧衣ノ紫色ナルモノ、許サレテ服ス、妄ニ用ヰルヿ能ハズ。",
+        "ranges": [
+          [
+            1351,
+            1386
+          ]
+        ],
+        "xyxy": [
+          2764,
+          2091,
+          2876,
+          2870
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015929",
+        "fields": {
+          "headword": [
+            "紫衣"
+          ],
+          "reading": [
+            "し-え"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧衣ノ紫色ナルモノ、許サレテ服ス、妄ニ用ヰルヿ能ハズ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-えう(名)【至要】至テ大切ナルヿ。",
+        "ranges": [
+          [
+            1386,
+            1402
+          ]
+        ],
+        "xyxy": [
+          2695,
+          2089,
+          2771,
+          2623
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015930",
+        "fields": {
+          "headword": [
+            "至要"
+          ],
+          "reading": [
+            "し-えう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "至テ大切ナルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-えき(名)【使役】ツカフヿ。逐ヒ使フヿ。",
+        "ranges": [
+          [
+            1402,
+            1421
+          ]
+        ],
+        "xyxy": [
+          2631,
+          2089,
+          2689,
+          2660
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015931",
+        "fields": {
+          "headword": [
+            "使役"
+          ],
+          "reading": [
+            "し-えき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ツカフヿ。逐ヒ使フヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じ-えき(名)【時疫】トキノケ。其時ニ流行スル病。",
+        "ranges": [
+          [
+            1421,
+            1443
+          ]
+        ],
+        "xyxy": [
+          2551,
+          2086,
+          2631,
+          2782
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015932",
+        "fields": {
+          "headword": [
+            "時疫"
+          ],
+          "reading": [
+            "じ-えき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トキノケ。其時ニ流行スル病。"
+          ]
+        }
+      },
+      {
+        "quote": "し-えふ(名)【枝葉】エダハ。",
+        "ranges": [
+          [
+            1443,
+            1454
+          ]
+        ],
+        "xyxy": [
+          2506,
+          2089,
+          2564,
+          2472
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015933",
+        "fields": {
+          "headword": [
+            "枝葉"
+          ],
+          "reading": [
+            "し-えふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "エダハ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-えん(名)【紙鳶】イカノボリ。タコ。",
+        "ranges": [
+          [
+            1454,
+            1472
+          ]
+        ],
+        "xyxy": [
+          2453,
+          2086,
+          2503,
+          2594
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015934",
+        "fields": {
+          "headword": [
+            "紙鳶"
+          ],
+          "reading": [
+            "し-えん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "イカノボリ。タコ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-おき(名)【仕置】(一)爲置クヿ。(二)警メ取締ルヿ。(三)惡シキヲ懲ラスヿ。刑罰。刑",
+        "ranges": [
+          [
+            1472,
+            1498
+          ],
+          [
+            1499,
+            1514
+          ]
+        ],
+        "xyxy": [
+          2214,
+          475,
+          2448,
+          2851
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015935",
+        "fields": {
+          "headword": [
+            "仕置"
+          ],
+          "reading": [
+            "し-おき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "爲置クヿ。",
+            "警メ取締ルヿ。",
+            "惡シキヲ懲ラスヿ。刑罰。刑"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-おきば(名)【仕置塲】仕置スル所、刑罰ヲ行フ地。刑塲。法塲。",
+        "ranges": [
+          [
+            1514,
+            1539
+          ]
+        ],
+        "xyxy": [
+          2103,
+          443,
+          2216,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015936",
+        "fields": {
+          "headword": [
+            "仕置塲"
+          ],
+          "reading": [
+            "し-おきば"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仕置スル所、刑罰ヲ行フ地。刑塲。法塲。"
+          ]
+        }
+      },
+      {
+        "quote": "し-お-く(他動・規・一)【仕置】爲テ遺ス。",
+        "ranges": [
+          [
+            1539,
+            1561
+          ]
+        ],
+        "xyxy": [
+          2044,
+          441,
+          2116,
+          1179
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015937",
+        "fields": {
+          "headword": [
+            "仕置"
+          ],
+          "reading": [
+            "し-お-く"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "爲テ遺ス。"
+          ]
+        }
+      },
+      {
+        "quote": "し-おち(名)【爲落】爲ベキヲ忘レテ、爲ザルアヤマチ。テヌケ。テオチ。オチド。遺錯",
+        "ranges": [
+          [
+            1561,
+            1601
+          ]
+        ],
+        "xyxy": [
+          1919,
+          437,
+          2055,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015938",
+        "fields": {
+          "headword": [
+            "爲落"
+          ],
+          "reading": [
+            "し-おち"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "爲ベキヲ忘レテ、爲ザルアヤマチ。テヌケ。テオチ。オチド。遺錯"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-おふ-す(他動・規・二)【爲果】爲テ果ス、爲遂グ。竣功",
+        "ranges": [
+          [
+            1601,
+            1643
+          ]
+        ],
+        "xyxy": [
+          1789,
+          441,
+          1917,
+          1200
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015939",
+        "fields": {
+          "headword": [
+            "爲果"
+          ],
+          "reading": [
+            "し-おふ-す"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "爲テ果ス、爲遂グ。竣功"
+          ]
+        }
+      },
+      {
+        "quote": "し-おん(名)【師恩】師ノ恩。",
+        "ranges": [
+          [
+            1643,
+            1657
+          ]
+        ],
+        "xyxy": [
+          1726,
+          437,
+          1807,
+          860
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015940",
+        "fields": {
+          "headword": [
+            "師恩"
+          ],
+          "reading": [
+            "し-おん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "師ノ恩。"
+          ]
+        }
+      },
+      {
+        "quote": "し-おん(名)【四恩】佛經ノ說ニ、天地、國王、父母、衆生ノ四ツノ恩。",
+        "ranges": [
+          [
+            1657,
+            1689
+          ]
+        ],
+        "xyxy": [
+          1606,
+          436,
+          1728,
+          1216
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015941",
+        "fields": {
+          "headword": [
+            "四恩"
+          ],
+          "reading": [
+            "し-おん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "佛經ノ說ニ、天地、國王、父母、衆生ノ四ツノ恩。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じ-おん(名)【字音】音ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1689,
+            1706
+          ]
+        ],
+        "xyxy": [
+          1541,
+          437,
+          1617,
+          942
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015942",
+        "fields": {
+          "headword": [
+            "字音"
+          ],
+          "reading": [
+            "じ-おん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "音ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しか(名)【鹿】獸ノ名、本名、鹿ナリ、しかトイフハ、古クハ牡ノ名ニテ、牝ヲめかトイヘリ、今ハ牝牡ニ通ジテ、しかトイフ、山ニ棲ム、牡ハ、形、馬ヨリ小ク、犬ヨリ大ナリ、背ノ毛色、赤クシテ黃ヲ帶ビ、小ク白キ斑アリテ美シ、四時ニ毛色ヲ變フ、雙角アリテ、枝多ク、年年、夏ニ落チテ、再ビ生ズ、上齒ナシ、牝ハ、形、牡ヨリ小ク、角ナク、斑ナクシテ、白毛雜リテ、上齒アリ、角、皮、皆、用多ク、肉モ食フベシ。カノシシ。",
+        "ranges": [
+          [
+            1706,
+            1902
+          ]
+        ],
+        "xyxy": [
+          1049,
+          437,
+          1537,
+          1226
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015943",
+        "fields": {
+          "headword": [
+            "鹿"
+          ],
+          "reading": [
+            "しか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "獸ノ名、本名、鹿ナリ、しかトイフハ、古クハ牡ノ名ニテ、牝ヲめかトイヘリ、今ハ牝牡ニ通ジテ、しかトイフ、山ニ棲ム、牡ハ、形、馬ヨリ小ク、犬ヨリ大ナリ、背ノ毛色、赤クシテ黃ヲ帶ビ、小ク白キ斑アリテ美シ、四時ニ毛色ヲ變フ、雙角アリテ、枝多ク、年年、夏ニ落チテ、再ビ生ズ、上齒ナシ、牝ハ、形、牡ヨリ小ク、角ナク、斑ナクシテ、白毛雜リテ、上齒アリ、角、皮、皆、用多ク、肉モ食フベシ。カノシシ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しか(副)【然】前ノ物事ヲ指シテ、ソノ如クトイフ意ヲイフ辭。ソノヤウニ。サヤウニ。然。「ースル」ー思フ」ーイフ」ーハアレド」",
+        "ranges": [
+          [
+            1902,
+            1962
+          ]
+        ],
+        "xyxy": [
+          869,
+          437,
+          1046,
+          1219
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015944",
+        "fields": {
+          "headword": [
+            "然"
+          ],
+          "reading": [
+            "しか"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "前ノ物事ヲ指シテ、ソノ如クトイフ意ヲイフ辭。ソノヤウニ。サヤウニ。然。「ースル」ー思フ」ーイフ」ーハアレド」"
+          ]
+        }
+      },
+      {
+        "quote": "じか(名)【自家】オレ。",
+        "ranges": [
+          [
+            1962,
+            1972
+          ]
+        ],
+        "xyxy": [
+          803,
+          435,
+          865,
+          793
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015945",
+        "fields": {
+          "headword": [
+            "自家"
+          ],
+          "reading": [
+            "じか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オレ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かい(名)【四海】(一)四方ノ海。「ーノ內」ー、浪、靜ナリ」(二)天下。世界。「富ーヲ保ツ」",
+        "ranges": [
+          [
+            1972,
+            2019
+          ]
+        ],
+        "xyxy": [
+          675,
+          435,
+          815,
+          1216
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:015946",
+        "fields": {
+          "headword": [
+            "四海"
+          ],
+          "reading": [
+            "し-かい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "四方ノ海。「ーノ內」ー、浪、靜ナリ」",
+            "天下。世界。「富ーヲ保ツ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-がい(名)【死骸】カバネ。シカバネ。屍",
+        "ranges": [
+          [
+            2020,
+            2038
+          ]
+        ],
+        "xyxy": [
+          2217,
+          1262,
+          2272,
+          1833
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015947",
+        "fields": {
+          "headword": [
+            "死骸"
+          ],
+          "reading": [
+            "し-がい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カバネ。シカバネ。屍"
+          ]
+        }
+      },
+      {
+        "quote": "じ-がい(名)【自害】自ラソコナフヿ。己レ傷ツケテ死スルヿ。(多ク婦人ノ喉ヲ刺スニイフ)自刃",
+        "ranges": [
+          [
+            2038,
+            2081
+          ]
+        ],
+        "xyxy": [
+          2105,
+          1262,
+          2225,
+          2039
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015948",
+        "fields": {
+          "headword": [
+            "自害"
+          ],
+          "reading": [
+            "じ-がい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "自ラソコナフヿ。己レ傷ツケテ死スルヿ。(多ク婦人ノ喉ヲ刺スニイフ)自刃"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しか-いふ(句)【云爾】漢文ノ末ニ用ヰル助辭ノ云爾ヲ訓ム語ニテ、然言フノ義。サレド、云爾ハ、云云、爾爾、ノ省語ナリトイヒ、共ニ、如此如此ノ意ニテ、古クハ、しかじかト訓メリ、ソレヲ正シトスベシト云。",
+        "ranges": [
+          [
+            2081,
+            2176
+          ]
+        ],
+        "xyxy": [
+          1858,
+          1259,
+          2108,
+          2039
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015949",
+        "fields": {
+          "headword": [
+            "云爾"
+          ],
+          "reading": [
+            "しか-いふ"
+          ],
+          "part_of_speech": [
+            "句"
+          ],
+          "definition": [
+            "漢文ノ末ニ用ヰル助辭ノ云爾ヲ訓ム語ニテ、然言フノ義。サレド、云爾ハ、云云、爾爾、ノ省語ナリトイヒ、共ニ、如此如此ノ意ニテ、古クハ、しかじかト訓メリ、ソレヲ正シトスベシト云。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かう(名)【至孝】シイカウ。至極ノ孝行。「親ニ事ヘテ、ーナリ」",
+        "ranges": [
+          [
+            2176,
+            2206
+          ]
+        ],
+        "xyxy": [
+          1734,
+          1259,
+          1855,
+          2039
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015950",
+        "fields": {
+          "headword": [
+            "至孝"
+          ],
+          "reading": [
+            "し-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "シイカウ。至極ノ孝行。「親ニ事ヘテ、ーナリ」"
+          ]
+        }
+      },
+      {
+        "quote": "し-かう(名)【四更】更、ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2206,
+            2221
+          ]
+        ],
+        "xyxy": [
+          1669,
+          1259,
+          1726,
+          1771
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015951",
+        "fields": {
+          "headword": [
+            "四更"
+          ],
+          "reading": [
+            "し-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "更、ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-かう(名)【思考】カンガヘ。思案。",
+        "ranges": [
+          [
+            2221,
+            2237
+          ]
+        ],
+        "xyxy": [
+          1603,
+          1257,
+          1666,
+          1766
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015952",
+        "fields": {
+          "headword": [
+            "思考"
+          ],
+          "reading": [
+            "し-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "カンガヘ。思案。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かう(名)【施行】トリオコナフヿ。",
+        "ranges": [
+          [
+            2237,
+            2251
+          ]
+        ],
+        "xyxy": [
+          1541,
+          1259,
+          1603,
+          1753
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015953",
+        "fields": {
+          "headword": [
+            "施行"
+          ],
+          "reading": [
+            "し-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トリオコナフヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-かう(名)【嗜好】スキコノミ。",
+        "ranges": [
+          [
+            2251,
+            2266
+          ]
+        ],
+        "xyxy": [
+          1484,
+          1259,
+          1542,
+          1691
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015954",
+        "fields": {
+          "headword": [
+            "嗜好"
+          ],
+          "reading": [
+            "し-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スキコノミ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-がう(名)【謚號】オクリナ。",
+        "ranges": [
+          [
+            2266,
+            2277
+          ]
+        ],
+        "xyxy": [
+          1412,
+          1251,
+          1483,
+          1670
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015955",
+        "fields": {
+          "headword": [
+            "謚號"
+          ],
+          "reading": [
+            "し-がう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オクリナ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じ-かう(名)【侍講】君側ニ侍リテ、書ヲ講ズル職。",
+        "ranges": [
+          [
+            2277,
+            2299
+          ]
+        ],
+        "xyxy": [
+          1354,
+          1254,
+          1420,
+          1975
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015956",
+        "fields": {
+          "headword": [
+            "侍講"
+          ],
+          "reading": [
+            "じ-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "君側ニ侍リテ、書ヲ講ズル職。"
+          ]
+        }
+      },
+      {
+        "quote": "じ-かう(名)【時好】トキノコノミ。ハヤリ。",
+        "ranges": [
+          [
+            2299,
+            2318
+          ]
+        ],
+        "xyxy": [
+          1293,
+          1254,
+          1358,
+          1803
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015957",
+        "fields": {
+          "headword": [
+            "時好"
+          ],
+          "reading": [
+            "じ-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "トキノコノミ。ハヤリ。"
+          ]
+        }
+      },
+      {
+        "quote": "じ-かう(名)【事項】箇條。コトガラ。",
+        "ranges": [
+          [
+            2318,
+            2335
+          ]
+        ],
+        "xyxy": [
+          1229,
+          1257,
+          1293,
+          1773
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015958",
+        "fields": {
+          "headword": [
+            "事項"
+          ],
+          "reading": [
+            "じ-かう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "箇條。コトガラ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "じ-がう(名)【寺號】寺ノ名。",
+        "ranges": [
+          [
+            2335,
+            2346
+          ]
+        ],
+        "xyxy": [
+          1165,
+          1254,
+          1231,
+          1671
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015959",
+        "fields": {
+          "headword": [
+            "寺號"
+          ],
+          "reading": [
+            "じ-がう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "寺ノ名。"
+          ]
+        }
+      },
+      {
+        "quote": "しかう-して(接)【而】然シテノ延、ソノ如クアリテ。サウシテ。",
+        "ranges": [
+          [
+            2346,
+            2374
+          ]
+        ],
+        "xyxy": [
+          1054,
+          1258,
+          1171,
+          2036
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015960",
+        "fields": {
+          "headword": [
+            "而"
+          ],
+          "reading": [
+            "しかう-して"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "然シテノ延、ソノ如クアリテ。サウシテ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かかり(名)【仕懸】(一)シカカルヿ。爲始ムルヿ。(二)爲テ中途ナルヿ。",
+        "ranges": [
+          [
+            2374,
+            2411
+          ]
+        ],
+        "xyxy": [
+          929,
+          1257,
+          1057,
+          2039
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015961",
+        "fields": {
+          "headword": [
+            "仕懸"
+          ],
+          "reading": [
+            "し-かかり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "シカカルヿ。爲始ムルヿ。",
+            "爲テ中途ナルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かか-る(他動・規・一)【仕懸】(一)爲始ム。(二)爲テ中途ナリ。",
+        "ranges": [
+          [
+            2411,
+            2456
+          ]
+        ],
+        "xyxy": [
+          807,
+          1262,
+          939,
+          2047
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015962",
+        "fields": {
+          "headword": [
+            "仕懸"
+          ],
+          "reading": [
+            "し-かか-る"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "爲始ム。",
+            "爲テ中途ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かく(名)【四角】周圍ニ角ノ四ツアル形。四稜",
+        "ranges": [
+          [
+            2456,
+            2476
+          ]
+        ],
+        "xyxy": [
+          738,
+          1257,
+          815,
+          1988
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015963",
+        "fields": {
+          "headword": [
+            "四角"
+          ],
+          "reading": [
+            "し-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "周圍ニ角ノ四ツアル形。四稜"
+          ]
+        }
+      },
+      {
+        "quote": "し-かく(名)【詩客】詩人ニ同ジ。",
+        "ranges": [
+          [
+            2476,
+            2492
+          ]
+        ],
+        "xyxy": [
+          674,
+          1257,
+          754,
+          1746
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:015964",
+        "fields": {
+          "headword": [
+            "詩客"
+          ],
+          "reading": [
+            "し-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "詩人ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かく(名)【資格】身分。",
+        "ranges": [
+          [
+            2493,
+            2503
+          ]
+        ],
+        "xyxy": [
+          2217,
+          2075,
+          2275,
+          2461
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015965",
+        "fields": {
+          "headword": [
+            "資格"
+          ],
+          "reading": [
+            "し-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "身分。"
+          ]
+        }
+      },
+      {
+        "quote": "し-かく(名)【刺客】暗殺ヲ行フ者。",
+        "ranges": [
+          [
+            2503,
+            2519
+          ]
+        ],
+        "xyxy": [
+          2158,
+          2078,
+          2217,
+          2594
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015966",
+        "fields": {
+          "headword": [
+            "刺客"
+          ],
+          "reading": [
+            "し-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "暗殺ヲ行フ者。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-か-く(他動・規・二)【仕掛】(一)爲始ム。(二)仕向クル。我ヨリスル。「議論ヲー」夜討ヲー」",
+        "ranges": [
+          [
+            2519,
+            2577
+          ]
+        ],
+        "xyxy": [
+          2043,
+          2083,
+          2172,
+          2856
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015967",
+        "fields": {
+          "headword": [
+            "仕掛"
+          ],
+          "reading": [
+            "し-か-く"
+          ],
+          "part_of_speech": [
+            "他動・規・二"
+          ],
+          "definition": [
+            "爲始ム。",
+            "仕向クル。我ヨリスル。「議論ヲー」夜討ヲー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かく(副)【若】然ニ同ジ。",
+        "ranges": [
+          [
+            2577,
+            2589
+          ]
+        ],
+        "xyxy": [
+          1983,
+          2081,
+          2044,
+          2485
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015968",
+        "fields": {
+          "headword": [
+            "若"
+          ],
+          "reading": [
+            "し-かく"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "然ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "し-がく(名)【試樂】音樂ヲ先ヅ試ミルヿ、笛ノ音取、箏ノ爪調、琵琶ノ撥合セ等、コレナリトゾ。「御賀ニハ、試樂調樂ナドイヒテ、舞樂ノ試ミトモアリ」行幸ナドアリテ、しがくナド、ノノシル頃」",
+        "ranges": [
+          [
+            2589,
+            2684
+          ]
+        ],
+        "xyxy": [
+          1731,
+          2067,
+          1975,
+          2856
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015969",
+        "fields": {
+          "headword": [
+            "試樂"
+          ],
+          "reading": [
+            "し-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "音樂ヲ先ヅ試ミルヿ、笛ノ音取、箏ノ爪調、琵琶ノ撥合セ等、コレナリトゾ。「御賀ニハ、試樂調樂ナドイヒテ、舞樂ノ試ミトモアリ」行幸ナドアリテ、しがくナド、ノノシル頃」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-がく(名)【史學】歷史ノ學問。",
+        "ranges": [
+          [
+            2684,
+            2697
+          ]
+        ],
+        "xyxy": [
+          1669,
+          2081,
+          1726,
+          2572
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015970",
+        "fields": {
+          "headword": [
+            "史學"
+          ],
+          "reading": [
+            "し-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "歷史ノ學問。"
+          ]
+        }
+      },
+      {
+        "quote": "しかく-だけ(名)【四角竹】竹ノ一種、幹ノ徑、七八分ニシテ、四稜ニテ、稜、銳カラズ、肌ニザラツキアリ、根ノ上ノ三五節ノ周ニ、小根連リ出デテ、刺ノ如シ、切テ多クハ杖トス。四方竹。方竹",
+        "ranges": [
+          [
+            2697,
+            2793
+          ]
+        ],
+        "xyxy": [
+          1423,
+          2078,
+          1667,
+          2856
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015971",
+        "fields": {
+          "headword": [
+            "四角竹"
+          ],
+          "reading": [
+            "しかく-だけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "竹ノ一種、幹ノ徑、七八分ニシテ、四稜ニテ、稜、銳カラズ、肌ニザラツキアリ、根ノ上ノ三五節ノ周ニ、小根連リ出デテ、刺ノ如シ、切テ多クハ杖トス。四方竹。方竹"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しかく-ば-る(自動・規・一)【四角張】四角ノ形トナル。カドバル。",
+        "ranges": [
+          [
+            2793,
+            2830
+          ]
+        ],
+        "xyxy": [
+          1298,
+          2058,
+          1417,
+          2856
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015972",
+        "fields": {
+          "headword": [
+            "四角張"
+          ],
+          "reading": [
+            "しかく-ば-る"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "四角ノ形トナル。カドバル。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かけ(名)【仕掛】(一)シカクルヿ。爲始メテ最中ナルヿ。(二)物事ヲ爲ルニ供フル方法。カラクリ。裝置(三)婦人ノ服。ウチカケ。カイドリ。",
+        "ranges": [
+          [
+            2830,
+            2901
+          ]
+        ],
+        "xyxy": [
+          1115,
+          2078,
+          1293,
+          2864
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015973",
+        "fields": {
+          "headword": [
+            "仕掛"
+          ],
+          "reading": [
+            "し-かけ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "シカクルヿ。爲始メテ最中ナルヿ。",
+            "物事ヲ爲ルニ供フル方法。カラクリ。裝置",
+            "婦人ノ服。ウチカケ。カイドリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "し-かける(動)【仕掛】しかく、ノ訛。",
+        "ranges": [
+          [
+            2901,
+            2918
+          ]
+        ],
+        "xyxy": [
+          1049,
+          2057,
+          1110,
+          2570
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015974",
+        "fields": {
+          "headword": [
+            "仕掛"
+          ],
+          "reading": [
+            "し-かける"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "しかく、ノ訛。"
+          ]
+        }
+      },
+      {
+        "quote": "しかし(接)【併】しかしながらノ略。",
+        "ranges": [
+          [
+            2918,
+            2935
+          ]
+        ],
+        "xyxy": [
+          984,
+          2077,
+          1044,
+          2580
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015975",
+        "fields": {
+          "headword": [
+            "併"
+          ],
+          "reading": [
+            "しかし"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "しかしながらノ略。"
+          ]
+        }
+      },
+      {
+        "quote": "しか-じか(副)【云云】〔然然ノ義〕語多キトキ、略スルニイフ語。彼ノ如ク、此ノ如ク。カヤウカヤウ。「ート申ス」ーナムト聞ユ」ーノ事アリテ」",
+        "ranges": [
+          [
+            2935,
+            2998
+          ]
+        ],
+        "xyxy": [
+          803,
+          2081,
+          980,
+          2854
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:015976",
+        "fields": {
+          "headword": [
+            "云云"
+          ],
+          "reading": [
+            "しか-じか"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔然然ノ義〕語多キトキ、略スルニイフ語。彼ノ如ク、此ノ如ク。カヤウカヤウ。「ート申ス」ーナムト聞ユ」ーノ事アリテ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "しかし-ながら(副)〔然ナガラニ、天爾波ノ休メ詞トイフ志ヲ加ヘタル語ニテ、さしながらナドト同用法ノ語カ〕",
+        "ranges": [
+          [
+            2998,
+            3050
+          ]
+        ],
+        "xyxy": [
+          677,
+          2062,
+          815,
+          2867
+        ],
+        "location": "左頁下段",
+        "hold": "語源注の続きは291コマを照合。",
+        "index_id": "GENKAI:015977",
+        "fields": {
+          "headword": [
+            "しかし-ながら"
+          ],
+          "reading": [
+            "しかし-ながら"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "〔然ナガラニ、天爾波ノ休メ詞トイフ志ヲ加ヘタル語ニテ、さしながらナドト同用法ノ語カ〕"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "しう-しやう(名)【愁傷】ウレヘイタムヿ。ナゲキ。カナシミ。(多ク死ニイフ)しう-しやう(名)【周章】アワツルヿ。じう-じやく(名)【柔弱】にうじやくニ同ジ。",
+    "しう-しゆ(名)【袖手】手ヲ袖ニ入レテアルヿ。フトコロデ。(骨折ラヌ意ニイフ)「ー傍觀」じう-じゆつ(名)【柔術】やはらノ條ヲ見ヨ。じう-じゆん(名)【柔順】スナホナルヿ。",
+    "しう-しよく(名)【秋色】秋ノ景色。しう-しよく(名)【修飾】ツクロヒカザルヿ。しう-しよく(名)【就職】職ニツクヿ。",
+    "しう-せい(名)【修正】ヲサメタダスヿ。ナホシ。しう-せい(名)【醜聲】恥トナルウハサ。「ー、外ニ聞ユ」しう-ぜい(名)【收税】稅ヲ取立ツルヿ。",
+    "しう-せん(名)【周旋】(一)事ヲ行フニ、アチコチト立チマハルヿ。奔走。(二)セワスルヿ。トリモチ。",
+    "しう-せん(名)【鞦韆】支那ニテ、綱ニ縋リテスル戲レ、輕捷ヲ習フモノ。しう-ぜん(名)【修繕】家作ノツクロヒ。修復。しう-そ(名)【愁訴】ウレヘウツタフルヿ。歎キ告グルヿ。",
+    "しう-たい(名)【醜體】恥ヅベキ爲體。しう-たう(名)【周到】アマネクトドキワタルヿ。しう-たん(名)【愁歎】ウレヘナゲクヿ。",
+    "し-うち(名)【仕打】シカタ。フルマヒ。狀。擧動しう-ちく(名)【修築】ヲサメキヅクヿ。家作ノツクロヒ。",
+    "しう-ちん(名)【袖珍】〔袖ニ入ルベキ義〕携フルニ便ニセムトテ、甚ダ小ク製セル書物ノ稱。しう-ちやう(名)【酋長】魁帥。蠻民ナドノ長。しう-ちやく(名)【祝着】祝ヒオモフヿ。ヨロコブヿ。慶賀",
+    "しう-てき(名)【讎敵】アタカタキ。しう-てん(名)【周天】行星ノ軌道ヲヒトメグリ、メグルヿ。",
+    "しう-と(名)【舅】〔しひとノ音便〕(一)又、シヒト。夫ノ父。(二)又、妻ノ父。外舅婦翁岳父",
+    "しう-と(名)【囚徒】メシウド。",
+    "しう-とく(名)【宿徳】(一)身ニ德ヲ積ミタル人。「しうとくノ僧都僧正ノ際ハ、世ニイトマナク、比叡ノ山ニ、云云、しうとくニテマシマシケル大德ノ、ハヤウ死ニケルガ室ノ前ニ」延ニ諸宗宿德僧百人〓(二)沈着キテ威望アルヿ。「イトしうとくニ、面持步行ナド、大臣ト言ハムニ足ラセ給ヘリ」見シヨリモ、イトしうとくニ、淸ゲニモナリニタルカナ」",
+    "しうと-め(名)【姑】〔しひとめノ音便〕(一)又、シヒトメ。夫ノ母。(二)又、妻ノ母。外姑",
+    "しう-なふ(名)收納ニ同ジ。しう-にふ(名)【收入】ヲサメイルルヿ。トリイレ。しうねし(形)【執念】しふねしノ音便、其條ヲ見ヨ。",
+    "しう-は(名)【秋波】(一)アキノナミ。(二)ヨコメヅカヒ。イロメ。",
+    "しう-び(名)【愁眉】ウレヘノマユ。愁フル面持。「ーヲ開ク」しう-ふ(名)【醜婦】容貌ノミニクキ女。アクヂヨ。",
+    "しう-ぶん(名)【秋分】二十四氣ノ一、秋ノ中ニシテ、春分ト同ジク、晝夜平分ノ時ナリ、今、大抵、九月ノ二十三日ニアタル。しう-へん(名)【周邊】メグリノフチ。マハリ。しう-み(名)【臭味】ニホヒ。カグサミ。",
+    "じ-うん(名)【時運】トキノメグリアハセ。しう-めい(名)【醜名】恥トナル外聞。しう-らん(名)【秋蘭】蘭ノ條ヲ見ヨ。",
+    "しう-らん(名)【周覽】歷巡リテ覽ルヿ。",
+    "しう-りう(名)【周流】(一)メグリナガルルヿ。(二)ヘメグルヿ。",
+    "じう-りん(名)【蹂躪】フミニジルヿ。じう-るゐ(名)【獸類】ケダモノノタヒ。しう-れい(名)【秀靈】秀デスグレタルヿ。",
+    "しう-れん(名)【聚歛】アツメヲサムルヿ。苛ク租稅ヲ取立ツルヿ。しう-ろ(名)【袖爐】ソデガウロ。しう-ゐ(名)【周圍】マハリ。メグリ。四面ノアタリ。",
+    "し-え(名)【紫衣】僧衣ノ紫色ナルモノ、許サレテ服ス、妄ニ用ヰルヿ能ハズ。し-えう(名)【至要】至テ大切ナルヿ。し-えき(名)【使役】ツカフヿ。逐ヒ使フヿ。",
+    "じ-えき(名)【時疫】トキノケ。其時ニ流行スル病。し-えふ(名)【枝葉】エダハ。し-えん(名)【紙鳶】イカノボリ。タコ。",
+    "し-おき(名)【仕置】(一)爲置クヿ。(二)警メ取締ルヿ。(三)惡シキヲ懲ラスヿ。刑罰。刑",
+    "し-おきば(名)【仕置塲】仕置スル所、刑罰ヲ行フ地。刑塲。法塲。し-お-く(他動・規・一)【仕置】爲テ遺ス。し-おち(名)【爲落】爲ベキヲ忘レテ、爲ザルアヤマチ。テヌケ。テオチ。オチド。遺錯",
+    "し-おふ-す(他動・規・二)【爲果】爲テ果ス、爲遂グ。竣功し-おん(名)【師恩】師ノ恩。し-おん(名)【四恩】佛經ノ說ニ、天地、國王、父母、衆生ノ四ツノ恩。",
+    "じ-おん(名)【字音】音ノ條ヲ見ヨ。",
+    "しか(名)【鹿】獸ノ名、本名、鹿ナリ、しかトイフハ、古クハ牡ノ名ニテ、牝ヲめかトイヘリ、今ハ牝牡ニ通ジテ、しかトイフ、山ニ棲ム、牡ハ、形、馬ヨリ小ク、犬ヨリ大ナリ、背ノ毛色、赤クシテ黃ヲ帶ビ、小ク白キ斑アリテ美シ、四時ニ毛色ヲ變フ、雙角アリテ、枝多ク、年年、夏ニ落チテ、再ビ生ズ、上齒ナシ、牝ハ、形、牡ヨリ小ク、角ナク、斑ナクシテ、白毛雜リテ、上齒アリ、角、皮、皆、用多ク、肉モ食フベシ。カノシシ。",
+    "しか(副)【然】前ノ物事ヲ指シテ、ソノ如クトイフ意ヲイフ辭。ソノヤウニ。サヤウニ。然。「ースル」ー思フ」ーイフ」ーハアレド」じか(名)【自家】オレ。",
+    "し-かい(名)【四海】(一)四方ノ海。「ーノ內」ー、浪、靜ナリ」(二)天下。世界。「富ーヲ保ツ」",
+    "し-がい(名)【死骸】カバネ。シカバネ。屍じ-がい(名)【自害】自ラソコナフヿ。己レ傷ツケテ死スルヿ。(多ク婦人ノ喉ヲ刺スニイフ)自刃",
+    "しか-いふ(句)【云爾】漢文ノ末ニ用ヰル助辭ノ云爾ヲ訓ム語ニテ、然言フノ義。サレド、云爾ハ、云云、爾爾、ノ省語ナリトイヒ、共ニ、如此如此ノ意ニテ、古クハ、しかじかト訓メリ、ソレヲ正シトスベシト云。",
+    "し-かう(名)【至孝】シイカウ。至極ノ孝行。「親ニ事ヘテ、ーナリ」し-かう(名)【四更】更、ノ條ヲ見ヨ。し-かう(名)【思考】カンガヘ。思案。",
+    "し-かう(名)【施行】トリオコナフヿ。し-かう(名)【嗜好】スキコノミ。し-がう(名)【謚號】オクリナ。",
+    "じ-かう(名)【侍講】君側ニ侍リテ、書ヲ講ズル職。じ-かう(名)【時好】トキノコノミ。ハヤリ。じ-かう(名)【事項】箇條。コトガラ。",
+    "じ-がう(名)【寺號】寺ノ名。しかう-して(接)【而】然シテノ延、ソノ如クアリテ。サウシテ。",
+    "し-かかり(名)【仕懸】(一)シカカルヿ。爲始ムルヿ。(二)爲テ中途ナルヿ。",
+    "し-かか-る(他動・規・一)【仕懸】(一)爲始ム。(二)爲テ中途ナリ。",
+    "し-かく(名)【四角】周圍ニ角ノ四ツアル形。四稜し-かく(名)【詩客】詩人ニ同ジ。",
+    "し-かく(名)【資格】身分。し-かく(名)【刺客】暗殺ヲ行フ者。",
+    "し-か-く(他動・規・二)【仕掛】(一)爲始ム。(二)仕向クル。我ヨリスル。「議論ヲー」夜討ヲー」",
+    "し-かく(副)【若】然ニ同ジ。し-がく(名)【試樂】音樂ヲ先ヅ試ミルヿ、笛ノ音取、箏ノ爪調、琵琶ノ撥合セ等、コレナリトゾ。「御賀ニハ、試樂調樂ナドイヒテ、舞樂ノ試ミトモアリ」行幸ナドアリテ、しがくナド、ノノシル頃」",
+    "し-がく(名)【史學】歷史ノ學問。しかく-だけ(名)【四角竹】竹ノ一種、幹ノ徑、七八分ニシテ、四稜ニテ、稜、銳カラズ、肌ニザラツキアリ、根ノ上ノ三五節ノ周ニ、小根連リ出デテ、刺ノ如シ、切テ多クハ杖トス。四方竹。方竹",
+    "しかく-ば-る(自動・規・一)【四角張】四角ノ形トナル。カドバル。",
+    "し-かけ(名)【仕掛】(一)シカクルヿ。爲始メテ最中ナルヿ。(二)物事ヲ爲ルニ供フル方法。カラクリ。裝置(三)婦人ノ服。ウチカケ。カイドリ。",
+    "し-かける(動)【仕掛】しかく、ノ訛。しかし(接)【併】しかしながらノ略。しか-じか(副)【云云】〔然然ノ義〕語多キトキ、略スルニイフ語。彼ノ如ク、此ノ如ク。カヤウカヤウ。「ート申ス」ーナムト聞ユ」ーノ事アリテ」",
+    "しかし-ながら(副)〔然ナガラニ、天爾波ノ休メ詞トイフ志ヲ加ヘタル語ニテ、さしながらナドト同用法ノ語カ〕"
+  ],
+  "sheet_sha256": "c181fab79e0e6bdd0a6b71e602a6f4cdc059b3abd04631777cb563781aa691be",
+  "index_rows": 99,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「ヲ〓フル學。」は前コマ末項の続きとして別に保存。",
+  "leading_fragment": {
+    "index_id": "GENKAI:015878",
+    "end": 6,
+    "text": "ヲ〓フル學。",
+    "ocr_ranges": [
+      {
+        "box": 0,
+        "char_start": 0,
+        "char_end": 6
+      }
+    ]
+  }
+}

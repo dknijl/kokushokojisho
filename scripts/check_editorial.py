@@ -26,7 +26,36 @@ for base, prior, detail in items:
  drafts.append({'id':detail['id'],'key':detail['extraction_id'],'reading':detail['reading'],'forms':[],
   'senses':[{'modern':sense['definition_modern'],'original':c['quote'],'url':c['source_url'],'source_id':c['source_id'],'page':c['page']}]})
 from kokusho_etl.genkai_drafts import published_drafts
-drafts.extend(published_drafts())
+from kokusho_etl.genkai_joined_forms import published_forms
+by_id = {d['id']: d for d in drafts}
+assert len(by_id) == len(drafts)
+for draft in published_drafts():
+ if draft['id'] in by_id:
+  raise ValueError('Repeated public draft ID')
+ by_id[draft['id']] = draft
+for entry, release in published_forms().items():
+ draft=by_id[entry]
+ assert not draft['forms'] and draft['key']==release['forms'][0]['derivation']['index_id']
+ draft['forms']=[f['text'] for f in release['forms']]
+# The original editorial TSV remains immutable. A recorded publication may
+# carry the same explanation into a longer, image-backed dictionary entry.
+for old in drafts:
+ if old['senses'][0]['source_id'] != '992954':
+  continue
+ ledger = Path(f"docs/evidence/genkai-{old['senses'][0]['page']}-section.json")
+ if not ledger.exists():
+  continue
+ current = json.loads(ledger.read_bytes())['publication'].get('redirects', {}).get(old['id'])
+ if not current:
+  continue
+ target = by_id[current]
+ if ('image_reference' not in target or old['reading'] != target['reading']
+     or not set(old['forms']) <= set(target['forms'])
+     or not all(new['modern'].startswith(prior['modern']) and new['url'] == prior['url']
+                for new, prior in zip(target['senses'], old['senses'], strict=True))):
+  raise ValueError('Archived OCR draft is missing from its published replacement')
+ del by_id[old['id']]
+drafts = list(by_id.values())
 assert len({d['id'] for d in drafts})==len(drafts)
 report={'scope':'AI drafts; exact OCR or image transcription quote/span validation, not human correction or scholarly evaluation',
  'header_links':header_report,

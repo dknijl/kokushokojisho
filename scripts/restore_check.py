@@ -19,7 +19,7 @@ for name,expected in manifest['files'].items():
 
 # Version locks are necessary to replay structured imports after restoration.
 with tarfile.open(backup.parent/'artifacts.tar.gz','r:gz') as archive:
-    for name in ('data/krm-v1.2.7.json','data/genkai-index-202510.json','data/jisho-goi-20261211.json'):
+    for name in ('data/krm-v1.2.7.json','data/genkai-index-202510.json','data/jisho-goi-20261211.json','data/kwrs-20171109.json'):
         if archive.extractfile(name).read()!=Path(name).read_bytes():
             raise SystemExit('Backup dataset version lock differs: '+name)
 

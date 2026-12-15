@@ -1,0 +1,71 @@
+{
+  "source_id": "992954",
+  "page": 176,
+  "image_sha256": "3b6f0333e27667c5588a3b6745c4acf348985b9b62fdb6f351b9ac1702449078",
+  "status": "ai_unreviewed",
+  "checks": {},
+  "run_id": "2879ac5a94a02ea901ba106ed4c9ee78ad6b5ad249d379697836b7aba3bba9c3",
+  "misbindings": [
+    {
+      "indexed_split": true,
+      "previous_id": "836105841754110438",
+      "previous_sha256": "ab71c0cffd9b428ea8634bbdb07c542a4c74be11cad80d873042b27d9ae724df",
+      "assigned": {
+        "index_id": "GENKAI:007786",
+        "boxes": [
+          207,
+          208,
+          209,
+          205,
+          206,
+          210
+        ],
+        "quote_sha256": "f53bb85f2f1cf15778e5ef01af63bd3e2e93f7bd59a87649af02648150786511",
+        "headword": "買掛",
+        "record_sha256": "bc9f386fa939a51bb286c4add7832bde23a9d33ab85f12a5d3586e626d1ba42c"
+      },
+      "actual": {
+        "index_id": "GENKAI:007787",
+        "boxes": [
+          213,
+          214,
+          212,
+          211,
+          215,
+          216,
+          217,
+          219,
+          218
+        ],
+        "quote_sha256": "d62ea755c954139b2433130a9be4694bc9e1290dd91b184e898c9e2792269534",
+        "headword": "かひ-がひ-し",
+        "record_sha256": "47b13f49d9c4b92e4a951787e405287ab5f2c849f59d04b56d85bf95862f7d1b"
+      },
+      "note": "買掛は代をまだ支払っていない状態で終わる。かひがひしは別の形容詞で精悍まで。",
+      "additional_boxes": [
+        {
+          "box": 205,
+          "quote": "シ",
+          "xyxy": [
+            1457.0,
+            2853.0,
+            1492.0,
+            2904.0
+          ],
+          "note": "買掛の代のシロ。"
+        },
+        {
+          "box": 211,
+          "quote": "カ",
+          "xyxy": [
+            1330.0,
+            2670.0,
+            1359.0,
+            2724.0
+          ],
+          "note": "かひがひしの詮のカヒ。"
+        }
+      ]
+    }
+  ]
+}

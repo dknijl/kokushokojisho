@@ -1,0 +1,119 @@
+@import "../src/style.css";
+
+.site-header,
+.site-header nav {
+  flex-wrap: wrap;
+}
+.site-header nav {
+  gap: 0 1.25rem;
+}
+nav a {
+  display: block;
+  padding-block: .55rem;
+}
+nav a:hover,
+.back:hover {
+  text-decoration: underline;
+}
+main {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 46rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: 3.5rem;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.contents {
+  position: sticky;
+  top: 1rem;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 1.25rem;
+}
+.contents a:first-child {
+  color: var(--teal);
+  margin-bottom: .75rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+h1 {
+  font-size: clamp(1.65rem, 4vw, 2.65rem);
+  letter-spacing: .05em;
+  text-wrap: balance;
+}
+h2 {
+  border-top: 1px solid var(--line);
+  margin: 2.75rem 0 1.25rem;
+  padding-top: 1.5rem;
+  font-size: 1.4rem;
+  scroll-margin-top: 1rem;
+}
+h2:target {
+  border-color: var(--accent);
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 2rem 0 .6rem;
+}
+article {
+  line-height: 1.95;
+}
+article .intro {
+  color: var(--ink);
+  font-size: 1rem;
+}
+dt {
+  color: var(--teal);
+  font-weight: 600;
+}
+dd {
+  margin: .25rem 0 1.25rem;
+}
+ul {
+  padding-left: 1.35em;
+}
+li {
+  margin-bottom: .6rem;
+}
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+pre {
+  margin: 1.25rem 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.25rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+pre:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+pre code {
+  padding: 0;
+  background: transparent;
+}
+.back {
+  display: inline-block;
+  padding: .75rem 0;
+}
+@media (max-width: 54rem), (max-height: 32rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.5rem;
+  }
+  .contents {
+    position: static;
+    flex-flow: row wrap;
+    gap: 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+  .contents a:first-child {
+    width: 100%;
+  }
+}

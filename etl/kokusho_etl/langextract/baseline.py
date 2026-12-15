@@ -4,14 +4,14 @@ This adapter never repairs parser output or writes dictionary/publication data.
 Unlike gold annotations, predictions may contain normalized or ungrounded values;
 these stay in metric denominators and are separately audited.
 """
-import json
 import re
 import time
 from collections import defaultdict
 from pathlib import Path
 
 from .. import structured
-from ..providers import artifact, batch_for, source_config, check_rights
+from ..providers import source_config
+from ..ocr import checked_batch, read_ocr
 from ..storage import canonical, digest, save_immutable
 from .corpus import load_profile, source_pages
 from . import early
@@ -147,13 +147,9 @@ def export_baseline(output, *, identity=None, dictionary=None, volume=None, sele
         raise ValueError('No existing coordinate parser for this edition')
     # The existing parser consumes the entire volume to preserve reading-order
     # context and continuations. Do not change its immutable publication inputs.
-    source = source_config('ndl', profile['source_id']); check_rights(source)
-    batch_id, batch = batch_for(source); check_rights(batch['source'])
-    raw = artifact(batch, 'fulltext.json'); manifest = json.loads(artifact(batch, 'manifest.json'))
-    if (manifest.get('@id') != source['iiif_manifest_url'] or
-            [m.get('value') for m in manifest.get('metadata', []) if m.get('label') == 'Access Restrictions'] != ['PDM']):
-        raise ValueError('Baseline requires the verified PDM edition')
-    rows = json.loads(raw)['list']
+    source = source_config('ndl', profile['source_id'])
+    batch_id, batch = checked_batch(source)
+    manifest, rows, _ = read_ocr(batch)
     if vertical and identity and source_pages(profile,[p['page'] for p in pages]) != pages:
         raise ValueError('Baseline run differs from eligible OCR source pages')
     parser = early if vertical else structured
@@ -174,7 +170,7 @@ def export_baseline(output, *, identity=None, dictionary=None, volume=None, sele
               'source_id': profile['source_id'], 'pages': page_identity(pages),
               'method': parser.VERSION, 'parser_sha256': digest(Path(parser.__file__).read_bytes()),
               'adapter_sha256': digest(Path(__file__).read_bytes()),
-              'batch_id': batch_id, 'fulltext_sha256': digest(raw), 'context_pages': context,
+              'batch_id': batch_id, 'fulltext_sha256': batch['files']['fulltext.json']['sha256'], 'context_pages': context,
               'raw_predictions': predictions, 'unresolved': errors,
               'usage': {'scope': 'existing parser over entire retained volume; not sample-only latency',
                         'pages': len(rows), 'seconds': elapsed, 'model_called': False, 'api_cost_usd': 0},

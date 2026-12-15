@@ -11,6 +11,7 @@ test('long transcription keeps Iroha readings alongside Genkai inflections',asyn
  await expect(reader).toHaveText(text);
  for(const [surface,meaning] of [['たけ','山大曰一山高也'],['たみそ','田中溝也'],['うかれ','自然に浮く。']]){
   await reader.getByRole('button',{name:surface,exact:true}).click();
+  if(surface==='たけ')await page.getByRole('dialog').getByRole('button',{name:/^嵩 ·/}).click();
   await expect(page.getByRole('dialog')).toContainText(meaning);
   await page.keyboard.press('Escape');
  }
@@ -54,10 +55,8 @@ test('spaced headings from all volumes and additional attested forms reach the r
  const input=page.getByLabel('翻刻テキスト（文章抽出は1,024文字まで）');
  await input.fill('いとめやすき人なり。');
  await page.getByRole('button',{name:'文章から辞書候補を抽出'}).click();
- // Greedy longest matching also finds 「いとめ」 at the preceding offset.
- // The UI deliberately keeps overlapping words available for the reader.
- await page.getByText(/重なりを含むすべての候補/).click();
- await page.getByRole('button',{name:'めやすき（2–6）',exact:true}).click();
+ await expect(page.locator('.reader-text .word')).toHaveText(['いと','めやすき','人','なり']);
+ await page.locator('.reader-text .matched').filter({hasText:'めやすき'}).click();
  const dialog=page.getByRole('dialog');
  await expect(dialog).toContainText('見苦しくない。見た目や様子がよい。');
  await expect(dialog).toContainText('AI説明案・未校正・未審査');
@@ -79,6 +78,7 @@ test('recovered source pages and newly explained verb forms are available to rea
  await input.evaluate((node:HTMLTextAreaElement)=>node.setSelectionRange(0,6));
  await page.getByRole('button',{name:'選択語・カーソル位置を引く',exact:true}).click();
  const dialog=page.getByRole('dialog');
+ await dialog.getByRole('button',{name:/^仕 · つかうまつる · 他動$/}).click();
  await expect(dialog).toContainText('する・行うことをへりくだっていう。「いたす」。');
  await expect(dialog).toContainText('AI説明案・未校正・未審査');
  await expect(dialog.getByRole('link',{name:/大日本国語辞典/}).first()).toHaveAttribute('href','https://dl.ndl.go.jp/pid/1870700/1/11');
@@ -88,8 +88,14 @@ test('source-bound modern explanations are practical from an inflected transcrip
  const examples=[['やんごとなき','身分が高く'],['おぼつかなき','はっきりしない'],['いみじう','並外れて'],['をかしき','喜ばしい'],['つれなし','冷淡'],['おどろく','びっくり'],['あやしき','不思議']];
  for(const [q,meaning] of examples){
   const response=await request.post('/api/v1/rpc/lookup_word',{data:{q}});expect(response.ok()).toBe(true);
-  const value=await response.json();expect(value.candidates[0].senses[0].definition).toContain(meaning);
-  expect(value.candidates[0].senses[0].definition_kind).toBe('modern');
+  const value=await response.json();
+  const first=value.candidates[0].senses[0];
+  expect(first.definition_kind).toBe('modern');
+  if(q==='つれなし'){
+   // The newly linked Genkai entry precedes the older gloss.
+   expect(first.definition).toContain('そ知らぬ顔');
+   expect(value.candidates.some((c:any)=>c.senses.some((s:any)=>s.definition_kind==='modern' && s.definition.includes(meaning)))).toBe(true);
+  }else expect(first.definition).toContain(meaning);
  }
  await page.goto('/read');const input=page.getByLabel('翻刻テキスト（文章抽出は1,024文字まで）');
  await input.fill('いとやんごとなき人なり。');
@@ -123,11 +129,10 @@ test('real transcription distinguishes word lookup and whole-text suggestions',a
  await expect(page.getByRole('dialog')).not.toBeVisible();
  await page.getByRole('button',{name:'文章から辞書候補を抽出'}).click();
  await expect(page.locator('.reader-text')).toHaveText('いとをかしきものなり');
- // KRM supplies いとを. The documented forward-longest display selects it;
- // the overlapping をかしき must remain operable in the complete candidate list.
- await expect(page.locator('.reader-text').getByRole('button',{name:'いとを',exact:true})).toBeVisible();
+ await expect(page.locator('.reader-text .matched')).toHaveText(['いと','をかしき','もの','なり']);
  await page.getByText(/重なりを含むすべての候補/).click();
- await page.getByRole('button',{name:'をかしき（2–6）',exact:true}).click();
+ await expect(page.getByRole('button',{name:'いとを（0–3）',exact:true})).toBeVisible();
+ await page.locator('.reader-text').getByRole('button',{name:'をかしき',exact:true}).click();
  await expect(page.getByRole('dialog')).toContainText('大日本国語辞典');
  await expect(page.getByRole('dialog')).toContainText('未審査');
  await page.keyboard.press('Escape');
@@ -210,7 +215,7 @@ test('Genkai homonyms remain distinct in the transcription reader',async({page})
  await expect(senses).toContainText('〔痛ノ意〕至リテ。甚ク。最モ。極メテ。');
  await expect(senses).not.toContainText('小兒ノ稱');
  await expect(senses.getByRole('link',{name:/言海/}).first()).toHaveAttribute('href','https://dl.ndl.go.jp/pid/992954/1/106');
- await dialog.getByRole('button',{name:/^いと · いと · 名$/}).click();
+ await dialog.getByRole('button',{name:/^いと · いと · 名.*小兒ノ稱/}).click();
  await expect(senses).toContainText('〔愛シノ義〕小兒ノ稱。(京畿)');
  await expect(senses).not.toContainText('至リテ。甚ク。');
 });
@@ -270,4 +275,69 @@ test('long inflections near the end retain both 煎付 entries and their sources
   await expect(dialog.locator('a[href="https://dl.ndl.go.jp/pid/992954/1/115"]').first()).toBeAttached();
   await page.keyboard.press('Escape');
  }
+});
+
+test('reader buttons show a wait cursor only during a lookup',async({page})=>{
+ let finish!:()=>void;
+ const pending=new Promise<void>(resolve=>{finish=resolve;});
+ await page.route('**/rpc/lookup_at',async route=>{
+  const {q}=route.request().postDataJSON();
+  await pending;
+  await route.fulfill({json:{api_version:'1',dataset_version:'test',offset_unit:'unicode_codepoint',
+   query:q,candidates:[],truncated:false}});
+ });
+ await page.goto('/read');
+ const input=page.locator('#transcription');
+ const lookup=page.getByRole('button',{name:'選択語・カーソル位置を引く'});
+ const extract=page.getByRole('button',{name:'文章から辞書候補を抽出'});
+ await lookup.hover();
+ await expect(lookup).toBeDisabled();
+ await expect(lookup).toHaveCSS('cursor','default');
+ await expect(extract).toHaveCSS('cursor','default');
+ await input.fill('いとをかし');
+ await expect(lookup).toHaveCSS('cursor','pointer');
+ await lookup.click();
+ try {
+  await expect(lookup).toHaveCSS('cursor','wait');
+  await expect(page.getByText('辞書を引いています…')).toBeVisible();
+ } finally { finish(); }
+ await expect(page.getByRole('dialog')).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(lookup).toHaveCSS('cursor','pointer');
+ await input.fill('花'.repeat(1025));
+ await expect(extract).toHaveCSS('cursor','default');
+ await expect(lookup).toHaveCSS('cursor','pointer');
+});
+
+test('paste segments locally, a word sends only itself and the final caret skips punctuation',async({page})=>{
+ const lookups:{q:string;position?:number}[]=[];
+ await page.route('**/rpc/lookup_*',async route=>{
+  const data=route.request().postDataJSON();
+  lookups.push(data);
+  await route.fulfill({json:{api_version:'1',dataset_version:'test',offset_unit:'unicode_codepoint',
+   query:data.q,candidates:[],truncated:false}});
+ });
+ await page.goto('/read');
+ const input=page.locator('#transcription');
+ const source='𠮷野。\nいとをかしきものなり。\n';
+ await input.fill(source);
+ const reader=page.locator('.reader-text');
+ await expect(reader).toHaveText(source);
+ const word=reader.getByRole('button',{name:'をかしき',exact:true});
+ await expect(word).toBeVisible();
+ await page.getByText('空白区切りの本文を表示').click();
+ await expect(page.getByLabel('空白区切りの本文',{exact:true})).toHaveValue(/いと をかしき もの なり。\n$/);
+ expect(lookups).toHaveLength(0);
+ await word.click();
+ await expect(page.getByRole('dialog')).toContainText('「をかしき」');
+ expect(lookups.map(l=>l.q)).toEqual(['をかしき']);
+ await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'選択語・カーソル位置を引く'}).click();
+ await expect(page.getByRole('dialog')).toContainText('「り」');
+ expect(lookups[1]).toMatchObject({q:source,position:Array.from(source).length-3});
+ await page.keyboard.press('Escape');
+ await expect(input).toHaveValue(source);
+ await input.fill('花'.repeat(1025));
+ await expect(page.getByRole('button',{name:'文章から辞書候補を抽出'})).toBeDisabled();
+ await expect(reader).toHaveText('花'.repeat(1025));
 });

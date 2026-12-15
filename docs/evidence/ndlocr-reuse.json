@@ -1,0 +1,64 @@
+{
+  "held_out_genkai": {
+    "better": 2732,
+    "characters": 331479,
+    "combined": 30052,
+    "combined_vs_lite_better": 4255,
+    "combined_vs_lite_equal": 4463,
+    "combined_vs_lite_worse": 941,
+    "combined_wins_over_lite": 146,
+    "entries": 9659,
+    "equal": 6621,
+    "held": 403,
+    "lines": 52401,
+    "ndlocr": 36853,
+    "original": 48127,
+    "pages": 146,
+    "proposal": 44468,
+    "worse": 306
+  },
+  "lite_warm_process": [
+    {
+      "page": 300,
+      "lines": 361,
+      "misses": 0,
+      "repeats": 5,
+      "reordered": true,
+      "median_ms": {
+        "fresh": 2783.395875012502,
+        "reuse": 1.301000127568841,
+        "prepare_and_fresh": 2786.707916064188,
+        "prepare_and_reuse": 4.921625135466456
+      },
+      "recognition_speedup": 2139.427826355245
+    },
+    {
+      "page": 401,
+      "lines": 429,
+      "misses": 0,
+      "repeats": 5,
+      "reordered": true,
+      "median_ms": {
+        "fresh": 3673.8014169968665,
+        "reuse": 1.4317501336336136,
+        "prepare_and_fresh": 3677.436166908592,
+        "prepare_and_reuse": 4.843583097681403
+      },
+      "recognition_speedup": 2565.951509760429
+    },
+    {
+      "page": 421,
+      "lines": 426,
+      "misses": 6,
+      "repeats": 5,
+      "reordered": true,
+      "median_ms": {
+        "fresh": 3897.411833051592,
+        "reuse": 129.68283309601247,
+        "prepare_and_fresh": 3902.369457995519,
+        "prepare_and_reuse": 137.7998748794198
+      },
+      "recognition_speedup": 30.053413701766445
+    }
+  ]
+}

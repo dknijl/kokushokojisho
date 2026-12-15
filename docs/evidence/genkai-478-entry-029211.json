@@ -1,0 +1,165 @@
+{
+  "run_id": "b87aabf38175768b88a1be418e9e26a46ed6318d96dec051a5dddc19bf6d5898",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/478",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 1
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "d04e29a61f06ea10811d9bb02928d06dac6f5cbb7e9104dcdd216486d377daff",
+    "run_id": "b87aabf38175768b88a1be418e9e26a46ed6318d96dec051a5dddc19bf6d5898",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "553406791792526011"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "553406791792526011": {
+        "draft_sha256": "836572b0d5f51b0a84932cec1d780f9bb583d83123b49ef47f31637b06ea47ae",
+        "image_sha256": "cce1f2490d427e69582d474ef7e47e2ef396a8c3c62f6a5cba35fb46d657b64b",
+        "index_id": "GENKAI:029211",
+        "ocr_boxes": [
+          253,
+          254,
+          255
+        ],
+        "page": 478,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "cc94b8c6da9d65571604ceceb87fee4f2299f8210a7eb33297470f89f44f74a4",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "0bb6f59a87f271cd8204b3fee0a109ac0c1f3bd9693a596afa18c7fe39e224b5",
+    "redirects": {
+      "548349953161075210": "553406791792526011"
+    },
+    "review_status": "provisional",
+    "run_id": "b87aabf38175768b88a1be418e9e26a46ed6318d96dec051a5dddc19bf6d5898",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "b87aabf38175768b88a1be418e9e26a46ed6318d96dec051a5dddc19bf6d5898",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 13.650055958190933,
+    "invocation_wall_seconds_measured": 13.660339833935723,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 2.049729387437416,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 1,
+    "request_seconds": 13.650055958190933,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "d14e4eaf69040d681c05873b0aeb2e68d5c37ecc0afbfc4d48ca85457bde0278",
+  "rows": [
+    {
+      "index_id": "GENKAI:029211",
+      "location": "左頁中段",
+      "index_reading": "はが",
+      "index_spellings": [
+        "黐擌"
+      ],
+      "transcription": "はが(名)【黐擌】黐ニテ鳥ヲ捕フルモノ、今ノはごカト云。",
+      "start": 0,
+      "end": 28,
+      "boxes": [
+        253,
+        254,
+        255
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "616438d7cb5d670fe8085f4cd3b2377820c0fe2404c89548c727e1552da14aef",
+      "entry_id": "553406791792526011",
+      "senses": 1
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 1,
+    "wall_seconds": 13.660339833935723,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  },
+  "parent_interval": {
+    "end": 2292,
+    "sha256": "513016dc8b88687d16895e6f203a058f651f2aa29360b73aa6365de7abd27b86",
+    "start": 2264,
+    "version": "genkai-spread-478-1"
+  },
+  "reread": {
+    "boxes": [
+      253,
+      254,
+      255
+    ],
+    "comparison": {
+      "boxes": [
+        302,
+        303,
+        304,
+        305
+      ],
+      "image_sha256": "10ee7cd4e5d698da0b3fa2eabb2a15807e673e73b67ffab3fa4cc46aaf42bd88",
+      "index_id": "GENKAI:029436",
+      "page": 481,
+      "xyxy": [
+        1977,
+        2133,
+        2106,
+        2955
+      ]
+    },
+    "definition": "黐ニテ鳥ヲ捕フルモノ、今ノはごカト云。",
+    "image_sha256": "cce1f2490d427e69582d474ef7e47e2ef396a8c3c62f6a5cba35fb46d657b64b",
+    "note": "478コマの枠254下端の「はご」を481コマの「はご」「はごいた」「はごくむ」と比較。481コマの同じ字枠「黐擌」の語義も「古言、ハガ。」に始まる。「カト云。」という原辞書の留保を残した。",
+    "parent_sha256": "513016dc8b88687d16895e6f203a058f651f2aa29360b73aa6365de7abd27b86",
+    "reason": "はおの第二字が不明瞭",
+    "status": "ai_unreviewed"
+  }
+}

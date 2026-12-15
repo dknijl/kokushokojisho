@@ -1,0 +1,2991 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 143,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-143-1",
+    "image_sha256": "35d582f153500872443ff0a30742b0efa19b032aa94d65bc21ae5fec9d093ded",
+    "ocr_sha256": "cacb06bc15220155fa201a06c899ebed64d1dd8e9361c14bf80d2767f260eb0e",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "おとづき(名)【弟月】十二月ノ異名。",
+        "ranges": [
+          [
+            0,
+            16
+          ]
+        ],
+        "xyxy": [
+          4186,
+          383,
+          4248,
+          969
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005441",
+        "fields": {
+          "headword": [
+            "弟月"
+          ],
+          "reading": [
+            "おとづき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "十二月ノ異名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おと-づ-る(自動・規・二)【訪】〔音ニ連ルル義カ〕(一)人ノ許ヲ訪フ。タヅヌ。ミマフ。(二)安否ヲトブラフ。(音信ナドニテ)訪問",
+        "ranges": [
+          [
+            16,
+            83
+          ]
+        ],
+        "xyxy": [
+          3993,
+          389,
+          4194,
+          1192
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005442",
+        "fields": {
+          "headword": [
+            "訪"
+          ],
+          "reading": [
+            "おと-づ-る"
+          ],
+          "part_of_speech": [
+            "自動・規・二"
+          ],
+          "definition": [
+            "人ノ許ヲ訪フ。タヅヌ。ミマフ。",
+            "安否ヲトブラフ。(音信ナドニテ)訪問"
+          ],
+          "annotations": [
+            "〔音ニ連ルル義カ〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとづれ(名)【訪】(一)オトヅルルコト。(二)人ノ安否ヲ問フコト。消息通信",
+        "ranges": [
+          [
+            83,
+            117
+          ]
+        ],
+        "xyxy": [
+          3863,
+          384,
+          3995,
+          1192
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005443",
+        "fields": {
+          "headword": [
+            "訪"
+          ],
+          "reading": [
+            "おとづれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オトヅルルコト。",
+            "人ノ安否ヲ問フコト。消息通信"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとづれる(動)おとづるノ訛。",
+        "ranges": [
+          [
+            117,
+            132
+          ]
+        ],
+        "xyxy": [
+          3794,
+          368,
+          3855,
+          842
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005444",
+        "fields": {
+          "headword": [
+            "おとづれる"
+          ],
+          "reading": [
+            "おとづれる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "おとづるノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとと(名)(一)弟。(二)妹。",
+        "ranges": [
+          [
+            132,
+            150
+          ]
+        ],
+        "xyxy": [
+          3732,
+          384,
+          3786,
+          857
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005445",
+        "fields": {
+          "headword": [
+            "おとと"
+          ],
+          "reading": [
+            "おとと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "弟。",
+            "妹。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "お-とど(名)【大殿】〔おほとのノ略轉〕貴人ノ居宅ノ尊稱。「ーノ瓦サヘ、殘ルマジク吹散ラスニ」ーノ造リ狀」",
+        "ranges": [
+          [
+            150,
+            200
+          ]
+        ],
+        "xyxy": [
+          3539,
+          368,
+          3727,
+          1195
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005446",
+        "fields": {
+          "headword": [
+            "大殿"
+          ],
+          "reading": [
+            "お-とど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔おほとのノ略轉〕貴人ノ居宅ノ尊稱。「ーノ瓦サヘ、殘ルマジク吹散ラスニ」ーノ造リ狀」"
+          ]
+        }
+      },
+      {
+        "quote": "おとど(名)【大臣】〔大殿ノ義〕おほきおとどノ略、大臣ニ同ジ。",
+        "ranges": [
+          [
+            200,
+            232
+          ]
+        ],
+        "xyxy": [
+          3407,
+          371,
+          3555,
+          1192
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005447",
+        "fields": {
+          "headword": [
+            "大臣"
+          ],
+          "reading": [
+            "おとど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔大殿ノ義〕おほきおとどノ略、大臣ニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "おととえ(名)【弟兄】ハラカラ。兄弟。",
+        "ranges": [
+          [
+            232,
+            251
+          ]
+        ],
+        "xyxy": [
+          3347,
+          368,
+          3403,
+          969
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005448",
+        "fields": {
+          "headword": [
+            "弟兄"
+          ],
+          "reading": [
+            "おととえ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ハラカラ。兄弟。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おととひ(名)弟兄ニ同ジ。「淺茅原、弟日僕」住ノ江ノ、弟日娘」",
+        "ranges": [
+          [
+            251,
+            281
+          ]
+        ],
+        "xyxy": [
+          3217,
+          387,
+          3337,
+          1192
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005449",
+        "fields": {
+          "headword": [
+            "おととひ"
+          ],
+          "reading": [
+            "おととひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "弟兄ニ同ジ。「淺茅原、弟日僕」住ノ江ノ、弟日娘」"
+          ]
+        }
+      },
+      {
+        "quote": "おとな(名)【大人】〔大人名ノ略カ〕十分ニ成長シタル人ノ稱、往時ハ十五歲以上ヨリイヘリ。",
+        "ranges": [
+          [
+            281,
+            324
+          ]
+        ],
+        "xyxy": [
+          3087,
+          387,
+          3214,
+          1195
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005450",
+        "fields": {
+          "headword": [
+            "大人"
+          ],
+          "reading": [
+            "おとな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔大人名ノ略カ〕十分ニ成長シタル人ノ稱、往時ハ十五歲以上ヨリイヘリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとな(名)【乙名】〔大人ノ義〕(一)族ノ人ノ長。宿老(二)蝦夷ニ、一聚落ノ長。酋長",
+        "ranges": [
+          [
+            324,
+            365
+          ]
+        ],
+        "xyxy": [
+          2952,
+          387,
+          3103,
+          1205
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005451",
+        "fields": {
+          "headword": [
+            "乙名"
+          ],
+          "reading": [
+            "おとな"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "族ノ人ノ長。宿老",
+            "蝦夷ニ、一聚落ノ長。酋長"
+          ],
+          "annotations": [
+            "〔大人ノ義〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとなげ(名)【大人氣】大人ニテアル氣象。「ー無シ」老成",
+        "ranges": [
+          [
+            365,
+            391
+          ]
+        ],
+        "xyxy": [
+          2825,
+          389,
+          2951,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005452",
+        "fields": {
+          "headword": [
+            "大人氣"
+          ],
+          "reading": [
+            "おとなげ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "大人ニテアル氣象。「ー無シ」老成"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとな-し(形・二)〔大人ラシ、ノ意〕(一)成人ビタリ。(二)氣質、落チツキテ、オダヤカナリ。ヲンタウナリ。スナホナリ。穩順",
+        "ranges": [
+          [
+            391,
+            471
+          ]
+        ],
+        "xyxy": [
+          2631,
+          389,
+          2843,
+          1211
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005453",
+        "fields": {
+          "headword": [
+            "おとな-し"
+          ],
+          "reading": [
+            "おとな-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "成人ビタリ。",
+            "氣質、落チツキテ、オダヤカナリ。ヲンタウナリ。スナホナリ。穩順"
+          ],
+          "annotations": [
+            "〔大人ラシ、ノ意〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとなしやかに(副)穩順シキ狀ニテ。落チツキテスナホニ。穩順",
+        "ranges": [
+          [
+            471,
+            494
+          ],
+          [
+            495,
+            500
+          ]
+        ],
+        "xyxy": [
+          2570,
+          395,
+          4245,
+          1441
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005454",
+        "fields": {
+          "headword": [
+            "おとなしやかに"
+          ],
+          "reading": [
+            "おとなしやかに"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "穩順シキ狀ニテ。落チツキテスナホニ。穩順"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとな-だ-つ(自動・規・一)【大人立】大人ラシクナル。オトナブ。成人",
+        "ranges": [
+          [
+            500,
+            544
+          ]
+        ],
+        "xyxy": [
+          4060,
+          1233,
+          4189,
+          2039
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005455",
+        "fields": {
+          "headword": [
+            "大人立"
+          ],
+          "reading": [
+            "おとな-だ-つ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "大人ラシクナル。オトナブ。成人"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとなひ(名)(一)オトナフコト。音ノ發ツコト。「筧ノ水ノーモ無シ」(二)オトヅルルコト。訪問",
+        "ranges": [
+          [
+            544,
+            589
+          ]
+        ],
+        "xyxy": [
+          3932,
+          1233,
+          4072,
+          2039
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005456",
+        "fields": {
+          "headword": [
+            "おとなひ"
+          ],
+          "reading": [
+            "おとなひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オトナフコト。音ノ發ツコト。「筧ノ水ノーモ無シ」",
+            "オトヅルルコト。訪問"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとなびる(動)おとなぶノ訛。",
+        "ranges": [
+          [
+            589,
+            603
+          ]
+        ],
+        "xyxy": [
+          3865,
+          1215,
+          3923,
+          1699
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005457",
+        "fields": {
+          "headword": [
+            "おとなびる"
+          ],
+          "reading": [
+            "おとなびる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "おとなぶノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとな-ふ(自動・規・一)〔音ナス、ノ意〕(一)音、發ツ。ヒビク。(二)人家ノ門ニテ案內ヲ乞フ。通謁(三)オトヅル。訪問",
+        "ranges": [
+          [
+            603,
+            676
+          ]
+        ],
+        "xyxy": [
+          3671,
+          1236,
+          3876,
+          2042
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005458",
+        "fields": {
+          "headword": [
+            "おとな-ふ"
+          ],
+          "reading": [
+            "おとな-ふ"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "音、發ツ。ヒビク。",
+            "人家ノ門ニテ案內ヲ乞フ。通謁",
+            "オトヅル。訪問"
+          ],
+          "annotations": [
+            "〔音ナス、ノ意〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとな-ぶ(自動・規・三)大人ラシクナル。成人",
+        "ranges": [
+          [
+            676,
+            713
+          ]
+        ],
+        "xyxy": [
+          3544,
+          1236,
+          3670,
+          2041
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005459",
+        "fields": {
+          "headword": [
+            "おとな-ぶ"
+          ],
+          "reading": [
+            "おとな-ぶ"
+          ],
+          "part_of_speech": [
+            "自動・規・三"
+          ],
+          "definition": [
+            "大人ラシクナル。成人"
+          ]
+        }
+      },
+      {
+        "quote": "おと-ね(名)【乙子】正月ノ下ノ子ノ日。「姬松ハ、ーノ限リ、數ヘツツ」",
+        "ranges": [
+          [
+            713,
+            746
+          ]
+        ],
+        "xyxy": [
+          3414,
+          1215,
+          3538,
+          2041
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005460",
+        "fields": {
+          "headword": [
+            "乙子"
+          ],
+          "reading": [
+            "おと-ね"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "正月ノ下ノ子ノ日。「姬松ハ、ーノ限リ、數ヘツツ」"
+          ]
+        }
+      },
+      {
+        "quote": "おとひ(名)〔おととひノ轉カ〕おとうとニ同ジ。",
+        "ranges": [
+          [
+            746,
+            770
+          ]
+        ],
+        "xyxy": [
+          3350,
+          1218,
+          3406,
+          1933
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005461",
+        "fields": {
+          "headword": [
+            "おとひ"
+          ],
+          "reading": [
+            "おとひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔おととひノ轉カ〕おとうとニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとひめ(名)【弟姫】次ノ姬。",
+        "ranges": [
+          [
+            770,
+            783
+          ]
+        ],
+        "xyxy": [
+          3284,
+          1218,
+          3363,
+          1693
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005462",
+        "fields": {
+          "headword": [
+            "弟姫"
+          ],
+          "reading": [
+            "おとひめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "次ノ姬。"
+          ]
+        }
+      },
+      {
+        "quote": "おとひめ(名)【乙姫】龍宮ニ居ルトイフ貴妃ノ名。",
+        "ranges": [
+          [
+            783,
+            806
+          ]
+        ],
+        "xyxy": [
+          3220,
+          1233,
+          3279,
+          1985
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005463",
+        "fields": {
+          "headword": [
+            "乙姫"
+          ],
+          "reading": [
+            "おとひめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "龍宮ニ居ルトイフ貴妃ノ名。"
+          ]
+        }
+      },
+      {
+        "quote": "おとひめのかんざし(名)うみやなぎノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            806,
+            830
+          ]
+        ],
+        "xyxy": [
+          3156,
+          1236,
+          3217,
+          1965
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005464",
+        "fields": {
+          "headword": [
+            "おとひめのかんざし"
+          ],
+          "reading": [
+            "おとひめのかんざし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "うみやなぎノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとみづはり(名)〔おとみハ、弟見ノ義〕小兒ノ病ノ名、乳兒ナル母ノ乙兒ヲ再胎シテ惡阻トナレルヨリ、兒、乳離シテ起ルモノ。",
+        "ranges": [
+          [
+            830,
+            893
+          ]
+        ],
+        "xyxy": [
+          2959,
+          1236,
+          3150,
+          2052
+        ],
+        "location": "右頁中段",
+        "hold": "病名の末尾の同義字と乳兒の次の字",
+        "index_id": "GENKAI:005465",
+        "fields": {
+          "headword": [
+            "おとみづはり"
+          ],
+          "reading": [
+            "おとみづはり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔おとみハ、弟見ノ義〕小兒ノ病ノ名、乳兒ナル母ノ乙兒ヲ再胎シテ惡阻トナレルヨリ、兒、乳離シテ起ルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おと-め(名)【乙女】少女ノ誤。",
+        "ranges": [
+          [
+            893,
+            909
+          ]
+        ],
+        "xyxy": [
+          2894,
+          1239,
+          2977,
+          1697
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005466",
+        "fields": {
+          "headword": [
+            "乙女"
+          ],
+          "reading": [
+            "おと-め"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "少女ノ誤。"
+          ]
+        }
+      },
+      {
+        "quote": "おと-や(名)【乙矢】甲矢ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            909,
+            926
+          ]
+        ],
+        "xyxy": [
+          2827,
+          1236,
+          2891,
+          1810
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005467",
+        "fields": {
+          "headword": [
+            "乙矢"
+          ],
+          "reading": [
+            "おと-や"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "甲矢ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "おとよめ(名)弟ノ妻。娣婦",
+        "ranges": [
+          [
+            926,
+            938
+          ]
+        ],
+        "xyxy": [
+          2761,
+          1239,
+          2830,
+          1704
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005468",
+        "fields": {
+          "headword": [
+            "おとよめ"
+          ],
+          "reading": [
+            "おとよめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "弟ノ妻。娣婦"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとり(名)【劣】オトルコト。品格ノクダリタルコト。「ーマサリ」",
+        "ranges": [
+          [
+            938,
+            966
+          ]
+        ],
+        "xyxy": [
+          2695,
+          1239,
+          2761,
+          2055
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005469",
+        "fields": {
+          "headword": [
+            "劣"
+          ],
+          "reading": [
+            "おとり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オトルコト。品格ノクダリタルコト。「ーマサリ」"
+          ]
+        }
+      },
+      {
+        "quote": "おとり-ばら(名)妾腹ノ子。",
+        "ranges": [
+          [
+            966,
+            981
+          ]
+        ],
+        "xyxy": [
+          2628,
+          1222,
+          2687,
+          1664
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005470",
+        "fields": {
+          "headword": [
+            "おとり-ばら"
+          ],
+          "reading": [
+            "おとり-ばら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "妾腹ノ子。"
+          ]
+        }
+      },
+      {
+        "quote": "おと-る(自動・規・一)【劣】〔落ツ、ニ通ズ〕品格、他ヨリ降リテ及バズ。優ラズ。",
+        "ranges": [
+          [
+            981,
+            1016
+          ],
+          [
+            1017,
+            1035
+          ]
+        ],
+        "xyxy": [
+          2575,
+          1241,
+          4269,
+          2612
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005471",
+        "fields": {
+          "headword": [
+            "劣"
+          ],
+          "reading": [
+            "おと-る"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔落ツ、ニ通ズ〕品格、他ヨリ降リテ及バズ。優ラズ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おどろ(名)草叢ノオドロオドロシキ處。「春日野ノ、ーノ路ノ、ウモレ水」ーガ上ノ、雪ハ消ナクニ」○ーノ髮。亂レタル髮。蓬髮",
+        "ranges": [
+          [
+            1035,
+            1097
+          ]
+        ],
+        "xyxy": [
+          4001,
+          2062,
+          4192,
+          2876
+        ],
+        "location": "右頁下段",
+        "hold": "用例の後の草木を表す同義字",
+        "index_id": "GENKAI:005472",
+        "fields": {
+          "headword": [
+            "おどろ"
+          ],
+          "reading": [
+            "おどろ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草叢ノオドロオドロシキ處。「春日野ノ、ーノ路ノ、ウモレ水」ーガ上ノ、雪ハ消ナクニ」○ーノ髮。亂レタル髮。蓬髮"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おどろおどろ-し(形・二)驚クベクアリ。仰山ナリ。",
+        "ranges": [
+          [
+            1097,
+            1134
+          ]
+        ],
+        "xyxy": [
+          3867,
+          2062,
+          3993,
+          2894
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005473",
+        "fields": {
+          "headword": [
+            "おどろおどろ-し"
+          ],
+          "reading": [
+            "おどろおどろ-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "驚クベクアリ。仰山ナリ。"
+          ]
+        }
+      },
+      {
+        "quote": "おどろかし(名)【驚】オドロカスコト。",
+        "ranges": [
+          [
+            1134,
+            1152
+          ]
+        ],
+        "xyxy": [
+          3800,
+          2077,
+          3871,
+          2580
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005474",
+        "fields": {
+          "headword": [
+            "驚"
+          ],
+          "reading": [
+            "おどろかし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オドロカスコト。"
+          ]
+        }
+      },
+      {
+        "quote": "おどろか-す(他動・規・一)【驚】他ヲ驚クヤウニナス。オドロス。オドカス。",
+        "ranges": [
+          [
+            1152,
+            1196
+          ]
+        ],
+        "xyxy": [
+          3677,
+          2079,
+          3804,
+          2883
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005475",
+        "fields": {
+          "headword": [
+            "驚"
+          ],
+          "reading": [
+            "おどろか-す"
+          ],
+          "part_of_speech": [
+            "他動・規・一"
+          ],
+          "definition": [
+            "他ヲ驚クヤウニナス。オドロス。オドカス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おどろき(名)【驚】オドロクコト。",
+        "ranges": [
+          [
+            1196,
+            1208
+          ]
+        ],
+        "xyxy": [
+          3610,
+          2083,
+          3671,
+          2516
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005476",
+        "fields": {
+          "headword": [
+            "驚"
+          ],
+          "reading": [
+            "おどろき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オドロクコト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おどろ-く(自動・規・一)【驚】〔大湯ク、ノ約轉カ〕俄ニ思ヒノ外ナル事ニ遇ヒテ、心騷グ。ビツクリスル。",
+        "ranges": [
+          [
+            1208,
+            1270
+          ]
+        ],
+        "xyxy": [
+          3480,
+          2086,
+          3616,
+          2897
+        ],
+        "location": "右頁下段",
+        "hold": "語源注の湯に似た字",
+        "index_id": "GENKAI:005477",
+        "fields": {
+          "headword": [
+            "驚"
+          ],
+          "reading": [
+            "おどろ-く"
+          ],
+          "part_of_speech": [
+            "自動・規・一"
+          ],
+          "definition": [
+            "〔大湯ク、ノ約轉カ〕俄ニ思ヒノ外ナル事ニ遇ヒテ、心騷グ。ビツクリスル。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとろ-ふ(自動・規・二)【衰】〔劣ル、ノ延カ、移フノ轉カ〕勢、減リユク。次第ニ弱ル。劣リユク。衰微ス。「力ー」勢ー」色ー」",
+        "ranges": [
+          [
+            1270,
+            1348
+          ]
+        ],
+        "xyxy": [
+          3289,
+          2086,
+          3483,
+          2891
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005478",
+        "fields": {
+          "headword": [
+            "衰"
+          ],
+          "reading": [
+            "おとろ-ふ"
+          ],
+          "part_of_speech": [
+            "自動・規・二"
+          ],
+          "definition": [
+            "〔劣ル、ノ延カ、移フノ轉カ〕勢、減リユク。次第ニ弱ル。劣リユク。衰微ス。「力ー」勢ー」色ー」"
+          ]
+        }
+      },
+      {
+        "quote": "おとろへ(名)【衰】オトロフルコト。衰微。",
+        "ranges": [
+          [
+            1348,
+            1368
+          ]
+        ],
+        "xyxy": [
+          3220,
+          2083,
+          3300,
+          2631
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005479",
+        "fields": {
+          "headword": [
+            "衰"
+          ],
+          "reading": [
+            "おとろへ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オトロフルコト。衰微。"
+          ]
+        }
+      },
+      {
+        "quote": "おとろへる(動)おとろふノ訛。",
+        "ranges": [
+          [
+            1368,
+            1382
+          ]
+        ],
+        "xyxy": [
+          3155,
+          2061,
+          3218,
+          2542
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005480",
+        "fields": {
+          "headword": [
+            "おとろへる"
+          ],
+          "reading": [
+            "おとろへる"
+          ],
+          "part_of_speech": [
+            "動"
+          ],
+          "definition": [
+            "おとろふノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おとをぢ(名)父ノ弟。叔父季父",
+        "ranges": [
+          [
+            1382,
+            1398
+          ]
+        ],
+        "xyxy": [
+          3093,
+          2080,
+          3154,
+          2647
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005481",
+        "fields": {
+          "headword": [
+            "おとをぢ"
+          ],
+          "reading": [
+            "おとをぢ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "父ノ弟。叔父季父"
+          ]
+        }
+      },
+      {
+        "quote": "おないどし(名)【同年】〔おなじとしノ音便〕齡ノ相同ジキコト。",
+        "ranges": [
+          [
+            1398,
+            1429
+          ]
+        ],
+        "xyxy": [
+          2968,
+          2083,
+          3105,
+          2886
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005482",
+        "fields": {
+          "headword": [
+            "同年"
+          ],
+          "reading": [
+            "おないどし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔おなじとしノ音便〕齡ノ相同ジキコト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "お-なか(名)【御中】(一)禁中、女房詞ニ、食事。(二)俗間、婦人ノ語ニ、腹。",
+        "ranges": [
+          [
+            1429,
+            1464
+          ]
+        ],
+        "xyxy": [
+          2830,
+          2083,
+          2960,
+          2891
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005483",
+        "fields": {
+          "headword": [
+            "御中"
+          ],
+          "reading": [
+            "お-なか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "禁中、女房詞ニ、食事。",
+            "俗間、婦人ノ語ニ、腹。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "お-ながれ(名)【御流】(一)貴人ヨリ盃酒ノ殘滴ヲ賜ハルコト。(二)轉ジテ、スベテ、棄物ヲ賜ハルコト。",
+        "ranges": [
+          [
+            1464,
+            1514
+          ]
+        ],
+        "xyxy": [
+          2700,
+          2080,
+          2827,
+          2888
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005484",
+        "fields": {
+          "headword": [
+            "御流"
+          ],
+          "reading": [
+            "お-ながれ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "貴人ヨリ盃酒ノ殘滴ヲ賜ハルコト。",
+            "轉ジテ、スベテ、棄物ヲ賜ハルコト。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おな-じ(形・二)【同】(一)彼ト此ト異ナラズ。ヒトシ。(二)變ハラズ。元ノ狀ニテアリ。",
+        "ranges": [
+          [
+            1514,
+            1569
+          ]
+        ],
+        "xyxy": [
+          2578,
+          2087,
+          2696,
+          2888
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005485",
+        "fields": {
+          "headword": [
+            "同"
+          ],
+          "reading": [
+            "おな-じ"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "彼ト此ト異ナラズ。ヒトシ。",
+            "變ハラズ。元ノ狀ニテアリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おなじく(接)【同】并ニ。及ビ。",
+        "ranges": [
+          [
+            1570,
+            1585
+          ]
+        ],
+        "xyxy": [
+          2328,
+          384,
+          2379,
+          815
+        ],
+        "location": "左頁上段",
+        "hold": "第一字の字体",
+        "index_id": "GENKAI:005486",
+        "fields": {
+          "headword": [
+            "同"
+          ],
+          "reading": [
+            "おなじく"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "并ニ。及ビ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おなじくは(接)同ジ事ナラバ。",
+        "ranges": [
+          [
+            1585,
+            1600
+          ]
+        ],
+        "xyxy": [
+          2270,
+          379,
+          2323,
+          844
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005487",
+        "fields": {
+          "headword": [
+            "おなじくは"
+          ],
+          "reading": [
+            "おなじくは"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "同ジ事ナラバ。"
+          ]
+        }
+      },
+      {
+        "quote": "お-なで(名)【御撫】帶ニ同ジ。(婦人ノ語)",
+        "ranges": [
+          [
+            1600,
+            1619
+          ]
+        ],
+        "xyxy": [
+          2209,
+          379,
+          2272,
+          1028
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005488",
+        "fields": {
+          "headword": [
+            "御撫"
+          ],
+          "reading": [
+            "お-なで"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帶ニ同ジ。(婦人ノ語)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "お-なんど(名)【御納戸】(一)納戸ノ條ヲ見ヨ。(二)染色ノ名、藍ノねずみいろヲ帶ビタルモノ。",
+        "ranges": [
+          [
+            1619,
+            1666
+          ]
+        ],
+        "xyxy": [
+          2079,
+          376,
+          2213,
+          1180
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005489",
+        "fields": {
+          "headword": [
+            "御納戸"
+          ],
+          "reading": [
+            "お-なんど"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "納戸ノ條ヲ見ヨ。",
+            "染色ノ名、藍ノねずみいろヲ帶ビタルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "お-なり(名)【御成】出デ行クコト、ノ敬語、宮方、攝家、將軍公方ニ云フ。(成ル、ノ條ヲ見合ハスベシ)",
+        "ranges": [
+          [
+            1666,
+            1712
+          ]
+        ],
+        "xyxy": [
+          1944,
+          376,
+          2084,
+          1187
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005490",
+        "fields": {
+          "headword": [
+            "御成"
+          ],
+          "reading": [
+            "お-なり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "出デ行クコト、ノ敬語、宮方、攝家、將軍公方ニ云フ。(成ル、ノ條ヲ見合ハスベシ)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに(名)【鬼】〔隱ノ音轉ナリト云〕(一)幽魂ナド、無形ノモノヲ、邪祟ナドナスニ就キテイフ稱。モノノケ。イウレイ。鬼(二)人ノ形ニテ角アリ、裸體ニ虎皮ヲ絡ヒ、獰惡ニシテ怪力アリトイフ想像ノ生物ノ名。(丑寅ノ維ヲ鬼門トイフヨリ、牛ト虎トノ形ヲ取合ハセテ造ケルナリト云)羅刹夜叉(三)猛ク荒キモノノ稱。「ー武者」ー柴田」ー小島」(四)慈悲ノ心無ク苛ク暴キ者ノ稱。「ー婆」心、ーノ如シ」(五)草木ナド、異形ナルモノニ稱スル語。「ーワラビ」ードコロ」ーアザミ」",
+        "ranges": [
+          [
+            1712,
+            1937
+          ]
+        ],
+        "xyxy": [
+          1353,
+          374,
+          1959,
+          1195
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005491",
+        "fields": {
+          "headword": [
+            "鬼"
+          ],
+          "reading": [
+            "おに"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "幽魂ナド、無形ノモノヲ、邪祟ナドナスニ就キテイフ稱。モノノケ。イウレイ。鬼",
+            "人ノ形ニテ角アリ、裸體ニ虎皮ヲ絡ヒ、獰惡ニシテ怪力アリトイフ想像ノ生物ノ名。(丑寅ノ維ヲ鬼門トイフヨリ、牛ト虎トノ形ヲ取合ハセテ造ケルナリト云)羅刹夜叉",
+            "猛ク荒キモノノ稱。「ー武者」ー柴田」ー小島」",
+            "慈悲ノ心無ク苛ク暴キ者ノ稱。「ー婆」心、ーノ如シ」",
+            "草木ナド、異形ナルモノニ稱スル語。「ーワラビ」ードコロ」ーアザミ」"
+          ],
+          "annotations": [
+            "〔隱ノ音轉ナリト云〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-あさ(名)【鬼麻】いらくさニ同ジ。",
+        "ranges": [
+          [
+            1937,
+            1954
+          ]
+        ],
+        "xyxy": [
+          1282,
+          381,
+          1352,
+          959
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005492",
+        "fields": {
+          "headword": [
+            "鬼麻"
+          ],
+          "reading": [
+            "おに-あさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いらくさニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-あざみ(名)【鬼薊】やまあざみニ同ジ。",
+        "ranges": [
+          [
+            1954,
+            1973
+          ]
+        ],
+        "xyxy": [
+          1216,
+          382,
+          1285,
+          1019
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005493",
+        "fields": {
+          "headword": [
+            "鬼薊"
+          ],
+          "reading": [
+            "おに-あざみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "やまあざみニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-あは(名)【鬼粟】(一)おほあはノ一種、長大ニシテ、穗、長ク、粒、粗シ、芒ニ、赤、黑ノ二種アリ、芒長ジテ、猪モ食ヒ難シトテ、猪不食ノ名モアリ。(二)又、おほあはノ一名。",
+        "ranges": [
+          [
+            1973,
+            2053
+          ]
+        ],
+        "xyxy": [
+          971,
+          384,
+          1227,
+          1201
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005494",
+        "fields": {
+          "headword": [
+            "鬼粟"
+          ],
+          "reading": [
+            "おに-あは"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "おほあはノ一種、長大ニシテ、穗、長ク、粒、粗シ、芒ニ、赤、黑ノ二種アリ、芒長ジテ、猪モ食ヒ難シトテ、猪不食ノ名モアリ。",
+            "又、おほあはノ一名。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-うちまめ(名)【鬼打豆】おにやらひノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2053,
+            2075
+          ]
+        ],
+        "xyxy": [
+          904,
+          389,
+          977,
+          1169
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005495",
+        "fields": {
+          "headword": [
+            "鬼打豆"
+          ],
+          "reading": [
+            "おに-うちまめ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "おにやらひノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-おに(名)おにごとニ同ジ。",
+        "ranges": [
+          [
+            2075,
+            2092
+          ]
+        ],
+        "xyxy": [
+          839,
+          387,
+          909,
+          864
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005496",
+        "fields": {
+          "headword": [
+            "おに-おに"
+          ],
+          "reading": [
+            "おに-おに"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "おにごとニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-おに-し(形・二)夜叉ノ如ク暴ク恐シ。情ケ無ク心强シ。殘虐",
+        "ranges": [
+          [
+            2092,
+            2141
+          ]
+        ],
+        "xyxy": [
+          712,
+          373,
+          868,
+          1198
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:005497",
+        "fields": {
+          "headword": [
+            "おに-おに-し"
+          ],
+          "reading": [
+            "おに-おに-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "夜叉ノ如ク暴ク恐シ。情ケ無ク心强シ。殘虐"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-がしま(名)【鬼島】夜叉ノ住メリトイフ島ノ名、昔シ薩摩海ノ島島ヲイヒ、或ハ琉球ヲモイヘルガ如シ。",
+        "ranges": [
+          [
+            2142,
+            2193
+          ]
+        ],
+        "xyxy": [
+          2230,
+          1219,
+          2401,
+          2023
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005498",
+        "fields": {
+          "headword": [
+            "鬼島"
+          ],
+          "reading": [
+            "おに-がしま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "夜叉ノ住メリトイフ島ノ名、昔シ薩摩海ノ島島ヲイヒ、或ハ琉球ヲモイヘルガ如シ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-がはら(名)【鬼瓦】屋根ノ棟ノ端ニ置ク大ナル瓦ノ名、夜叉ノ面ナド作ル。瓦獸鴟吻",
+        "ranges": [
+          [
+            2193,
+            2233
+          ]
+        ],
+        "xyxy": [
+          2093,
+          1215,
+          2223,
+          2024
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005499",
+        "fields": {
+          "headword": [
+            "鬼瓦"
+          ],
+          "reading": [
+            "おに-がはら"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "屋根ノ棟ノ端ニ置ク大ナル瓦ノ名、夜叉ノ面ナド作ル。瓦獸鴟吻"
+          ]
+        }
+      },
+      {
+        "quote": "おに-かみ(名)【鬼神】荒ク恐シキ神。鬼神。",
+        "ranges": [
+          [
+            2233,
+            2254
+          ]
+        ],
+        "xyxy": [
+          2022,
+          1220,
+          2110,
+          1912
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005500",
+        "fields": {
+          "headword": [
+            "鬼神"
+          ],
+          "reading": [
+            "おに-かみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "荒ク恐シキ神。鬼神。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-きり(名)【鬼切】鬼丸ト共ニ、源氏ノ嫡流ニ傳フル寶刀ノ名、新田義貞、討死セル時、足利高經ニ獲ラル。",
+        "ranges": [
+          [
+            2254,
+            2304
+          ]
+        ],
+        "xyxy": [
+          1832,
+          1220,
+          2027,
+          2031
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005501",
+        "fields": {
+          "headword": [
+            "鬼切"
+          ],
+          "reading": [
+            "おに-きり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "鬼丸ト共ニ、源氏ノ嫡流ニ傳フル寶刀ノ名、新田義貞、討死セル時、足利高經ニ獲ラル。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-ぐこ(名)灌木、枸杞ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2304,
+            2323
+          ]
+        ],
+        "xyxy": [
+          1760,
+          1223,
+          1821,
+          1809
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005502",
+        "fields": {
+          "headword": [
+            "おに-ぐこ"
+          ],
+          "reading": [
+            "おに-ぐこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "灌木、枸杞ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-ご(名)おにごとニ同ジ。",
+        "ranges": [
+          [
+            2323,
+            2335
+          ]
+        ],
+        "xyxy": [
+          1694,
+          1223,
+          1757,
+          1663
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005503",
+        "fields": {
+          "headword": [
+            "おに-ご"
+          ],
+          "reading": [
+            "おに-ご"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "おにごとニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-ごつこ(名)おにごとニ同ジ。",
+        "ranges": [
+          [
+            2335,
+            2350
+          ]
+        ],
+        "xyxy": [
+          1627,
+          1223,
+          1692,
+          1726
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005504",
+        "fields": {
+          "headword": [
+            "おに-ごつこ"
+          ],
+          "reading": [
+            "おに-ごつこ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "おにごとニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-ごと(名)【鬼事】小兒ノ戲、一人、鬼トイフ者アリ、群ヲ追ヒテ捕フ、捕ヘラレタル者、又、鬼トナル。オニワタシ。オニゴ。オニゴツコ。オニンブクロ。京ニツカマヘボ。大阪ニ、ムカヘボ。仙臺ニ、オニオニ。",
+        "ranges": [
+          [
+            2350,
+            2448
+          ]
+        ],
+        "xyxy": [
+          1367,
+          1225,
+          1629,
+          2042
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005505",
+        "fields": {
+          "headword": [
+            "鬼事"
+          ],
+          "reading": [
+            "おに-ごと"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "小兒ノ戲、一人、鬼トイフ者アリ、群ヲ追ヒテ捕フ、捕ヘラレタル者、又、鬼トナル。オニワタシ。オニゴ。オニゴツコ。オニンブクロ。京ニツカマヘボ。大阪ニ、ムカヘボ。仙臺ニ、オニオニ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-し(形・二)鬼ノ如シ。鬼ラシ。",
+        "ranges": [
+          [
+            2448,
+            2480
+          ]
+        ],
+        "xyxy": [
+          1301,
+          1215,
+          1368,
+          1992
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005506",
+        "fields": {
+          "headword": [
+            "おに-し"
+          ],
+          "reading": [
+            "おに-し"
+          ],
+          "part_of_speech": [
+            "形・二"
+          ],
+          "definition": [
+            "鬼ノ如シ。鬼ラシ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-しだ(名)【鬼齒朶】草ノ名、きじのをノ形ニシテ、闊ク大ク厚ク光ル、葉ハ互ニ莖ニ排生ス、葉ノ脚、上ニ向フ、一邊ニ小叉稜アリ、冬ヲ經テ凋マズ、秋、葉ノ背ニ金星ヲ生ズ、卽チ花ナリ。",
+        "ranges": [
+          [
+            2480,
+            2569
+          ]
+        ],
+        "xyxy": [
+          1048,
+          1228,
+          1302,
+          2044
+        ],
+        "location": "左頁中段",
+        "hold": "葉の縁の小字",
+        "index_id": "GENKAI:005507",
+        "fields": {
+          "headword": [
+            "鬼齒朶"
+          ],
+          "reading": [
+            "おに-しだ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "草ノ名、きじのをノ形ニシテ、闊ク大ク厚ク光ル、葉ハ互ニ莖ニ排生ス、葉ノ脚、上ニ向フ、一邊ニ小叉稜アリ、冬ヲ經テ凋マズ、秋、葉ノ背ニ金星ヲ生ズ、卽チ花ナリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-たで(名)【鬼蓼】いぬたでニ同ジ。",
+        "ranges": [
+          [
+            2569,
+            2587
+          ]
+        ],
+        "xyxy": [
+          969,
+          1231,
+          1055,
+          1808
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005508",
+        "fields": {
+          "headword": [
+            "鬼蓼"
+          ],
+          "reading": [
+            "おに-たで"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いぬたでニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-だひ(名)【鬼鯛】たひのむなげんばちニ同ジ。",
+        "ranges": [
+          [
+            2587,
+            2609
+          ]
+        ],
+        "xyxy": [
+          919,
+          1233,
+          991,
+          1965
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:005509",
+        "fields": {
+          "headword": [
+            "鬼鯛"
+          ],
+          "reading": [
+            "おに-だひ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "たひのむなげんばちニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-どころ(名)【鬼萆薢】山野ニ多シ、莖、葉、共ニ、やまのいもニ似テ、互生ス、夏、梢ノ間ニ穗ヲ出シテ、六瓣ノ細小花ヲ開ク、後、五六分ノ莢ヲ結ブ、根ハ、ところニ似テ小ク、苦クシテ、食フベカラズ、鬚ヲ連ネテ乾シテ春盤ノ具トシ、所領ノ義ニ取リテ祝ス。一名、きぎところ。山萆薢",
+        "ranges": [
+          [
+            2609,
+            2683
+          ],
+          [
+            2684,
+            2741
+          ]
+        ],
+        "xyxy": [
+          724,
+          1233,
+          2411,
+          2868
+        ],
+        "location": "左頁中段",
+        "hold": "一名の仮名と根の記述",
+        "index_id": "GENKAI:005510",
+        "fields": {
+          "headword": [
+            "鬼萆薢"
+          ],
+          "reading": [
+            "おに-どころ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "山野ニ多シ、莖、葉、共ニ、やまのいもニ似テ、互生ス、夏、梢ノ間ニ穗ヲ出シテ、六瓣ノ細小花ヲ開ク、後、五六分ノ莢ヲ結ブ、根ハ、ところニ似テ小ク、苦クシテ、食フベカラズ、鬚ヲ連ネテ乾シテ春盤ノ具トシ、所領ノ義ニ取リテ祝ス。一名、きぎところ。山萆薢"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-の-しこぐさ(名)【鬼醜草】紫菀ノコトナリトイフ。",
+        "ranges": [
+          [
+            2741,
+            2768
+          ]
+        ],
+        "xyxy": [
+          2166,
+          2048,
+          2231,
+          2868
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005511",
+        "fields": {
+          "headword": [
+            "鬼醜草"
+          ],
+          "reading": [
+            "おに-の-しこぐさ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "紫菀ノコトナリトイフ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-の-つぶて(名)【鬼礫】いはつぼニ同ジ。",
+        "ranges": [
+          [
+            2768,
+            2791
+          ]
+        ],
+        "xyxy": [
+          2099,
+          2064,
+          2171,
+          2716
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005512",
+        "fields": {
+          "headword": [
+            "鬼礫"
+          ],
+          "reading": [
+            "おに-の-つぶて"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "いはつぼニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-の-ま(名)【鬼間】淸凉殿ノ中ニアル室ノ名、夜叉ノ畫アレバイフ。",
+        "ranges": [
+          [
+            2791,
+            2820
+          ]
+        ],
+        "xyxy": [
+          1975,
+          2064,
+          2109,
+          2873
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005513",
+        "fields": {
+          "headword": [
+            "鬼間"
+          ],
+          "reading": [
+            "おに-の-ま"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "淸凉殿ノ中ニアル室ノ名、夜叉ノ畫アレバイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-ばす(名)【鬼蓮】池澤中ニ生ズ、葉ハ蓮ニ似テ大ナリ、水面ニ浮ブ、面、深綠ニ、背、深紫ニシテ、莖ト共ニ刺多シ、莖ニ孔アルコト蓮ノ如シ、夏ノ末、莖ヲ出シテ花アリ、鳥ノ喙ノ如ク、一寸餘アリテ、尖ル、開ケバ、四瓣、四層、深紫色アリ、花ノ下ニ毬アリ、熟スレバ、大サ二寸許、肉アリ、中ニ圓キ子アリ、むくろじノ如シ、仁ヲ藥用トス。古言、みづふぶき。芡",
+        "ranges": [
+          [
+            2820,
+            2990
+          ]
+        ],
+        "xyxy": [
+          1514,
+          2067,
+          1974,
+          2884
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005514",
+        "fields": {
+          "headword": [
+            "鬼蓮"
+          ],
+          "reading": [
+            "おに-ばす"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "池澤中ニ生ズ、葉ハ蓮ニ似テ大ナリ、水面ニ浮ブ、面、深綠ニ、背、深紫ニシテ、莖ト共ニ刺多シ、莖ニ孔アルコト蓮ノ如シ、夏ノ末、莖ヲ出シテ花アリ、鳥ノ喙ノ如ク、一寸餘アリテ、尖ル、開ケバ、四瓣、四層、深紫色アリ、花ノ下ニ毬アリ、熟スレバ、大サ二寸許、肉アリ、中ニ圓キ子アリ、むくろじノ如シ、仁ヲ藥用トス。古言、みづふぶき。芡"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-ばば(名)【鬼婆】俗ニ、奸惡ナル老婆ヲ稱スル語。",
+        "ranges": [
+          [
+            2990,
+            3014
+          ]
+        ],
+        "xyxy": [
+          1441,
+          2051,
+          1517,
+          2865
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005515",
+        "fields": {
+          "headword": [
+            "鬼婆"
+          ],
+          "reading": [
+            "おに-ばば"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "俗ニ、奸惡ナル老婆ヲ稱スル語。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-び(名)【鬼火】沼澤ナドノ地ニ、雨夜、闇夜ナドニ出ヅル靑クシテ焰ナキ光リモノ。キツネビ。",
+        "ranges": [
+          [
+            3014,
+            3058
+          ]
+        ],
+        "xyxy": [
+          1316,
+          2068,
+          1449,
+          2878
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005516",
+        "fields": {
+          "headword": [
+            "鬼火"
+          ],
+          "reading": [
+            "おに-び"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "沼澤ナドノ地ニ、雨夜、闇夜ナドニ出ヅル靑クシテ焰ナキ光リモノ。キツネビ。"
+          ]
+        }
+      },
+      {
+        "quote": "おに-ふすべ(名)〔鬼薰ノ義、擊テバ粉ノ烟ニ起ツヨリイフ〕植物、ほこりたけニ同ジ。馬勃",
+        "ranges": [
+          [
+            3058,
+            3100
+          ]
+        ],
+        "xyxy": [
+          1184,
+          2075,
+          1316,
+          2881
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005517",
+        "fields": {
+          "headword": [
+            "おに-ふすべ"
+          ],
+          "reading": [
+            "おに-ふすべ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔鬼薰ノ義、擊テバ粉ノ烟ニ起ツヨリイフ〕植物、ほこりたけニ同ジ。馬勃"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "おに-ヘゴ(名)樹ノ名、高サ數丈、直立ス、幹ハ、無數ノ細キ幹ヲ振チ聚メテ束ネタル如シ、色黑クシテ褐色ヲ帶ブ、橫枝無クシテ、梢ニ葉ヲ叢生シテ、四方ニ垂ル、形、蕨ノ葉ノ如クニシテ、極メテ大ク綠ナリ、幹ヲ穿チテ、石草類ヲ植エ、又、碎キテ盆栽ノ土ニ用ヰテ、善ク成長ス、琉球、小笠原島等ノ暖地ニ產ス、略シテへご。(へごノ條見合ハスベシ)桫欏",
+        "ranges": [
+          [
+            3100,
+            3267
+          ]
+        ],
+        "xyxy": [
+          739,
+          2078,
+          1184,
+          2897
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:005518",
+        "fields": {
+          "headword": [
+            "おに-ヘゴ"
+          ],
+          "reading": [
+            "おに-ヘゴ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "樹ノ名、高サ數丈、直立ス、幹ハ、無數ノ細キ幹ヲ振チ聚メテ束ネタル如シ、色黑クシテ褐色ヲ帶ブ、橫枝無クシテ、梢ニ葉ヲ叢生シテ、四方ニ垂ル、形、蕨ノ葉ノ如クニシテ、極メテ大ク綠ナリ、幹ヲ穿チテ、石草類ヲ植エ、又、碎キテ盆栽ノ土ニ用ヰテ、善ク成長ス、琉球、小笠原島等ノ暖地ニ產ス、略シテへご。(へごノ條見合ハスベシ)桫欏"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "おとづき(名)【弟月】十二月ノ異名。",
+    "おと-づ-る(自動・規・二)【訪】〔音ニ連ルル義カ〕(一)人ノ許ヲ訪フ。タヅヌ。ミマフ。(二)安否ヲトブラフ。(音信ナドニテ)訪問",
+    "おとづれ(名)【訪】(一)オトヅルルコト。(二)人ノ安否ヲ問フコト。消息通信",
+    "おとづれる(動)おとづるノ訛。",
+    "おとと(名)(一)弟。(二)妹。",
+    "お-とど(名)【大殿】〔おほとのノ略轉〕貴人ノ居宅ノ尊稱。「ーノ瓦サヘ、殘ルマジク吹散ラスニ」ーノ造リ狀」おとど(名)【大臣】〔大殿ノ義〕おほきおとどノ略、大臣ニ同ジ。おととえ(名)【弟兄】ハラカラ。兄弟。",
+    "おととひ(名)弟兄ニ同ジ。「淺茅原、弟日僕」住ノ江ノ、弟日娘」おとな(名)【大人】〔大人名ノ略カ〕十分ニ成長シタル人ノ稱、往時ハ十五歲以上ヨリイヘリ。",
+    "おとな(名)【乙名】〔大人ノ義〕(一)族ノ人ノ長。宿老(二)蝦夷ニ、一聚落ノ長。酋長",
+    "おとなげ(名)【大人氣】大人ニテアル氣象。「ー無シ」老成",
+    "おとな-し(形・二)〔大人ラシ、ノ意〕(一)成人ビタリ。(二)氣質、落チツキテ、オダヤカナリ。ヲンタウナリ。スナホナリ。穩順",
+    "おとなしやかに(副)穩順シキ狀ニテ。落チツキテスナホニ。穩順",
+    "おとな-だ-つ(自動・規・一)【大人立】大人ラシクナル。オトナブ。成人",
+    "おとなひ(名)(一)オトナフコト。音ノ發ツコト。「筧ノ水ノーモ無シ」(二)オトヅルルコト。訪問",
+    "おとなびる(動)おとなぶノ訛。",
+    "おとな-ふ(自動・規・一)〔音ナス、ノ意〕(一)音、發ツ。ヒビク。(二)人家ノ門ニテ案內ヲ乞フ。通謁(三)オトヅル。訪問",
+    "おとな-ぶ(自動・規・三)大人ラシクナル。成人おと-ね(名)【乙子】正月ノ下ノ子ノ日。「姬松ハ、ーノ限リ、數ヘツツ」おとひ(名)〔おととひノ轉カ〕おとうとニ同ジ。",
+    "おとひめ(名)【弟姫】次ノ姬。おとひめ(名)【乙姫】龍宮ニ居ルトイフ貴妃ノ名。おとひめのかんざし(名)うみやなぎノ條ヲ見ヨ。",
+    "おとみづはり(名)〔おとみハ、弟見ノ義〕小兒ノ病ノ名、乳兒ナル母ノ乙兒ヲ再胎シテ惡阻トナレルヨリ、兒、乳離シテ起ルモノ。",
+    "おと-め(名)【乙女】少女ノ誤。おと-や(名)【乙矢】甲矢ノ條ヲ見ヨ。おとよめ(名)弟ノ妻。娣婦",
+    "おとり(名)【劣】オトルコト。品格ノクダリタルコト。「ーマサリ」おとり-ばら(名)妾腹ノ子。おと-る(自動・規・一)【劣】〔落ツ、ニ通ズ〕品格、他ヨリ降リテ及バズ。優ラズ。",
+    "おどろ(名)草叢ノオドロオドロシキ處。「春日野ノ、ーノ路ノ、ウモレ水」ーガ上ノ、雪ハ消ナクニ」○ーノ髮。亂レタル髮。蓬髮",
+    "おどろおどろ-し(形・二)驚クベクアリ。仰山ナリ。おどろかし(名)【驚】オドロカスコト。おどろか-す(他動・規・一)【驚】他ヲ驚クヤウニナス。オドロス。オドカス。",
+    "おどろき(名)【驚】オドロクコト。",
+    "おどろ-く(自動・規・一)【驚】〔大湯ク、ノ約轉カ〕俄ニ思ヒノ外ナル事ニ遇ヒテ、心騷グ。ビツクリスル。",
+    "おとろ-ふ(自動・規・二)【衰】〔劣ル、ノ延カ、移フノ轉カ〕勢、減リユク。次第ニ弱ル。劣リユク。衰微ス。「力ー」勢ー」色ー」おとろへ(名)【衰】オトロフルコト。衰微。おとろへる(動)おとろふノ訛。",
+    "おとをぢ(名)父ノ弟。叔父季父おないどし(名)【同年】〔おなじとしノ音便〕齡ノ相同ジキコト。",
+    "お-なか(名)【御中】(一)禁中、女房詞ニ、食事。(二)俗間、婦人ノ語ニ、腹。",
+    "お-ながれ(名)【御流】(一)貴人ヨリ盃酒ノ殘滴ヲ賜ハルコト。(二)轉ジテ、スベテ、棄物ヲ賜ハルコト。",
+    "おな-じ(形・二)【同】(一)彼ト此ト異ナラズ。ヒトシ。(二)變ハラズ。元ノ狀ニテアリ。",
+    "おなじく(接)【同】并ニ。及ビ。",
+    "おなじくは(接)同ジ事ナラバ。お-なで(名)【御撫】帶ニ同ジ。(婦人ノ語)",
+    "お-なんど(名)【御納戸】(一)納戸ノ條ヲ見ヨ。(二)染色ノ名、藍ノねずみいろヲ帶ビタルモノ。",
+    "お-なり(名)【御成】出デ行クコト、ノ敬語、宮方、攝家、將軍公方ニ云フ。(成ル、ノ條ヲ見合ハスベシ)",
+    "おに(名)【鬼】〔隱ノ音轉ナリト云〕(一)幽魂ナド、無形ノモノヲ、邪祟ナドナスニ就キテイフ稱。モノノケ。イウレイ。鬼(二)人ノ形ニテ角アリ、裸體ニ虎皮ヲ絡ヒ、獰惡ニシテ怪力アリトイフ想像ノ生物ノ名。(丑寅ノ維ヲ鬼門トイフヨリ、牛ト虎トノ形ヲ取合ハセテ造ケルナリト云)羅刹夜叉(三)猛ク荒キモノノ稱。「ー武者」ー柴田」ー小島」(四)慈悲ノ心無ク苛ク暴キ者ノ稱。「ー婆」心、ーノ如シ」(五)草木ナド、異形ナルモノニ稱スル語。「ーワラビ」ードコロ」ーアザミ」",
+    "おに-あさ(名)【鬼麻】いらくさニ同ジ。おに-あざみ(名)【鬼薊】やまあざみニ同ジ。",
+    "おに-あは(名)【鬼粟】(一)おほあはノ一種、長大ニシテ、穗、長ク、粒、粗シ、芒ニ、赤、黑ノ二種アリ、芒長ジテ、猪モ食ヒ難シトテ、猪不食ノ名モアリ。(二)又、おほあはノ一名。",
+    "おに-うちまめ(名)【鬼打豆】おにやらひノ條ヲ見ヨ。おに-おに(名)おにごとニ同ジ。おに-おに-し(形・二)夜叉ノ如ク暴ク恐シ。情ケ無ク心强シ。殘虐",
+    "おに-がしま(名)【鬼島】夜叉ノ住メリトイフ島ノ名、昔シ薩摩海ノ島島ヲイヒ、或ハ琉球ヲモイヘルガ如シ。おに-がはら(名)【鬼瓦】屋根ノ棟ノ端ニ置ク大ナル瓦ノ名、夜叉ノ面ナド作ル。瓦獸鴟吻おに-かみ(名)【鬼神】荒ク恐シキ神。鬼神。",
+    "おに-きり(名)【鬼切】鬼丸ト共ニ、源氏ノ嫡流ニ傳フル寶刀ノ名、新田義貞、討死セル時、足利高經ニ獲ラル。おに-ぐこ(名)灌木、枸杞ノ條ヲ見ヨ。おに-ご(名)おにごとニ同ジ。",
+    "おに-ごつこ(名)おにごとニ同ジ。おに-ごと(名)【鬼事】小兒ノ戲、一人、鬼トイフ者アリ、群ヲ追ヒテ捕フ、捕ヘラレタル者、又、鬼トナル。オニワタシ。オニゴ。オニゴツコ。オニンブクロ。京ニツカマヘボ。大阪ニ、ムカヘボ。仙臺ニ、オニオニ。",
+    "おに-し(形・二)鬼ノ如シ。鬼ラシ。",
+    "おに-しだ(名)【鬼齒朶】草ノ名、きじのをノ形ニシテ、闊ク大ク厚ク光ル、葉ハ互ニ莖ニ排生ス、葉ノ脚、上ニ向フ、一邊ニ小叉稜アリ、冬ヲ經テ凋マズ、秋、葉ノ背ニ金星ヲ生ズ、卽チ花ナリ。",
+    "おに-たで(名)【鬼蓼】いぬたでニ同ジ。おに-だひ(名)【鬼鯛】たひのむなげんばちニ同ジ。",
+    "おに-どころ(名)【鬼萆薢】山野ニ多シ、莖、葉、共ニ、やまのいもニ似テ、互生ス、夏、梢ノ間ニ穗ヲ出シテ、六瓣ノ細小花ヲ開ク、後、五六分ノ莢ヲ結ブ、根ハ、ところニ似テ小ク、苦クシテ、食フベカラズ、鬚ヲ連ネテ乾シテ春盤ノ具トシ、所領ノ義ニ取リテ祝ス。一名、きぎところ。山萆薢",
+    "おに-の-しこぐさ(名)【鬼醜草】紫菀ノコトナリトイフ。おに-の-つぶて(名)【鬼礫】いはつぼニ同ジ。おに-の-ま(名)【鬼間】淸凉殿ノ中ニアル室ノ名、夜叉ノ畫アレバイフ。",
+    "おに-ばす(名)【鬼蓮】池澤中ニ生ズ、葉ハ蓮ニ似テ大ナリ、水面ニ浮ブ、面、深綠ニ、背、深紫ニシテ、莖ト共ニ刺多シ、莖ニ孔アルコト蓮ノ如シ、夏ノ末、莖ヲ出シテ花アリ、鳥ノ喙ノ如ク、一寸餘アリテ、尖ル、開ケバ、四瓣、四層、深紫色アリ、花ノ下ニ毬アリ、熟スレバ、大サ二寸許、肉アリ、中ニ圓キ子アリ、むくろじノ如シ、仁ヲ藥用トス。古言、みづふぶき。芡",
+    "おに-ばば(名)【鬼婆】俗ニ、奸惡ナル老婆ヲ稱スル語。おに-び(名)【鬼火】沼澤ナドノ地ニ、雨夜、闇夜ナドニ出ヅル靑クシテ焰ナキ光リモノ。キツネビ。おに-ふすべ(名)〔鬼薰ノ義、擊テバ粉ノ烟ニ起ツヨリイフ〕植物、ほこりたけニ同ジ。馬勃",
+    "おに-ヘゴ(名)樹ノ名、高サ數丈、直立ス、幹ハ、無數ノ細キ幹ヲ振チ聚メテ束ネタル如シ、色黑クシテ褐色ヲ帶ブ、橫枝無クシテ、梢ニ葉ヲ叢生シテ、四方ニ垂ル、形、蕨ノ葉ノ如クニシテ、極メテ大ク綠ナリ、幹ヲ穿チテ、石草類ヲ植エ、又、碎キテ盆栽ノ土ニ用ヰテ、善ク成長ス、琉球、小笠原島等ノ暖地ニ產ス、略シテへご。(へごノ條見合ハスベシ)桫欏"
+  ],
+  "sheet_sha256": "06dc2577fa29f25ef6af05d1bf45c256f65b99dd2e1f83e1aa1a9bb56fd70107",
+  "index_rows": 78,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。"
+}

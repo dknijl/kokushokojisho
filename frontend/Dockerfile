@@ -4,11 +4,12 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend .
 COPY packages /packages
+COPY data/editorial/ /data/editorial/
 COPY scripts/sdk-manifest.mjs /scripts/sdk-manifest.mjs
 RUN npm run check && npm run build && npm run build:sdk
 FROM nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
 COPY config/nginx.conf /etc/nginx/nginx.conf
 COPY config/api-proxy.conf /etc/nginx/api-proxy.conf
 COPY --from=build /app/dist /usr/share/nginx/html
-COPY docs/api.md docs/openapi-v1.yaml docs/integration.md docs/privacy.md /usr/share/nginx/html/docs/
+COPY docs/openapi-v1.yaml /usr/share/nginx/html/docs/
 EXPOSE 8080

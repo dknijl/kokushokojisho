@@ -17,6 +17,7 @@ from .runtime import ROOT, read_run, run_lock, validate_run, statistics
 
 VERSION = 'langextract-import-v1'
 PRE_REGION_IMPORTER = '9c5058a3aff3ad3762db824eeff73d217351ec14038d30cceac00e6a2cd26752'
+PRE_CONTINUATION_IMPORTER = '7ca34952690a15e679b110d58a8f6413a372ecb14dc64fa9530b9f16a2934c9f'
 
 
 def evidence_record(entry):
@@ -111,14 +112,15 @@ def prepare_import(identity, root=ROOT):
     # Replay a published pre-region snapshot only if changing the importer
     # fingerprint alone reproduces its exact import ID. The DB independently
     # verifies the full provenance and rechecks the public details under lock.
-    previous=dict(parameters,importer_sha256=PRE_REGION_IMPORTER)
-    old_id=digest(canonical(previous))
+    earlier = [dict(parameters, importer_sha256=sha)
+               for sha in (PRE_REGION_IMPORTER, PRE_CONTINUATION_IMPORTER)]
+    published_ids = {digest(canonical(p)): p for p in earlier}
     for path in (directory/'publication').glob('*.json'):
         release=json.loads(path.read_bytes())
         if (release.get('database_written') and release.get('status')=='published'
-                and release.get('run_id')==identity and release.get('import_id')==old_id
+                and release.get('run_id')==identity and release.get('import_id') in published_ids
                 and digest(canonical(release))==path.stem):
-            parameters=previous
+            parameters=published_ids[release['import_id']]
             break
     encoded = canonical(parameters)
     return {'id': digest(encoded), 'parameters': json.loads(encoded), 'pages': pages,
@@ -175,6 +177,23 @@ def separate_conflicts(records, previous):
         else:
             additions.append(record)
     return additions, unchanged, errors
+
+
+def snapshot_conflicts(snapshot, existing):
+    """Retain a pinned, unpublished prefix as evidence alongside its full reading."""
+    records = snapshot['records']
+    result = separate_conflicts(records, [r['payload'] for r in existing])
+    errors = result[2]
+    if len(records) == len(errors) == 1 and len(errors[0]['existing_keys']) == 1:
+        pages = snapshot['pages']
+        if len(pages) == 2 and pages[0]['source_id'] == '992954' and pages[0].get('lineage', {}).get('joined'):
+            from .genkai_continuation import completes_held_prefix
+            key, = errors[0]['existing_keys']
+            prior, = [r for r in existing if r['payload']['source_entry_key'] == key]
+            if (prior['lexeme_status'] != 'withdrawn' and prior['review_status'] == 'pending'
+                    and completes_held_prefix(records[0], prior['payload'], pages)):
+                return records, [], []
+    return result
 
 
 def stage_pages(conn, snapshot):
@@ -271,9 +290,11 @@ def stage_import(snapshot):
                 raise ValueError('Import snapshot identity conflict')
             return {**previous['parameters']['result'], 'replayed': True}
         asset = stage_pages(conn, snapshot); edition = stage_edition(conn, asset, source)
-        existing = conn.execute('''SELECT c.payload FROM dict.source_entries e JOIN ingest.candidates c ON c.id=e.candidate_id
+        existing = conn.execute('''SELECT c.payload,c.review_status,l.status AS lexeme_status
+          FROM dict.source_entries e JOIN ingest.candidates c ON c.id=e.candidate_id
+          JOIN dict.lexemes l ON l.id=e.lexeme_id
           WHERE e.edition_id=%s AND e.source_entry_key LIKE 'lx:%%' ''', (edition,)).fetchall()
-        additions, unchanged, conflicts = separate_conflicts(snapshot['records'], [r['payload'] for r in existing])
+        additions, unchanged, conflicts = snapshot_conflicts(snapshot, existing)
         result = {'import_id': identity, 'run_id': snapshot['parameters']['run_id'], 'status': 'canonical_drafts',
                   'canonical_added': len(additions), 'canonical_unchanged': len(unchanged), 'canonical_conflicts': len(conflicts),
                   'validation_errors': len(snapshot['errors']), 'uncovered_spans': len(snapshot['uncovered']),

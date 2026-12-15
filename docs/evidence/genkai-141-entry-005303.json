@@ -1,0 +1,151 @@
+{
+  "run_id": "6304819163aa96a4c69eab6048bf13af70e2a89531b81da0936dc70af7dd7027",
+  "metrics": {
+    "aligned": 1,
+    "clear": 1,
+    "definition_matches": 1,
+    "definitions": 1,
+    "eligible": 1,
+    "explicit_readings": 1,
+    "field_matches": 1,
+    "head_matches": 1,
+    "held": 0,
+    "missing": 0,
+    "outputs": 1,
+    "pair_matches": 1,
+    "reading_matches": 1,
+    "slots": 1,
+    "spurious_readings": 0,
+    "ungrounded": 0
+  },
+  "source_url": "https://dl.ndl.go.jp/pid/992954/1/141",
+  "summary": {
+    "assisted_intervals": 0,
+    "index_rows": 1,
+    "publication_holds": 0,
+    "published": 1,
+    "held": 0,
+    "published_senses": 1
+  },
+  "validation": {
+    "entries": 1,
+    "errors": 0,
+    "missing_chunks": 0,
+    "report_id": "0e81b2067e69b323369e7db0a5a5ebdf1ff8a7ce0ecf616a756cf882551406ca",
+    "run_id": "6304819163aa96a4c69eab6048bf13af70e2a89531b81da0936dc70af7dd7027",
+    "status": "image_check_passed",
+    "uncovered_spans": 0
+  },
+  "publication": {
+    "bound_entries": 1,
+    "database_written": true,
+    "entries": 1,
+    "entry_ids": [
+      "421716511695051456"
+    ],
+    "errors": [],
+    "image_drafts": {
+      "421716511695051456": {
+        "draft_sha256": "006991a6d9d27d95d0add5a75fc1f7a022e2ac0071a888831789242bac0faf94",
+        "image_sha256": "c6cd022a0591e95a78feaf17ae69eb29614642f3f9bb831d1b55db8ef7480fb0",
+        "index_id": "GENKAI:005303",
+        "ocr_boxes": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "page": 141,
+        "source_id": "992954",
+        "status": "ai_draft"
+      }
+    },
+    "import_id": "a386a5eba97bdf84f049fe8eed6d45bd4bf2286addfa10b521f1cca77bbcbcd9",
+    "model_called": false,
+    "new_entries": 0,
+    "preview_sha256": "ecf055a0f858dc4fa7e7379a401cbafdbcb353269282bb690e96dff34bf6d713",
+    "redirects": {
+      "265043981217698277": "421716511695051456"
+    },
+    "review_status": "provisional",
+    "run_id": "6304819163aa96a4c69eab6048bf13af70e2a89531b81da0936dc70af7dd7027",
+    "status": "published"
+  },
+  "usage": {
+    "run_id": "6304819163aa96a4c69eab6048bf13af70e2a89531b81da0936dc70af7dd7027",
+    "successful_requests": 1,
+    "failed_attempts": 0,
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "usage_unavailable_requests": 1,
+    "possible_unrecorded_requests": false,
+    "request_seconds": 7.6283120000734925,
+    "invocation_wall_seconds_measured": 7.638753459090367,
+    "unfinished_invocations": 0,
+    "source_characters_per_second": 3.2727852959109685,
+    "model_versions": [],
+    "estimated_usd": null,
+    "pricing_source": "operator_supplied_rates",
+    "usage_note": "Unreported usage is unknown, not zero; estimates exclude pricing tiers and discounts."
+  },
+  "parents": [],
+  "cumulative_usage": {
+    "input_tokens_measured": 0,
+    "output_tokens_measured": 0,
+    "successful_requests": 1,
+    "request_seconds": 7.6283120000734925,
+    "failed_attempts": 0
+  },
+  "reference": "AI image reading, no independent human review",
+  "sheet_sha256": "40f9718a391febea8cce2d19216d7d1c58def7a9f15cb31be9949cefd6c77351",
+  "rows": [
+    {
+      "index_id": "GENKAI:005303",
+      "location": "右頁上段",
+      "index_reading": "おしへす",
+      "index_spellings": [
+        "押壓"
+      ],
+      "transcription": "おし-へ-す(他動・規・一)【押壓】押シテ挫ク。壓",
+      "start": 0,
+      "end": 25,
+      "boxes": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "status": "provisional",
+      "reasons": [],
+      "record_sha256": "530b29352349b06db46801e47ef83f7cadc925d3b639e174f665a3db95821a30",
+      "entry_id": "421716511695051456",
+      "senses": 1
+    }
+  ],
+  "dialogue": {
+    "model": "Codex",
+    "requests": 1,
+    "wall_seconds": 7.638753459090367,
+    "note": "対話中のモデルによる抽出。トークン数と費用は未計測。依頼ごとの待ち時間は重複する。"
+  },
+  "parent_interval": {
+    "end": 129,
+    "sha256": "c0b1425d555647ad7b43d89917d66556c3bce03f6b6f7f3f7235bb5704b70f4a",
+    "start": 105,
+    "version": "genkai-spread-141-1"
+  },
+  "reread": {
+    "boxes": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "definition": "押シテ挫ク。壓",
+    "image_sha256": "c6cd022a0591e95a78feaf17ae69eb29614642f3f9bb831d1b55db8ef7480fb0",
+    "note": "挫クの左下の傍線字は枠字の第二字と同じ壓。国語研索引の同義字も壓。",
+    "parent_sha256": "c0b1425d555647ad7b43d89917d66556c3bce03f6b6f7f3f7235bb5704b70f4a",
+    "reason": "末尾の同義字",
+    "status": "ai_unreviewed"
+  }
+}

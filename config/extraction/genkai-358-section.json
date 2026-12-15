@@ -1,0 +1,3572 @@
+{
+  "profile": {
+    "dictionary": "genkai",
+    "source_id": "992954",
+    "volume": "1-4",
+    "page": 358,
+    "input_kind": "image_transcription",
+    "version": "genkai-spread-358-1",
+    "image_sha256": "1ed08b8f6eef8f3008b4663cf7cfa1154bee1e2b0e9e3901d9a38f7da3ec0ed7",
+    "ocr_sha256": "612cf0f1b166c38cf2ae3855bd9122e59a10c1303bffc5fd0abe9310f7527db7",
+    "example_image_sha256": "c3527f44f90c7dd45d0d7d65f45fd8ae000cc242e9e7dde054de824961ff0813",
+    "schema_fields": [
+      "headword",
+      "reading",
+      "part_of_speech",
+      "definition"
+    ],
+    "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば各番号の直後から語義を引用する。definition配列の各要素の先頭に番号は付けない。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 各entryは重複も隙間もなく、全entryを連結した文字列が入力と完全一致すること。末尾の括弧内の説明や句点の直後の漢字だけの同義語も同じentryとそのdefinitionに含める。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+    "examples": [
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          3760,
+          1220,
+          128,
+          485
+        ],
+        "text": "い-ご(名)【以後】コレヨリ後。いごき(名)【動】うごきノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+            "attributes": {
+              "headword": "以後",
+              "reading": [
+                "い-ご"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "コレヨリ後。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いごき(名)【動】うごきノ訛。",
+            "attributes": {
+              "headword": "動",
+              "reading": [
+                "いごき"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "うごきノ訛。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          2222,
+          1200,
+          68,
+          740
+        ],
+        "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+            "attributes": {
+              "headword": "勇魚",
+              "reading": [
+                "いさ-な"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "鯨ヲ美メテイヘル古言。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1315,
+          2080,
+          127,
+          681
+        ],
+        "text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-び(名)【漁火】漁ニ用ヰル炬火。",
+            "attributes": {
+              "headword": "漁火",
+              "reading": [
+                "いさり-び"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁ニ用ヰル炬火。"
+              ]
+            }
+          },
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさり-ぶね(名)【漁舟】漁リスル舟。獵船。",
+            "attributes": {
+              "headword": "漁舟",
+              "reading": [
+                "いさり-ぶね"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "漁リスル舟。獵船。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          1190,
+          1230,
+          130,
+          810
+        ],
+        "text": "いさみ-はだ(名)市虎ノ風采。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさみ-はだ(名)市虎ノ風采。",
+            "attributes": {
+              "headword": "いさみ-はだ",
+              "reading": [
+                "いさみ-はだ"
+              ],
+              "part_of_speech": [
+                "名"
+              ],
+              "definition": [
+                "市虎ノ風采。"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "page": 97,
+        "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+        "xywh": [
+          797,
+          1230,
+          75,
+          810
+        ],
+        "text": "いさめる(動)諫ムノ訛。",
+        "extractions": [
+          {
+            "extraction_class": "entry",
+            "extraction_text": "いさめる(動)諫ムノ訛。",
+            "attributes": {
+              "headword": "いさめる",
+              "reading": [
+                "いさめる"
+              ],
+              "part_of_speech": [
+                "動"
+              ],
+              "definition": [
+                "諫ムノ訛。"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "framed_headwords": true,
+    "numbered_senses": {
+      "prompt": "『言海』縦書きの連続翻刻から全項目を原文順に切り分ける。同じ読みでも別の見出しは別のentry。entryは冒頭のひらがなから次の項目の直前まで、省略・変更せずそのまま写す。冒頭のかながreading、丸括弧内がpart_of_speech、【】で囲んだ漢字がheadword。続く語釈の全文はdefinition。語義番号(一)(二)があれば番号自体を除き、語義別の配列に分ける。語釈の中の句読点や丸括弧、末尾の同義語は残す。全て入力内から一字も変えず引用し、例文を出力しない。未記載の情報は省く。 【】が無い項目では、冒頭のかなと区切りをそのままheadwordとreading両方に引用する。品詞は中点を含め丸括弧内の全文。かぎ括弧の用例、角括弧の注も語釈本文に含め、一字も変えない。",
+      "examples": [
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            3815,
+            1225,
+            68,
+            480
+          ],
+          "text": "い-ご(名)【以後】コレヨリ後。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "い-ご(名)【以後】コレヨリ後。",
+              "attributes": {
+                "headword": "以後",
+                "reading": [
+                  "い-ご"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "コレヨリ後。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            2222,
+            1200,
+            68,
+            740
+          ],
+          "text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさ-な(名)【勇魚】鯨ヲ美メテイヘル古言。",
+              "attributes": {
+                "headword": "勇魚",
+                "reading": [
+                  "いさ-な"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "鯨ヲ美メテイヘル古言。"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "page": 97,
+          "source_url": "https://dl.ndl.go.jp/pid/992954/1/97",
+          "xywh": [
+            1310,
+            1230,
+            147,
+            825
+          ],
+          "text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+          "extractions": [
+            {
+              "extraction_class": "entry",
+              "extraction_text": "いさみ(名)【勇】(一)勇ムコト。イキホヒ。(二)市人ノ氣概ヲ衒フ者。市虎",
+              "attributes": {
+                "headword": "勇",
+                "reading": [
+                  "いさみ"
+                ],
+                "part_of_speech": [
+                  "名"
+                ],
+                "definition": [
+                  "勇ムコト。イキホヒ。",
+                  "市人ノ氣概ヲ衒フ者。市虎"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "schema_fields": [
+        "headword",
+        "reading",
+        "part_of_speech",
+        "definition"
+      ]
+    },
+    "introductory_notes": true
+  },
+  "groups": [
+    [
+      {
+        "quote": "そ-あく(名)【粗惡】甚シク粗末ナルヿ。",
+        "ranges": [
+          [
+            49,
+            66
+          ]
+        ],
+        "xyxy": [
+          3857,
+          389,
+          3918,
+          988
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020889",
+        "fields": {
+          "headword": [
+            "粗惡"
+          ],
+          "reading": [
+            "そ-あく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "甚シク粗末ナルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そ-い(名)【疎意】疎ンズル意。",
+        "ranges": [
+          [
+            66,
+            83
+          ]
+        ],
+        "xyxy": [
+          3796,
+          389,
+          3870,
+          855
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020890",
+        "fields": {
+          "headword": [
+            "疎意"
+          ],
+          "reading": [
+            "そ-い"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "疎ンズル意。"
+          ]
+        }
+      },
+      {
+        "quote": "そ-い(名)【素意】素志ニ同ジ。",
+        "ranges": [
+          [
+            83,
+            97
+          ]
+        ],
+        "xyxy": [
+          3730,
+          387,
+          3791,
+          876
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020891",
+        "fields": {
+          "headword": [
+            "素意"
+          ],
+          "reading": [
+            "そ-い"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "素志ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そいつ(代)其奴ノ訛。",
+        "ranges": [
+          [
+            97,
+            110
+          ]
+        ],
+        "xyxy": [
+          3671,
+          368,
+          3743,
+          767
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020892",
+        "fields": {
+          "headword": [
+            "そいつ"
+          ],
+          "reading": [
+            "そいつ"
+          ],
+          "part_of_speech": [
+            "代"
+          ],
+          "definition": [
+            "其奴ノ訛。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう(名)【奏】(一)帝王ニ事ヲ聞エ上グルヿ。(二)音樂ヲ奏スルヿ。「國栖ノー」",
+        "ranges": [
+          [
+            110,
+            149
+          ]
+        ],
+        "xyxy": [
+          3541,
+          389,
+          3668,
+          1221
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020893",
+        "fields": {
+          "headword": [
+            "奏"
+          ],
+          "reading": [
+            "そう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ニ事ヲ聞エ上グルヿ。",
+            "音樂ヲ奏スルヿ。「國栖ノー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウ(名)【僧】〔梵語、僧伽ノ略、衆、或ハ、和合、或ハ、無諍ナドト譯ス〕家ヲ捨テテ、佛門ニ入レル人ノ總稱。法師。出家。坊主。",
+        "ranges": [
+          [
+            149,
+            210
+          ]
+        ],
+        "xyxy": [
+          3350,
+          386,
+          3537,
+          1221
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020894",
+        "fields": {
+          "headword": [
+            "僧"
+          ],
+          "reading": [
+            "ソウ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔梵語、僧伽ノ略、衆、或ハ、和合、或ハ、無諍ナドト譯ス〕家ヲ捨テテ、佛門ニ入レル人ノ總稱。法師。出家。坊主。"
+          ]
+        }
+      },
+      {
+        "quote": "そう(接頭)【總】スベテノ。總體ノ。アラユル。「ー大將」ー模樣」ー金」ー名代」ー殘ラズ」ー掛リ」",
+        "ranges": [
+          [
+            210,
+            255
+          ]
+        ],
+        "xyxy": [
+          3220,
+          387,
+          3340,
+          1207
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020895",
+        "fields": {
+          "headword": [
+            "總"
+          ],
+          "reading": [
+            "そう"
+          ],
+          "part_of_speech": [
+            "接頭"
+          ],
+          "definition": [
+            "スベテノ。總體ノ。アラユル。「ー大將」ー模樣」ー金」ー名代」ー殘ラズ」ー掛リ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう(接尾)【艘】船ヲ數フルニイフ語。「大船一ー」小舟三ー」隻",
+        "ranges": [
+          [
+            255,
+            284
+          ]
+        ],
+        "xyxy": [
+          3101,
+          387,
+          3217,
+          1217
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020896",
+        "fields": {
+          "headword": [
+            "艘"
+          ],
+          "reading": [
+            "そう"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "船ヲ數フルニイフ語。「大船一ー」小舟三ー」隻"
+          ]
+        }
+      },
+      {
+        "quote": "そう(接尾)【層】倍ニ同ジ。「十ー」百ー」",
+        "ranges": [
+          [
+            284,
+            304
+          ]
+        ],
+        "xyxy": [
+          3036,
+          381,
+          3111,
+          1036
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020897",
+        "fields": {
+          "headword": [
+            "層"
+          ],
+          "reading": [
+            "そう"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "倍ニ同ジ。「十ー」百ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう(名)族ノ音便。一族。ヤカラ。ウカラ。「ヨロコビシタマヘル人人、此御ぞうヨリ外ニ、人ナキコロホヒニナムアリケル」大夫ノ監トテ、肥後ノ國ニぞうヒロクテ、カシコニツケテハ覺エアリ」",
+        "ranges": [
+          [
+            304,
+            394
+          ]
+        ],
+        "xyxy": [
+          2790,
+          368,
+          3032,
+          1216
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020898",
+        "fields": {
+          "headword": [
+            "ぞう"
+          ],
+          "reading": [
+            "ぞう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "族ノ音便。一族。ヤカラ。ウカラ。「ヨロコビシタマヘル人人、此御ぞうヨリ外ニ、人ナキコロホヒニナムアリケル」大夫ノ監トテ、肥後ノ國ニぞうヒロクテ、カシコニツケテハ覺エアリ」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう(名)判官ニ同ジ。「文屋康秀ガ三河ノぞう(掾)ニナリテ」淡路ノぞうノ任果テテ」今日ハ右近ノ藏人ノぞう(將監)ツカウマツレリ」",
+        "ranges": [
+          [
+            394,
+            460
+          ]
+        ],
+        "xyxy": [
+          2599,
+          368,
+          2801,
+          1216
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020899",
+        "fields": {
+          "headword": [
+            "ぞう"
+          ],
+          "reading": [
+            "ぞう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "判官ニ同ジ。「文屋康秀ガ三河ノぞう(掾)ニナリテ」淡路ノぞうノ任果テテ」今日ハ右近ノ藏人ノぞう(將監)ツカウマツレリ」"
+          ]
+        }
+      },
+      {
+        "quote": "ぞう(接頭)【贈】死シテ後ニ賜ハル官位ニイフ語。「ー從一位」ー太政大臣」",
+        "ranges": [
+          [
+            460,
+            494
+          ]
+        ],
+        "xyxy": [
+          2482,
+          384,
+          2596,
+          1203
+        ],
+        "location": "右頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020900",
+        "fields": {
+          "headword": [
+            "贈"
+          ],
+          "reading": [
+            "ぞう"
+          ],
+          "part_of_speech": [
+            "接頭"
+          ],
+          "definition": [
+            "死シテ後ニ賜ハル官位ニイフ語。「ー從一位」ー太政大臣」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウ-い(名)【僧衣】僧ノ着ル衣服、別ニ其製アリ、墨染ノ衣。コロモ。",
+        "ranges": [
+          [
+            495,
+            526
+          ]
+        ],
+        "xyxy": [
+          3985,
+          1265,
+          4101,
+          2100
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020901",
+        "fields": {
+          "headword": [
+            "僧衣"
+          ],
+          "reading": [
+            "ソウ-い"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ノ着ル衣服、別ニ其製アリ、墨染ノ衣。コロモ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-おん(名)【宋音】漢字ノ宋ノ世ノ音、高倉帝、承安以後、僧覺阿、入宋シ、僧明庵歸朝ノ頃ヨリ、宋國ノ字音ヲ傳ヘ、其後、宋ノ禪僧、多ク歸化シテ傳ハル、行脚、普請、下火ノ類、是レナリ。",
+        "ranges": [
+          [
+            526,
+            615
+          ]
+        ],
+        "xyxy": [
+          3707,
+          1268,
+          3976,
+          2100
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020902",
+        "fields": {
+          "headword": [
+            "宋音"
+          ],
+          "reading": [
+            "そう-おん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "漢字ノ宋ノ世ノ音、高倉帝、承安以後、僧覺阿、入宋シ、僧明庵歸朝ノ頃ヨリ、宋國ノ字音ヲ傳ヘ、其後、宋ノ禪僧、多ク歸化シテ傳ハル、行脚、普請、下火ノ類、是レナリ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-か(名)【宗家】本家ニ同ジ。",
+        "ranges": [
+          [
+            615,
+            631
+          ]
+        ],
+        "xyxy": [
+          3668,
+          1264,
+          3743,
+          1781
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020903",
+        "fields": {
+          "headword": [
+            "宗家"
+          ],
+          "reading": [
+            "そう-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "本家ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-か(名)【總嫁】夜發ニ同ジ。(上方)",
+        "ranges": [
+          [
+            631,
+            650
+          ]
+        ],
+        "xyxy": [
+          3599,
+          1241,
+          3677,
+          1896
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020904",
+        "fields": {
+          "headword": [
+            "總嫁"
+          ],
+          "reading": [
+            "そう-か"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "夜發ニ同ジ。(上方)"
+          ]
+        }
+      },
+      {
+        "quote": "ソウ-がう(名)【僧綱】僧官ノ、僧正、僧都、律師等ノ總稱。",
+        "ranges": [
+          [
+            650,
+            679
+          ]
+        ],
+        "xyxy": [
+          3475,
+          1263,
+          3616,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020905",
+        "fields": {
+          "headword": [
+            "僧綱"
+          ],
+          "reading": [
+            "ソウ-がう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧官ノ、僧正、僧都、律師等ノ總稱。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-がかり(名)【總掛】衆人、擧リテ、事ニ爲掛ルヿ。盡衆",
+        "ranges": [
+          [
+            679,
+            704
+          ]
+        ],
+        "xyxy": [
+          3348,
+          1263,
+          3477,
+          2095
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020906",
+        "fields": {
+          "headword": [
+            "總掛"
+          ],
+          "reading": [
+            "そう-がかり"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "衆人、擧リテ、事ニ爲掛ルヿ。盡衆"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-かく(名)【總角】アゲマキ。",
+        "ranges": [
+          [
+            704,
+            720
+          ]
+        ],
+        "xyxy": [
+          3279,
+          1263,
+          3337,
+          1744
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020907",
+        "fields": {
+          "headword": [
+            "總角"
+          ],
+          "reading": [
+            "そう-かく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アゲマキ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-がく(名)【奏樂】音樂ヲカナヅルヿ。",
+        "ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "xyxy": [
+          3217,
+          1263,
+          3276,
+          1874
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020908",
+        "fields": {
+          "headword": [
+            "奏樂"
+          ],
+          "reading": [
+            "そう-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "音樂ヲカナヅルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-がく(名)【總額】總高ニ同ジ。",
+        "ranges": [
+          [
+            738,
+            752
+          ]
+        ],
+        "xyxy": [
+          3151,
+          1257,
+          3212,
+          1814
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020909",
+        "fields": {
+          "headword": [
+            "總額"
+          ],
+          "reading": [
+            "そう-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "總高ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう-がく(名)【增額】高ヲ增スヿ。",
+        "ranges": [
+          [
+            752,
+            767
+          ]
+        ],
+        "xyxy": [
+          3094,
+          1260,
+          3161,
+          1798
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020910",
+        "fields": {
+          "headword": [
+            "增額"
+          ],
+          "reading": [
+            "ぞう-がく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "高ヲ增スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-がみ(名)【總髮】そうはつニ同ジ。",
+        "ranges": [
+          [
+            767,
+            785
+          ]
+        ],
+        "xyxy": [
+          3033,
+          1260,
+          3093,
+          1851
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020911",
+        "fields": {
+          "headword": [
+            "總髮"
+          ],
+          "reading": [
+            "そう-がみ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "そうはつニ同ジ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞう-きふ(名)【增給】給料ヲ增スヿ。",
+        "ranges": [
+          [
+            785,
+            803
+          ]
+        ],
+        "xyxy": [
+          2970,
+          1256,
+          3030,
+          1842
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020912",
+        "fields": {
+          "headword": [
+            "增給"
+          ],
+          "reading": [
+            "ぞう-きふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "給料ヲ增スヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-きん(名)【送金】金錢ヲ送ルヿ。",
+        "ranges": [
+          [
+            803,
+            818
+          ]
+        ],
+        "xyxy": [
+          2910,
+          1257,
+          2965,
+          1841
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020913",
+        "fields": {
+          "headword": [
+            "送金"
+          ],
+          "reading": [
+            "そう-きん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "金錢ヲ送ルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-くわ(名)【葱花】輿ノ飾、擬寶珠ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            818,
+            840
+          ]
+        ],
+        "xyxy": [
+          2843,
+          1255,
+          2905,
+          2034
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020914",
+        "fields": {
+          "headword": [
+            "葱花"
+          ],
+          "reading": [
+            "そう-くわ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "輿ノ飾、擬寶珠ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "ソウ-くわん(名)【僧官】僧ニ任ズル官、僧正、僧都、律師等アリ。",
+        "ranges": [
+          [
+            840,
+            867
+          ]
+        ],
+        "xyxy": [
+          2716,
+          1255,
+          2846,
+          2087
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020915",
+        "fields": {
+          "headword": [
+            "僧官"
+          ],
+          "reading": [
+            "ソウ-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ニ任ズル官、僧正、僧都、律師等アリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう-くわん(名)【贈官】死者ニ贈リ賜ハル官。",
+        "ranges": [
+          [
+            867,
+            888
+          ]
+        ],
+        "xyxy": [
+          2652,
+          1255,
+          2721,
+          1963
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020916",
+        "fields": {
+          "headword": [
+            "贈官"
+          ],
+          "reading": [
+            "ぞう-くわん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "死者ニ贈リ賜ハル官。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-けい(名)【聰慧】サトキヿ。サトリカシコキヿ。",
+        "ranges": [
+          [
+            888,
+            913
+          ]
+        ],
+        "xyxy": [
+          2588,
+          1252,
+          2647,
+          2007
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020917",
+        "fields": {
+          "headword": [
+            "聰慧"
+          ],
+          "reading": [
+            "そう-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サトキヿ。サトリカシコキヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-けい(名)【崇敬】アガメウヤマフヿ。",
+        "ranges": [
+          [
+            913,
+            932
+          ]
+        ],
+        "xyxy": [
+          2530,
+          1255,
+          2583,
+          1841
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020918",
+        "fields": {
+          "headword": [
+            "崇敬"
+          ],
+          "reading": [
+            "そう-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アガメウヤマフヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-けい(名)【總計】統ベ寄セテ數フルヿ。",
+        "ranges": [
+          [
+            932,
+            953
+          ]
+        ],
+        "xyxy": [
+          2477,
+          1252,
+          2527,
+          1895
+        ],
+        "location": "右頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020919",
+        "fields": {
+          "headword": [
+            "總計"
+          ],
+          "reading": [
+            "そう-けい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "統ベ寄セテ數フルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう-げん(名)【增減】ますトへるト。",
+        "ranges": [
+          [
+            954,
+            968
+          ]
+        ],
+        "xyxy": [
+          4038,
+          2144,
+          4094,
+          2692
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020920",
+        "fields": {
+          "headword": [
+            "增減"
+          ],
+          "reading": [
+            "ぞう-げん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ますトへるト。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-さい(名)【總裁】スベツカサドルヿ。長。カシラ。",
+        "ranges": [
+          [
+            968,
+            992
+          ]
+        ],
+        "xyxy": [
+          3971,
+          2141,
+          4048,
+          2888
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020921",
+        "fields": {
+          "headword": [
+            "總裁"
+          ],
+          "reading": [
+            "そう-さい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スベツカサドルヿ。長。カシラ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-ざい(名)【總菜】食事ノ菜ノ、衆人ニ一樣ニ供フベク調理スルモノ。",
+        "ranges": [
+          [
+            992,
+            1025
+          ]
+        ],
+        "xyxy": [
+          3849,
+          2139,
+          3969,
+          2976
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020922",
+        "fields": {
+          "headword": [
+            "總菜"
+          ],
+          "reading": [
+            "そう-ざい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "食事ノ菜ノ、衆人ニ一樣ニ供フベク調理スルモノ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-さく(名)【搜索】サグリモトムルヿ。サガスヿ。",
+        "ranges": [
+          [
+            1025,
+            1047
+          ]
+        ],
+        "xyxy": [
+          3783,
+          2139,
+          3841,
+          2846
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020923",
+        "fields": {
+          "headword": [
+            "搜索"
+          ],
+          "reading": [
+            "そう-さく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "サグリモトムルヿ。サガスヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-しつ(名)【宗室】帝王ノ親族。",
+        "ranges": [
+          [
+            1047,
+            1061
+          ]
+        ],
+        "xyxy": [
+          3722,
+          2139,
+          3777,
+          2699
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020924",
+        "fields": {
+          "headword": [
+            "宗室"
+          ],
+          "reading": [
+            "そう-しつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ親族。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-じて(接)【總】スベテ。オホヨソ。大凡",
+        "ranges": [
+          [
+            1061,
+            1078
+          ]
+        ],
+        "xyxy": [
+          3658,
+          2139,
+          3717,
+          2774
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020925",
+        "fields": {
+          "headword": [
+            "總"
+          ],
+          "reading": [
+            "そう-じて"
+          ],
+          "part_of_speech": [
+            "接"
+          ],
+          "definition": [
+            "スベテ。オホヨソ。大凡"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-しん(名)【總身】身ノウチノコラズ。カラダヂユウ。ソウミ。遍身",
+        "ranges": [
+          [
+            1078,
+            1109
+          ]
+        ],
+        "xyxy": [
+          3528,
+          2136,
+          3649,
+          2968
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020926",
+        "fields": {
+          "headword": [
+            "總身"
+          ],
+          "reading": [
+            "そう-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "身ノウチノコラズ。カラダヂユウ。ソウミ。遍身"
+          ]
+        }
+      },
+      {
+        "quote": "ぞう-しん(名)【贈進】贈リマヰラスルヿ。",
+        "ranges": [
+          [
+            1109,
+            1129
+          ]
+        ],
+        "xyxy": [
+          3459,
+          2135,
+          3536,
+          2738
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020927",
+        "fields": {
+          "headword": [
+            "贈進"
+          ],
+          "reading": [
+            "ぞう-しん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "贈リマヰラスルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-しや(名)【奏者】(一)事ヲ奏聞スル者。(二)僭シテ、關白、公方ニモ申次ノ役ノ稱トス。",
+        "ranges": [
+          [
+            1129,
+            1178
+          ]
+        ],
+        "xyxy": [
+          3337,
+          2136,
+          3454,
+          2968
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020928",
+        "fields": {
+          "headword": [
+            "奏者"
+          ],
+          "reading": [
+            "そう-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "事ヲ奏聞スル者。",
+            "僭シテ、關白、公方ニモ申次ノ役ノ稱トス。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-しや(名)【總社】古ヘ、諸國ノ國府ノ傍ニアリテ、國内ノ諸神ヲ祭ル處。",
+        "ranges": [
+          [
+            1178,
+            1214
+          ]
+        ],
+        "xyxy": [
+          3208,
+          2136,
+          3329,
+          2965
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020929",
+        "fields": {
+          "headword": [
+            "總社"
+          ],
+          "reading": [
+            "そう-しや"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "古ヘ、諸國ノ國府ノ傍ニアリテ、國内ノ諸神ヲ祭ル處。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-しやう(名)【宗匠】和歌、連歌、等ノ先達ノ稱。後ニハ、俳諧、茶道等ノ師ニモイフ。",
+        "ranges": [
+          [
+            1214,
+            1253
+          ]
+        ],
+        "xyxy": [
+          3089,
+          2133,
+          3202,
+          2960
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020930",
+        "fields": {
+          "headword": [
+            "宗匠"
+          ],
+          "reading": [
+            "そう-しやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "和歌、連歌、等ノ先達ノ稱。後ニハ、俳諧、茶道等ノ師ニモイフ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウ-じやう(名)【僧正】僧官ノ第一ノモノ、大、正、權アリ、大ヲ大納言ニ、正ヲ中納言ニ、權ヲ參議ニ准ズ。",
+        "ranges": [
+          [
+            1253,
+            1302
+          ]
+        ],
+        "xyxy": [
+          2912,
+          2131,
+          3095,
+          2965
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020931",
+        "fields": {
+          "headword": [
+            "僧正"
+          ],
+          "reading": [
+            "ソウ-じやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧官ノ第一ノモノ、大、正、權アリ、大ヲ大納言ニ、正ヲ中納言ニ、權ヲ參議ニ准ズ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-じゆ(名)【奏授】敕授ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            1302,
+            1319
+          ]
+        ],
+        "xyxy": [
+          2838,
+          2128,
+          2896,
+          2748
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020932",
+        "fields": {
+          "headword": [
+            "奏授"
+          ],
+          "reading": [
+            "そう-じゆ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "敕授ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-しよう(名)【總稱】一ツニ總ベテ呼ブ稱。",
+        "ranges": [
+          [
+            1319,
+            1339
+          ]
+        ],
+        "xyxy": [
+          2768,
+          2128,
+          2847,
+          2817
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020933",
+        "fields": {
+          "headword": [
+            "總稱"
+          ],
+          "reading": [
+            "そう-しよう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "一ツニ總ベテ呼ブ稱。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-す(他動・不規・二)【奏】(一)帝王ニ聞エ上グ。奏聞ス。(二)奏ヅ。「樂ヲー」(三)遂グ。成ス。「功ヲー」",
+        "ranges": [
+          [
+            1339,
+            1406
+          ]
+        ],
+        "xyxy": [
+          2588,
+          2133,
+          2766,
+          2960
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020934",
+        "fields": {
+          "headword": [
+            "奏"
+          ],
+          "reading": [
+            "そう-す"
+          ],
+          "part_of_speech": [
+            "他動・不規・二"
+          ],
+          "definition": [
+            "帝王ニ聞エ上グ。奏聞ス。",
+            "奏ヅ。「樂ヲー」",
+            "遂グ。成ス。「功ヲー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-せい(名)【叢生】叢リ生フルヿ。(草ノ莖ナドニ)",
+        "ranges": [
+          [
+            1406,
+            1431
+          ]
+        ],
+        "xyxy": [
+          2520,
+          2128,
+          2575,
+          2886
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020935",
+        "fields": {
+          "headword": [
+            "叢生"
+          ],
+          "reading": [
+            "そう-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "叢リ生フルヿ。(草ノ莖ナドニ)"
+          ]
+        }
+      },
+      {
+        "quote": "そう-せい(名)【奏請】奏聞シテ請フヿ。",
+        "ranges": [
+          [
+            1431,
+            1449
+          ]
+        ],
+        "xyxy": [
+          2469,
+          2123,
+          2522,
+          2729
+        ],
+        "location": "右頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020936",
+        "fields": {
+          "headword": [
+            "奏請"
+          ],
+          "reading": [
+            "そう-せい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "奏聞シテ請フヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-せき(名)【蹤跡】アトカタ。",
+        "ranges": [
+          [
+            1450,
+            1464
+          ]
+        ],
+        "xyxy": [
+          2262,
+          376,
+          2312,
+          862
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020937",
+        "fields": {
+          "headword": [
+            "蹤跡"
+          ],
+          "reading": [
+            "そう-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "アトカタ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-せき(名)【送籍】此地ノ戶籍ノ名ヲ他ノ地ノ戶籍ノ上ニ送リ移スヿ。",
+        "ranges": [
+          [
+            1464,
+            1497
+          ]
+        ],
+        "xyxy": [
+          2145,
+          370,
+          2267,
+          1190
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020938",
+        "fields": {
+          "headword": [
+            "送籍"
+          ],
+          "reading": [
+            "そう-せき"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "此地ノ戶籍ノ名ヲ他ノ地ノ戶籍ノ上ニ送リ移スヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-そ(名)【曾祖】曾祖父ニ同ジ。ヒヂヂ。",
+        "ranges": [
+          [
+            1497,
+            1516
+          ]
+        ],
+        "xyxy": [
+          2080,
+          365,
+          2142,
+          1019
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020939",
+        "fields": {
+          "headword": [
+            "曾祖"
+          ],
+          "reading": [
+            "そう-そ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "曾祖父ニ同ジ。ヒヂヂ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-そう(名)【怱怱】急ガハシキヿ。騷ガシキヿ。「冠ヲサヘ突キ落サレタリケレド、アマリノーニ周章テツツ、ソレヲモ知ラデ」世間モ何トナク、ーナリツレバ、馳セ參レリ、カヤウノ大事ヲ思召シタチケルニ」",
+        "ranges": [
+          [
+            1516,
+            1614
+          ]
+        ],
+        "xyxy": [
+          1830,
+          360,
+          2092,
+          1190
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020940",
+        "fields": {
+          "headword": [
+            "怱怱"
+          ],
+          "reading": [
+            "そう-そう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "急ガハシキヿ。騷ガシキヿ。「冠ヲサヘ突キ落サレタリケレド、アマリノーニ周章テツツ、ソレヲモ知ラデ」世間モ何トナク、ーナリツレバ、馳セ參レリ、カヤウノ大事ヲ思召シタチケルニ」"
+          ]
+        }
+      },
+      {
+        "quote": "そう-ぞう(副)【總總】スベテ。ヒキクルメテ。",
+        "ranges": [
+          [
+            1614,
+            1633
+          ]
+        ],
+        "xyxy": [
+          1771,
+          355,
+          1832,
+          971
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020941",
+        "fields": {
+          "headword": [
+            "總總"
+          ],
+          "reading": [
+            "そう-ぞう"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "スベテ。ヒキクルメテ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-ぞく(名)【宗族】本家ト分家末家等ト。",
+        "ranges": [
+          [
+            1633,
+            1650
+          ]
+        ],
+        "xyxy": [
+          1702,
+          355,
+          1764,
+          1089
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020942",
+        "fields": {
+          "headword": [
+            "宗族"
+          ],
+          "reading": [
+            "そう-ぞく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "本家ト分家末家等ト。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-そふ(名)【曾祖父】ヒヂヂ。ヒイヂヂ。",
+        "ranges": [
+          [
+            1650,
+            1667
+          ]
+        ],
+        "xyxy": [
+          1644,
+          352,
+          1704,
+          983
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020943",
+        "fields": {
+          "headword": [
+            "曾祖父"
+          ],
+          "reading": [
+            "そう-そふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒヂヂ。ヒイヂヂ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-そぼ(名)【曾祖母】ヒババ。ヒイババ。",
+        "ranges": [
+          [
+            1667,
+            1684
+          ]
+        ],
+        "xyxy": [
+          1580,
+          349,
+          1641,
+          937
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020944",
+        "fields": {
+          "headword": [
+            "曾祖母"
+          ],
+          "reading": [
+            "そう-そぼ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒババ。ヒイババ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-そん(名)【曾孫】ヒマゴ。ヒコ。",
+        "ranges": [
+          [
+            1684,
+            1701
+          ]
+        ],
+        "xyxy": [
+          1518,
+          352,
+          1577,
+          833
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020945",
+        "fields": {
+          "headword": [
+            "曾孫"
+          ],
+          "reading": [
+            "そう-そん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "ヒマゴ。ヒコ。"
+          ]
+        }
+      },
+      {
+        "quote": "そうだ(名)魚ノ名、さうだがつをノ略。",
+        "ranges": [
+          [
+            1701,
+            1718
+          ]
+        ],
+        "xyxy": [
+          1449,
+          349,
+          1513,
+          950
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020946",
+        "fields": {
+          "headword": [
+            "そうだ"
+          ],
+          "reading": [
+            "そうだ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "魚ノ名、さうだがつをノ略。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウダ(名)【曹達】〔Soda.〕(一)酸化ノ「ソヂユウム」(元素)鹽基ノ一ニシテ、酸類ト合ヒテ鹽類トナルモノ、硫酸ー、炭酸ー、硝酸ーノ如シ。(二)今、常ニ、炭酸ーノ略稱、其條ヲ見ヨ。",
+        "ranges": [
+          [
+            1718,
+            1808
+          ]
+        ],
+        "xyxy": [
+          1190,
+          347,
+          1447,
+          1182
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020947",
+        "fields": {
+          "headword": [
+            "曹達"
+          ],
+          "reading": [
+            "ソウダ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "酸化ノ「ソヂユウム」(元素)鹽基ノ一ニシテ、酸類ト合ヒテ鹽類トナルモノ、硫酸ー、炭酸ー、硝酸ーノ如シ。",
+            "今、常ニ、炭酸ーノ略稱、其條ヲ見ヨ。"
+          ],
+          "annotations": [
+            "〔Soda.〕"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-たい(名)【總體】悉ク統ベタルヿ。全體。",
+        "ranges": [
+          [
+            1808,
+            1828
+          ]
+        ],
+        "xyxy": [
+          1124,
+          341,
+          1189,
+          1025
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020948",
+        "fields": {
+          "headword": [
+            "總體"
+          ],
+          "reading": [
+            "そう-たい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "悉ク統ベタルヿ。全體。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-たい(副)【總體】取リスベテ。ノコラズ。ソウベツ。",
+        "ranges": [
+          [
+            1828,
+            1851
+          ]
+        ],
+        "xyxy": [
+          1068,
+          344,
+          1128,
+          1078
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020949",
+        "fields": {
+          "headword": [
+            "總體"
+          ],
+          "reading": [
+            "そう-たい"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "取リスベテ。ノコラズ。ソウベツ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-だい(名)【總代】總名代ニ同ジ。",
+        "ranges": [
+          [
+            1851,
+            1866
+          ]
+        ],
+        "xyxy": [
+          1006,
+          341,
+          1067,
+          937
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020950",
+        "fields": {
+          "headword": [
+            "總代"
+          ],
+          "reading": [
+            "そう-だい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "總名代ニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-たか(名)【總高】總ベ數ヘタル數。シメダカ。總額",
+        "ranges": [
+          [
+            1866,
+            1889
+          ]
+        ],
+        "xyxy": [
+          887,
+          341,
+          1006,
+          1132
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020951",
+        "fields": {
+          "headword": [
+            "總高"
+          ],
+          "reading": [
+            "そう-たか"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "總ベ數ヘタル數。シメダカ。總額"
+          ]
+        }
+      },
+      {
+        "quote": "そう-たつ(名)【送達】オクリトドクルヿ。",
+        "ranges": [
+          [
+            1889,
+            1905
+          ]
+        ],
+        "xyxy": [
+          821,
+          339,
+          881,
+          931
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020952",
+        "fields": {
+          "headword": [
+            "送達"
+          ],
+          "reading": [
+            "そう-たつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オクリトドクルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞう-たふ(名)【贈答】贈ルト答フルト。ヤリトリ。「詩歌ノー」進物ノー」",
+        "ranges": [
+          [
+            1905,
+            1940
+          ]
+        ],
+        "xyxy": [
+          701,
+          336,
+          831,
+          1169
+        ],
+        "location": "左頁上段",
+        "hold": "",
+        "index_id": "GENKAI:020953",
+        "fields": {
+          "headword": [
+            "贈答"
+          ],
+          "reading": [
+            "ぞう-たふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "贈ルト答フルト。ヤリトリ。「詩歌ノー」進物ノー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう-ちやう(名)【增長】增シ長クルヿ。次第ニ甚シクナルヿ。(多ク惡シキニイフ)「惡心ー」",
+        "ranges": [
+          [
+            1941,
+            1981
+          ]
+        ],
+        "xyxy": [
+          2191,
+          1239,
+          2312,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020954",
+        "fields": {
+          "headword": [
+            "增長"
+          ],
+          "reading": [
+            "ぞう-ちやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "增シ長クルヿ。次第ニ甚シクナルヿ。(多ク惡シキニイフ)「惡心ー」"
+          ]
+        }
+      },
+      {
+        "quote": "ソウ-づ(名)【僧都】僧官ノ名、僧正ニ次グ、大、少、各、正、權アリ、四位ノ殿上人ニ准ズ。",
+        "ranges": [
+          [
+            1981,
+            2024
+          ]
+        ],
+        "xyxy": [
+          2070,
+          1236,
+          2191,
+          2063
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020955",
+        "fields": {
+          "headword": [
+            "僧都"
+          ],
+          "reading": [
+            "ソウ-づ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧官ノ名、僧正ニ次グ、大、少、各、正、權アリ、四位ノ殿上人ニ准ズ。"
+          ]
+        }
+      },
+      {
+        "quote": "ソウ-と(名)【僧徒】僧ノトモガラ。",
+        "ranges": [
+          [
+            2024,
+            2043
+          ]
+        ],
+        "xyxy": [
+          2015,
+          1233,
+          2081,
+          1744
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020956",
+        "fields": {
+          "headword": [
+            "僧徒"
+          ],
+          "reading": [
+            "ソウ-と"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ノトモガラ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-とく(名)【總督】行軍ヲ總ベ帥ヰル最上ノ官。",
+        "ranges": [
+          [
+            2043,
+            2064
+          ]
+        ],
+        "xyxy": [
+          1943,
+          1231,
+          2004,
+          2029
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020957",
+        "fields": {
+          "headword": [
+            "總督"
+          ],
+          "reading": [
+            "そう-とく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "行軍ヲ總ベ帥ヰル最上ノ官。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-にん(名)【奏任】敕任ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2064,
+            2080
+          ]
+        ],
+        "xyxy": [
+          1882,
+          1231,
+          1946,
+          1848
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020958",
+        "fields": {
+          "headword": [
+            "奏任"
+          ],
+          "reading": [
+            "そう-にん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "敕任ノ條ヲ見ヨ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-ばい(接尾)【層倍】倍トイフニ同ジ。「十ー」百ー」",
+        "ranges": [
+          [
+            2080,
+            2106
+          ]
+        ],
+        "xyxy": [
+          1776,
+          1231,
+          1893,
+          2058
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020959",
+        "fields": {
+          "headword": [
+            "層倍"
+          ],
+          "reading": [
+            "そう-ばい"
+          ],
+          "part_of_speech": [
+            "接尾"
+          ],
+          "definition": [
+            "倍トイフニ同ジ。「十ー」百ー」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウ-ばう(名)【僧坊】僧ノ居ル家。",
+        "ranges": [
+          [
+            2106,
+            2122
+          ]
+        ],
+        "xyxy": [
+          1693,
+          1228,
+          1751,
+          1760
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020960",
+        "fields": {
+          "headword": [
+            "僧坊"
+          ],
+          "reading": [
+            "ソウ-ばう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ノ居ル家。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-はつ(名)【總髮】額上ノ月代ヲ剃リ去ラズ、全髮ヲ生シテ頂ニ束ネテ髻ヲ作ルヿ。ソウガミ。ガツソウ。",
+        "ranges": [
+          [
+            2122,
+            2170
+          ]
+        ],
+        "xyxy": [
+          1562,
+          1228,
+          1698,
+          2066
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020961",
+        "fields": {
+          "headword": [
+            "總髮"
+          ],
+          "reading": [
+            "そう-はつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "額上ノ月代ヲ剃リ去ラズ、全髮ヲ生シテ頂ニ束ネテ髻ヲ作ルヿ。ソウガミ。ガツソウ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-ふ(名)【送付】オクリツクルヿ。トドクルヿ。",
+        "ranges": [
+          [
+            2170,
+            2193
+          ]
+        ],
+        "xyxy": [
+          1505,
+          1225,
+          1564,
+          1893
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020962",
+        "fields": {
+          "headword": [
+            "送付"
+          ],
+          "reading": [
+            "そう-ふ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オクリツクルヿ。トドクルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-ぶん(名)【所分】分ケ與フルヿ。配分。「親シキ限リ、サブラヒケル程ニツケテ、皆そうぶんシタマヒテ」親ノ所分ヲ、故ナク人ニ押シ取ラレ」",
+        "ranges": [
+          [
+            2193,
+            2261
+          ]
+        ],
+        "xyxy": [
+          1308,
+          1207,
+          1500,
+          2055
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020963",
+        "fields": {
+          "headword": [
+            "所分"
+          ],
+          "reading": [
+            "そう-ぶん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "分ケ與フルヿ。配分。「親シキ限リ、サブラヒケル程ニツケテ、皆そうぶんシタマヒテ」親ノ所分ヲ、故ナク人ニ押シ取ラレ」"
+          ]
+        }
+      },
+      {
+        "quote": "そう-べう(名)【宗廟】帝王ノ先祖ノ靈屋ノ稱。",
+        "ranges": [
+          [
+            2261,
+            2281
+          ]
+        ],
+        "xyxy": [
+          1236,
+          1222,
+          1302,
+          1951
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020964",
+        "fields": {
+          "headword": [
+            "宗廟"
+          ],
+          "reading": [
+            "そう-べう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "帝王ノ先祖ノ靈屋ノ稱。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-べつ(名)【送別】旅立ツ人ヲ見送ルヿ。",
+        "ranges": [
+          [
+            2281,
+            2301
+          ]
+        ],
+        "xyxy": [
+          1175,
+          1218,
+          1237,
+          1909
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020965",
+        "fields": {
+          "headword": [
+            "送別"
+          ],
+          "reading": [
+            "そう-べつ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "旅立ツ人ヲ見送ルヿ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-べつ(副)【總別】スベテ。オホヨソ。",
+        "ranges": [
+          [
+            2301,
+            2319
+          ]
+        ],
+        "xyxy": [
+          1114,
+          1220,
+          1173,
+          1780
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020966",
+        "fields": {
+          "headword": [
+            "總別"
+          ],
+          "reading": [
+            "そう-べつ"
+          ],
+          "part_of_speech": [
+            "副"
+          ],
+          "definition": [
+            "スベテ。オホヨソ。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞう-ほ(名)【增補】增シ補ナフヿ。(著述ナドニ)",
+        "ranges": [
+          [
+            2319,
+            2342
+          ]
+        ],
+        "xyxy": [
+          1054,
+          1218,
+          1123,
+          1927
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020967",
+        "fields": {
+          "headword": [
+            "增補"
+          ],
+          "reading": [
+            "ぞう-ほ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "增シ補ナフヿ。(著述ナドニ)"
+          ]
+        }
+      },
+      {
+        "quote": "そう-み(名)【總身】そうしんニ同ジ。",
+        "ranges": [
+          [
+            2342,
+            2356
+          ]
+        ],
+        "xyxy": [
+          993,
+          1215,
+          1054,
+          1773
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020968",
+        "fields": {
+          "headword": [
+            "總身"
+          ],
+          "reading": [
+            "そう-み"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "そうしんニ同ジ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-みやう(名)【總名】一類ノ物事ヲ總ベテ呼ブ名。",
+        "ranges": [
+          [
+            2356,
+            2381
+          ]
+        ],
+        "xyxy": [
+          918,
+          1215,
+          988,
+          2048
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020969",
+        "fields": {
+          "headword": [
+            "總名"
+          ],
+          "reading": [
+            "そう-みやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "一類ノ物事ヲ總ベテ呼ブ名。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-みやうだい(名)【總名代】仲間總體ノ名代。總代。",
+        "ranges": [
+          [
+            2381,
+            2405
+          ]
+        ],
+        "xyxy": [
+          810,
+          1211,
+          929,
+          2047
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020970",
+        "fields": {
+          "headword": [
+            "總名代"
+          ],
+          "reading": [
+            "そう-みやうだい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "仲間總體ノ名代。總代。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-めい(名)【聰明】聞クト見ルトノ敏キヿ。覺ルノ銳キヿ。「ー睿智」",
+        "ranges": [
+          [
+            2405,
+            2440
+          ]
+        ],
+        "xyxy": [
+          680,
+          1212,
+          810,
+          2045
+        ],
+        "location": "左頁中段",
+        "hold": "",
+        "index_id": "GENKAI:020971",
+        "fields": {
+          "headword": [
+            "聰明"
+          ],
+          "reading": [
+            "そう-めい"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "聞クト見ルトノ敏キヿ。覺ルノ銳キヿ。「ー睿智」"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-めん(名)【素麵】索麵ノ誤。",
+        "ranges": [
+          [
+            2441,
+            2453
+          ]
+        ],
+        "xyxy": [
+          2236,
+          2107,
+          2291,
+          2616
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020972",
+        "fields": {
+          "headword": [
+            "素麵"
+          ],
+          "reading": [
+            "そう-めん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "索麵ノ誤。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-もん(名)【奏聞】天子ニ聞エ上グルヿ。",
+        "ranges": [
+          [
+            2453,
+            2472
+          ]
+        ],
+        "xyxy": [
+          2179,
+          2107,
+          2246,
+          2764
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020973",
+        "fields": {
+          "headword": [
+            "奏聞"
+          ],
+          "reading": [
+            "そう-もん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "天子ニ聞エ上グルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-もん(名)【總門】外構ヘノ第一ノ正門。",
+        "ranges": [
+          [
+            2472,
+            2491
+          ]
+        ],
+        "xyxy": [
+          2118,
+          2107,
+          2174,
+          2793
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020974",
+        "fields": {
+          "headword": [
+            "總門"
+          ],
+          "reading": [
+            "そう-もん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "外構ヘノ第一ノ正門。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ぞう-よ(名)【贈與】オクリアタフルヿ。物ヲ吳ルルヿ。",
+        "ranges": [
+          [
+            2491,
+            2514
+          ]
+        ],
+        "xyxy": [
+          2057,
+          2106,
+          2116,
+          2870
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020975",
+        "fields": {
+          "headword": [
+            "贈與"
+          ],
+          "reading": [
+            "ぞう-よ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "オクリアタフルヿ。物ヲ吳ルルヿ。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-よう(名)【總容】他ノ家族一同ヲ呼ブ語。(手紙ニ)",
+        "ranges": [
+          [
+            2514,
+            2537
+          ]
+        ],
+        "xyxy": [
+          1941,
+          2107,
+          2058,
+          2934
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020976",
+        "fields": {
+          "headword": [
+            "總容"
+          ],
+          "reading": [
+            "そう-よう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "他ノ家族一同ヲ呼ブ語。(手紙ニ)"
+          ]
+        }
+      },
+      {
+        "quote": "そう-り(名)【腠理】肌理。",
+        "ranges": [
+          [
+            2537,
+            2548
+          ]
+        ],
+        "xyxy": [
+          1872,
+          2107,
+          1927,
+          2525
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020977",
+        "fields": {
+          "headword": [
+            "腠理"
+          ],
+          "reading": [
+            "そう-り"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "肌理。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-りだいじん(名)【總理大臣】內閣首座ノ大臣。政府執政第一ノ官、首相。",
+        "ranges": [
+          [
+            2548,
+            2582
+          ]
+        ],
+        "xyxy": [
+          1740,
+          2104,
+          1866,
+          2941
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020978",
+        "fields": {
+          "headword": [
+            "總理大臣"
+          ],
+          "reading": [
+            "そう-りだいじん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "內閣首座ノ大臣。政府執政第一ノ官、首相。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-りやう(名)【總領】(一)スベヲサムルヿ。(二)父ノ跡目ヲ繼グベキ子。家督ノ嫡子。(次男三男庶子ニ對ス)元嗣(三)轉ジテ、男女ニ通ジテ、第一ノ子。長子長女",
+        "ranges": [
+          [
+            2582,
+            2658
+          ]
+        ],
+        "xyxy": [
+          1497,
+          2102,
+          1739,
+          2929
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020979",
+        "fields": {
+          "headword": [
+            "總領"
+          ],
+          "reading": [
+            "そう-りやう"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "スベヲサムルヿ。",
+            "父ノ跡目ヲ繼グベキ子。家督ノ嫡子。(次男三男庶子ニ對ス)元嗣",
+            "轉ジテ、男女ニ通ジテ、第一ノ子。長子長女"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウ-りよ(名)【僧侶】僧ノトモガラ。僧徒。",
+        "ranges": [
+          [
+            2658,
+            2676
+          ]
+        ],
+        "xyxy": [
+          1423,
+          2092,
+          1487,
+          2734
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020980",
+        "fields": {
+          "headword": [
+            "僧侶"
+          ],
+          "reading": [
+            "ソウ-りよ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ノトモガラ。僧徒。"
+          ]
+        }
+      },
+      {
+        "quote": "そう-ろく(名)【總錄】〔僧錄司ノ轉カ〕盲官ノ條ヲ見ヨ。",
+        "ranges": [
+          [
+            2676,
+            2705
+          ]
+        ],
+        "xyxy": [
+          1306,
+          2095,
+          1436,
+          2934
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020981",
+        "fields": {
+          "headword": [
+            "總錄"
+          ],
+          "reading": [
+            "そう-ろく"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "〔僧錄司ノ轉カ〕盲官ノ條ヲ見ヨ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "ソウ-ろくし(名)【僧錄司】足利義滿ノ時、始メテ置ケル職トイフ、法儀ヲ掌リ、僧事ヲ錄シ、論事ヲ決斷ス、京都ノ五山ノーアリ。德川氏ニ至リ、初メ京ノ南禪寺ノ金地院ヲ江戶ニ移シテ其事ヲ掌ラシメシガ、後ニ寺社奉行ヲ置キテコレヲ廢セリ。",
+        "ranges": [
+          [
+            2705,
+            2815
+          ]
+        ],
+        "xyxy": [
+          977,
+          2091,
+          1290,
+          2923
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020982",
+        "fields": {
+          "headword": [
+            "僧錄司"
+          ],
+          "reading": [
+            "ソウ-ろくし"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "足利義滿ノ時、始メテ置ケル職トイフ、法儀ヲ掌リ、僧事ヲ錄シ、論事ヲ決斷ス、京都ノ五山ノーアリ。德川氏ニ至リ、初メ京ノ南禪寺ノ金地院ヲ江戶ニ移シテ其事ヲ掌ラシメシガ、後ニ寺社奉行ヲ置キテコレヲ廢セリ。"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "quote": "そう-ろん(名)【總論】著作ノ初ナドニ、其大要ヲ摘ミテ論ズル文。",
+        "ranges": [
+          [
+            2815,
+            2844
+          ]
+        ],
+        "xyxy": [
+          863,
+          2091,
+          978,
+          2918
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020983",
+        "fields": {
+          "headword": [
+            "總論"
+          ],
+          "reading": [
+            "そう-ろん"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "著作ノ初ナドニ、其大要ヲ摘ミテ論ズル文。"
+          ]
+        }
+      },
+      {
+        "quote": "ソウ-ゐ(名)【僧位】僧ニ叙スル位、法印、法眼、法橋、和尚、上人、等アリ、各條ニ注ス。",
+        "ranges": [
+          [
+            2844,
+            2883
+          ]
+        ],
+        "xyxy": [
+          729,
+          2086,
+          856,
+          2910
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020984",
+        "fields": {
+          "headword": [
+            "僧位"
+          ],
+          "reading": [
+            "ソウ-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "僧ニ叙スル位、法印、法眼、法橋、和尚、上人、等アリ、各條ニ注ス。"
+          ]
+        }
+      },
+      {
+        "quote": "ぞう-ゐ(名)【贈位】死者ニ贈リ授ケラルル位。",
+        "ranges": [
+          [
+            2883,
+            2907
+          ]
+        ],
+        "xyxy": [
+          665,
+          2083,
+          738,
+          2804
+        ],
+        "location": "左頁下段",
+        "hold": "",
+        "index_id": "GENKAI:020985",
+        "fields": {
+          "headword": [
+            "贈位"
+          ],
+          "reading": [
+            "ぞう-ゐ"
+          ],
+          "part_of_speech": [
+            "名"
+          ],
+          "definition": [
+            "死者ニ贈リ授ケラルル位。"
+          ]
+        }
+      }
+    ]
+  ],
+  "passages": [
+    "そ-あく(名)【粗惡】甚シク粗末ナルヿ。そ-い(名)【疎意】疎ンズル意。そ-い(名)【素意】素志ニ同ジ。",
+    "そいつ(代)其奴ノ訛。",
+    "そう(名)【奏】(一)帝王ニ事ヲ聞エ上グルヿ。(二)音樂ヲ奏スルヿ。「國栖ノー」",
+    "ソウ(名)【僧】〔梵語、僧伽ノ略、衆、或ハ、和合、或ハ、無諍ナドト譯ス〕家ヲ捨テテ、佛門ニ入レル人ノ總稱。法師。出家。坊主。そう(接頭)【總】スベテノ。總體ノ。アラユル。「ー大將」ー模樣」ー金」ー名代」ー殘ラズ」ー掛リ」",
+    "そう(接尾)【艘】船ヲ數フルニイフ語。「大船一ー」小舟三ー」隻そう(接尾)【層】倍ニ同ジ。「十ー」百ー」",
+    "ぞう(名)族ノ音便。一族。ヤカラ。ウカラ。「ヨロコビシタマヘル人人、此御ぞうヨリ外ニ、人ナキコロホヒニナムアリケル」大夫ノ監トテ、肥後ノ國ニぞうヒロクテ、カシコニツケテハ覺エアリ」",
+    "ぞう(名)判官ニ同ジ。「文屋康秀ガ三河ノぞう(掾)ニナリテ」淡路ノぞうノ任果テテ」今日ハ右近ノ藏人ノぞう(將監)ツカウマツレリ」ぞう(接頭)【贈】死シテ後ニ賜ハル官位ニイフ語。「ー從一位」ー太政大臣」",
+    "ソウ-い(名)【僧衣】僧ノ着ル衣服、別ニ其製アリ、墨染ノ衣。コロモ。",
+    "そう-おん(名)【宋音】漢字ノ宋ノ世ノ音、高倉帝、承安以後、僧覺阿、入宋シ、僧明庵歸朝ノ頃ヨリ、宋國ノ字音ヲ傳ヘ、其後、宋ノ禪僧、多ク歸化シテ傳ハル、行脚、普請、下火ノ類、是レナリ。そう-か(名)【宗家】本家ニ同ジ。",
+    "そう-か(名)【總嫁】夜發ニ同ジ。(上方)ソウ-がう(名)【僧綱】僧官ノ、僧正、僧都、律師等ノ總稱。そう-がかり(名)【總掛】衆人、擧リテ、事ニ爲掛ルヿ。盡衆",
+    "そう-かく(名)【總角】アゲマキ。そう-がく(名)【奏樂】音樂ヲカナヅルヿ。そう-がく(名)【總額】總高ニ同ジ。",
+    "ぞう-がく(名)【增額】高ヲ增スヿ。そう-がみ(名)【總髮】そうはつニ同ジ。ぞう-きふ(名)【增給】給料ヲ增スヿ。",
+    "そう-きん(名)【送金】金錢ヲ送ルヿ。そう-くわ(名)【葱花】輿ノ飾、擬寶珠ノ條ヲ見ヨ。ソウ-くわん(名)【僧官】僧ニ任ズル官、僧正、僧都、律師等アリ。",
+    "ぞう-くわん(名)【贈官】死者ニ贈リ賜ハル官。そう-けい(名)【聰慧】サトキヿ。サトリカシコキヿ。そう-けい(名)【崇敬】アガメウヤマフヿ。",
+    "そう-けい(名)【總計】統ベ寄セテ數フルヿ。",
+    "ぞう-げん(名)【增減】ますトへるト。そう-さい(名)【總裁】スベツカサドルヿ。長。カシラ。そう-ざい(名)【總菜】食事ノ菜ノ、衆人ニ一樣ニ供フベク調理スルモノ。",
+    "そう-さく(名)【搜索】サグリモトムルヿ。サガスヿ。そう-しつ(名)【宗室】帝王ノ親族。そう-じて(接)【總】スベテ。オホヨソ。大凡",
+    "そう-しん(名)【總身】身ノウチノコラズ。カラダヂユウ。ソウミ。遍身ぞう-しん(名)【贈進】贈リマヰラスルヿ。",
+    "そう-しや(名)【奏者】(一)事ヲ奏聞スル者。(二)僭シテ、關白、公方ニモ申次ノ役ノ稱トス。",
+    "そう-しや(名)【總社】古ヘ、諸國ノ國府ノ傍ニアリテ、國内ノ諸神ヲ祭ル處。そう-しやう(名)【宗匠】和歌、連歌、等ノ先達ノ稱。後ニハ、俳諧、茶道等ノ師ニモイフ。",
+    "ソウ-じやう(名)【僧正】僧官ノ第一ノモノ、大、正、權アリ、大ヲ大納言ニ、正ヲ中納言ニ、權ヲ參議ニ准ズ。そう-じゆ(名)【奏授】敕授ノ條ヲ見ヨ。そう-しよう(名)【總稱】一ツニ總ベテ呼ブ稱。",
+    "そう-す(他動・不規・二)【奏】(一)帝王ニ聞エ上グ。奏聞ス。(二)奏ヅ。「樂ヲー」(三)遂グ。成ス。「功ヲー」",
+    "そう-せい(名)【叢生】叢リ生フルヿ。(草ノ莖ナドニ)そう-せい(名)【奏請】奏聞シテ請フヿ。",
+    "そう-せき(名)【蹤跡】アトカタ。そう-せき(名)【送籍】此地ノ戶籍ノ名ヲ他ノ地ノ戶籍ノ上ニ送リ移スヿ。そう-そ(名)【曾祖】曾祖父ニ同ジ。ヒヂヂ。",
+    "そう-そう(名)【怱怱】急ガハシキヿ。騷ガシキヿ。「冠ヲサヘ突キ落サレタリケレド、アマリノーニ周章テツツ、ソレヲモ知ラデ」世間モ何トナク、ーナリツレバ、馳セ參レリ、カヤウノ大事ヲ思召シタチケルニ」そう-ぞう(副)【總總】スベテ。ヒキクルメテ。",
+    "そう-ぞく(名)【宗族】本家ト分家末家等ト。そう-そふ(名)【曾祖父】ヒヂヂ。ヒイヂヂ。そう-そぼ(名)【曾祖母】ヒババ。ヒイババ。",
+    "そう-そん(名)【曾孫】ヒマゴ。ヒコ。そうだ(名)魚ノ名、さうだがつをノ略。",
+    "ソウダ(名)【曹達】〔Soda.〕(一)酸化ノ「ソヂユウム」(元素)鹽基ノ一ニシテ、酸類ト合ヒテ鹽類トナルモノ、硫酸ー、炭酸ー、硝酸ーノ如シ。(二)今、常ニ、炭酸ーノ略稱、其條ヲ見ヨ。",
+    "そう-たい(名)【總體】悉ク統ベタルヿ。全體。そう-たい(副)【總體】取リスベテ。ノコラズ。ソウベツ。そう-だい(名)【總代】總名代ニ同ジ。",
+    "そう-たか(名)【總高】總ベ數ヘタル數。シメダカ。總額そう-たつ(名)【送達】オクリトドクルヿ。ぞう-たふ(名)【贈答】贈ルト答フルト。ヤリトリ。「詩歌ノー」進物ノー」",
+    "ぞう-ちやう(名)【增長】增シ長クルヿ。次第ニ甚シクナルヿ。(多ク惡シキニイフ)「惡心ー」ソウ-づ(名)【僧都】僧官ノ名、僧正ニ次グ、大、少、各、正、權アリ、四位ノ殿上人ニ准ズ。ソウ-と(名)【僧徒】僧ノトモガラ。",
+    "そう-とく(名)【總督】行軍ヲ總ベ帥ヰル最上ノ官。そう-にん(名)【奏任】敕任ノ條ヲ見ヨ。そう-ばい(接尾)【層倍】倍トイフニ同ジ。「十ー」百ー」",
+    "ソウ-ばう(名)【僧坊】僧ノ居ル家。そう-はつ(名)【總髮】額上ノ月代ヲ剃リ去ラズ、全髮ヲ生シテ頂ニ束ネテ髻ヲ作ルヿ。ソウガミ。ガツソウ。そう-ふ(名)【送付】オクリツクルヿ。トドクルヿ。",
+    "そう-ぶん(名)【所分】分ケ與フルヿ。配分。「親シキ限リ、サブラヒケル程ニツケテ、皆そうぶんシタマヒテ」親ノ所分ヲ、故ナク人ニ押シ取ラレ」そう-べう(名)【宗廟】帝王ノ先祖ノ靈屋ノ稱。そう-べつ(名)【送別】旅立ツ人ヲ見送ルヿ。",
+    "そう-べつ(副)【總別】スベテ。オホヨソ。ぞう-ほ(名)【增補】增シ補ナフヿ。(著述ナドニ)そう-み(名)【總身】そうしんニ同ジ。",
+    "そう-みやう(名)【總名】一類ノ物事ヲ總ベテ呼ブ名。そう-みやうだい(名)【總名代】仲間總體ノ名代。總代。そう-めい(名)【聰明】聞クト見ルトノ敏キヿ。覺ルノ銳キヿ。「ー睿智」",
+    "そう-めん(名)【素麵】索麵ノ誤。そう-もん(名)【奏聞】天子ニ聞エ上グルヿ。そう-もん(名)【總門】外構ヘノ第一ノ正門。",
+    "ぞう-よ(名)【贈與】オクリアタフルヿ。物ヲ吳ルルヿ。そう-よう(名)【總容】他ノ家族一同ヲ呼ブ語。(手紙ニ)そう-り(名)【腠理】肌理。",
+    "そう-りだいじん(名)【總理大臣】內閣首座ノ大臣。政府執政第一ノ官、首相。",
+    "そう-りやう(名)【總領】(一)スベヲサムルヿ。(二)父ノ跡目ヲ繼グベキ子。家督ノ嫡子。(次男三男庶子ニ對ス)元嗣(三)轉ジテ、男女ニ通ジテ、第一ノ子。長子長女",
+    "ソウ-りよ(名)【僧侶】僧ノトモガラ。僧徒。そう-ろく(名)【總錄】〔僧錄司ノ轉カ〕盲官ノ條ヲ見ヨ。",
+    "ソウ-ろくし(名)【僧錄司】足利義滿ノ時、始メテ置ケル職トイフ、法儀ヲ掌リ、僧事ヲ錄シ、論事ヲ決斷ス、京都ノ五山ノーアリ。德川氏ニ至リ、初メ京ノ南禪寺ノ金地院ヲ江戶ニ移シテ其事ヲ掌ラシメシガ、後ニ寺社奉行ヲ置キテコレヲ廢セリ。",
+    "そう-ろん(名)【總論】著作ノ初ナドニ、其大要ヲ摘ミテ論ズル文。ソウ-ゐ(名)【僧位】僧ニ叙スル位、法印、法眼、法橋、和尚、上人、等アリ、各條ニ注ス。ぞう-ゐ(名)【贈位】死者ニ贈リ授ケラルル位。"
+  ],
+  "sheet_sha256": "0be0dc7e49730ef32c23a86b17781a83e6ae963202238de7477a3a2c263d2080",
+  "index_rows": 97,
+  "status": "見開き6段のAI判読、未校正。枠は【】、仮名区切りは-、語義番号は丸括弧で転記。品詞と活用種別は中点で区切り、傍訓と小字の活用列は省略。末尾の次コマへの続きは保留。 冒頭の「又ハ問ヒ掛クル意トナルアリ。「思フバカリー」鳴キワタラムー」世ノ常!」誰ガ子!」如何ニ!」何處ニ1」は前コマ末項の続きとして別に保存。",
+  "leading_fragment": {
+    "index_id": "GENKAI:020888",
+    "end": 49,
+    "text": "又ハ問ヒ掛クル意トナルアリ。「思フバカリー」鳴キワタラムー」世ノ常!」誰ガ子!」如何ニ!」何處ニ1",
+    "ocr_ranges": [
+      {
+        "box": 1,
+        "char_start": 3,
+        "char_end": 29
+      },
+      {
+        "box": 2,
+        "char_start": 29,
+        "char_end": 51
+      },
+      {
+        "box": 3,
+        "char_start": 51,
+        "char_end": 52
+      }
+    ]
+  }
+}

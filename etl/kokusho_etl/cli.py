@@ -65,6 +65,11 @@ def parser():
     gi.add_argument('action',choices=['fetch','validate','import','link-headers'])
     gi.add_argument('--publish',action='store_true')
     gi.add_argument('--dry-run',action='store_true')
+    kwrs = commands.add_parser('kwrs', help='NINJAL Wamyo Ruijusho, volumes 1–20')
+    kwrs.add_argument('action', choices=['fetch', 'validate', 'import'])
+    mode = kwrs.add_mutually_exclusive_group()
+    mode.add_argument('--publish', action='store_true')
+    mode.add_argument('--dry-run', action='store_true')
     jt = commands.add_parser('jisho-goi',help='Pinned public Iroha and Bunmei transcription tables')
     jt.add_argument('action',choices=['fetch','validate','import'])
     jt.add_argument('--dictionary',choices=['jiruisho','bunmei'],required=True)
@@ -95,6 +100,13 @@ def dispatch(args):
     if args.command=='lx':
         from .langextract.command import dispatch as dispatch_extraction
         return dispatch_extraction(args)
+    if args.command == 'kwrs':
+        from .kwrs import prepare
+        data = prepare(fetch=args.action == 'fetch')
+        if args.action != 'import' or args.dry_run:
+            return data[-1]
+        from .kwrs_import import import_volumes
+        return import_volumes(*data, publish=args.publish)
     if args.command=='jisho-goi':
         from .jisho_goi import fetch_public_tables,prepare_public_tables
         if args.action=='fetch':return fetch_public_tables()

@@ -1,0 +1,79 @@
+{
+  "source_id": "992954",
+  "page": 172,
+  "image_sha256": "dc66ae5b249e3caba5c9711ddbb593e0c6e5b9da2ebf1f4c61f5038d3e7872d7",
+  "status": "ai_unreviewed",
+  "checks": {},
+  "run_id": "1aef33d31f9a5bdfe4fb93793637f8c7baaf855220a5f4796b104480d222c7fa",
+  "misbindings": [
+    {
+      "indexed_split": true,
+      "previous_id": "617007299421384152",
+      "previous_sha256": "3b5539120e7ca18a41fc4fca21f1ac8ddbf7e5751889021ac86bc0b94553a4b0",
+      "assigned": {
+        "index_id": "GENKAI:007456",
+        "boxes": [
+          47,
+          48,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53
+        ],
+        "quote_sha256": "625c26f74797069c770ab4ac5bac3641b7e46d5f12164148e2c3018dc5619434",
+        "headword": "がてら",
+        "record_sha256": "908875fb27f213c727759fd6368f96101f4998f6cf5fff98f12d5301916f1dd8"
+      },
+      "actual": {
+        "index_id": "GENKAI:007457",
+        "boxes": [
+          55,
+          54,
+          56,
+          57
+        ],
+        "quote_sha256": "62b6a8a3fdc759a680911b02f513eed7d21658b213b8c9ad542b11f26ab4a59e",
+        "headword": "かてる",
+        "record_sha256": "14bc5fd791bc11aff3715425e80e64726e14d3a6dc3c063d7c28f7dbcf893e0e"
+      },
+      "note": "がてらの用例は「形見ーニ、着ナムトゾ思フ」で終わる。左のかてるは独立した動詞で「糅ツノ訛。」が語義。",
+      "additional_boxes": [
+        {
+          "box": 50,
+          "quote": "ショ、",
+          "xyxy": [
+            4083.0,
+            1594.0,
+            4112.0,
+            1667.0
+          ],
+          "note": "導のシルベ。"
+        },
+        {
+          "box": 51,
+          "quote": "ン",
+          "xyxy": [
+            4083.0,
+            1748.0,
+            4104.0,
+            1789.0
+          ],
+          "note": "先のマヅの一部。"
+        },
+        {
+          "box": 54,
+          "quote": "+",
+          "xyxy": [
+            3932.0,
+            1236.0,
+            3961.0,
+            1266.0
+          ],
+          "note": "かてるの上の印。"
+        }
+      ]
+    }
+  ]
+}

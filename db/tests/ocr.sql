@@ -20,4 +20,12 @@ DO $$ BEGIN
   ASSERT (api.get_release_info()->>'entry_count')::integer=0;
   ASSERT (api.get_release_info()->>'ocr_page_count')::integer=3;
 END $$;
+RESET ROLE;
+INSERT INTO published.ocr_pages VALUES
+ ('123_4','123',4,'原文 ヨロシ','https://dl.ndl.go.jp/pid/123/1/4','https://dl.ndl.go.jp/api/iiif/123/canvas/4');
+SET LOCAL ROLE kokusho_anon;
+DO $$ BEGIN
+  ASSERT (SELECT highlights FROM api.search_ocr('yoroshi'))='[[3,3]]'::jsonb;
+  ASSERT api.get_ocr_page('123_4','よろし')->'highlights'='[[3,3]]'::jsonb;
+END $$;
 ROLLBACK;
