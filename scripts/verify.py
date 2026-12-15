@@ -11,7 +11,7 @@ from backup_files import run_checks
 CHECKS=[
  ('frontend-dependencies',['./scripts/compose','run','--rm','--no-deps','node','ci']),
  ('migrations',['python3','scripts/migrate.py']),
- ('build',['./scripts/compose','build','web','etl']),
+ ('build',['./scripts/compose','build','web','etl','browser-tests']),
  ('start',['./scripts/compose','up','-d','web','api']),
  ('etl-contracts',['./scripts/compose','run','--rm','--no-deps','--entrypoint','python','etl','-m','unittest','discover','-s','etl/tests','-v']),
  ('frontend-contracts',['./scripts/compose','run','--rm','--no-deps','node','test']),

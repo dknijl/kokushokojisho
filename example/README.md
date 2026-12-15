@@ -18,7 +18,7 @@ For a remote Ubuntu host, run `ssh -L 8080:127.0.0.1:8080 user@host` from your c
 
 ## Connect from Svelte
 
-The installer builds the repository's [Svelte frontend](../frontend/src/lib/api.ts) and SDK with a temporary Node.js 24 toolchain. Nginx serves the build and forwards allowed requests under `/api/rpc/` and `/api/v1/rpc/` to PostgREST. In a component in the same app, use the existing typed helper.
+The installer builds the repository's [Svelte frontend](../frontend/src/lib/api.ts) and SDK with the temporary Node.js 26 toolchain pinned in [`.nvmrc`](../.nvmrc). Nginx serves the build and forwards allowed requests under `/api/rpc/` and `/api/v1/rpc/` to PostgREST. In a component in the same app, use the existing typed helper.
 
 ```svelte
 <script lang="ts">

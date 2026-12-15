@@ -100,25 +100,28 @@ install_packages() {
 }
 
 install_tools() {
+    local node_version
+    node_version=$(<"$root/.nvmrc")
     case $(dpkg --print-architecture) in
         amd64)
             rest=x86-64
             rest_sha=b71a3d14938c9539d04080d14ecfb21bf2ee010feb8f20261abd38eabcaf2fac
             node=x64
-            node_sha=60e3b0a8500819514aca603487c254298cd776de0698d3cd08f11dba5b8289a8 ;;
+            node_sha=8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6 ;;
         arm64)
             rest=aarch64
             rest_sha=1503b44f19e306e1419360db2c3ad2cf114f4b5bab64b269b87ed1e9b7ee3d38
             node=arm64
-            node_sha=6b0863fb9f627bf4a6c5948dce1de4398174a2e05dbe717503d828e211ca01f0 ;;
+            node_sha=9e5b85bcf94d014fa1790a3215f9d72974ad5832fa9f9b9459fa01d415fd30af ;;
         *) fail "Use amd64 or arm64 Ubuntu." ;;
     esac
     download "https://github.com/PostgREST/postgrest/releases/download/v16.8/postgrest-v16.8-linux-static-$rest.tar.xz" postgrest.tar.xz "$rest_sha"
     tar -xJf postgrest.tar.xz postgrest
     install -Dm755 postgrest /usr/local/lib/kojimaru/postgrest
-    download "https://nodejs.org/dist/v24.11.1/node-v24.11.1-linux-$node.tar.xz" node.tar.xz "$node_sha"
+    download "https://nodejs.org/dist/v$node_version/node-v$node_version-linux-$node.tar.xz" node.tar.xz "$node_sha"
     mkdir node
     tar -xJf node.tar.xz -C node --strip-components=1
+    [[ $(node/bin/node --version) == "v$node_version" ]] || fail "Unexpected Node.js version."
 }
 
 build_frontend() {

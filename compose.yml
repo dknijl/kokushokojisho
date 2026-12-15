@@ -57,13 +57,13 @@ services:
     depends_on:
       db: {condition: service_healthy}
   node:
-    image: node:24.11.1-alpine@sha256:682368d8253e0c3364b803956085c456a612d738bd635926d73fa24db3ce53d7
+    image: node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
     profiles: [tools]
     volumes: ['.:/workspace']
     working_dir: /workspace/frontend
     entrypoint: [npm]
   browser-tests:
-    image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
+    build: {context: ., dockerfile: frontend/Playwright.Dockerfile}
     profiles: [tools]
     volumes: ['.:/workspace']
     working_dir: /workspace/frontend

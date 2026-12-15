@@ -14,7 +14,7 @@ Run `sudo ./example/ubunutu_setup.sh` from this checkout to install the [pre-ind
 
 ## Run locally
 
-Requires Docker Engine, Docker Compose (plugin or standalone), Python 3.9+ for the host scripts, and Make. Node and the Python ETL dependencies run in pinned containers; host Node is not required.
+Requires Docker Engine, Docker Compose (plugin or standalone), Python 3.9+ for the host scripts, and Make. The frontend, SDK and browser tests use Node.js 26 in pinned containers. For local development outside Docker, run `nvm install` at the repository root to use the version in [`.nvmrc`](.nvmrc).
 
 ```sh
 make setup

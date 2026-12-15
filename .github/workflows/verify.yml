@@ -7,25 +7,36 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install PostgreSQL 19 and check all eight dictionaries and read-only access
         run: printf '2\n4\n' | sudo ./example/ubunutu_setup.sh
   verify:
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
       - name: Start isolated database
         run: |
           make setup
           ./scripts/compose up -d --wait db
       - name: Verify the declared local scope
         run: make verify
+      - name: Check the Node.js version used by the frontend and Playwright
+        run: |
+          expected="v$(cat .nvmrc)"
+          test "$(node --version)" = "$expected"
+          for service in node browser-tests; do
+            test "$(./scripts/compose run --rm -T --no-deps --entrypoint node "$service" --version)" = "$expected"
+          done
       - name: Check the MIT notices in the web and SDK builds
         run: |
           ./scripts/compose exec -T web cat /usr/share/nginx/html/LICENSE.txt | cmp - LICENSE
           ./scripts/compose exec -T web cat /usr/share/nginx/html/sdk/v1/LICENSE.txt | cmp - LICENSE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: verification-evidence
