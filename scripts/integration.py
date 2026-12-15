@@ -55,18 +55,20 @@ try:
     env['TEST_API_URL']=f'http://{api_name}:3000'
     run(COMPOSE+['run','--rm','--no-deps','-e','DATABASE_URL','-e','PUBLISH_DATABASE_URL','-e','TEST_API_URL',
                  '--entrypoint','python','etl','db/tests/http_integration.py'],env=env)
-    run(COMPOSE+['run','--rm','--no-deps','-e','DATABASE_URL','-e','PUBLISH_DATABASE_URL','-e','TEST_API_URL',
-                 '--entrypoint','python','etl','db/tests/langextract_import.py'],env=env)
-    run(COMPOSE+['run','--rm','--no-deps','-e','DATABASE_URL','-e','PUBLISH_DATABASE_URL','-e','TEST_API_URL',
-                 '--entrypoint','python','etl','db/tests/langextract_genkai.py'],env=env)
-    run(COMPOSE+['run','--rm','--no-deps','-e','DATABASE_URL','-e','PUBLISH_DATABASE_URL','-e','TEST_API_URL',
-                 '--entrypoint','python','etl','db/tests/langextract_early.py'],env=env)
-    # Use the built product with only its service address changed to the
-    # disposable API. No browser route mocks or production fixture records.
-    run(COMPOSE+['run','-d','--no-deps','--name',web_name,'--entrypoint','/bin/sh','web','-c',
-                 f"sed -i 's@http://api:3000@http://{api_name}:3000@' /etc/nginx/api-proxy.conf && exec nginx -g 'daemon off;'"],stdout=subprocess.DEVNULL)
-    env['BASE_URL']=f'http://{web_name}:8080'
-    run(COMPOSE+['run','--rm','--no-deps','-e','BASE_URL','browser-tests','npx','playwright','test','--config','playwright.lx.config.ts'],env=env)
+    # These imports and their browser cases read the original NDL batches
+    # and NINJAL TSV. A clean checkout has only the public example database.
+    if os.environ.get('LIVE_OCR') == '1' or Path('data/raw/batches').is_dir():
+        for test in ('langextract_import', 'langextract_genkai', 'langextract_early'):
+            run(COMPOSE+['run','--rm','--no-deps','-e','DATABASE_URL','-e','PUBLISH_DATABASE_URL','-e','TEST_API_URL',
+                         '--entrypoint','python','etl',f'db/tests/{test}.py'],env=env)
+        # Use the built product with only its service address changed to the
+        # disposable API. No browser route mocks or production fixture records.
+        run(COMPOSE+['run','-d','--no-deps','--name',web_name,'--entrypoint','/bin/sh','web','-c',
+                     f"sed -i 's@http://api:3000@http://{api_name}:3000@' /etc/nginx/api-proxy.conf && exec nginx -g 'daemon off;'"],stdout=subprocess.DEVNULL)
+        env['BASE_URL']=f'http://{web_name}:8080'
+        run(COMPOSE+['run','--rm','--no-deps','-e','BASE_URL','browser-tests','npx','playwright','test','--config','playwright.lx.config.ts'],env=env)
+    else:
+        print('LangExtract publication tests require retained sources. Run verify.py --live-data after acquisition.')
     if '--benchmark' in sys.argv:
         for count in (100000,1000000):
             started=time.monotonic()

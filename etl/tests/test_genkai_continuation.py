@@ -509,6 +509,8 @@ class GanninBoundary(unittest.TestCase):
 
 
 class SenseBoundary(unittest.TestCase):
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (385, 386)), 'needs Genkai 385–386')
     def test_onion_ruby_is_distinct_from_the_final_body_comma(self):
         from kokusho_etl.langextract.genkai_continuation import READINGS, pair
         from kokusho_etl.langextract.image_page import prepare_section
@@ -529,6 +531,8 @@ class SenseBoundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             pair(left, right, review)
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (350, 351)), 'needs Genkai 350–351')
     def test_zekku_ends_in_main_column_before_ruby(self):
         from kokusho_etl.langextract.genkai_continuation import READINGS, pair
         from kokusho_etl.langextract.image_page import prepare_section
@@ -551,6 +555,8 @@ class SenseBoundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             pair(left, right, changed)
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (343, 344)), 'needs Genkai 343–344')
     def test_suikan_carries_silk_then_starts_second_sense_before_drought(self):
         from kokusho_etl.langextract.genkai_continuation import READINGS, pair
         from kokusho_etl.langextract.image_page import prepare_section
@@ -576,6 +582,8 @@ class SenseBoundary(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 pair(left, right, dict(review, **{key: {**review[key], **change}}))
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (231, 232)), 'needs Genkai 231–232')
     def test_kehashi_retains_both_sources_and_rejects_changed_marker(self):
         from kokusho_etl.langextract.genkai_continuation import READINGS, pair
         from kokusho_etl.langextract.image_page import prepare_section
@@ -592,6 +600,8 @@ class SenseBoundary(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 pair(left, right, dict(review, end_placeholder={**review['end_placeholder'], **change}))
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (201, 202)), 'needs Genkai 201–202')
     def test_keisaku_crosses_after_first_character_of_first_sense(self):
         from kokusho_etl.genkai_joined_drafts import reviewed_joins, check_sense
         from kokusho_etl.langextract.image_page import prepare_section
@@ -613,6 +623,8 @@ class SenseBoundary(unittest.TestCase):
         self.assertEqual([s['page'] for s in b], [202])
         self.assertTrue(b[0]['raw_text'].startswith('轉ジテ、'))
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (199, 200)), 'needs Genkai 199–200')
     def test_kinsatsu_sign_ends_before_kinsatsu_banknote(self):
         from kokusho_etl.genkai_joined_drafts import reviewed_joins, check_sense
         from kokusho_etl.langextract.image_page import prepare_section
@@ -638,6 +650,8 @@ class SenseBoundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_sense(note, dict(field, source_segments=field['source_segments'][:1]), joined['parts'])
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (197, 198)), 'needs Genkai 197–198')
     def test_giboshi_third_sense_continues_on_scan_198(self):
         from kokusho_etl.genkai_joined_drafts import reviewed_joins, check_sense
         profile = load_profile('genkai')
@@ -656,6 +670,8 @@ class SenseBoundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_sense(row['senses'][-1], changed, parts)
 
+    @unittest.skipUnless(all(Path(f'data/processed/genkai-992954/{n}.jpg').is_file()
+                             for n in (194, 195)), 'needs Genkai 194–195')
     def test_kisuguni_variant_requires_both_original_scans(self):
         from kokusho_etl.langextract.genkai_binding import verified_spelling_source
         profile = load_profile('genkai')
@@ -731,6 +747,7 @@ class SenseBoundary(unittest.TestCase):
             with self.assertRaises(ValueError):
                 numbered_parts(*args,dict(review,numbered=dict(review['numbered'],printed_prefix=prefix)))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/336.jpg').is_file(), 'needs Genkai 336')
     def test_sukuhi_duplicate_requires_equal_text_and_rectangle(self):
         from kokusho_etl.langextract.genkai_continuation import printed_fragment
         from kokusho_etl.langextract.image_page import prepare_section

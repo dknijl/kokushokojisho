@@ -68,7 +68,7 @@ python3 scripts/verify.py --live-data  # also exercise the acquired NDL corpus
 python3 scripts/verify.py --status docs/evidence/verification.json
 ```
 
-The declared software scope includes builds, ETL/API tests, real PostgreSQL/PGroonga/PostgREST tests, Chromium flows and dependency audit. Routine verification skips backups. Add `--check-restore` to explicitly test a temporary backup and restore. The default/CI profile needs no downloaded corpus; its live OCR browser case is explicitly excluded. Use `--live-data` after acquisition to require that additional real-data acceptance. Synthetic dictionary fixtures run only in a disposable database or explicit browser test routes. Verification does not certify OCR accuracy or performance SLOs.
+The declared software scope includes builds, ETL/API tests, real PostgreSQL/PGroonga/PostgREST tests, Chromium flows and dependency audit. Routine verification skips backups. Add `--check-restore` to explicitly test a temporary backup and restore. A clean checkout runs without downloaded sources. The LangExtract publication tests and their browser flows require the original NDL batches and NINJAL index. Use `--live-data` to require those inputs and the live OCR checks. Synthetic dictionary fixtures run only in a disposable database or explicit browser test routes. Verification does not certify OCR accuracy or performance SLOs.
 
 ```sh
 python3 scripts/integration.py --benchmark  # isolated 100k and 1m synthetic rows

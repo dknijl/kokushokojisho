@@ -551,6 +551,7 @@ class PrintedEvidence(unittest.TestCase):
     def test_genkai_195_preserves_index_and_printed_spellings(self):
         self.check_printed_spellings(195)
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/209.jpg').is_file(), 'needs Genkai 209')
     def test_genkai_209_sneeze_boundary_and_two_verb_classes(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -574,6 +575,7 @@ class PrintedEvidence(unittest.TestCase):
             forms = {f['text'] for f in inflections(drafts[key], 'くじく', {})}
             self.assertEqual(forms & {'くじき', 'くじくる'}, {expected})
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/208.jpg').is_file(), 'needs Genkai 208')
     def test_genkai_208_keeps_both_printed_spellings_in_index_order(self):
         from kokusho_etl.langextract.genkai_binding import printed_headwords, index_spelling
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -593,6 +595,7 @@ class PrintedEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             printed_headwords(entry, '0' * 64)
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/207.jpg').is_file(), 'needs Genkai 207')
     def test_genkai_207_split_edge_and_different_conjugations(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -620,6 +623,7 @@ class PrintedEvidence(unittest.TestCase):
             forms = inflections(drafts[f'GENKAI:{n:06}'], 'くくむ', {})
             self.assertEqual('くくむる' in [f['text'] for f in forms], n==10052)
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/206.jpg').is_file(), 'needs Genkai 206')
     def test_genkai_206_homonyms_ruby_and_foreign_spelling(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -646,6 +650,7 @@ class PrintedEvidence(unittest.TestCase):
                          ['くる', 'くれ', 'こ', 'き', 'こよ'])
         self.assertTrue(drafts['GENKAI:009972']['quote'].startswith('く五十音圖'))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/205.jpg').is_file(), 'needs Genkai 205')
     def test_genkai_205_gutter_ruby_and_homonyms(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -670,6 +675,7 @@ class PrintedEvidence(unittest.TestCase):
                          [['きりぬけ', 'きりぬか', 'きりぬき'],
                           ['きりぬくる', 'きりぬくれ', 'きりぬけ', 'きりぬけよ']])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/204.jpg').is_file(), 'needs Genkai 204')
     def test_genkai_204_leading_example_ruby_and_senses(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -693,6 +699,7 @@ class PrintedEvidence(unittest.TestCase):
         self.assertEqual([f['text'] for f in inflections(drafts['GENKAI:009803'], 'きよむ', {})],
                          ['きよむる', 'きよむれ', 'きよめ', 'きよめよ'])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/203.jpg').is_file(), 'needs Genkai 203')
     def test_genkai_203_right_edge_ruby_and_homographs(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -714,6 +721,7 @@ class PrintedEvidence(unittest.TestCase):
         self.assertEqual([f['text'] for f in inflections(drafts['GENKAI:009771'], 'きよし', {})],
                          ['きよき', 'きよけれ', 'きよく'])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/202.jpg').is_file(), 'needs Genkai 202')
     def test_genkai_202_left_edge_and_two_verbs_for_kesu(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -734,6 +742,7 @@ class PrintedEvidence(unittest.TestCase):
             self.assertEqual([f['text'] for f in inflections(drafts[key], reading, {})], expected)
         self.assertEqual(len(drafts['GENKAI:009689']['senses']), 4)
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/201.jpg').is_file(), 'needs Genkai 201')
     def test_genkai_201_homonyms_ruby_and_adjective(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -754,6 +763,7 @@ class PrintedEvidence(unittest.TestCase):
         self.assertEqual([f['text'] for f in forms],
                          ['ぎやうぎやう'+s for s in ('しき', 'しけれ', 'しく')])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/200.jpg').is_file(), 'needs Genkai 200')
     def test_genkai_200_parallel_readings_and_verb_tables(self):
         from kokusho_etl.genkai_drafts import image_drafts, inflections
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -774,6 +784,7 @@ class PrintedEvidence(unittest.TestCase):
             self.assertEqual([f['text'] for f in forms],
                              [stem+s for s in ('ずる', 'ずれ', 'ぜ', 'じ', 'ぜよ')])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/199.jpg').is_file(), 'needs Genkai 199')
     def test_genkai_199_gutter_tier_breaks_and_repeated_ocr(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -800,6 +811,7 @@ class PrintedEvidence(unittest.TestCase):
             owners = [key for key, s in slots.items() if box in s['ocr_boxes']]
             self.assertEqual(owners, [f'GENKAI:{n:06}'])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/198.jpg').is_file(), 'needs Genkai 198')
     def test_genkai_198_kyubun_and_side_readings(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -814,6 +826,7 @@ class PrintedEvidence(unittest.TestCase):
             owners = [key for key, s in slots.items() if box in s['ocr_boxes']]
             self.assertEqual(owners, [f'GENKAI:{n:06}'])
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/197.jpg').is_file(), 'needs Genkai 197')
     def test_genkai_197_keeps_kihai_columns_separate(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -835,6 +848,7 @@ class PrintedEvidence(unittest.TestCase):
         self.assertFalse(separate_columns(pair, changed, ref))
         self.assertFalse(separate_columns(pair, audit, dict(ref, ocr='')))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/196.jpg').is_file(), 'needs Genkai 196')
     def test_genkai_196_paired_kyudo_keeps_its_own_column(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -886,6 +900,7 @@ class PrintedEvidence(unittest.TestCase):
         record['fields']['variants'] = []
         self.assertFalse(siblings())
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/195.jpg').is_file(), 'needs Genkai 195')
     def test_genkai_195_separates_single_headings_from_paired_variants(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section

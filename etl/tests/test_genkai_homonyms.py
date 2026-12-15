@@ -157,6 +157,7 @@ class SeparatedParticles(unittest.TestCase):
             changed['inline_ruby'][i]['xyxy'][0] += 1
             self.assertFalse(separate_columns(pair, changed, ref))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/407.jpg').is_file(), 'needs Genkai 407')
     def test_moon_example_and_calendar_month_have_only_one_shared_edge(self):
         from kokusho_etl.langextract.genkai_homonyms import separate_columns
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -218,6 +219,7 @@ class SeparatedParticles(unittest.TestCase):
         items[2]['overlaps'] = [items[0]['redirect']['previous_id']]
         self.assertFalse(finalize_image_groups(items, pairs, lambda *_: None))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/330.jpg').is_file(), 'needs Genkai 330')
     def test_shiramu_needs_two_different_legacy_rows_and_all_regions(self):
         from unittest.mock import patch
         from kokusho_etl.langextract.genkai_binding import load_catalog
@@ -248,6 +250,7 @@ class SeparatedParticles(unittest.TestCase):
         spec['ordered_pairs'][keys[0]]['regions'].pop()
         self.assertFalse(match(spec))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/324.jpg').is_file(), 'needs Genkai 324')
     def test_shusse_requires_all_boxes_and_disjoint_text_axes(self):
         from kokusho_etl.langextract.genkai_homonyms import pinned_columns
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -266,6 +269,7 @@ class SeparatedParticles(unittest.TestCase):
         ref['ocr_regions'][pin['box']][2] = pin['xyxy'][0]
         self.assertFalse(pinned_columns(pair, audit, page))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/315.jpg').is_file(), 'needs Genkai 315')
     def test_shrine_and_association_require_both_headers_and_separate_glosses(self):
         from kokusho_etl.langextract.genkai_homonyms import separate_columns
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -283,9 +287,11 @@ class SeparatedParticles(unittest.TestCase):
         ref['ocr_regions'][body['box']][4] = body['xyxy'][2]
         self.assertFalse(separate_columns(pair, audit, ref))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/305.jpg').is_file(), 'needs Genkai 305')
     def test_shibai_ruby_must_be_below_the_first_example(self):
         self.check_ruby_below_tail(305, 'GENKAI:016952', '芝居')
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/326.jpg').is_file(), 'needs Genkai 326')
     def test_okina_ruby_must_be_below_the_officer_gloss(self):
         self.check_ruby_below_tail(326, 'GENKAI:018581', '尉')
 
@@ -306,6 +312,7 @@ class SeparatedParticles(unittest.TestCase):
         ref['ocr_regions'][ruby['box']][3] = ruby['xyxy'][1] = example['xyxy'][3] - 1
         self.assertFalse(separate_columns(pair, altered, ref))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/329.jpg').is_file(), 'needs Genkai 329')
     def test_shirasu_sandbar_tail_is_below_the_court_heading(self):
         from kokusho_etl.langextract.genkai_homonyms import separate_columns
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -340,6 +347,8 @@ class SeparatedParticles(unittest.TestCase):
         from kokusho_etl.langextract.corpus import load_profile
         from kokusho_etl.langextract.importer import prepare_import
         run=json.loads(Path('docs/evidence/genkai-260-section.json').read_bytes())['run_id']
+        if not (Path('data/processed/langextract') / run / 'plan.json').is_file():
+            self.skipTest('needs Genkai 260 extraction plan')
         snapshot=prepare_import(run)
         page,=snapshot['pages']
         entries={e['key']:e for e in load_catalog(load_profile('genkai'))['entries'] if e['page']==260}
@@ -515,6 +524,7 @@ class PartitionBeforePair(unittest.TestCase):
         items[2]['partition']['previous_id'] = 'other'
         self.assertFalse(plan(items))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/210.jpg').is_file(), 'needs Genkai 210')
     def test_gusoku_ruby_is_on_the_etymology_column(self):
         from kokusho_etl.langextract.genkai_homonyms import separate_columns
         from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -555,6 +565,7 @@ class PartitionBeforePair(unittest.TestCase):
 
 
 class ContinuedHomographs(unittest.TestCase):
+    @unittest.skipUnless(Path('data/processed/genkai-992954/253.jpg').is_file(), 'needs Genkai 253')
     def test_continuation_needs_adjacent_index_tiers_and_pinned_columns(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -584,6 +595,8 @@ class TripleFixture:
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
         profile = load_profile('genkai')
+        if not Path(f'data/processed/genkai-992954/{self.scan}.jpg').is_file():
+            self.skipTest(f'needs Genkai {self.scan}')
         _, (self.page,) = prepare_section(profile, source_pages(profile, [self.scan]))
         self.spec = review_spec(self.scan)[self.section][self.first_key]
         self.keys = [p['index_id'] for p in self.spec['parts']]

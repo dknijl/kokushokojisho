@@ -250,6 +250,7 @@ class HomonymTests(unittest.TestCase):
             old['senses'][-1]['citations'].pop()
             self.assertFalse(tier_end_transfer(spec, ref, move, key, old))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/343.jpg').is_file(), 'needs Genkai 343')
     def test_suriusu_keeps_husking_column_separate_from_suru(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -272,6 +273,7 @@ class HomonymTests(unittest.TestCase):
             old['senses'][-1]['citations'].reverse()
             self.assertFalse(split_tier_transfer(spec, ref, move, old, donor=donor))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/342.jpg').is_file(), 'needs Genkai 342')
     def test_sumu_fourth_sense_is_separate_from_sumera(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -294,6 +296,7 @@ class HomonymTests(unittest.TestCase):
             old['senses'][-1]['citations'].reverse()
             self.assertFalse(split_tier_transfer(spec, ref, move, old, donor=donor))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/341.jpg').is_file(), 'needs Genkai 341')
     def test_subomu_ends_before_the_continuation_of_sumau(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -314,6 +317,7 @@ class HomonymTests(unittest.TestCase):
             old['senses'][-1]['citations'].reverse()
             self.assertFalse(split_tier_transfer(spec, ref, move, old, donor=donor))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/338.jpg').is_file(), 'needs Genkai 338')
     def test_suzumushi_columns_and_suzume_egg_citation(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.genkai_homonyms import separate_columns
@@ -340,6 +344,7 @@ class HomonymTests(unittest.TestCase):
             cited.reverse()
             self.assertFalse(tier_end_transfer(spec, ref, move, key, old))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/337.jpg').is_file(), 'needs Genkai 337')
     def test_susuki_must_release_both_examples_to_susamu(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -358,6 +363,7 @@ class HomonymTests(unittest.TestCase):
             cited.reverse()
             self.assertFalse(tier_end_transfer(spec, ref, move, key, old))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/336.jpg').is_file(), 'needs Genkai 336')
     def test_sugoroku_and_suguru_require_their_own_citations(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -390,6 +396,7 @@ class HomonymTests(unittest.TestCase):
         with patch.dict(audit['touching_edges'][1], quote='泥炭'):
             self.assertFalse(separate_columns(pair, audit, ref))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/335.jpg').is_file(), 'needs Genkai 335')
     def test_sugihara_column_belongs_to_the_paper_not_the_verb(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -418,6 +425,7 @@ class HomonymTests(unittest.TestCase):
             cited.reverse()
             self.assertFalse(accepts(move))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/333.jpg').is_file(), 'needs Genkai 333')
     def test_nest_tail_requires_both_splits_and_citation_order(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -442,6 +450,7 @@ class HomonymTests(unittest.TestCase):
             cited.reverse()
             self.assertFalse(accepts(move))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/327.jpg').is_file(), 'needs Genkai 327')
     def test_shokumin_requires_the_tail_of_the_second_partition_member(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -460,6 +469,7 @@ class HomonymTests(unittest.TestCase):
             cited.reverse()
             self.assertFalse(split_tail_transfer(spec,ref,move,old,donor=donor))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/324.jpg').is_file(), 'needs Genkai 324')
     def test_kyoto_example_requires_both_tiers_and_original_citation_order(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -477,6 +487,7 @@ class HomonymTests(unittest.TestCase):
             cited.reverse()
             self.assertFalse(tier_end_transfer(spec, ref, move, key, old))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/332.jpg').is_file(), 'needs Genkai 332')
     def test_shirode_requires_both_boxes_and_both_old_shiwo_senses(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -514,6 +525,8 @@ class HomonymTests(unittest.TestCase):
                 (371, '531701602601107597', [350,351,352,353,354,128,130,131,206]),
                 (444, '1078349803484189642', [106,107,108,109,110,229,231,234])]:
             with self.subTest(page=number, previous=previous):
+                if not Path(f"data/processed/genkai-992954/{number}.jpg").is_file():
+                    self.skipTest(f"needs Genkai {number}")
                 _, (page,) = prepare_section(profile, source_pages(profile, [number]))
                 ref = page['lineage']
                 spec = json.loads(Path(f'config/extraction/genkai-{number}-partitions.json').read_bytes())
@@ -542,6 +555,7 @@ class HomonymTests(unittest.TestCase):
                         self.assertIsNone(partition_member(old, record, dict(key=key), page))
                     citations.reverse()
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/244.jpg').is_file(), 'needs Genkai 244')
     def test_two_tier_endings_require_the_original_citations_and_both_tails(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -580,6 +594,7 @@ class HomonymTests(unittest.TestCase):
         group['cross_tier_tails'][1].reverse()
         self.assertIsNone(check(second))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/205.jpg').is_file(), 'needs Genkai 205')
     def test_facing_columns_must_be_neighbors_and_end_the_recipient(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
@@ -603,6 +618,7 @@ class HomonymTests(unittest.TestCase):
             self.assertFalse(gutter_neighbors(spec, dict(ref, excluded=[move['box']]), move))
             self.assertFalse(gutter_neighbors(spec, ref, dict(move, companions=[anchor])))
 
+    @unittest.skipUnless(Path('data/processed/genkai-992954/300.jpg').is_file(), 'needs Genkai 300')
     def test_facing_column_includes_only_its_verified_final_gloss(self):
         from kokusho_etl.langextract.corpus import load_profile, source_pages
         from kokusho_etl.langextract.image_page import prepare_section
