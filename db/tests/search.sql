@@ -59,7 +59,13 @@ DO $$ BEGIN
  ASSERT (SELECT headword_highlights FROM api.search_entries('アハレ'))='[[0,3]]'::jsonb;
  ASSERT (SELECT count(*) FROM api.search_entries('アハレ OR ヰ','literal'))=0;
  IF has_schema_privilege('ingest','USAGE') OR has_schema_privilege('dict','USAGE') THEN RAISE EXCEPTION 'private schema visible'; END IF;
- IF has_table_privilege('published.entry_documents','INSERT') THEN RAISE EXCEPTION 'anon writable'; END IF;
+ IF EXISTS (
+   SELECT FROM pg_class WHERE relnamespace IN ('api'::regnamespace, 'published'::regnamespace,
+     'dict'::regnamespace, 'ingest'::regnamespace, 'public'::regnamespace)
+   AND relkind IN ('r','p','v','m','f') AND (
+     has_table_privilege(oid,'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES')
+     OR has_any_column_privilege(oid,'INSERT,UPDATE,REFERENCES'))
+ ) THEN RAISE EXCEPTION 'anon writable'; END IF;
  IF has_function_privilege('public.pgroonga_command(text)','EXECUTE') THEN RAISE EXCEPTION 'command exposed'; END IF;
  IF pg_has_role('kokusho_etl','MEMBER') THEN RAISE EXCEPTION 'role escalation'; END IF;
 END $$;

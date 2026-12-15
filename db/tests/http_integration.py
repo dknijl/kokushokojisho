@@ -37,6 +37,13 @@ else:raise SystemExit('PostgREST did not become ready')
 
 
 class HttpTests(unittest.TestCase):
+    def test_anonymous_transactions_are_read_only(self):
+        self.assertEqual(rpc('test_read_only', {}), (200, ['kokusho_anon', 'on']))
+        # The harmless VOLATILE fixture must be rejected before it can return 1.
+        status, error = rpc('test_write_mode', {})
+        self.assertEqual(status, 405, error)
+        self.assertEqual(error['code'], '25006')
+
     def test_lookup_contract_and_limits(self):
         for name,body,key in [('lookup_word',{'q':'UNREGISTERED'},'candidates'),
                               ('lookup_at',{'q':'𠮷いとをかしき','position':3},'candidates'),

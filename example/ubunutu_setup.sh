@@ -171,6 +171,11 @@ start_services() {
     systemctl daemon-reload
     systemctl enable kojimaru-db.service kojimaru-api.service nginx.service
     systemctl restart kojimaru-db.service
+    # The bundled physical backup includes migrations through 046. Apply the
+    # same idempotent access policy on first install and on existing samples.
+    runuser -u postgres -- "$pgbin/psql" -X -v ON_ERROR_STOP=1 -1 \
+        -h /run/kojimaru-db -p 5419 -d kokusho -f - \
+        < "$root/db/migrations/047_anonymous_read_only.sql"
     systemctl restart kojimaru-api.service
     # Reuse the application's RPC allowlist, privacy headers and route rewrites.
     sed 's|http://api:3000|http://unix:/run/kojimaru-api/postgrest.sock|' \
@@ -201,6 +206,15 @@ smoke_test() {
             fail "国書古辞書 search failed for source $source. Check journalctl -u kojimaru-api."
         fi
     done
+    # A direct POST to the VOLATILE hook would require a writable transaction.
+    # Check PostgREST itself, independent of the Nginx route allowlist.
+    local status
+    status=$(curl -sS --unix-socket /run/kojimaru-api/postgrest.sock \
+        -H 'Content-Type: application/json' -d '{}' -o denied.json -w '%{http_code}' \
+        http://localhost/rpc/request_settings)
+    if [[ $status != 405 ]] || ! grep -q '"25006"' denied.json; then
+        fail "PostgREST anonymous read-only check failed."
+    fi
     echo "国書古辞書 · 8 dictionaries ready! Open $url/search?q=春 or $url/read"
     echo "Svelte connects with POST /api/rpc/search_entries on the same origin."
 }

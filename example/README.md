@@ -47,6 +47,8 @@ The RPC can return one extra row to signal another page. See the [API reference]
 
 ## Configuration and checks
 
+Anonymous PostgREST requests run in read-only transactions. Svelte sends search text and lookup parameters by POST to read-only RPCs. The installer applies [migration 047](../db/migrations/047_anonymous_read_only.sql) after restoring the sample and on each rerun. It checks that PostgREST rejects a request requiring a writable transaction with HTTP 405 and PostgreSQL code `25006`.
+
 - Preview settings with `./example/ubunutu_setup.sh --plan`. PostgreSQL uses 25% of the supplied memory for shared buffers (up to 8 GiB), with a 62.5% cache estimate. Parallel workers scale with CPU count. The PostgREST pool uses the smallest of twice the core count, twice the memory in GB and 32. These are starting estimates for this read-only demo.
 - The script adds the [PGDG and Groonga package repositories](https://pgroonga.github.io/install/ubuntu.html), installs PostgreSQL 19 and PGroonga, and downloads [PostgREST 16.8](https://github.com/PostgREST/postgrest/releases/tag/v16.8). It checks SHA-256 digests for downloaded archives and verifies the physical backup with `pg_verifybackup`.
 - Configuration lives in `/etc/kojimaru/`. The dedicated PostgreSQL instance uses `/var/lib/kojimaru/collection/pgdata` and a local Unix socket. PostgREST connects through peer authentication and uses the restricted `kokusho_anon` role. Rerunning setup preserves the recognized sample, rebuilds the web app, replaces generated configuration and restarts the sample services.

@@ -39,10 +39,14 @@ try:
       SELECT 9007199254740993+i,'試験'||i,NULL,NULL,'{}','SYNTHETIC TEST ONLY',
         CASE WHEN i=0 THEN '筆道 A B' WHEN i=1 THEN 'A' WHEN i=2 THEN 'B' ELSE 'ページング' END,lpad(i::text,4,'0'),1
       FROM generate_series(0,103) i;
-      CREATE FUNCTION api.test_timeout() RETURNS void LANGUAGE sql AS 'SELECT pg_sleep(3)';
+      CREATE FUNCTION api.test_timeout() RETURNS void LANGUAGE sql STABLE AS 'SELECT pg_sleep(3)';
       GRANT EXECUTE ON FUNCTION api.test_timeout() TO kokusho_anon;
-      CREATE FUNCTION api.test_setting() RETURNS text LANGUAGE sql AS 'SELECT current_setting(''statement_timeout'')';
-      GRANT EXECUTE ON FUNCTION api.test_setting() TO kokusho_anon;""")
+      CREATE FUNCTION api.test_setting() RETURNS text LANGUAGE sql STABLE AS 'SELECT current_setting(''statement_timeout'')';
+      CREATE FUNCTION api.test_read_only() RETURNS jsonb LANGUAGE sql STABLE AS $$
+        SELECT jsonb_build_array(current_user, current_setting('transaction_read_only'))
+      $$;
+      CREATE FUNCTION api.test_write_mode() RETURNS integer LANGUAGE sql VOLATILE AS 'SELECT 1';
+      GRANT EXECUTE ON FUNCTION api.test_setting(), api.test_read_only(), api.test_write_mode() TO kokusho_anon;""")
     env = os.environ.copy()
     env['PGRST_DB_URI']=f"postgres://kokusho_authenticator:{credentials['API_DB_PASSWORD']}@db:5432/{test_db}"
     run(COMPOSE+['run','-d','--no-deps','--name',api_name,'-e','PGRST_DB_URI','api'],env=env,stdout=subprocess.DEVNULL)
