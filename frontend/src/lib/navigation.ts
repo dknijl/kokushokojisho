@@ -10,6 +10,7 @@ export const dictionaries = [
   {key:"jirin",name:"辞林",ids:["863016"]},
   {key:"genkai",name:"言海",ids:["992954"]},
   {key:"dai",name:"大日本国語辞典",ids:["1870620","1870644","1870670","1870700","1870727"]},
+  {key:"wlsp",name:"分類語彙表",ids:["9000000001"]},
 ];
 
 export function readLocation(url: URL) {

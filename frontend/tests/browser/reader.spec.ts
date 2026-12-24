@@ -194,6 +194,14 @@ test('independent origin consumes public API and textarea/vertical widget',async
   await expect(transcription.getByRole('link',{name:'CC BY 4.0',exact:true})).toHaveAttribute('href','https://creativecommons.org/licenses/by/4.0/');
   await expect(transcription.getByRole('link',{name:/原本画像/})).toHaveAttribute('href','https://dl.ndl.go.jp/pid/992954/1/82');
   await page.keyboard.press('Escape');
+  await editor.fill('WLSP:030548');
+  await editor.selectText();
+  await page.locator('kokusho-dictionary').nth(1).getByRole('button',{name:'選択語・カーソル位置を辞書で引く'}).click();
+  await expect(transcription).toContainText('意味分類');
+  await expect(transcription).toContainText('1.3101');
+  await expect(transcription.getByRole('link',{name:'CC BY-NC-SA 3.0'})).toHaveAttribute('href','https://creativecommons.org/licenses/by-nc-sa/3.0/');
+  await expect(transcription).not.toContainText('原本画像');
+  await page.keyboard.press('Escape');
   await editor.fill('JIRUISHO:2');await editor.evaluate((node:HTMLTextAreaElement)=>node.setSelectionRange(0,node.value.length));
   await page.locator('kokusho-dictionary').nth(1).getByRole('button',{name:'選択語・カーソル位置を辞書で引く'}).click();
   await expect(transcription).toContainText('この項目の注文は公開データにありません');

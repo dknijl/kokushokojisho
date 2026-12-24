@@ -64,7 +64,12 @@ test("recovered braced headwords are searchable in all five volumes", async ({re
     expect(result.candidates.some((c:any)=>c.headword===q&&c.senses.some((s:any)=>s.citations.some((citation:any)=>citation.source_url===`https://dl.ndl.go.jp/pid/${pid}/1/${koma}`)))).toBe(true);
   }
   await page.goto('/sources');
-  await expect(page.locator('.source-card').filter({hasText:/辞書項目 [0-9,]+件 · 現代語説明/})).toHaveCount(23);
+  const response = await request.post('/api/v1/rpc/get_sources', {data:{}});
+  expect(response.ok()).toBe(true);
+  const sources = await response.json() as {id:string; entry_count?:number}[];
+  for (const [,pid] of cases) expect(sources.some(s=>s.id===pid)).toBe(true);
+  const cards = page.locator('.source-card').filter({hasText:/辞書項目 [0-9,]+件 · 現代語説明/});
+  await expect(cards).toHaveCount(sources.filter(s=>s.entry_count!==undefined).length);
 });
 
 test("real dictionary entries expose headword, reading, senses and provenance", async ({ page }) => {

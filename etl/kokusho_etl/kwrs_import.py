@@ -4,6 +4,7 @@ from psycopg.types.json import Jsonb
 from .database import connect
 from .kwrs import (CHANGES, EDITION, LICENSE, ORIGINAL, PARSER, PID, TITLE, URL,
                    VERSION, public_entry)
+from .ninjal_publication import publish_documents
 from .storage import canonical, digest
 
 
@@ -68,55 +69,18 @@ def stage(conn, lock, texts, entries, report, documents):
         raise ValueError('Unmatched KWRS transcription span')
 
 
-def publish_documents(conn, report, documents):
-    identity = report['artifact_id']
-    if not conn.execute("SELECT 1 FROM ingest.extraction_runs WHERE id=%s AND state='validated'",
-                        (identity,)).fetchone():
-        raise ValueError('Stage KWRS before publishing')
-    prior = conn.execute("SELECT artifact_id FROM published.provisional_releases WHERE source_id='ninjal:kwrs'").fetchone()
-    if prior:
-        if prior['artifact_id'] != identity:
-            raise ValueError('KWRS snapshot changed. Review the new edition before publication.')
-        return
-    source = dict(id=PID, title=TITLE, author='源順', edition_label=EDITION, provider='ninjal',
-                  external_id='kwrs', source_url=ORIGINAL, catalog_url=URL, iiif_manifest_url=None,
-                  rights=LICENSE, entry_count=len(documents), modern_entry_count=0, quality=None,
-                  attribution='国立国語研究所', transcription_version=VERSION, dataset_url=URL,
-                  processing_notice='全20巻。各巻冒頭の目録等は配布元で省略。'+CHANGES)
-    conn.execute('INSERT INTO published.sources VALUES (%s,%s)', (int(PID), Jsonb(source)))
-    conn.execute('CREATE TEMP TABLE kwrs_public(id bigint PRIMARY KEY, detail jsonb, forms text[], summary text)')
-    with conn.cursor().copy('COPY kwrs_public FROM STDIN') as copy:
-        for d in documents:
-            summary = (d['senses'][0]['definition_original'] if d['senses']
-                       else d['source_transcription']['citations'][0]['edition_label'])
-            copy.write_row((int(d['id']), Jsonb(d), [f['text'] for f in d['forms']], summary[:240]))
-    conn.execute("""INSERT INTO published.entry_documents(lexeme_id,headword,forms,summary,search_text,sort_key,source_count)
-                    SELECT id, detail->>'headword', forms, summary,
-                           array_to_string(forms,chr(10))||chr(10)||(detail->>'original_text'),
-                           detail->>'headword',1 FROM kwrs_public""")
-    conn.execute('INSERT INTO published.entry_details SELECT id,detail FROM kwrs_public')
-    conn.execute("""INSERT INTO published.lookup_forms(lexeme_id,surface,match_key,form_type,provenance)
-                    SELECT id,f->>'text',published.word_key(f->>'text'),f->>'type',
-                           jsonb_build_object('artifact_id',detail->>'artifact_id','source_key',detail->>'extraction_id')
-                    FROM kwrs_public CROSS JOIN LATERAL jsonb_array_elements(detail->'forms') f
-                    WHERE char_length(f->>'text') BETWEEN 1 AND 32""")
-    conn.execute("INSERT INTO published.provisional_releases VALUES ('ninjal:kwrs',%s,%s)",
-                 (identity, Jsonb(report)))
-    versions = conn.execute('SELECT source_id,artifact_id FROM published.provisional_releases ORDER BY source_id').fetchall()
-    conn.execute("""UPDATE published.release_info SET detail=detail||jsonb_build_object(
-        'version',%s::text,'published_at',now(),'entry_count',(SELECT count(*) FROM published.entry_details),
-        'sense_count',(SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details),
-        'sources',(SELECT jsonb_agg(id::text) FROM published.sources)) WHERE singleton""",
-                 (digest(canonical(versions)),))
-
-
 def import_volumes(lock, texts, entries, report, publish=False):
     documents = [public_entry(e, lock, report['artifact_id']) for e in entries]
     with connect() as conn:
         conn.execute('SELECT pg_advisory_xact_lock(724019)')
         stage(conn, lock, texts, entries, report, documents)
     if publish:
+        source = dict(id=PID, title=TITLE, author='源順', edition_label=EDITION, provider='ninjal',
+                      external_id='kwrs', source_url=ORIGINAL, catalog_url=URL, iiif_manifest_url=None,
+                      rights=LICENSE, entry_count=len(documents), modern_entry_count=0, quality=None,
+                      attribution='国立国語研究所', transcription_version=VERSION, dataset_url=URL,
+                      processing_notice='全20巻。各巻冒頭の目録等は配布元で省略。'+CHANGES)
         with connect(publisher=True) as conn:
             conn.execute('SELECT pg_advisory_xact_lock(724019)')
-            publish_documents(conn, report, documents)
+            publish_documents(conn, report, source, documents)
     return dict(report, status='published' if publish else 'staged')

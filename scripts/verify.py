@@ -27,7 +27,7 @@ def source_hash():
         for path in Path(root).rglob('*'):
             if not path.is_file() or any(part in ('node_modules','__pycache__','test-results','test-results-lx','dist','playwright-report') for part in path.parts):continue
             paths.append(path)
-    paths += [Path('compose.yml'),Path('Makefile'),Path('data/sources.yml'),Path('data/krm-v1.2.7.json'),Path('data/genkai-index-202510.json'),Path('data/jisho-goi-20261211.json'),Path('data/kwrs-20171109.json'),Path('pyproject.toml'),Path('uv.lock')] + [Path('docs')/name for name in ('api.md','integration.md','privacy.md','openapi-v1.yaml')]
+    paths += [Path('compose.yml'),Path('Makefile'),Path('data/sources.yml'),Path('data/krm-v1.2.7.json'),Path('data/genkai-index-202510.json'),Path('data/jisho-goi-20261211.json'),Path('data/kwrs-20171109.json'),Path('data/wlsp-1.0.1.json'),Path('pyproject.toml'),Path('uv.lock')] + [Path('docs')/name for name in ('api.md','integration.md','privacy.md','openapi-v1.yaml')]
     h=hashlib.sha256()
     for path in sorted(paths):h.update(str(path).encode());h.update(path.read_bytes())
     return h.hexdigest()
@@ -55,6 +55,7 @@ if args.live_data:
     CHECKS.insert(10,('independent-review-pages',['./scripts/compose','run','--rm','--no-deps','--entrypoint','python','etl','scripts/annotation_review.py']))
     CHECKS.insert(11,('independent-review-browser',['./scripts/compose','run','--rm','--no-deps','browser-tests','node','tests/annotation-review.mjs']))
     CHECKS.insert(12,('kwrs-transcription',['./scripts/compose','run','--rm','--no-deps','--entrypoint','python','etl','scripts/check_kwrs.py']))
+    CHECKS.insert(13,('wlsp',['./scripts/compose','run','--rm','--no-deps','--entrypoint','python','etl','scripts/check_wlsp.py']))
 if args.plan:
     print(json.dumps(CHECKS,indent=2));raise SystemExit(0)
 if args.status:

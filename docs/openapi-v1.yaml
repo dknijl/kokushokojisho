@@ -1480,7 +1480,7 @@
       },
       "SourceTranscription": {
         "type": "object",
-        "description": "CC BY 4.0 public Jisho-goi or NINJAL transcription. For kwrs, page is the volume number and edition_label gives the printed location. Empty notes remain absent; no modern definition is inferred. Full fields with original spelling are supplied only by get_entry.",
+        "description": "For wlsp, CC BY-NC-SA 3.0 NINJAL semantic classification, page is the first CSV line and edition_label is the category path. Other public Jisho-goi and NINJAL transcriptions use CC BY 4.0. For kwrs, page is the volume number and edition_label gives the printed location. Empty notes remain absent; no modern definition is inferred. Full fields with original spelling are supplied only by get_entry.",
         "properties": {
           "entry_id": {
             "type": "string"
@@ -1489,7 +1489,8 @@
             "enum": [
               "jiruisho",
               "bunmei",
-              "kwrs"
+              "kwrs",
+              "wlsp"
             ]
           },
           "title": {
@@ -1509,6 +1510,7 @@
             "type": "string",
             "format": "uri"
           },
+          "classification_code": {"type": "string", "description": "WLSP classification number, e.g. 1.3101."},
           "derived_headword": {"type": "boolean", "description": "Search name taken from the note when the supplied heading is empty."},
           "note_status": {
             "enum": [

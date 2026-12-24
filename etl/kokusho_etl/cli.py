@@ -65,6 +65,11 @@ def parser():
     gi.add_argument('action',choices=['fetch','validate','import','link-headers'])
     gi.add_argument('--publish',action='store_true')
     gi.add_argument('--dry-run',action='store_true')
+    wlsp = commands.add_parser('wlsp', help='NINJAL Word List by Semantic Principles')
+    wlsp.add_argument('action', choices=['fetch', 'validate', 'import'])
+    mode = wlsp.add_mutually_exclusive_group()
+    mode.add_argument('--publish', action='store_true')
+    mode.add_argument('--dry-run', action='store_true')
     kwrs = commands.add_parser('kwrs', help='NINJAL Wamyo Ruijusho, volumes 1–20')
     kwrs.add_argument('action', choices=['fetch', 'validate', 'import'])
     mode = kwrs.add_mutually_exclusive_group()
@@ -100,6 +105,13 @@ def dispatch(args):
     if args.command=='lx':
         from .langextract.command import dispatch as dispatch_extraction
         return dispatch_extraction(args)
+    if args.command == 'wlsp':
+        from .wlsp import prepare
+        data = prepare(fetch=args.action == 'fetch')
+        if args.action != 'import' or args.dry_run:
+            return data[-1]
+        from .wlsp_import import import_wlsp
+        return import_wlsp(*data, publish=args.publish)
     if args.command == 'kwrs':
         from .kwrs import prepare
         data = prepare(fetch=args.action == 'fetch')

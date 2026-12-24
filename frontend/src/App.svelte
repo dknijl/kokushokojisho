@@ -196,12 +196,16 @@
         <h1 class="small-title">ことばを探す</h1>{/if}
       <form onsubmit={submit} class="search-form">
         <div class="search-target"><label>検索対象
-          <select bind:value={target}><option value="entries">見出し語・語義（暫定公開を含む）</option><option value="ocr">資料の全文（未校正OCR）</option></select>
+          <select bind:value={target}><option value="entries">見出し語・語義・意味分類（暫定公開を含む）</option><option value="ocr">資料の全文（未校正OCR）</option></select>
         </label>
         {#if target==="entries"}<label>辞書
           <select bind:value={dictionary}>
             <option value="">すべての辞書</option>
-            {#each dictionaries as item}<option value={item.key}>{item.name}</option>{/each}
+            {#each dictionaries as item}
+              {#if item.key !== 'wlsp' || !release || release.sources.includes(item.ids[0])}
+                <option value={item.key}>{item.name}</option>
+              {/if}
+            {/each}
           </select>
         </label>{/if}</div>
         <label for="query">見出し語・読み・意味</label>
@@ -457,7 +461,11 @@
               </ul>
               <h2>引用するには</h2>
               <p>
-                見出し語・語義とともに、出典辞書の版・所在、公開版の識別子を記載してください。
+                {#if entry.source_transcription?.dataset==='wlsp'}
+                  {entry.source_transcription.credit}、配布版 ver.{entry.source_transcription.version}、{entry.source_transcription.entry_id}
+                {:else}
+                  見出し語・語義とともに、出典辞書の版・所在、公開版の識別子を記載してください。
+                {/if}
               </p>
               <small class="version">公開版：{release?.version}</small><a
                 href={searchUrl(entry.headword, "literal")}
@@ -479,15 +487,15 @@
       <p class="intro">辞書データと原資料の版・利用条件。翻刻データの項目数と、OCRのコマ数を分けて表示しています。</p>
       {#if !loading && !error}
         <h2>ライセンス・利用条件一覧</h2>
-        <p>原資料・OCRはNDLのPDM確認済み資料です。類聚名義抄の翻刻はKRM v1.2.7（CC BY-SA 4.0）を使用しています。言海の見出し索引（Ver.202510）と和名類聚抄の翻字本文（全20巻）は国立国語研究所の公開データ（CC BY 4.0）です。色葉字類抄・文明本節用集は辞書語彙データベースの公開翻刻（CC BY 4.0）を使用しています。各データのライセンスと、原本画像のPDM表示は別のものです。</p>
+        <p>原資料・OCRはNDLのPDM確認済み資料です。類聚名義抄の翻刻はKRM v1.2.7（CC BY-SA 4.0）を使用しています。言海の見出し索引（Ver.202510）と和名類聚抄の翻字本文（全20巻）は国立国語研究所の公開データ（CC BY 4.0）です。色葉字類抄・文明本節用集は辞書語彙データベースの公開翻刻（CC BY 4.0）を使用しています。{#if sources.some(s=>s.external_id==='wlsp')}分類語彙表は国立国語研究所の増補改訂版データベース（CC BY-NC-SA 3.0）を使用しています。{/if}各データのライセンスと、原本画像のPDM表示は別のものです。</p>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to scroll the wide table.) -->
         <div class="license-table" tabindex="0" role="region" aria-label="資料別ライセンス一覧">
           <table><thead><tr><th scope="col">資料・版巻</th><th scope="col">権利表示</th><th scope="col">出典・利用条件URL</th><th scope="col">確認日</th></tr></thead><tbody>
             {#each sources.filter(s=>['krm','ninjal','jisho_goi'].includes(s.provider)) as source}<tr>
               <th scope="row">{source.title}<br /><small>{source.edition_label}</small></th>
               <td>{source.rights.label}<br />{source.author}</td>
-              <td><a href={source.catalog_url} target="_blank" rel="noopener noreferrer">{source.provider==='krm'?'KRM固定版':source.provider==='ninjal'?(source.external_id==='kwrs'?'国語研翻字本文':'国語研見出しデータ'):'辞書語彙データベース'}：{source.catalog_url}</a><br /><a href={source.rights.url} target="_blank" rel="noopener noreferrer">データ利用条件：{source.rights.url}</a><br />{source.processing_notice}</td>
-              <td>{source.external_id==='kwrs'?'2026-12-15':'2026-12-11'}</td>
+              <td><a href={source.catalog_url} target="_blank" rel="noopener noreferrer">{source.provider==='krm'?'KRM固定版':source.provider==='ninjal'?(source.external_id==='wlsp'?'国語研分類語彙表':source.external_id==='kwrs'?'国語研翻字本文':'国語研見出しデータ'):'辞書語彙データベース'}：{source.catalog_url}</a><br /><a href={source.rights.url} target="_blank" rel="noopener noreferrer">データ利用条件：{source.rights.url}</a><br />{source.processing_notice}</td>
+              <td>{source.snapshot_date ?? (source.external_id==='kwrs'?'2026-12-15':'2026-12-11')}</td>
             </tr>{/each}
             {#each ocrSources as source}<tr>
               <th scope="row">{source.title}<br /><small>{source.edition_label}</small></th>

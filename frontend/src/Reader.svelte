@@ -21,6 +21,8 @@
  onDestroy(()=>{cancel();cancelEntry()});
  function edited(){cancel();cancelEntry();matches=null;error='';candidates=[];dialog?.close();}
  function distinguish(candidate:Candidate){
+  if(candidate.source_transcription?.dataset==='wlsp')
+   return '分類語彙表 · '+candidate.source_transcription.citations[0].edition_label;
   const duplicate=candidates.some(other=>other.entry_id!==candidate.entry_id &&
    other.headword===candidate.headword && other.reading===candidate.reading &&
    other.part_of_speech===candidate.part_of_speech);
@@ -149,7 +151,10 @@
       {#each sense.citations.filter((c,i,cs)=>cs.findIndex(v=>v.source_url===c.source_url)===i) as citation}<p><a href={citation.source_url} target="_blank" rel="noopener noreferrer">{citation.title} · {citation.edition_label}{#if entry.source_transcription?.dataset!=='kwrs'} · {citation.page}コマ{/if} ↗</a> · {citation.rights.label}</p>{/each}
     </li>{/each}</ol>
    {:else}
-   {#if selected.source_transcription}<p>公開翻刻。{selected.source_transcription.dataset==='kwrs'?selected.source_transcription.citations[0].edition_label:selected.source_transcription.note_status==='not_in_dataset'?'この項目の注文は公開データにありません。':''} <a href={selected.entry_url}>読み・出典を確認する</a></p>{/if}
+    {#if selected.source_transcription?.dataset==='wlsp'}
+    <p>分類語彙表 · {selected.source_transcription.citations[0].edition_label}</p>
+    <p>{selected.source_transcription.credit} · <a href={selected.source_transcription.license.url}>{selected.source_transcription.license.label}</a></p>
+   {:else if selected.source_transcription}<p>公開翻刻。{selected.source_transcription.dataset==='kwrs'?selected.source_transcription.citations[0].edition_label:selected.source_transcription.note_status==='not_in_dataset'?'この項目の注文は公開データにありません。':''} <a href={selected.entry_url}>読み・出典を確認する</a></p>{/if}
    {#if selected.machine_extraction}<p>機械抽出・未校正・未審査。{!selected.senses.length && selected.machine_extraction.definition_status==='not_extracted'?'語義はまだ抽出できていません。':''} <a href={selected.entry_url}>原文・読み・出典を確認する</a></p>{/if}
    {#if selected.headword_index}<p>見出し索引。<a href={selected.entry_url}>原典・出典を確認する</a></p>{/if}
    {#each selected.senses as sense}<p>{sense.review_status==='source_transcription'?'原辞書の注文（公開翻刻）':sense.definition_kind==='original'?'原辞書の語義（現代語説明は未作成）':'現代語の説明（AI説明案・未校正・未審査）'}</p><p class="modern-definition">{sense.definition}</p><p class="processing">{sense.review_status==='source_transcription'?'出典の公開翻刻を収録':sense.review_status==='human_verified'?'確認済み':'未審査・暫定公開'}</p>{#each sense.citations as citation}<p><a href={citation.source_url} target="_blank" rel="noopener noreferrer">{citation.title} · {citation.edition_label??''}{#if selected.source_transcription?.dataset!=='kwrs'} · {citation.page}コマ{/if} ↗</a> · {citation.rights.label}</p>{/each}{/each}

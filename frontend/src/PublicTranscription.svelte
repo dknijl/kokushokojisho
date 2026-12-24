@@ -1,8 +1,12 @@
 <script lang="ts">
+ import Wlsp from './Wlsp.svelte';
  import type { Entry } from './lib/api';
  let { transcription }: {transcription: NonNullable<Entry['source_transcription']>} = $props();
  let kwrs = $derived(transcription.dataset === 'kwrs');
 </script>
+{#if transcription.dataset === 'wlsp'}
+ <Wlsp source={transcription} />
+{:else}
 <section class="public-transcription" aria-label="公開翻刻データ">
  <p><span class="tag">公開翻刻</span> {transcription.title} · {transcription.version} · <strong>{transcription.entry_id}</strong></p>
  {#if kwrs}
@@ -21,6 +25,7 @@
  </details>
  <p><a href={transcription.entry_url} target="_blank" rel="noopener noreferrer">{kwrs?'この巻の翻字本文':'公開元の項目'} ↗</a> · <a href={transcription.url} target="_blank" rel="noopener noreferrer">データの出典・凡例 ↗</a> · <a href={transcription.license.url} target="_blank" rel="noopener noreferrer">{transcription.license.label} ↗</a></p>
 </section>
+{/if}
 <style>
  .public-transcription {margin:1rem 0;padding:1rem 0;border-block:1px solid var(--line,#d5ddda)}
  summary {cursor:pointer;padding:.6rem 0} dt {font-weight:600;margin-top:.5rem} dd {margin:.2rem 0 .7rem;white-space:pre-wrap;overflow-wrap:anywhere}

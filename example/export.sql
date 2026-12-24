@@ -13,6 +13,8 @@ WITH ranked AS (
            ORDER BY headword IN ('春','花','猫','望月','月','海','水','山','川','櫻','日','人','風','雪','麝香') DESC,
                     has_modern DESC, lexeme_id) AS position
   FROM published.entry_rank JOIN published.entry_documents USING (lexeme_id)
+  -- Reproduce the frozen eight-dictionary sample, which predates WLSP.
+  WHERE NOT (sources ? '9000000001')
 )
 SELECT lexeme_id FROM ranked
 WHERE position <= CASE

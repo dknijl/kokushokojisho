@@ -1,7 +1,7 @@
 /** Public v1 client. Text is kept in memory only; no telemetry or persistence. */
 export interface Citation { title: string; edition_label?: string; page: number; source_url: string; rights: {label:string;url:string}; quote?:string; attribution?:{credit:string;changes:string;url:string} }
 export interface HeadwordIndex {entry_id:string;version:string;definition_status:'linked_ocr'|'unlinked';credit:string;changes:string;url:string;license:{label:string;url:string};citations:Citation[]}
-export interface SourceTranscription {entry_id:string;dataset:'jiruisho'|'bunmei'|'kwrs';derived_headword?:boolean;title:string;version:string;note_status:'present'|'not_in_dataset';credit:string;changes:string;url:string;entry_url:string;license:{label:string;url:string};citations:Citation[]}
+export interface SourceTranscription {entry_id:string;dataset:'jiruisho'|'bunmei'|'kwrs'|'wlsp';classification_code?:string;derived_headword?:boolean;title:string;version:string;note_status:'present'|'not_in_dataset';credit:string;changes:string;url:string;entry_url:string;license:{label:string;url:string};citations:Citation[]}
 export interface MachineExtraction {definition_status:'extracted'|'not_extracted';review_status:'provisional';citations:Citation[]}
 export interface SearchRow {
  id:string; headword:string; summary:string; ndl_page_url?:string|null;
@@ -51,7 +51,7 @@ function validIndex(value:unknown):value is HeadwordIndex {
  return object(value)&&typeof value.entry_id==='string'&&typeof value.credit==='string'&&typeof value.changes==='string'&&typeof value.url==='string'&&/^https:\/\//.test(value.url)&&['linked_ocr','unlinked'].includes(value.definition_status as string)&&object(value.license)&&typeof value.license.label==='string'&&typeof value.license.url==='string'&&Array.isArray(value.citations)&&value.citations.length>0&&value.citations.every(c=>object(c)&&typeof c.source_url==='string'&&typeof c.title==='string'&&Number.isInteger(c.page));
 }
 function validTranscription(value:unknown):value is SourceTranscription {
- return object(value)&&typeof value.entry_id==='string'&&typeof value.title==='string'&&typeof value.credit==='string'&&typeof value.changes==='string'&&typeof value.url==='string'&&typeof value.entry_url==='string'&&['jiruisho','bunmei','kwrs'].includes(value.dataset as string)&&['present','not_in_dataset'].includes(value.note_status as string)&&object(value.license)&&typeof value.license.label==='string'&&typeof value.license.url==='string'&&Array.isArray(value.citations)&&value.citations.length>0&&value.citations.every(c=>object(c)&&typeof c.title==='string'&&typeof c.edition_label==='string'&&typeof c.source_url==='string'&&Number.isInteger(c.page));
+ return object(value)&&typeof value.entry_id==='string'&&typeof value.title==='string'&&typeof value.credit==='string'&&typeof value.changes==='string'&&typeof value.url==='string'&&typeof value.entry_url==='string'&&['jiruisho','bunmei','kwrs','wlsp'].includes(value.dataset as string)&&['present','not_in_dataset'].includes(value.note_status as string)&&object(value.license)&&typeof value.license.label==='string'&&typeof value.license.url==='string'&&Array.isArray(value.citations)&&value.citations.length>0&&value.citations.every(c=>object(c)&&typeof c.title==='string'&&typeof c.edition_label==='string'&&typeof c.source_url==='string'&&Number.isInteger(c.page));
 }
 function validNdlPage(value:unknown):boolean {
  return value==null || (typeof value==='string' && /^https:\/\/dl\.ndl\.go\.jp\/pid\/[1-9]\d*\/1\/[1-9]\d*$/.test(value));

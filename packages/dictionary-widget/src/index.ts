@@ -81,8 +81,8 @@ export class KokushoDictionary extends HTMLElement {
    }
    if(candidate.source_transcription){
     const source=candidate.source_transcription;
-    body.append(element('p',source.dataset==='kwrs'?'国語研翻字本文':source.note_status==='not_in_dataset'?'公開翻刻。この項目の注文は公開データにありません。':'原辞書の公開翻刻'),element('p',`${source.title} · ${source.entry_id}`));
-    for(const citation of source.citations){const link=element('a',source.dataset==='kwrs'?`${citation.edition_label} · 翻字本文`:`${citation.edition_label} · ${citation.page}コマ · 原本画像`);link.href=safeLink(citation.source_url,base);link.target='_blank';link.rel='noopener noreferrer';body.append(element('p'),link);}
+    body.append(element('p',source.dataset==='wlsp'?'意味分類':source.dataset==='kwrs'?'国語研翻字本文':source.note_status==='not_in_dataset'?'公開翻刻。この項目の注文は公開データにありません。':'原辞書の公開翻刻'),element('p',`${source.title} · ${source.entry_id}`));
+    for(const citation of source.citations){const link=element('a',source.dataset==='wlsp'?`${citation.edition_label} · 配布ファイル`:source.dataset==='kwrs'?`${citation.edition_label} · 翻字本文`:`${citation.edition_label} · ${citation.page}コマ · 原本画像`);link.href=safeLink(citation.source_url,base);link.target='_blank';link.rel='noopener noreferrer';body.append(element('p'),link);}
     const credit=element('a',source.credit);credit.href=safeLink(source.url,base);credit.target='_blank';credit.rel='noopener noreferrer';
     const license=element('a',source.license.label);license.href=safeLink(source.license.url,base);license.target='_blank';license.rel='noopener noreferrer';
     body.append(element('p',source.changes),credit,element('p'),license);

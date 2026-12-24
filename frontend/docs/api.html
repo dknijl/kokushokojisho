@@ -119,7 +119,9 @@
         <h3>『言海』の見出し索引</h3>
         <p><code>GENKAI:000868</code> などの整理番号を <code>lookup_word</code> や <code>search_entries</code> で検索できます。項目と候補の <code>headword_index</code> に国立国語研究所の索引（Ver.202510、CC BY 4.0）の出典、原典リンク、元のフィールドがあります。</p>
         <p><code>definition_status: unlinked</code> と <code>senses: []</code> の組み合わせは「語義未照合」と表示し、原典リンクを示してください。既存のOCR項目と一意に対応した <code>linked_ocr</code> は元の語義とIDを保ちます。</p>
-        <h3>『色葉字類抄』と『文明本節用集』の公開翻刻</h3>
+        <h3>分類語彙表の意味分類</h3>
+        <p>分類語彙表（CC BY-NC-SA 3.0）は <code>source_ids: ["9000000001"]</code> で絞り込めます。国語の項目は <code>WLSP:030548</code>、同じ意味分類の語は <code>1.3101</code> で検索できます。<code>source_transcription.dataset</code> が <code>wlsp</code> の場合、<code>classification_code</code> は分類番号、引用の <code>page</code> はCSVの先頭行番号です。語義は空の配列です。</p>
+        <h3>和名類聚抄の翻字と色葉字類抄・文明本節用集の公開翻刻</h3>
         <p>国立国語研究所の『和名類聚抄』全20巻は <code>source_ids: ["2606770"]</code> で絞り込めます。<code>KWRS:01:0005</code> は巻一の「望月」です。<code>source_transcription.dataset</code> が <code>kwrs</code> のとき、引用の <code>page</code> は巻番号、<code>edition_label</code> は翻字本文に記載された所在です。<code>derived_headword</code> が真なら、見出し欄が空のため注文の冒頭を検索名にしています。</p>
         <p><code>JIRUISHO:2</code> や <code>BUNMEI:001_3_01</code> など公開元のIDでも検索できます。<code>source_transcription</code> には出典、作業者、CC BY 4.0の表示、加工内容、複数の底本へのリンクがあります。<code>get_entry</code> は原フィールド <code>fields</code> も返します。</p>
         <p><code>note_status: not_in_dataset</code> と <code>senses: []</code> は公開データの注文欄が空であることを示します。<code>present</code> の注文は原文です。補読や朱書きの記号もそのまま残し、検索用の表記を別に登録します。<a href="/sources">収録資料と利用条件を見る</a></p>

@@ -11,17 +11,18 @@ export function sourceUrl(value: string): boolean {
       !url.username &&
       !url.password &&
       !url.port &&
-      [
+      ((url.hostname === "github.com" && /^\/masayu-a\/WLSP(?:\/blob\/[a-f0-9]{40}\/bunruidb\.txt)?$/.test(url.pathname)) || [
         "dl.ndl.go.jp",
         "ndlsearch.ndl.go.jp",
         "lab.ndl.go.jp",
         "kokusho.nijl.ac.jp",
         "zenodo.org",
         "www2.ninjal.ac.jp",
+        "clrd.ninjal.ac.jp",
         "jisho-goi.kojisho.com",
         "doi.org",
         "creativecommons.org",
-      ].includes(url.hostname)
+      ].includes(url.hostname))
     );
   } catch {
     return false;
@@ -100,9 +101,10 @@ export const headwordIndexSchema = z.object({
  location:z.string(),fields:z.record(z.string(),z.string()),citations:z.array(citation).min(1),
 });
 export const sourceTranscriptionSchema = z.object({
- entry_id:z.string(),dataset:z.enum(['jiruisho','bunmei','kwrs']),title:z.string(),version:z.string(),snapshot_date:z.string(),
+ entry_id:z.string(),dataset:z.enum(['jiruisho','bunmei','kwrs','wlsp']),title:z.string(),version:z.string(),snapshot_date:z.string(),
  url:externalUrl,entry_url:externalUrl,license:rights,credit:z.string(),creator:z.string(),changes:z.string(),
  readings:z.array(z.object({kind:z.enum(['headword_reading','character_reading']),label:z.string(),original:z.string(),character_position:z.number().int().positive().nullable()})),
+ classification_code:z.string().regex(/^[1-4]\.[0-9]{4}$/).optional(),
  derived_headword:z.boolean().optional(),note_status:z.enum(['present','not_in_dataset']),fields:z.array(z.object({label:z.string(),value:z.string()})),
  citations:z.array(citation).min(1),
 });
@@ -178,6 +180,7 @@ export const sourceSchema = z.object({
   iiif_manifest_url: externalUrl.nullable(),
   rights,
   processing_notice: z.string(),
+  snapshot_date: z.string().optional(),
   transcription_version: z.string().optional(),
   attribution: z.string().optional(),
   dataset_url: externalUrl.optional(),
