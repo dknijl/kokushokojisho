@@ -14,6 +14,8 @@
 - `get_sources` の暫定公開資料には `entry_count`（辞書項目数）と `modern_entry_count`（現代語説明のある項目数）を追加しています。省略可能な追加フィールドです。OCRコマ数や全見出し語の網羅率とは異なります。
 - `search_ocr` と `get_ocr_page` は `highlights:[[開始,長さ],...]` を追加。ページ本文のハイライトには `q` と `query_mode` を指定します。
 
+[歴史系UniDic](unidic.md)の検索例は `{"q":"をかしき","query_mode":"literal","source_ids":["9000000002"]}`。通常の横断検索では `source_ids` を省略します。見出し語、語彙素読み、原形、表記、仮名形、発音形、品詞、活用型、活用形が対象です。`get_entry` は `senses: []` と出典・ライセンス付きの `unidic` を返します。`groups[].editions` は国語研の辞書キーの一覧、`groups[].variants` の各配列は順に活用型・活用形・書字形基本形・仮名形基本形・書字形・仮名形・発音形です。欠損値は空文字です。検索結果を再利用する場合は `credit`、`version`、`changes`、`license` と出典を表示してください。
+
 [分類語彙表](wlsp-import.md)の「国語」と同じ分類の語は `{"q":"1.3101","query_mode":"literal","source_ids":["9000000001"]}` で検索できます。詳細と読解候補では `source_transcription.dataset` が `wlsp`、`classification_code` が分類番号、最初の引用の `edition_label` が意味分類、`page` がCSVの先頭行番号です。語義配列は空です。出典と変更内容、CC BY-NC-SA 3.0の表示には `credit`、`changes`、`license` を使います。
 
 追加4RPCの返値は配列で包まないJSONオブジェクトです。`api_version:"1"` と `dataset_version` を区別してください。位置はゼロ始まりUnicodeコードポイント、半開区間 `[start,end)`。IVS・結合濁点もコードポイントとして数えます。原文の範囲を返し、表示文字列を正規化しません。改行をまたぐ一致はしません。

@@ -1271,7 +1271,7 @@
                 "citations"
               ]
             },
-            "description": "May be empty only with cited headword_index.definition_status=unlinked or source_transcription.note_status=not_in_dataset. Absence is never an empty fabricated sense."
+            "description": "UniDic entries carry morphological evidence in unidic and have no senses. Other empty senses require explicit source metadata."
           },
           "examples": {
             "type": "array",
@@ -1301,6 +1301,9 @@
           },
           "machine_extraction": {
             "$ref": "#/components/schemas/MachineExtraction"
+          },
+          "unidic": {
+            "$ref": "#/components/schemas/UniDic"
           }
         },
         "required": [
@@ -1822,6 +1825,88 @@
           }
         },
         "description": "Exact reciprocal binding to the existing pinned NINJAL public index identity; OCR text remains uncorrected."
+      },
+      "UniDic": {
+        "type": "object",
+        "description": "Historical UniDic search projection, CC BY-NC-SA 4.0. Each group lists the dictionaries sharing its variants.",
+        "required": [
+          "source_id",
+          "lemma_id",
+          "version",
+          "credit",
+          "changes",
+          "url",
+          "license",
+          "groups"
+        ],
+        "properties": {
+          "source_id": {
+            "const": "9000000002"
+          },
+          "lemma_id": {
+            "type": "string"
+          },
+          "version": {
+            "const": "2026.12"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "url": {
+            "const": "https://unidic.ninjal.ac.jp/"
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "label",
+              "url"
+            ],
+            "properties": {
+              "label": {
+                "const": "CC BY-NC-SA 4.0"
+              },
+              "url": {
+                "const": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja"
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "editions",
+                "variants"
+              ],
+              "properties": {
+                "editions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "variants": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "description": "cType, cForm, orthBase, kanaBase, orth, kana, pron. Empty strings denote missing fields.",
+                    "minItems": 7,
+                    "maxItems": 7,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

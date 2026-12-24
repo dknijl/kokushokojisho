@@ -1,4 +1,5 @@
 <script lang="ts">
+ import UniDic from './UniDic.svelte';
  import PublicTranscription from './PublicTranscription.svelte';
  import MachineExtraction from './MachineExtraction.svelte';
  import HeadwordIndex from './HeadwordIndex.svelte';
@@ -102,6 +103,7 @@
  <p class="processing">貼り付けだけでは本文を送信しません。辞書には選択語かカーソル周辺の最大63文字を、文章抽出時は全文を送ります。<a href="/docs/privacy.html" target="_blank" rel="noopener noreferrer">送信と保存について</a></p>
  {#if busy}<p role="status">辞書を引いています…</p>{/if}
  {#if error}<p class="error" role="alert">{error} 入力内容はそのまま残っています。</p>{/if}
+ <UniDic {text} {busy} {tooLong} lookup={word=>openWord(word)} />
  {#if text.trim()}
   <h2>分かち書き（推定）</h2>
   <div class="reader-text" aria-busy={busy}>{#each parts as part}{#if part.word}<button

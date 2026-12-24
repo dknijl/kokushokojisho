@@ -26,4 +26,6 @@ The original file has 1,719 INSERT rows and 1,718 unique targets. `齊` maps to 
 
 ## Not yet acquired for publication
 
-No Kokusho DB book, OpenCHJ text, UniDic release, second-dictionary extracted sense or commercial dictionary is included in the public dataset. No source ID or API endpoint has been invented to fill these gaps.
+The [historical UniDic editions](unidic.md) supply the cross-dictionary search index and separate in-browser analysis files under CC BY-NC-SA 4.0.
+
+No Kokusho DB book, OpenCHJ text, second-dictionary extracted sense or commercial dictionary is included in the public dataset. No source ID or API endpoint has been invented to fill these gaps.

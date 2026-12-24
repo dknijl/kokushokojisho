@@ -18,7 +18,7 @@ The application runs with 24 NDL PDM source volumes / 5,532 searchable OCR pages
 | T32 | UI implemented; real-data acceptance pending | Source/edition/page/original text and verified external link rendering tested with explicit UI fixtures. No claim of a reviewed real definition-to-image journey. |
 | T33 | URL contract documented | `/search?q=ENCODED_TEXT&mode=literal`. No claim of live Kokusho integration or verified image regions. |
 | T40 | Not implemented | Second dictionary's raw availability is checked; its edition-specific parser and gold set await first-source validation. |
-| T41 | Not adopted | No OpenCHJ/UniDic resource is included without version-specific rights/quality review. |
+| T41 | Partial | [Historical UniDic 2026.12](unidic.md) supports dictionary search and local analysis in the reader (CC BY-NC-SA 4.0). OpenCHJ texts remain outside the dataset. |
 | T42 | Software implemented; results in evidence | Isolated load-test harness, transactional rollback, backup/restore, operations docs. Performance targets must be assessed against recorded measurements, not assumed. |
 | T43 | Pending responsible reviewer | Human transcription, semantic accuracy and scope approval remain required. No public deployment. |
 

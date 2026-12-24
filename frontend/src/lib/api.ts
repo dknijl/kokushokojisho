@@ -1,4 +1,5 @@
 import { z } from "zod";
+import {titles} from "./unidicCatalog";
 
 export const PAGE_SIZE = 50;
 export type Mode = "literal" | "query";
@@ -18,6 +19,7 @@ export function sourceUrl(value: string): boolean {
         "kokusho.nijl.ac.jp",
         "zenodo.org",
         "www2.ninjal.ac.jp",
+        "unidic.ninjal.ac.jp",
         "clrd.ninjal.ac.jp",
         "jisho-goi.kojisho.com",
         "doi.org",
@@ -108,7 +110,18 @@ export const sourceTranscriptionSchema = z.object({
  derived_headword:z.boolean().optional(),note_status:z.enum(['present','not_in_dataset']),fields:z.array(z.object({label:z.string(),value:z.string()})),
  citations:z.array(citation).min(1),
 });
+const unidicSchema = z.object({
+  source_id:z.literal("9000000002"), lemma_id:z.string().regex(/^\d+$/),
+  version:z.literal("2026.12"), credit:z.string().min(1), changes:z.string().min(1),
+  url:z.literal("https://unidic.ninjal.ac.jp/"),
+  license:z.object({label:z.literal("CC BY-NC-SA 4.0"), url:z.literal("https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja")}),
+  groups:z.array(z.object({
+    editions:z.array(z.string().refine(key=>Object.hasOwn(titles,key))).min(1),
+    variants:z.array(z.tuple([z.string(),z.string(),z.string(),z.string(),z.string(),z.string(),z.string()])).min(1),
+  })).min(1),
+});
 export const entrySchema = z.object({
+  unidic: unidicSchema.optional(),
   id: identifier,
   headword: z.string(),
   reading: z.string().nullable(),
@@ -149,7 +162,7 @@ export const entrySchema = z.object({
   if(!part || match.entry_id!==part.index_id || !boxes || boxes.length!==part.boxes.length || boxes.some((v,i)=>v!==part.boxes[i]))
    ctx.addIssue({code:'custom',message:'Ordered homograph does not match the cited index and image boxes'});
  }
- if(!entry.senses.length && entry.headword_index?.definition_status!=='unlinked' && entry.source_transcription?.note_status!=='not_in_dataset' && entry.machine_extraction?.definition_status!=='not_extracted')
+ if(!entry.senses.length && !entry.unidic && entry.headword_index?.definition_status!=='unlinked' && entry.source_transcription?.note_status!=='not_in_dataset' && entry.machine_extraction?.definition_status!=='not_extracted')
   ctx.addIssue({code:'custom',message:'Empty senses require cited source metadata that explicitly identifies missing notes or an unlinked index'});
 });
 export type Entry = z.infer<typeof entrySchema>;

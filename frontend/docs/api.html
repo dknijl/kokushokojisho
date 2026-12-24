@@ -119,6 +119,8 @@
         <h3>『言海』の見出し索引</h3>
         <p><code>GENKAI:000868</code> などの整理番号を <code>lookup_word</code> や <code>search_entries</code> で検索できます。項目と候補の <code>headword_index</code> に国立国語研究所の索引（Ver.202510、CC BY 4.0）の出典、原典リンク、元のフィールドがあります。</p>
         <p><code>definition_status: unlinked</code> と <code>senses: []</code> の組み合わせは「語義未照合」と表示し、原典リンクを示してください。既存のOCR項目と一意に対応した <code>linked_ocr</code> は元の語義とIDを保ちます。</p>
+        <h3>歴史系 UniDic の語形と活用</h3>
+        <p>通常の横断検索で見出し・読み・品詞・活用型・活用形を検索できます。<code>source_ids: ["9000000002"]</code> で歴史系12辞書に絞り込めます。<code>get_entry</code> は語義を空配列で返します。<code>unidic.groups</code> には収録辞書と語形、<code>unidic</code> には著作権者・版・変更内容・<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a> の表示が含まれます。</p>
         <h3>分類語彙表の意味分類</h3>
         <p>分類語彙表（CC BY-NC-SA 3.0）は <code>source_ids: ["9000000001"]</code> で絞り込めます。国語の項目は <code>WLSP:030548</code>、同じ意味分類の語は <code>1.3101</code> で検索できます。<code>source_transcription.dataset</code> が <code>wlsp</code> の場合、<code>classification_code</code> は分類番号、引用の <code>page</code> はCSVの先頭行番号です。語義は空の配列です。</p>
         <h3>和名類聚抄の翻字と色葉字類抄・文明本節用集の公開翻刻</h3>

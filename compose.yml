@@ -34,6 +34,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+    volumes: ['./frontend/unidic:/usr/share/nginx/html/unidic:ro']
     ports: ['${BIND_HOST:-127.0.0.1}:${PORT:-8080}:8080']
     depends_on: [api]
     logging:

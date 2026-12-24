@@ -25,9 +25,11 @@ def source_hash():
     paths=[]
     for root in ('db','etl','frontend','scripts','config','vendor','packages','examples','data/editorial','src'):
         for path in Path(root).rglob('*'):
+            if path.is_relative_to('frontend/unidic'):continue
             if not path.is_file() or any(part in ('node_modules','__pycache__','test-results','test-results-lx','dist','playwright-report') for part in path.parts):continue
             paths.append(path)
     paths += [Path('compose.yml'),Path('Makefile'),Path('data/sources.yml'),Path('data/krm-v1.2.7.json'),Path('data/genkai-index-202510.json'),Path('data/jisho-goi-20261211.json'),Path('data/kwrs-20171109.json'),Path('data/wlsp-1.0.1.json'),Path('pyproject.toml'),Path('uv.lock')] + [Path('docs')/name for name in ('api.md','integration.md','privacy.md','openapi-v1.yaml')]
+    paths.extend([Path('data/unidic-202612.json'),Path('data/unidic-search-202612.json')])
     h=hashlib.sha256()
     for path in sorted(paths):h.update(str(path).encode());h.update(path.read_bytes())
     return h.hexdigest()

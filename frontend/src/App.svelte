@@ -1,4 +1,6 @@
 <script lang="ts">
+  import UniDicSources from './UniDicSources.svelte';
+  import UniDicEntry from './UniDicEntry.svelte';
   import PublicTranscription from './PublicTranscription.svelte';
   import MachineExtraction from './MachineExtraction.svelte';
  import HeadwordIndex from './HeadwordIndex.svelte';
@@ -202,13 +204,13 @@
           <select bind:value={dictionary}>
             <option value="">すべての辞書</option>
             {#each dictionaries as item}
-              {#if item.key !== 'wlsp' || !release || release.sources.includes(item.ids[0])}
+              {#if !['wlsp','unidic'].includes(item.key) || !release || release.sources.includes(item.ids[0])}
                 <option value={item.key}>{item.name}</option>
               {/if}
             {/each}
           </select>
         </label>{/if}</div>
-        <label for="query">見出し語・読み・意味</label>
+        <label for="query">見出し語・読み・意味{#if target==="entries" && release?.sources.includes("9000000002")}・品詞・活用形{/if}</label>
         <div class="search-box">
           <span aria-hidden="true" class="search-icon">⌕</span>
           <input
@@ -244,6 +246,9 @@
               ローマ字・ひらがな・カタカナのどれでも検索できます。
               たとえば <code>yoroshi</code> と入力すると「よろし」「ヨロシ」「yoroshi」が見つかります。
               複数の語や検索式では、入力した表記を使います。
+              {#if release?.sources.includes("9000000002")}
+                歴史系 UniDic は「をかしき」「ヲカシキ」「形容詞」「連体形」でも検索できます。
+              {/if}
               詳細検索は、空白でAND、<code
                 >OR</code
               >でいずれか、<code>-</code
@@ -335,9 +340,9 @@
                       >{/if}
                     <p><Highlight text={row.summary} positions={row.summary_highlights} /></p>
                     <span class="source-count"
-                      >典拠 {row.source_count}資料{row.headword !== location.q
+                      >{#if row.summary.startsWith('UniDic · ')}歴史系 UniDic · CC BY-NC-SA 4.0{:else}典拠 {row.source_count}資料{row.headword !== location.q
                         ? " · 原表記で表示"
-                        : ""}</span
+                        : ""}{/if}</span
                     >
                   </div>
                   <span class="result-arrow" aria-hidden="true">↗</span></a
@@ -388,6 +393,9 @@
           </header>
           <div class="entry-layout">
             <div>
+              {#if entry.unidic}
+                {#key entry.id}<UniDicEntry data={entry.unidic} query={location.q} />{/key}
+              {/if}
               {#if entry.source_transcription}<PublicTranscription transcription={entry.source_transcription} />{/if}
               {#if entry.machine_extraction}<MachineExtraction extraction={entry.machine_extraction} hasSenses={entry.senses.length>0} />{/if}
     {#if entry.headword_index}<HeadwordIndex index={entry.headword_index} machine={entry.machine_extraction} />{/if}
@@ -461,7 +469,9 @@
               </ul>
               <h2>引用するには</h2>
               <p>
-                {#if entry.source_transcription?.dataset==='wlsp'}
+                {#if entry.unidic}
+                  {entry.unidic.credit}、該当する辞書名、{entry.unidic.version}版、語彙素ID {entry.unidic.lemma_id}
+                {:else if entry.source_transcription?.dataset==='wlsp'}
                   {entry.source_transcription.credit}、配布版 ver.{entry.source_transcription.version}、{entry.source_transcription.entry_id}
                 {:else}
                   見出し語・語義とともに、出典辞書の版・所在、公開版の識別子を記載してください。
@@ -491,7 +501,8 @@
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to scroll the wide table.) -->
         <div class="license-table" tabindex="0" role="region" aria-label="資料別ライセンス一覧">
           <table><thead><tr><th scope="col">資料・版巻</th><th scope="col">権利表示</th><th scope="col">出典・利用条件URL</th><th scope="col">確認日</th></tr></thead><tbody>
-            {#each sources.filter(s=>['krm','ninjal','jisho_goi'].includes(s.provider)) as source}<tr>
+            <UniDicSources indexed={sources.some(s=>s.external_id==='unidic')} />
+            {#each sources.filter(s=>s.external_id!=='unidic' && ['krm','ninjal','jisho_goi'].includes(s.provider)) as source}<tr>
               <th scope="row">{source.title}<br /><small>{source.edition_label}</small></th>
               <td>{source.rights.label}<br />{source.author}</td>
               <td><a href={source.catalog_url} target="_blank" rel="noopener noreferrer">{source.provider==='krm'?'KRM固定版':source.provider==='ninjal'?(source.external_id==='wlsp'?'国語研分類語彙表':source.external_id==='kwrs'?'国語研翻字本文':'国語研見出しデータ'):'辞書語彙データベース'}：{source.catalog_url}</a><br /><a href={source.rights.url} target="_blank" rel="noopener noreferrer">データ利用条件：{source.rights.url}</a><br />{source.processing_notice}</td>
