@@ -104,3 +104,56 @@ DO $$ DECLARE term text; BEGIN
  ASSERT published.search_variants('F00001')='{}';
 END $$;
 ROLLBACK;
+
+-- Synthetic data in the disposable integration DB only.
+BEGIN;
+SET LOCAL ROLE kokusho_publisher;
+INSERT INTO published.entry_documents VALUES
+ (701,'名殘','なごり',NULL,'{}','余韻','名殘 なごり 余韻 別れ','1',1),
+ (702,'思出','おもひで',NULL,'{}','思い出','思出 おもひで','2',1),
+ (703,'寂しい','さびしい',NULL,'{}','分類語彙表 · 苦悩・悲哀','寂しい','3',1),
+ (704,'心細い','こころぼそい',NULL,'{}','分類語彙表 · 苦悩・悲哀','心細い','4',1),
+ (705,'寂しい','さびしい',NULL,'{}','分類語彙表 · 貧富','寂しい','5',1),
+ (706,'浦寂','うらさびし',NULL,'{}','寂しさ','浦寂','6',1);
+INSERT INTO published.entry_details VALUES
+ (701,'{"senses":[
+   {"id":"11","definition_modern":"余韻。","definition_original":"餘韻","citations":[{"source_id":"1"}]},
+   {"id":"12","definition_modern":"別れたあとに心が残る。","definition_original":"心ノ殘ル","modernization_status":"ai_draft","citations":[{"source_id":"2"}]}]}'),
+ (702,'{"senses":[{"id":"5","definition_modern":"思い出して自分を慰める。","citations":[{"source_id":"2"}]}]}'),
+ (703,'{"headword":"寂しい","source_transcription":{"dataset":"wlsp","classification_code":"3.3014","fields":[{"label":"分類項目","value":"苦悩・悲哀"}],"citations":[{"source_id":"9000000001"}]}}'),
+ (704,'{"headword":"心細い","source_transcription":{"dataset":"wlsp","classification_code":"3.3014","fields":[{"label":"分類項目","value":"苦悩・悲哀"}],"citations":[{"source_id":"9000000001"}]}}'),
+ (705,'{"headword":"寂しい","source_transcription":{"dataset":"wlsp","classification_code":"3.3790","fields":[{"label":"分類項目","value":"貧富"}],"citations":[{"source_id":"9000000001"}]}}'),
+ (706,'{"senses":[{"id":"1","definition_modern":"心の中で寂しく感じる。","citations":[{"source_id":"1"}]}]}');
+SET LOCAL ROLE kokusho_anon;
+DO $$ BEGIN
+ ASSERT (SELECT match_kind FROM api.search_fuzzy('うらさびし') WHERE id='706')='exact';
+ ASSERT (SELECT match_kind FROM api.search_fuzzy('ウラサビシ') WHERE id='706')='variant';
+ ASSERT (SELECT match_kind FROM api.search_fuzzy('うらさひし') WHERE id='706')='voicing';
+ ASSERT (SELECT match_kind FROM api.search_fuzzy('おもひぬ') WHERE id='702')='fuzzy';
+ ASSERT NOT EXISTS(SELECT FROM api.search_fuzzy('おもひぬ',source_ids=>ARRAY['1']) WHERE id='702');
+ ASSERT NOT EXISTS(SELECT FROM api.search_senses('余韻 別れ'));
+ ASSERT NOT EXISTS(SELECT FROM api.search_senses('別れ',source_ids=>ARRAY['1']));
+ ASSERT EXISTS(SELECT FROM api.search_senses('別れ　心 残る') WHERE id='701' AND sense_id='12'
+   AND sense_number=2 AND sense_status='ai_draft' AND summary LIKE '別れ%' AND jsonb_array_length(summary_highlights)=3);
+ ASSERT EXISTS(SELECT FROM api.search_senses('心ノ殘ル') WHERE id='701' AND summary LIKE '%心ノ殘ル');
+ ASSERT (SELECT count(DISTINCT id) FROM api.search_senses('会えない人を思い出すと心が温まる',true) WHERE id IN ('701','702'))=2;
+ ASSERT EXISTS(SELECT FROM api.search_senses('寂しい',true) WHERE id='706' AND match_kind='emotion');
+ ASSERT (SELECT array_agg(id ORDER BY id) FROM api.search_senses('寂しい',true,source_ids=>ARRAY['9000000001']))
+    = ARRAY['703','704'];
+ ASSERT (SELECT count(*) FROM api.search_senses('苦悩・悲哀',true,1,0,ARRAY['9000000001']))=2;
+ ASSERT (SELECT count(*) FROM api.search_senses('苦悩・悲哀',true,1,1,ARRAY['9000000001']))=1;
+ ASSERT NOT EXISTS(SELECT FROM api.search_senses('別れ OR 余韻'));
+ BEGIN PERFORM api.search_fuzzy('a b'); RAISE EXCEPTION 'multiple words accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM api.search_senses(repeat('語 ',17)); RAISE EXCEPTION 'too many terms'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM api.search_senses('心',source_ids=>ARRAY[]::text[]); RAISE EXCEPTION 'empty sources'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+END $$;
+SET LOCAL ROLE kokusho_publisher;
+UPDATE published.entry_details SET detail='{"senses":[{"id":"1","definition_original":"惜別"}]}' WHERE lexeme_id=701;
+DELETE FROM published.entry_documents WHERE lexeme_id=704;
+SET LOCAL ROLE kokusho_anon;
+DO $$ BEGIN
+ ASSERT NOT EXISTS(SELECT FROM api.search_senses('余韻'));
+ ASSERT EXISTS(SELECT FROM api.search_senses('惜別') WHERE id='701');
+ ASSERT NOT EXISTS(SELECT FROM published.emotion_words WHERE lexeme_id=704);
+END $$;
+ROLLBACK;

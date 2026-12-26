@@ -7,6 +7,7 @@ import {
   machineExtractionSchema,
   indexBindingSchema,
 } from "../src/lib/api";
+import { senseExcerpt, highlightParts as renderExcerpt } from "../src/lib/highlight";
 import { readLocation, searchUrl } from "../src/lib/navigation";
 import { createDictionaryClient } from "../../packages/dictionary-client/src/index";
 
@@ -180,4 +181,28 @@ it("keeps the dictionary scope on subsequent result pages and sends the selected
   expect(JSON.parse(fetcher.mock.calls[0][1].body)).toMatchObject({
     source_ids:["3438233","3438234"],page_offset:100,
   });
+});
+
+describe("discovery search", () => {
+  it("keeps code point highlights after clipping long original quotations", () => {
+    const excerpt = senseExcerpt("𠮷".repeat(290) + "名殘" + "波".repeat(180), [[290,2], [465,1]]);
+    expect(Array.from(excerpt.text)).toHaveLength(202);
+    expect(renderExcerpt(excerpt.text, excerpt.positions).filter(p => p.match))
+      .toEqual([{text: "名殘", match: true}]);
+  });
+  for (const target of ["fuzzy", "senses", "emotion"] as const) {
+    it(`keeps the ${target} filter and sends literal input to its own RPC`, async () => {
+      const url = new URL(searchUrl("心 残る", "literal", 2, "genkai", target), "https://example.test");
+      expect(readLocation(url)).toMatchObject({target, page: 2, dictionary: "genkai"});
+      const request = vi.fn().mockResolvedValue(new Response("[]"));
+      vi.stubGlobal("fetch", request);
+      await searchEntries("寂しい", "query", 2, undefined, ["992954"], target);
+      const [endpoint, options] = request.mock.calls[0];
+      expect(endpoint).toBe(target === "fuzzy" ? "/api/rpc/search_fuzzy" : "/api/rpc/search_senses");
+      expect(JSON.parse(options.body)).toEqual({
+        q: "寂しい", page_offset: 100, page_size: 50, source_ids: ["992954"],
+        ...(target === "fuzzy" ? {} : {emotion: target === "emotion"}),
+      });
+    });
+  }
 });

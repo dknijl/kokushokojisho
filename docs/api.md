@@ -9,6 +9,10 @@
 - `POST /rpc/lookup_text` : `{q, max_candidates:3}`。1,024コードポイント、同一スパン候補上限5、最大256スパン。全体で250,000バイトを上限とします。まず2文字以上の各範囲の第1候補を、長い順、同じ長さなら開始位置の早い順に確保します。続いて同じ順で第2候補以降を割り当て、最後に1文字の一致を扱います。返却順は開始位置の昇順、同じ位置では長い順です。省略時は全体の `truncated` が true になります。
 - `POST /rpc/lookup_batch` : `{items:[{key,q,position?}], max_candidates:5}`。最大32項目、合計2,048コードポイント、重複keyは禁止。全項目を検証後に検索します。
 - `search_entries` : `{q,query_mode:"literal",page_size:50,page_offset:0}`。`query`はPGroongaのAND・OR・NOT等に対応します。省略可能な `source_ids` に `get_sources` が返す資料IDを文字列の配列で1〜100件指定できます。いずれかの出典を含む項目をページ分割前に絞ります。例として `{"q":"樓閣","query_mode":"literal","source_ids":["3438234"]}` は色葉字類抄の当該資料を検索します。辞書クライアントでは `sourceIds` を指定します。返値は従来どおり行の配列。各ページ上限+1行は次ページの存在を示します。
+- `search_fuzzy` は `{"q":"うらざびし"}` のように見出し語または読みを1語（64文字以内）指定します。`match_kind` は原表記の一致 `exact`、異体字・仮名などの一致 `variant`、濁点・半濁点の違い `voicing`、誤字候補 `fuzzy` の順です。PGroonga の誤字補正は3文字以上で1文字程度を許容し、一致語があると他の近い語が出ないことがあります。
+- `search_senses` は `{"q":"別れ 心 残る"}` のように空白で区切った語（最大16個、合計512文字以内）すべてを同一語義の現代語説明・原文から探します。返値の `id` と `sense_id` で項目と語義を特定できます。`sense_number` は表示順（1始まり）、`sense_status` は現代語化の状態、`summary` は該当語義です。同じ項目が複数行に分かれる場合があります。
+- エモ検索は `search_senses` に `{"q":"会えない人を思い出すと心が温まる","emotion":true}` を渡します。手がかりを規則で展開して現代語説明を検索し、複数の表現を含む語義（`emotion`）を優先します。分類語彙表の「心」から選んだ感情分類の語（`classification`）には `classification_code` を返し、語義IDは空です。同じ分類の語には反対の感情も含まれます。`{"q":"苦悩・悲哀","emotion":true,"source_ids":["9000000001"]}` で分類語だけを検索できます。感情の推定には限界があり、否定や文脈は判定しません。[分類語彙表の出典・利用条件](wlsp-import.md)も参照してください。
+- 上記2つのRPCは検索式を受け付けず、入力を文字列として処理します。`source_ids`、`page_size`、`page_offset` と次ページの判定は `search_entries` と共通です。語義の資料絞り込みは個々の語義の典拠を使います。
 - `get_entry` : `{entry_id:"安定ID"}`。文字列ID。全語義・原文・典拠・状態。存在しなければnull。
 - `search_examples` / `get_sources` / `get_release_info` は従来契約を維持します。
 - `get_sources` の暫定公開資料には `entry_count`（辞書項目数）と `modern_entry_count`（現代語説明のある項目数）を追加しています。省略可能な追加フィールドです。OCRコマ数や全見出し語の網羅率とは異なります。

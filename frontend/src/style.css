@@ -918,3 +918,20 @@ mark { background: #fff173; color: #192c31; }
 .search-section.compact .search-form { margin-top:0; }
 main { min-height:0; }
 footer { margin-top:2rem; }
+
+.search-target label { min-width: 0; max-width: 100%; }
+.discovery-help { margin-top: .9rem; font-size: .86rem; color: var(--muted); }
+.discovery-examples { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.discovery-examples a {
+  border: 1px solid var(--line); padding: .35rem .8rem; border-radius: 4px;
+  background: white; text-decoration: none; overflow-wrap: anywhere;
+}
+.discovery-examples a:hover { border-color: var(--teal); }
+.match-label { display: inline-block; font-size: .8rem; color: var(--accent); margin: 0 .7rem .35rem 0; }
+.matched-sense { scroll-margin: 2rem; border-left: 3px solid var(--accent); padding-left: 1rem; }
+.result-link > div { min-width: 0; overflow-wrap: anywhere; }
+.empty a + a { margin-left: .8rem; }
+@media (max-width: 600px) {
+  .discovery-examples { flex-wrap: nowrap; overflow-x: auto; padding: .3rem; }
+  .discovery-examples a { flex: none; }
+}

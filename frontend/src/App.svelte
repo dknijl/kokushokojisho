@@ -18,10 +18,12 @@
     type Mode,
     type Release,
     type SearchRow,
+    type SearchTarget,
     type Source,
   } from "./lib/api";
   import { dictionaries, readLocation, searchUrl, ocrUrl } from "./lib/navigation";
   import OcrCollection from "./OcrCollection.svelte";
+  import { senseExcerpt } from "./lib/highlight";
   import Highlight from "./Highlight.svelte";
 
   const initialLocation = readLocation(new URL(window.location.href));
@@ -37,7 +39,28 @@
   let entry = $state<Entry | null>(null);
   let sources = $state<Source[]>([]);
   let ocrSources = $state<OcrSource[]>([]);
-  let target = $state(initialLocation.path.startsWith("/ocr") ? "ocr" : "entries");
+  let target = $state<SearchTarget>(initialLocation.target);
+  const searchLabels = {
+    fuzzy: "あいまい検索", senses: "語義検索", emotion: "エモ検索",
+    entries: "見出し語・語義・意味分類（暫定公開を含む）", ocr: "資料の全文（未校正OCR）",
+  };
+  const matchLabels = {
+    exact: "完全一致", variant: "異体字・仮名など", voicing: "濁点・半濁点の違い",
+    fuzzy: "近い表記・読み", classification: "同じ感情分類", emotion: "関連する語義", sense: "語義",
+  };
+  const examples = {
+    fuzzy: ["うらざびし", "おもひぬ"],
+    senses: ["別れ 心 残る", "風 波 静まらない", "いとしい"],
+    emotion: ["会えない人を思い出すと心が温まる", "寂しい", "快・喜び", "苦悩・悲哀", "好悪・愛憎"],
+  };
+  function resultsUrl(page = location.page) {
+    return searchUrl(location.q, location.mode, page, location.dictionary, location.target);
+  }
+  function entryUrl(row: SearchRow) {
+    const params = new URLSearchParams(resultsUrl().split("?")[1]);
+    if (row.sense_id) params.set("sense", row.sense_id);
+    return `/entry/${row.id}?${params}`;
+  }
   let release = $state<Release | null>(null);
   let controller: AbortController | undefined;
   let generation = 0;
@@ -64,6 +87,7 @@
           location.page,
           signal,
           dictionaries.find(d=>d.key===location.dictionary)?.ids,
+          location.target,
         );
         if (current !== generation) return;
         rows = result.rows;
@@ -95,12 +119,14 @@
     dictionary = location.dictionary;
     input = location.q;
     mode = location.mode;
-    target = location.path.startsWith("/ocr") ? "ocr" : "entries";
+    target = location.target;
     await load();
     if (focus && window.location.pathname + window.location.search === url) {
       await tick();
       main?.focus();
-      window.scrollTo({ top: 0 });
+      const selected = main?.querySelector(".matched-sense");
+      if (selected) selected.scrollIntoView({ block: "start" });
+      else window.scrollTo({ top: 0 });
     }
   }
   function follow(event: MouseEvent) {
@@ -128,8 +154,23 @@
   }
   function submit(event: SubmitEvent) {
     event.preventDefault();
-    if (!composing && input.trim())
-      void navigate(target === "ocr" ? ocrUrl(input.trim(), mode, 0, location.source) : searchUrl(input.trim(), mode, 0, dictionary), false);
+    if (composing || !input.trim()) return;
+    const text = input.trim();
+    const field = (event.currentTarget as HTMLFormElement).querySelector("input");
+    const message = target === "fuzzy" && (/\s/u.test(text) || Array.from(text).length > 64)
+      ? "空白を含まない64文字以内のことばを入力してください。"
+      : (target === "senses" || target === "emotion") && text.split(/\s+/u).length > 16
+        ? "空白で区切ることばは16個までです。" : "";
+    if (message && field) {
+      field.setCustomValidity(message);
+      field.reportValidity();
+      field.setCustomValidity("");
+      return;
+    }
+    const url = target === "ocr"
+      ? ocrUrl(text, mode, 0, location.source)
+      : searchUrl(text, target === "entries" ? mode : "literal", 0, dictionary, target);
+    void navigate(url, false);
   }
   onMount(() => {
     void load();
@@ -138,7 +179,7 @@
       dictionary = location.dictionary;
       input = location.q;
       mode = location.mode;
-      target = location.path.startsWith("/ocr") ? "ocr" : "entries";
+      target = location.target;
       void load();
     };
     window.addEventListener("popstate", pop);
@@ -198,9 +239,13 @@
         <h1 class="small-title">ことばを探す</h1>{/if}
       <form onsubmit={submit} class="search-form">
         <div class="search-target"><label>検索対象
-          <select bind:value={target}><option value="entries">見出し語・語義・意味分類（暫定公開を含む）</option><option value="ocr">資料の全文（未校正OCR）</option></select>
+          <select bind:value={target}>
+            {#each ["entries", "fuzzy", "senses", "emotion", "ocr"] as key}
+              <option value={key}>{searchLabels[key as SearchTarget]}</option>
+            {/each}
+          </select>
         </label>
-        {#if target==="entries"}<label>辞書
+        {#if target !== "ocr"}<label>辞書
           <select bind:value={dictionary}>
             <option value="">すべての辞書</option>
             {#each dictionaries as item}
@@ -210,7 +255,12 @@
             {/each}
           </select>
         </label>{/if}</div>
-        <label for="query">見出し語・読み・意味{#if target==="entries" && release?.sources.includes("9000000002")}・品詞・活用形{/if}</label>
+        <label for="query">
+          {#if target === "fuzzy"}見出し語・読み（1語）
+          {:else if target === "senses"}ひとつの語義に含まれることば
+          {:else if target === "emotion"}気持ち・情景・感情の分類
+          {:else}見出し語・読み・意味{#if target==="entries" && release?.sources.includes("9000000002")}・品詞・活用形{/if}{/if}
+        </label>
         <div class="search-box">
           <span aria-hidden="true" class="search-icon">⌕</span>
           <input
@@ -219,7 +269,7 @@
             bind:value={input}
             maxlength="512"
             required
-            placeholder="調べたいことばや意味を入力"
+            placeholder={target === "fuzzy" ? "うらざびし" : target === "senses" ? "別れ 心 残る" : target === "emotion" ? "寂しいけれど心が温まる" : "調べたいことばや意味を入力"}
             oncompositionstart={() => (composing = true)}
             oncompositionend={() => (composing = false)}
             onkeydown={(e) => {
@@ -231,6 +281,22 @@
             >検索 <span aria-hidden="true">→</span></button
           >
         </div>
+        {#if target === "fuzzy" || target === "senses" || target === "emotion"}
+          <div class="discovery-help">
+            {#if target === "fuzzy"}
+              濁点・半濁点や異体字の違いを含めて探します。3文字以上では誤字の候補も探します。
+            {:else if target === "senses"}
+              空白で区切ったすべての語を、同じ語義の現代語説明と原文から探します。
+            {:else}
+              感情に関わる表現を広げて、現代語の説明案と分類語彙表から探します。
+            {/if}
+            <div class="discovery-examples">
+              {#each examples[target] as example}
+                <a href={searchUrl(example, "literal", 0, dictionary, target)}>{example}</a>
+              {/each}
+            </div>
+          </div>
+        {:else}
         <div class="search-options">
           <label class="toggle"
             ><input
@@ -258,6 +324,7 @@
             </div>
           </details>
         </div>
+        {/if}
       </form>
     </section>
   {/if}
@@ -317,6 +384,9 @@
               : "0件"}</span
           >
         </div>
+        {#if location.target === "emotion" && location.dictionary === "wlsp"}
+          <p class="discovery-help">同じ分類の語には、反対の感情を表すものもあります。</p>
+        {/if}
         {#if rows.length === 0}<div class="empty">
             <span class="empty-mark" aria-hidden="true">文</span>
             <h3>該当することばは見つかりませんでした</h3>
@@ -325,22 +395,38 @@
                 ? "現在、審査済みの語義を公開する準備を進めています。"
                 : "読みや異表記で試すか、短いことばに変えて検索してください。"}
             </p>
+            {#if location.dictionary && location.target !== "entries"}
+              <a href={searchUrl(location.q, "literal", 0, "", location.target)}>すべての辞書で探す →</a>
+            {/if}
+            {#if location.target === "entries" && location.q && !/\s/u.test(location.q) && Array.from(location.q).length <= 64}
+              <a href={searchUrl(location.q, "literal", 0, location.dictionary, "fuzzy")}>あいまい検索を試す →</a>　
+            {/if}
             <a href="/sources">収録資料を確認する →</a>
           </div>
         {:else}<ol class="result-list" start={location.page * 50 + 1}>
-            {#each rows as row (row.id)}<li>
-                <a href={`/entry/${row.id}?${searchUrl(location.q, location.mode, location.page, location.dictionary).split("?")[1]}`} class="result-link"
+            {#each rows as row (row.id + "/" + (row.sense_number ?? ""))}<li>
+                <a href={entryUrl(row)} class="result-link"
                   ><div>
                     <span class="reading"><Highlight text={row.reading ?? ""} positions={row.reading_highlights} /></span>
                     <h3><Highlight text={row.headword} positions={row.headword_highlights} /></h3>
                   </div>
                   <div class="result-description">
+                    {#if row.match_kind}
+                      <span class="match-label">{matchLabels[row.match_kind]}{#if row.sense_number} {row.sense_number}{/if}</span>
+                    {/if}
                     {#if row.part_of_speech}<span class="tag"
                         >{row.part_of_speech}</span
                       >{/if}
-                    <p><Highlight text={row.summary} positions={row.summary_highlights} /></p>
+                    <p>
+                      {#if row.sense_id}
+                        <Highlight {...senseExcerpt(row.summary, row.summary_highlights)} />
+                      {:else}
+                        <Highlight text={row.summary} positions={row.summary_highlights} />
+                      {/if}
+                    </p>
                     <span class="source-count"
-                      >{#if row.summary.startsWith('UniDic · ')}歴史系 UniDic · CC BY-NC-SA 4.0{:else}典拠 {row.source_count}資料{row.headword !== location.q
+                      >{#if row.sense_status === "ai_draft"}AI説明案・未校正 · {/if}
+                       {#if row.summary.startsWith('分類語彙表 · ')}国立国語研究所 · CC BY-NC-SA 3.0{:else if row.summary.startsWith('UniDic · ')}歴史系 UniDic · CC BY-NC-SA 4.0{:else}典拠 {row.source_count}資料{row.headword !== location.q
                         ? " · 原表記で表示"
                         : ""}{/if}</span
                     >
@@ -352,12 +438,12 @@
           <nav class="pagination" aria-label="検索結果のページ">
             {#if location.page > 0}<a
                 class="secondary"
-                href={searchUrl(location.q, location.mode, location.page - 1, location.dictionary)}
+                href={resultsUrl(location.page - 1)}
                 >← 前の50件</a
               >{/if}<span>{location.page + 1}ページ</span
             >{#if hasMore && location.page < 100}<a
                 class="secondary"
-                href={searchUrl(location.q, location.mode, location.page + 1, location.dictionary)}
+                href={resultsUrl(location.page + 1)}
                 >次の50件 →</a
               >{/if}
           </nav>
@@ -375,7 +461,7 @@
         <article class="entry-page">
           <a
             class="back"
-            href={location.q ? searchUrl(location.q, location.mode, location.page, location.dictionary) : "/"}
+            href={location.q ? resultsUrl() : "/"}
             >← ことばを探す</a
           >
           <header class="entry-header">
@@ -400,7 +486,8 @@
               {#if entry.machine_extraction}<MachineExtraction extraction={entry.machine_extraction} hasSenses={entry.senses.length>0} />{/if}
     {#if entry.headword_index}<HeadwordIndex index={entry.headword_index} machine={entry.machine_extraction} />{/if}
     {#if entry.transcription}<Transcription transcription={entry.transcription} />{/if}
-              {#each entry.senses as sense, i}<section class="sense dictionary-senses">
+              {#each entry.senses as sense, i}<section class="sense dictionary-senses" class:matched-sense={sense.id === location.sense}>
+                  {#if sense.id === location.sense}<strong class="match-label">検索で一致した語義</strong>{/if}
                   <div class="sense-heading">
                     <span class="sense-number"
                       >{String(i + 1).padStart(2, "0")}</span

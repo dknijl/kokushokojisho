@@ -284,6 +284,170 @@
         }
       }
     },
+    "/rpc/search_fuzzy": {
+      "post": {
+        "operationId": "search_fuzzy",
+        "description": "One headword or reading. Kana, variant and voicing folds, with typo fallback from 3 characters. Returns up to page_size+1 rows.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "page_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 50
+                  },
+                  "source_ids": {
+                    "description": "Match any cited ID from get_sources before pagination. Omit for all dictionaries.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9]{1,19}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "page_offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5000,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DiscoveryRow"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
+    "/rpc/search_senses": {
+      "post": {
+        "operationId": "search_senses",
+        "description": "All literal terms (up to 16) in one sense. With emotion=true, use modern gloss hints and related WLSP classifications. Returns up to page_size+1 rows.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "page_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 50
+                  },
+                  "source_ids": {
+                    "description": "Match any cited ID from get_sources before pagination. Omit for all dictionaries.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9]{1,19}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "page_offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5000,
+                    "default": 0
+                  },
+                  "emotion": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; empty candidates are not errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DiscoveryRow"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After header"
+          },
+          "500": {
+            "description": "PostgREST or gateway error; JSON not guaranteed"
+          }
+        }
+      }
+    },
     "/rpc/search_entries": {
       "post": {
         "operationId": "search_entries",
@@ -1310,6 +1474,57 @@
           "id",
           "headword",
           "senses"
+        ]
+      },
+      "DiscoveryRow": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SearchRow"
+          },
+          {
+            "type": "object",
+            "required": [
+              "match_kind"
+            ],
+            "properties": {
+              "match_kind": {
+                "enum": [
+                  "exact",
+                  "variant",
+                  "voicing",
+                  "fuzzy",
+                  "sense",
+                  "emotion",
+                  "classification"
+                ]
+              },
+              "sense_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sense_number": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "sense_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "classification_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
         ]
       },
       "SearchRow": {

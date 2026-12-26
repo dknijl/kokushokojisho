@@ -35,3 +35,8 @@ for role, key in [('kokusho_authenticator', 'API_DB_PASSWORD'), ('kokusho_etl', 
     password = env[key].replace("'", "''")
     sql(f"ALTER ROLE {role} PASSWORD '{password}';")
 sql("NOTIFY pgrst, 'reload schema';")
+
+# A read-only PostgREST session cannot always LISTEN for the above notification.
+# Refresh a running service explicitly. A fresh start reads the schema itself.
+if subprocess.check_output(['./scripts/compose', 'ps', '--status', 'running', '-q', 'api']).strip():
+    subprocess.run(['./scripts/compose', 'kill', '-s', 'SIGUSR1', 'api'], check=True)

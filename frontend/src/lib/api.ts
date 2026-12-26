@@ -2,6 +2,7 @@ import { z } from "zod";
 import {titles} from "./unidicCatalog";
 
 export const PAGE_SIZE = 50;
+export type SearchTarget = "entries" | "ocr" | "fuzzy" | "senses" | "emotion";
 export type Mode = "literal" | "query";
 export const identifier = z.string().regex(/^[1-9][0-9]{0,18}$/);
 export function sourceUrl(value: string): boolean {
@@ -167,6 +168,11 @@ export const entrySchema = z.object({
 });
 export type Entry = z.infer<typeof entrySchema>;
 export const searchRow = z.object({
+  match_kind: z.enum(["exact", "variant", "voicing", "fuzzy", "sense", "emotion", "classification"]).optional(),
+  sense_id: identifier.nullish(),
+  sense_number: z.number().int().positive().nullish(),
+  sense_status: z.string().nullish(),
+  classification_code: z.string().nullish(),
   id: identifier,
   ndl_page_url: z.string().regex(/^https:\/\/dl\.ndl\.go\.jp\/pid\/[1-9]\d*\/1\/[1-9]\d*$/).nullish(),
   headword: z.string(),
@@ -311,13 +317,15 @@ export async function searchEntries(
   page: number,
   signal?: AbortSignal,
   sourceIds?: string[],
+  target: SearchTarget = "entries",
 ) {
+  const senses = target === "senses" || target === "emotion";
   const rows = await rpc(
-    "search_entries",
+    senses ? "search_senses" : target === "fuzzy" ? "search_fuzzy" : "search_entries",
     {
       q,
       source_ids: sourceIds,
-      query_mode: mode,
+      ...(senses ? { emotion: target === "emotion" } : target === "fuzzy" ? {} : { query_mode: mode }),
       page_size: PAGE_SIZE,
       page_offset: page * PAGE_SIZE,
     },

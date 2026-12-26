@@ -101,3 +101,54 @@ test("real OCR query is highlighted in results and every body occurrence", async
   await page.reload();
   await expect(page.locator(".ocr-text mark").first()).toBeVisible();
 });
+
+test("new RPCs validate literal inputs over both gateway routes", async ({ request }) => {
+  for (const path of ["/api/rpc", "/api/v1/rpc"]) {
+    const ok = await request.post(path + "/search_senses", { data: { q: "別れ 心 残る", page_size: 1 } });
+    expect(ok.status()).toBe(200);
+    expect((await ok.json()).length).toBeLessThanOrEqual(2);
+    const invalid = await request.post(path + "/search_fuzzy", { data: { q: "あ い" } });
+    expect(invalid.status()).toBe(400);
+  }
+});
+
+test("fuzzy spelling, sense navigation and emotion categories on the published dictionary", async ({ page }) => {
+  test.skip(process.env.LIVE_OCR !== "1", "Requires Genkai modern glosses and WLSP.");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const target = page.getByLabel("検索対象");
+  const results = page.locator(".result-link");
+  await expect(page.getByRole("button", {name: "検索", exact: true})).toBeEnabled();
+  await target.selectOption("fuzzy");
+  await page.locator(".search-target select").nth(1).selectOption("genkai");
+  await page.locator("#query").fill("うらざびし");
+  await page.locator("#query").press("Enter");
+  await expect(results.first()).toContainText("うらさびし");
+  await expect(results.first()).toContainText("濁点");
+  await page.locator("#query").fill("なごぬ");
+  await page.locator("#query").press("Enter");
+  await expect(results.filter({hasText:"なごり"}).first()).toContainText("近い表記・読み");
+  await target.selectOption("senses");
+  await page.getByRole("link", { name: "別れ 心 残る" }).click();
+  await expect(results.first()).toContainText("別れたあとも相手に心が残る");
+  await expect(results.first().locator("mark")).toHaveCount(3);
+  await results.first().click();
+  await expect(page.locator(".matched-sense")).toContainText("別れたあとも相手に心が残る");
+  await page.getByRole("link", { name: "← ことばを探す" }).click();
+  await expect(target).toHaveValue("senses");
+  await expect(results.first()).toContainText("別れたあとも相手に心が残る");
+  await expect(page.locator(".search-target select").nth(1)).toHaveValue("genkai");
+  await target.selectOption("emotion");
+  await page.locator("#query").fill("もう会えない人を思い出すと、寂しいけれど、少し心が温まる");
+  await page.locator("#query").press("Enter");
+  await expect(results.filter({hasText:"思い出して自分を慰める"}).first()).toBeVisible();
+  await expect(results.filter({hasText:"別れたあとも相手に心が残る"}).first()).toBeVisible();
+  await page.locator(".search-target select").nth(1).selectOption("wlsp");
+  await page.getByRole("link", { name: "苦悩・悲哀", exact: true }).click();
+  await expect(results.first()).toContainText("同じ感情分類");
+  await page.getByRole("link",{name:/次の50件/}).click();
+  await expect(page).toHaveURL(/target=emotion/);
+  await expect(results.first()).toContainText("苦悩・悲哀");
+  await expect(page.locator(".pagination")).toContainText("2ページ");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});

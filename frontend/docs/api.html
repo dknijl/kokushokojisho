@@ -69,6 +69,11 @@
         <p><code>query_mode</code> の初期値は <code>literal</code> です。<code>query</code> を指定するとPGroongaのAND・OR・NOTなどを使えます。<code>page_size</code> の初期値は50、<code>page_offset</code> は0です。応答は行の配列で、指定件数より1行多ければ次のページがあります。</p>
         <p>資料を絞るには <code>get_sources</code> の資料IDを文字列の配列で1〜100件、<code>source_ids</code> に指定します。ページ分割の前に、いずれかの資料を出典に持つ項目を選びます。SDKの引数名は <code>sourceIds</code> です。</p>
         <pre tabindex="0" aria-label="色葉字類抄に絞って検索するJSON例"><code>{"q":"樓閣","query_mode":"literal","source_ids":["3438234"]}</code></pre>
+        <h3><code>/rpc/search_fuzzy</code>　あいまい検索</h3>
+        <p><code>{"q":"うらざびし"}</code> のように見出し語や読みを64文字以内で1語指定します。濁点・半濁点や異体字の違いを吸収し、3文字以上では誤字候補も探します。<code>match_kind</code> は一致の種類です。</p>
+        <h3><code>/rpc/search_senses</code>　語義検索・エモ検索</h3>
+        <p><code>{"q":"別れ 心 残る"}</code> で空白区切りの語をすべて含む語義を探します（最大16語）。<code>id</code> と <code>sense_id</code> で該当語義を特定できます。</p>
+        <p><code>{"q":"寂しい","emotion":true}</code> では関連する表現も探します。現代語説明の候補は <code>emotion</code>、国立国語研究所の分類語彙表（CC BY-NC-SA 3.0）の関連語は <code>classification</code> です。同じ分類の語には反対の感情もあります。</p>
         <h3><code>/rpc/get_entry</code>　項目の詳細</h3>
         <p><code>entry_id</code> に安定IDを文字列で指定すると、全語義、原文、典拠、公開状態を取得できます。該当する項目がなければ <code>null</code> を返します。</p>
         <dl>

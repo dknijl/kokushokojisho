@@ -7,3 +7,20 @@ export function highlightParts(text:string,positions:number[][]){
  for(const span of merged){if(span.start>cursor)result.push({text:chars.slice(cursor,span.start).join(""),match:false});result.push({text:chars.slice(span.start,span.end).join(""),match:true});cursor=span.end;}
  if(cursor<chars.length)result.push({text:chars.slice(cursor).join(""),match:false});return result;
 }
+
+// Keep the first match visible even in a long original quotation. Both API
+// positions and the slice below count Unicode code points.
+export function senseExcerpt(text: string, positions: number[][]) {
+  const chars = Array.from(text);
+  if (chars.length <= 200) return {text, positions};
+  const [first, length] = positions.find(([at, size]) =>
+    at >= 0 && size > 0 && at + size <= chars.length) ?? [0, 0];
+  const start = Math.max(0, Math.min(first - 55, chars.length - 200));
+  const end = Math.min(chars.length, Math.max(start + 200, first + length));
+  const prefix = start ? "…" : "";
+  return {
+    text: prefix + chars.slice(start, end).join("") + (end < chars.length ? "…" : ""),
+    positions: positions.filter(([at, size]) => at >= start && at + size <= end)
+      .map(([at, size]) => [at - start + prefix.length, size]),
+  };
+}

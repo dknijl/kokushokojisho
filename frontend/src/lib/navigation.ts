@@ -1,4 +1,4 @@
-import type { Mode } from "./api";
+import type { Mode, SearchTarget } from "./api";
 
 // Group the NDL witnesses; one dictionary may span several editions or volumes.
 export const dictionaries = [
@@ -16,12 +16,17 @@ export const dictionaries = [
 
 export function readLocation(url: URL) {
   const rawPage = Number(url.searchParams.get("page") ?? 0);
+  const kind = url.searchParams.get("target");
+  const target: SearchTarget = url.pathname.startsWith("/ocr") ? "ocr"
+    : kind === "fuzzy" || kind === "senses" || kind === "emotion" ? kind : "entries";
   return {
+    target,
+    sense: url.searchParams.get("sense") ?? "",
     path: url.pathname,
     q: url.searchParams.get("q") ?? "",
     dictionary: dictionaries.find(d=>d.key===url.searchParams.get("dictionary"))?.key ?? "",
     source: url.searchParams.get("source") ?? "",
-    mode: (url.searchParams.get("mode") === "query"
+    mode: ((target === "entries" || target === "ocr") && url.searchParams.get("mode") === "query"
       ? "query"
       : "literal") as Mode,
     page:
@@ -34,9 +39,10 @@ export function ocrUrl(q: string, mode: Mode, page = 0, source = "") {
   if (source) params.set("source", source);
   return `/ocr?${params}`;
 }
-export function searchUrl(q: string, mode: Mode, page = 0, dictionary = "") {
+export function searchUrl(q: string, mode: Mode, page = 0, dictionary = "", target: SearchTarget = "entries") {
   const params = new URLSearchParams({ q, mode });
   if (page) params.set("page", String(page));
+  if (target !== "entries") params.set("target", target);
   if (dictionary) params.set("dictionary", dictionary);
   return `/search?${params}`;
 }
