@@ -14,9 +14,10 @@ CREATE TEMP TABLE targets ON COMMIT DROP AS
  FROM batch WHERE data ? 'after';
 ALTER TABLE targets ADD PRIMARY KEY(id);
 CREATE TEMP TABLE baseline ON COMMIT DROP AS
- SELECT count(*) AS total, (SELECT count(*) FROM published.entry_rank WHERE sources ? '992954') AS genkai,
- count(*) FILTER(WHERE detail#>>'{headword_index,entry_id}' IS NOT NULL AND detail->'senses'<>'[]') AS indexed
- FROM published.entry_details;
+ SELECT (SELECT count(*) FROM published.entry_details) AS total,
+ (SELECT count(*) FROM published.entry_rank WHERE sources ? '992954') AS genkai,
+ (SELECT count(*) FROM published.entry_details
+  WHERE detail#>>'{headword_index,entry_id}' IS NOT NULL AND detail->'senses'<>'[]') AS indexed;
 CREATE FUNCTION pg_temp.forms_for(k bigint) RETURNS jsonb LANGUAGE sql STABLE AS $$
  SELECT coalesce(jsonb_agg(to_jsonb(f) ORDER BY surface,form_type,conjugation NULLS FIRST),'[]')
  FROM published.lookup_forms f WHERE lexeme_id=k
@@ -64,7 +65,12 @@ UPDATE published.sources SET detail=jsonb_set(detail,'{entry_count}',to_jsonb((d
 UPDATE published.sources SET detail=jsonb_set(detail,'{entry_count}',to_jsonb((detail->>'entry_count')::int+:inserted))
  WHERE id=3439535 AND :inserted>0;
 UPDATE published.release_info SET detail=detail||jsonb_build_object('entry_count',(SELECT count(*) FROM published.entry_details),
- 'sense_count',(SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details)) WHERE singleton;
+ 'sense_count',CASE WHEN to_regclass('published.editorial_single_sense') IS NOT NULL
+                            AND to_regclass('published.editorial_multiple_senses') IS NOT NULL THEN
+            (SELECT count(*) FROM published.entry_details WHERE jsonb_array_length(detail->'senses')=1)
+            + coalesce((SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details
+                        WHERE jsonb_array_length(detail->'senses')>1),0)
+        ELSE (SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details) END) WHERE singleton;
 -- verify
 DO $$
 BEGIN

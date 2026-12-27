@@ -233,3 +233,82 @@ class EditorialEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(None, 100, 101, None, 1)
         run.assert_not_called()
+
+
+class IncrementalPerformanceChecks(unittest.TestCase):
+    def test_plan_cache_reuses_only_unchanged_rows(self):
+        cache = {}
+        a = dict(key='a', result='ready', headword='松')
+        b = dict(key='b', result='ready', headword='梅')
+        old, _ = inventory(*snapshot(a, b), line_cache=cache)
+        current, _ = inventory(*snapshot(dict(b, headword='竹'), a), line_cache=cache)
+        self.assertIs(old['a'], current['a'])
+        self.assertEqual(current['b']['headword'], '竹')
+        self.assertEqual(len(cache), 2)
+        with self.assertRaises(ValueError):
+            inventory(*snapshot(a, a), line_cache=cache)
+
+    def test_resume_rejects_missing_or_changed_evidence(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.check_editorial_chain import resume_steps
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            names = [f'codex-registration-{kind}-v1.json' for kind in
+                     ('replayed', 'applied', 'preview', 'http', 'frontend', 'reference-search')]
+            names += ['codex-registration-plan-v1.jsonl', 'codex-registration-detail-responses-v1.jsonl.gz']
+            for name in names:
+                (root/name).write_bytes(b'{"status":"preview"}')
+            step = dict(version=1, scope='full', sha256={n:digest((root/n).read_bytes()) for n in names})
+            prior = root/'codex-verified-chain-v1.json'
+
+            def save():
+                prior.write_text(json.dumps(dict(status='passed',scope='saved evidence only',steps=[step])))
+                return digest(prior.read_bytes())
+
+            sha = save()
+            self.assertEqual(resume_steps(root, 1, 2, sha), [step])
+            with self.assertRaisesRegex(ValueError, 'digest'):
+                resume_steps(root, 1, 2, 'stale')
+            (root/names[-1]).write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'Changed evidence'):
+                resume_steps(root, 1, 2, sha)
+            del step['sha256'][names[-1]]
+            with self.assertRaisesRegex(ValueError, 'Incomplete'):
+                resume_steps(root, 1, 2, save())
+
+    def test_active_capture_still_fetches_predecessors_and_redirects(self):
+        from scripts.export_editorial_registration_details import anonymous_details
+        conn = Mock()
+        conn.execute.return_value = [dict(id='3',actual=dict(id='3')),
+                                     dict(id='4',actual=dict(id='1',previous_entry_id='4'))]
+        candidates = {'x':dict(indexed_tail_split=dict(previous_id='3')),
+                      'y':dict(legacy_ocr_merge=dict(previous_id='4'))}
+        entries = [dict(id='2'),dict(id='1')]
+        active = {'1':dict(id='1'), '2':dict(id='2')}
+        rows = list(anonymous_details(conn,candidates,entries,active=active))
+        self.assertEqual([r['id'] for r in rows], ['2','1','3','4'])
+        self.assertEqual(conn.execute.call_args.args[1], (['3','4'],))
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            list(anonymous_details(conn,candidates,entries,active={}))
+        active['2']['previous_entry_id'] = '1'
+        with self.assertRaisesRegex(ValueError, 'Wrong anonymous'):
+            list(anonymous_details(conn,candidates,entries,active=active))
+
+    def test_reference_checks_reject_nonunique_or_missing_targets(self):
+        from scripts.stage_editorial_registration import check_source_pages
+        for matches in ([], [dict(key='one'),dict(key='one')]):
+            conn = Mock()
+            conn.execute.side_effect = [[dict(id='992954'),dict(id='3439535')], [], Mock(fetchall=lambda: matches)]
+            with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
+                check_source_pages(conn, [dict(indexed_reference=dict(index_id='one'))])
+
+    def test_variant_mismatch_identifies_the_row(self):
+        from scripts.stage_editorial_registration import check_source_pages
+        conn = Mock()
+        conn.execute.side_effect = [[dict(id='992954'),dict(id='3439535')], [],
+                                    Mock(fetchone=lambda: dict(key='bad'))]
+        with self.assertRaisesRegex(ValueError, 'bad'):
+            check_source_pages(conn, [dict(key='good',headword='梅',draft_headword='梅'),
+                                      dict(key='bad',headword='梅',draft_headword='竹')])
+        self.assertEqual(conn.execute.call_count, 3)

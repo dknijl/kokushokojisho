@@ -130,14 +130,62 @@ def check_render(frontend, references, release, total, records):
         raise ValueError('Reference or frontend evidence differs from the release')
 
 
-def audit(root, anchor, target):
+def resume_steps(root, anchor, target, sha256):
+    """Reuse explicitly pinned audit conclusions only while every input still matches."""
+    if target <= anchor:
+        raise ValueError('Resume requires a previous audit')
+    raw = (root / f'codex-verified-chain-v{target-1}.json').read_bytes()
+    if digest(raw) != sha256:
+        raise ValueError('Previous audit digest changed')
+    audit = json.loads(raw)
+    steps = audit['steps']
+    if (audit['status'] != 'passed' or audit['scope'] != 'saved evidence only'
+            or [s['version'] for s in steps] != list(range(anchor, target))):
+        raise ValueError('Unexpected audit history')
+    for step in steps:
+        v = step['version']
+        kinds = ['replayed', 'preview', 'applied', 'frontend', 'reference-search',
+                 'http' if v == anchor else 'http-delta']
+        names = {f'codex-registration-{k}-v{v}.json' for k in kinds}
+        names.update([f'codex-registration-plan-v{v}.jsonl', f'codex-registration-detail-responses-v{v}.jsonl.gz'])
+        if step['scope'] != ('full' if v == anchor else 'changes') or names != step['sha256'].keys():
+            raise ValueError(f'Incomplete audit history at v{v}')
+        for name, sha in step['sha256'].items():
+            data = (root/name).read_bytes()
+            if digest(data) != sha:
+                raise ValueError(f'Changed evidence: {name}')
+            # A rehearsal at the anchor also depends on an earlier, unpinned release.
+            if v == anchor and name == f'codex-registration-preview-v{v}.json':
+                if json.loads(data)['status'] != 'preview':
+                    raise ValueError('Run a full audit for a rehearsal-based anchor')
+    return steps
+
+
+def audit(root, anchor, target, *, resume_sha256=None):
     if not 0 < anchor <= target:
         raise ValueError('Expected a positive full-check version followed by consecutive versions')
     prior = None
     previous_hash = None
     signatures = {}
     steps = []
-    for version in range(anchor, target + 1):
+    line_cache = {}
+    last_release = None
+    if resume_sha256 is not None:
+        steps = resume_steps(root, anchor, target, resume_sha256)
+        hashes = steps[-1]['sha256']
+
+        def prior_bytes(kind, extension):
+            path = root / f'codex-registration-{kind}-v{target-1}.{extension}'
+            raw = path.read_bytes()
+            if digest(raw) != hashes[path.name]:
+                raise ValueError(f'Changed baseline: {path.name}')
+            return raw
+
+        last_release = json.loads(prior_bytes('replayed', 'json'))
+        prior = inventory(prior_bytes('plan', 'jsonl'), last_release, line_cache=line_cache)
+        previous_hash = last_release['plan_sha256']
+        signatures = verify_details(prior_bytes('detail-responses', 'jsonl.gz'), *prior, last_release, {})
+    for version in range(anchor + len(steps), target + 1):
         hashes = {}
 
         def read(name, extension='json'):
@@ -150,9 +198,10 @@ def audit(root, anchor, target):
         preview = read('preview')
         baseline = None
         if preview['status'] == 'rolled_back':
-            baseline = json.loads((root / f'codex-registration-replayed-v{version - 1}.json').read_bytes())
+            baseline = last_release or json.loads((root / f'codex-registration-replayed-v{version - 1}.json').read_bytes())
         release_checks(preview, read('applied'), release, baseline)
-        candidates, entries = inventory(read('plan', 'jsonl'), release)
+        last_release = release
+        candidates, entries = inventory(read('plan', 'jsonl'), release, line_cache=line_cache)
         if Counter(row['dictionary'] for row in candidates.values()) != release['reviewed']:
             raise ValueError(f'Candidate count differs at v{version}')
         selected = compare_inventories(candidates, entries, *prior) if prior else candidates.keys()
@@ -174,5 +223,6 @@ if __name__ == '__main__':
     parser.add_argument('anchor', type=int, help='Version with a full anonymous HTTP report')
     parser.add_argument('target', type=int)
     parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--resume-sha256', help='Trusted SHA-256 of the successful audit ending at target minus one')
     args = parser.parse_args()
-    print(json.dumps(audit(args.root, args.anchor, args.target), indent=2))
+    print(json.dumps(audit(args.root, args.anchor, args.target, resume_sha256=args.resume_sha256), indent=2))

@@ -92,14 +92,22 @@ def check_source_pages(conn, ready):
         FROM published.ocr_pages WHERE source_id=ANY(%s)""", (pids,))}
     target_ids = {r['indexed_reference']['index_id'] for r in ready if 'indexed_reference' in r}
     if target_ids:
-        found = conn.execute("""SELECT detail#>>'{headword_index,entry_id}' AS key FROM published.entry_details
-            WHERE detail#>>'{headword_index,entry_id}'=ANY(%s)""", (sorted(target_ids),)).fetchall()
+        # A large ANY array can be estimated as most of entry_details. Probe
+        # the partial expression index per key, retaining duplicate hits.
+        found = conn.execute("""SELECT requested.key FROM unnest(%s::text[]) requested(key)
+            CROSS JOIN LATERAL (
+                SELECT 1 FROM published.entry_details
+                WHERE detail#>>'{headword_index,entry_id}'=requested.key LIMIT 2
+            ) matching""", (sorted(target_ids),)).fetchall()
         if Counter(r['key'] for r in found) != dict.fromkeys(target_ids, 1):
             raise ValueError('Genkai reference target is missing or ambiguous in the database')
-    for row in ready:
-        if 'draft_headword' in row and not conn.execute('SELECT published.word_key(%s)=published.word_key(%s) AS same',
-                                                       (row['headword'], row['draft_headword'])).fetchone()['same']:
-            raise ValueError(f"Setsuyo source and search variant diverged: {row['key']}")
+    variants = [(r['key'], r['headword'], r['draft_headword']) for r in ready if 'draft_headword' in r]
+    if variants:
+        mismatch = conn.execute("""SELECT key FROM unnest(%s::text[],%s::text[],%s::text[]) v(key,head,draft)
+            WHERE (published.word_key(head)=published.word_key(draft)) IS NOT TRUE LIMIT 1""",
+            tuple(map(list, zip(*variants)))).fetchone()
+        if mismatch:
+            raise ValueError(f"Setsuyo source and search variant diverged: {mismatch['key']}")
     for row in ready:
         headings = row.get('scan_transcription_heading', []) + row.get('reference_target_heading', [])
         headings += row.get('reference_target_tail', [])
@@ -1410,15 +1418,16 @@ def check_sample_search(conn, items):
             raise ValueError(f"Anonymous filtered search could not find {sample['id']}")
 
 
-def verify_replayed_search(conn, entries):
+def verify_replayed_search(conn, entries, *, capture=None):
     """Check every public projection in one statement under the anonymous role."""
     expected = {int(r['id']): r['detail_sha256'] for r in entries}
     if len(expected) != len(entries):
         raise ValueError('Duplicate release identity')
     conn.execute('SET LOCAL ROLE kokusho_anon')
     try:
-        rows = conn.execute("""SELECT d.lexeme_id, d.detail FROM published.entry_details d
+        rows = conn.execute("""SELECT d.lexeme_id, response.detail FROM published.entry_details d
             JOIN published.entry_documents e USING (lexeme_id)
+            CROSS JOIN LATERAL (SELECT api.get_entry(d.lexeme_id::text) AS detail OFFSET 0) response
             WHERE d.lexeme_id=ANY(%s)
               AND e.headword=d.detail->>'headword'
               AND EXISTS (SELECT 1 FROM published.lookup_forms f WHERE f.lexeme_id=d.lexeme_id
@@ -1429,19 +1438,25 @@ def verify_replayed_search(conn, entries):
                       AND EXISTS (SELECT 1 FROM published.lookup_forms f WHERE f.lexeme_id=d.lexeme_id
                           AND f.form_type='reading' AND f.surface=e.reading
                           AND f.match_key=published.word_key(e.reading))))
-              AND api.get_entry(d.lexeme_id::text)=d.detail""", (list(expected),))
+              AND response.detail=d.detail""", (list(expected),))
         samples = {}
+        active = {} if capture is not None else None
         for row in rows:
             detail = row['detail']
             if (detail['id'] != str(row['lexeme_id'])
                     or expected.pop(row['lexeme_id']) != digest(canonical(detail))):
                 raise ValueError(f"Existing isolation release differs from its receipt: {row['lexeme_id']}")
+            if active is not None:
+                # The SELECT above checked api.get_entry(id) = detail under kokusho_anon.
+                active[detail['id']] = detail
             if len(detail['headword']) >= 2:
                 pid = detail['machine_extraction']['citations'][0]['source_id']
                 samples.setdefault(pid, row)
         if expected:
             raise ValueError(f'Missing or changed anonymous search records: {len(expected)}, first {next(iter(expected))}')
         check_sample_search(conn, samples.values())
+        if capture is not None:
+            capture(conn, active)
     finally:
         conn.execute('RESET ROLE')
 
@@ -1517,7 +1532,12 @@ def apply(conn, items, plan, withdrawals):
             to_jsonb((detail->>'entry_count')::int-%s)) WHERE id=992954''', (len(archived),))
     conn.execute('''UPDATE published.release_info SET detail=detail||jsonb_build_object(
         'entry_count',(SELECT count(*) FROM published.entry_details),
-        'sense_count',(SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details)) WHERE singleton''')
+        'sense_count',CASE WHEN to_regclass('published.editorial_single_sense') IS NOT NULL
+                            AND to_regclass('published.editorial_multiple_senses') IS NOT NULL THEN
+            (SELECT count(*) FROM published.entry_details WHERE jsonb_array_length(detail->'senses')=1)
+            + coalesce((SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details
+                        WHERE jsonb_array_length(detail->'senses')>1),0)
+        ELSE (SELECT sum(jsonb_array_length(detail->'senses')) FROM published.entry_details) END) WHERE singleton''')
     check_public_search(conn, items)
 
 
@@ -1725,7 +1745,9 @@ def check_indexed_tail_splits(conn, pins, registered_rows, current_archives):
     return confirmed
 
 
-def run(raw, expected, write, *, replay_only=False, transaction=None):
+def run(raw, expected, write, *, replay_only=False, transaction=None, capture=None):
+    if capture is not None and not replay_only:
+        raise ValueError('Detail capture requires a read-only replay')
     plan = digest(raw)
     if expected != plan:
         raise ValueError('Registration input digest mismatch')
@@ -1759,7 +1781,7 @@ def run(raw, expected, write, *, replay_only=False, transaction=None):
         if previous:
             report = previous['detail']
             expected_entries = release_entries(report)
-            verify_replayed_search(conn, expected_entries)
+            verify_replayed_search(conn, expected_entries, capture=capture)
             quote_pins = {row['key']: row['quote_amendment'] for row in ready if 'quote_amendment' in row}
             for entry in expected_entries:
                 if entry['key'] in quote_pins:

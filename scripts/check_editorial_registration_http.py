@@ -52,8 +52,20 @@ def find_entries(call, group):
     return pid, word, sorted(missing)
 
 
-def inventory(plan, release):
-    candidates = read_rows(plan)
+def inventory(plan, release, *, line_cache=None):
+    if line_cache is None:
+        candidates = read_rows(plan)
+    else:
+        # Audit-only: unmodified objects can be shared across consecutive versions.
+        current = {}
+        candidates = []
+        for line in plan.splitlines():
+            if line.strip():
+                row = line_cache[line] if line in line_cache else json.loads(line)
+                candidates.append(row)
+                current[line] = row
+        line_cache.clear()
+        line_cache.update(current)
     by_key = {row['key']: row for row in candidates}
     rows = release_entries(release)
     if (release['plan_sha256'] != digest(plan) or len(by_key) != len(candidates)
@@ -95,7 +107,10 @@ def compare_inventories(by_key, rows, old_candidates, old_rows):
 
 
 def check(call, plan, release, workers=6, *, since=None):
-    by_key, rows = inventory(plan, release)
+    return check_inventory(call, *inventory(plan, release), release, workers, since=since)
+
+
+def check_inventory(call, by_key, rows, release, workers, *, since=None):
     registered_ids = {r['key']: r['id'] for r in rows}
     selected = by_key.keys() if since is None else changed_keys(by_key, rows, release, since)
     rows = [row for row in rows if row['key'] in selected]

@@ -12,6 +12,16 @@ def export_details(plan, release):
     if release['status'] != 'verified':
         raise ValueError('Detail export requires a replay-verified isolation release')
     candidates, entries = inventory(plan, release)
+    with connect() as conn:
+        if conn.info.dbname != DATABASE or conn.info.host != '127.0.0.1':
+            raise ValueError('Detail export requires the dedicated isolation database')
+        conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+        conn.execute('SET LOCAL ROLE kokusho_anon')
+        yield from anonymous_details(conn, candidates, entries)
+
+
+def anonymous_details(conn, candidates, entries, *, active=None):
+    # The replay can supply verified active rows from this same anonymous snapshot.
     ids = [row['id'] for row in entries]
     indexed = {r['indexed_tail_split']['previous_id'] for r in candidates.values() if 'indexed_tail_split' in r}
     ids.extend(sorted(indexed - set(ids)))
@@ -27,11 +37,16 @@ def export_details(plan, release):
         raise ValueError('A legacy URL is also an active entry ID')
     ids.extend(sorted(aliases))
 
-    with connect() as conn:
-        if conn.info.dbname != DATABASE or conn.info.host != '127.0.0.1':
-            raise ValueError('Detail export requires the dedicated isolation database')
-        conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
-        conn.execute('SET LOCAL ROLE kokusho_anon')
+    if active is not None:
+        if active.keys() != {r['id'] for r in entries}:
+            raise ValueError('Incomplete active detail capture')
+        for identifier in ids[:len(entries)]:
+            detail = active[identifier]
+            if detail['id'] != identifier or 'previous_entry_id' in detail:
+                raise ValueError(f'Wrong anonymous detail for {identifier}')
+            yield dict(id=identifier, actual=detail)
+        ids = ids[len(entries):]
+    if ids:
         requested = conn.execute('''SELECT id, api.get_entry(id, '', 'literal') AS actual
             FROM unnest(%s::text[]) WITH ORDINALITY requested(id, position) ORDER BY position''', (ids,))
         for identifier, response in zip(ids, requested, strict=True):

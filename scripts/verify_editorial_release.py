@@ -8,8 +8,8 @@ from pathlib import Path
 
 from kokusho_etl.storage import load_json, save_immutable
 from scripts.check_editorial_chain import ROOT, release_checks, verify_details
-from scripts.check_editorial_registration_http import check, inventory, rpc
-from scripts.export_editorial_registration_details import export_details
+from scripts.check_editorial_registration_http import check_inventory, inventory, rpc
+from scripts.export_editorial_registration_details import anonymous_details
 from scripts.stage_editorial_registration import run
 
 
@@ -36,12 +36,19 @@ def verify(root, version, since, output, workers):
     if applied['status'] != 'applied' or applied['conflicts']:
         raise ValueError('Expected an applied release without pending conflicts')
     candidates, entries = inventory(plan, applied)
+    responses = None
+
+    def capture(conn, active):
+        nonlocal responses
+        rows = anonymous_details(conn, candidates, entries, active=active)
+        responses = b''.join((json.dumps(row, ensure_ascii=False) + '\n').encode() for row in rows)
+
     with ThreadPoolExecutor(max_workers=1) as pool:
-        http = pool.submit(check, partial(rpc, 3000), plan, applied, workers, since=baseline)
-        replay = run(plan, applied['plan_sha256'], False, replay_only=True)
+        http = pool.submit(check_inventory, partial(rpc, 3000), candidates, entries, applied, workers, since=baseline)
+        replay = run(plan, applied['plan_sha256'], False, replay_only=True, capture=capture)
         release_checks(preview, applied, replay, rehearsal_base)
-        responses = b''.join((json.dumps(row, ensure_ascii=False) + '\n').encode()
-                             for row in export_details(plan, replay))
+        if responses is None:
+            raise ValueError('Missing anonymous detail capture')
         packed = gzip.compress(responses, compresslevel=1, mtime=0)
         del responses
         details = verify_details(packed, candidates, entries, replay, {})
