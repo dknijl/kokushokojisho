@@ -51,8 +51,9 @@ def prepare_source(pid):
                 raise ValueError('Citation mismatch')
     result={'source_id':pid,'source':source,'batch_id':batch_id,'artifact_sha256':batch['files']['fulltext.json']['sha256'],
             'parser_version':VERSION,'parser_sha256':digest(Path('etl/kokusho_etl/structured.py').read_bytes()),'entries':entries,'unresolved':unresolved}
-    identity=digest(canonical(result));path=Path('data/processed/structured')/(identity+'.json')
-    save_immutable(path,canonical(result))
+    payload=canonical(result)
+    identity=digest(payload);path=Path('data/processed/structured')/(identity+'.json')
+    save_immutable(path,payload)
     return result,identity
 
 
@@ -125,7 +126,13 @@ def publish_source(pid,retained=None):
           'modern_entry_count':sum(any(s.get('definition_modern') for s in entry['senses']) for entry in result['entries']),
           'processing_notice':'NDLのPDM資料を機械抽出しています。未校正です。現代語説明のある項目はAIによる説明案で、人による審査は未実施です。国立国会図書館による編集ではありません。'}
         pages={r['page']:r['canvas_id'] for r in conn.execute('SELECT page,canvas_id FROM published.ocr_pages WHERE source_id=%s',(pid,))}
-        old=conn.execute("SELECT lexeme_id FROM published.entry_details WHERE detail->>'publication_status'='provisional' AND detail->'senses'->0->'citations'->0->>'source_id'=%s",(pid,)).fetchall()
+        # Match the coordinate index, then require an actual first sense
+        # citation. Machine-only entries must survive a volume replacement.
+        old=conn.execute("""SELECT lexeme_id FROM published.entry_details
+            WHERE coalesce(detail#>>'{senses,0,citations,0,source_id}',
+                           detail#>>'{machine_extraction,citations,0,source_id}')=%s
+              AND detail->>'publication_status'='provisional'
+              AND detail->'senses'->0->'citations'->0->>'source_id'=%s""",(pid,pid)).fetchall()
         old_ids=[r['lexeme_id'] for r in old]
         conn.execute('DELETE FROM published.entry_details WHERE lexeme_id=ANY(%s)',(old_ids,))
         conn.execute('DELETE FROM published.entry_documents WHERE lexeme_id=ANY(%s)',(old_ids,))

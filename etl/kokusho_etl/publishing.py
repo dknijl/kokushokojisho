@@ -110,33 +110,51 @@ def build_snapshot(conn):
     return {'documents':documents,'details':list(details.values()),'examples':examples,'sources':public_sources}
 
 
+def snapshot_forms(details):
+    for detail in details:
+        forms = [{'text': detail['headword'], 'type': 'headword'}]
+        if detail.get('reading'):
+            forms.append({'text': detail['reading'], 'type': 'reading'})
+        for form in forms + detail['forms']:
+            if 1 <= len(form['text']) <= 32:
+                yield (int(detail['id']), form['text'], form['type'], form.get('conjugation'),
+                       Jsonb(form.get('evidence', {})))
+
+
 def switch_snapshot(conn, snapshot, version):
     # Preserve table/index identities, permissions and PostgREST's schema cache.
     conn.execute('DELETE FROM published.example_documents')
     conn.execute('DELETE FROM published.entry_details')
     conn.execute('DELETE FROM published.entry_documents')
     conn.execute('DELETE FROM published.sources')
-    for row in snapshot['documents']:
-        conn.execute('''INSERT INTO published.entry_documents(lexeme_id,headword,reading,part_of_speech,forms,summary,search_text,sort_key,source_count)
-          VALUES(%(lexeme_id)s,%(headword)s,%(reading)s,%(part_of_speech)s,%(forms)s,%(summary)s,%(search_text)s,%(sort_key)s,%(source_count)s)''',row)
-    for detail in snapshot['details']:
-        conn.execute('INSERT INTO published.entry_details VALUES(%s,%s)',(int(detail['id']),Jsonb(detail)))
-    # Rebuild lookup keys in the same transaction as the public details.
-    for detail in snapshot['details']:
-        forms = [{'text': detail['headword'], 'type': 'headword'}]
-        if detail.get('reading'):
-            forms.append({'text': detail['reading'], 'type': 'reading'})
-        forms += detail['forms']
-        for form in forms:
-            if 1 <= len(form['text']) <= 32:
-                conn.execute('''INSERT INTO published.lookup_forms(lexeme_id,surface,match_key,form_type,conjugation,provenance)
-                  VALUES(%s,%s,published.word_key(%s),%s,%s,%s) ON CONFLICT DO NOTHING''',
-                  (int(detail['id']),form['text'],form['text'],form['type'],form.get('conjugation'),Jsonb(form.get('evidence',{}))))
-    for example in snapshot['examples']:
-        conn.execute('INSERT INTO published.example_documents VALUES(%s,%s,%s,%s,%s)',
-                     (example['example_id'],example['lexeme_id'],example['quote'],example['search_text'],Jsonb(example['detail'])))
-    for source in snapshot['sources']:
-        conn.execute('INSERT INTO published.sources VALUES(%s,%s)',(int(source['id']),Jsonb(source)))
+    with conn.cursor().copy("""COPY published.entry_documents
+            (lexeme_id,headword,reading,part_of_speech,forms,summary,search_text,sort_key,source_count)
+            FROM STDIN""") as stream:
+        for row in snapshot['documents']:
+            stream.write_row((row['lexeme_id'], row['headword'], row['reading'], row['part_of_speech'],
+                              row['forms'], row['summary'], row['search_text'], row['sort_key'], row['source_count']))
+    with conn.cursor().copy('COPY published.entry_details(lexeme_id,detail) FROM STDIN') as stream:
+        for detail in snapshot['details']:
+            stream.write_row((int(detail['id']), Jsonb(detail)))
+    # Keep the original first-wins order when a form repeats the headword.
+    conn.execute("""CREATE TEMP TABLE snapshot_forms (
+        seq bigint, lexeme_id bigint, surface text, form_type text, conjugation text, provenance jsonb
+    ) ON COMMIT DROP""")
+    with conn.cursor().copy('COPY snapshot_forms FROM STDIN') as stream:
+        for seq, form in enumerate(snapshot_forms(snapshot['details'])):
+            stream.write_row((seq, *form))
+    conn.execute("""INSERT INTO published.lookup_forms
+        (lexeme_id,surface,match_key,form_type,conjugation,provenance)
+        SELECT lexeme_id,surface,published.word_key(surface),form_type,conjugation,provenance
+        FROM snapshot_forms ORDER BY seq ON CONFLICT DO NOTHING""")
+    with conn.cursor().copy("""COPY published.example_documents
+            (example_id,lexeme_id,quote,search_text,detail) FROM STDIN""") as stream:
+        for example in snapshot['examples']:
+            stream.write_row((example['example_id'], example['lexeme_id'], example['quote'],
+                              example['search_text'], Jsonb(example['detail'])))
+    with conn.cursor().copy('COPY published.sources(id,detail) FROM STDIN') as stream:
+        for source in snapshot['sources']:
+            stream.write_row((int(source['id']), Jsonb(source)))
     info = {'version':version,'published_at':dt.datetime.now(dt.timezone.utc).isoformat(),'schema_version':1,
             'entry_count':len(snapshot['documents']),'sense_count':sum(len(d['senses']) for d in snapshot['details']),
             'example_count':len(snapshot['examples']),'sources':[s['id'] for s in snapshot['sources']]}

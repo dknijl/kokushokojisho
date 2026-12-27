@@ -98,3 +98,47 @@ class RegistrationChecks(unittest.TestCase):
         fetch.side_effect = [failure(b'invalid query')]
         with self.assertRaisesRegex(RuntimeError, 'invalid query'):
             rpc(3000, 'search_entries', q='夏')
+
+
+class DictionaryRegistrationChecks(unittest.TestCase):
+    def test_duplicate_or_missing_extraction_identity_fails_closed(self):
+        from scripts.check_coordinate_import import selected_rows
+        conn = Mock()
+        row = dict(pid='863016', detail=dict(extraction_id='a'))
+        for keys, rows in [([], []), (['a'], []), (['a', 'a'], [row]), (['a', 'b'], [row, row])]:
+            conn.execute.return_value.fetchall.return_value = rows
+            with self.assertRaises(ValueError):
+                selected_rows(conn, keys)
+
+    @patch('scripts.check_coordinate_import.rpc')
+    def test_homographs_share_search_and_lookup_but_verify_each_detail(self, rpc):
+        from scripts.check_coordinate_import import verify_group
+        entries = {k: dict(id=k, headword='花') for k in ('1', '2')}
+        first = [entries['1']] + [dict(id='other')] * 49
+        rpc.side_effect = [*entries.values(), first, [entries['2']],
+                           dict(candidates=[dict(entry_id='1', headword='花')], truncated=True)]
+        self.assertEqual(verify_group((('863016', '花'), entries)), [('2', '花')])
+        self.assertEqual(rpc.call_args_list[3].kwargs['page_offset'], 50)
+        self.assertEqual(rpc.call_count, 5)
+
+    @patch('scripts.check_coordinate_import.rpc')
+    @patch('scripts.check_coordinate_import.connect')
+    def test_krm_checks_source_key_and_display_heading(self, connect, rpc):
+        from scripts.check_coordinate_import import check
+        detail = dict(id='1', extraction_id='krm:F00001', headword='人', transcription=dict(entry_id='F00001'))
+        conn = connect.return_value.__enter__.return_value
+        conn.execute.return_value.fetchall.return_value = [dict(pid='2586891', detail=detail)]
+        rpc.side_effect = [detail, [detail], dict(candidates=[dict(entry_id='1', headword='人')])]
+        self.assertEqual(check(['krm:F00001'])['verified_entries'], 1)
+        self.assertEqual(rpc.call_args_list[1].kwargs['q'], 'F00001')
+        self.assertEqual(rpc.call_args_list[2].kwargs['q'], 'F00001')
+
+    def test_snapshot_forms_keep_original_order_and_length_filter(self):
+        from kokusho_etl.publishing import snapshot_forms
+        detail = dict(id='7', headword='花', reading='はな', forms=[
+            dict(text='花', type='headword', evidence={'source': 'secondary'}),
+            dict(text='長' * 33, type='variant'), dict(text='', type='variant')])
+        rows = list(snapshot_forms([detail]))
+        self.assertEqual([r[:3] for r in rows], [(7, '花', 'headword'), (7, 'はな', 'reading'), (7, '花', 'headword')])
+        self.assertEqual(rows[0][-1].obj, {})
+        self.assertEqual(rows[-1][-1].obj, {'source': 'secondary'})
