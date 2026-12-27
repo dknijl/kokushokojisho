@@ -5,14 +5,123 @@
 | 担当 | 対象 | コマ範囲・母数 | 状態 |
 |---|---|---|---|
 | Dot | 辞林の原画像校訂と見出しの拾い直し | 863016・80コマ右中段から順次。引き継ぎ時の残り30,986候補 | 処理中 |
-| Codex | 言海の既存校訂記録の検証と隔離DB登録 | 992954・70〜632コマのうち語義未照合だった索引9,012件 | 処理中 |
-| Codex | 育徳財団本節用集の既存校訂記録の検証と隔離DB登録 | 3439535・3〜106コマの保留朱点7,752件。別途登録済みの101コマは除く | 19〜23コマの19候補を照合。10見出し登録・9候補保留 |
+| Codex | 言海の既存校訂記録の検証と隔離DB登録 | 992954・70〜632コマのうち語義未照合だった索引9,012件 | 600〜602コマまでの今回分を照合。次は603〜605コマ |
+| Codex | 育徳財団本節用集の既存校訂記録の検証と隔離DB登録 | 3439535・3〜106コマの保留朱点7,752件。別途登録済みの101コマは除く | 57〜60コマまでの今回分を照合。次は61〜62コマ |
 
 辞林の原画像校訂はDotの記録を集計元とする。担当と範囲を移すときはこの表を更新する。言海は索引ID、節用集はコマと朱点の座標、辞林は候補IDと原画像上の位置で同じ候補を照合する。改訂した記録は元の候補と同じ一件として集計する。
 
 毎時の共有では、7辞書ごとに原画像照合・検索登録・保留・残件を示す。確定できる候補総数を分母とし、指定版の見出し総数が不明な辞書はその旨を記載する。検索登録の件数は公開DBと隔離DBを明示する。[資料別の公開登録状況](dictionary-status.md)
 
 節用集52コマの候補 `3439535_52_marker_3660_892_48_28` は原字を再保留し、隔離DBから取り下げた。初回v90の公開反映に含まれた公開ID `1106844260779776126` はDotが取り下げ、匿名APIの検索・詳細応答で反映を確認した。「木槿」直後の「槿」`402934345573832961` は登録を維持する。取り下げ対象の詳細SHA-256は `3563e75dad379aedf373634f2c75dbf4c7689dcef9b27e529b916afe793bd49f`。隔離側は対象の詳細・検索文書・検索語形を保存した。 [再保留の原画像範囲と初回判定](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-setsuyo-glyph-reopened-v90-fix.json) [公開側の照合記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-public-setsuyo-52-withdrawal-v91.json) [隔離DBの取り下げ記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-applied-v90-fix.json)
+
+## 2026年12月27日 18:52 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,499／9,012 | 3,278 | 5,513 |
+| 育徳財団本節用集 | 5,804／7,752 | 5,722 | 1,054 |
+
+v140で言海595〜599コマの33項目36語義と節用集53〜56コマの10見出しを隔離登録し、28候補を保留した。節用集の「右兵衛尉」は、原表記「―尉」と親見出し「右兵衛」の両方を出典に結んだ。匿名検索49照会と詳細10,448件を検証した。[出典と検索の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v140.json)
+
+v141で言海600〜602コマの31項目32語義と節用集57〜60コマの「暖簾」「廻廊」「茱萸」「掛落」「誤」を隔離登録し、37候補を保留した。`scripts/verify-editorial 141 --since 140` で匿名検索47照会と詳細10,484件を確認した。前版の10,448件はすべて一致し、辞書画面の表示エラーは0件だった。[登録と検索の検証記録](evidence/editorial-registration-20261226.json)
+
+## 2026年12月27日 18:33 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,435／9,012 | 3,278 | 5,577 |
+| 育徳財団本節用集 | 5,789／7,752 | 5,722 | 1,069 |
+
+v138で言海28項目31語義、節用集4見出しを隔離登録した。言海の保留「百」「百箇」「文籍」は、語義番号・用例の終端・本文を拡大原画像で確認した。節用集52コマの「工部」「尚書」の2枠は、既存「木工頭」の注記と一致したため独立見出しの対象から除外した。26候補は字形などの理由で保留した。匿名検索39照会と全10,384件の詳細を検証し、前版10,352件は一致した。 [v138の出典と検索](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v138.json)
+
+v139で言海591〜595コマの旧OCR7件を14項目18語義に分けた。「休」は自動詞と他動詞を区別し、「彌帆」と「八百」は同音の別項とした。「山瀨」に紛れた「バウフウ」は「山芹」の防風の傍訓として保持した。旧引用42箇所、旧語義8件、検索文書・語形を旧IDとともに保存し、出典と転送先を確認した。匿名検索22照会、詳細10,405件、前版との一致10,384件。画面表示の失敗は0件。 [旧引用と検索の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v139.json) [公開反映用の7組](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-partition-queue-v139.json)
+
+## 2026年12月27日 18:16 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,393／9,012 | 3,278 | 5,619 |
+| 育徳財団本節用集 | 5,785／7,752 | 5,722 | 1,075 |
+
+v137で言海31項目34語義、節用集6見出しを原画像座標付きで追加し、27候補の保留理由を記録した。言海「屋久杉」は590コマ末の「幹、」から591コマ冒頭の「葉、」へ続き、サツマスギを挙げる本文末まで両コマの出典を保存した。節用集は「輔車」「銅」「継」「攫」「鴉」「憫」を確認した。
+
+`scripts/verify-editorial 137 --since 136` で匿名検索48照会と全10,352件の詳細を確認した。前版の10,315件は一致し、辞書画面の表示エラーは0件。 [出典と検索の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v137.json)
+
+辞林は262コマ左頁まで7,788／32,639候補を原画像と照合した。262コマ左頁の訂正6件を元記録と照合し、うち新たに保留になった4件を一回ずつ数えた。Dotが公開した15見出しの出典・匿名検索を確認した。訂正対象6件は今回の公開15見出しに含まれない。 [辞林の公開照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-public-jirin-15-headings-confirmed-20261227-1810.json) [訂正記録の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-jirin-262-amendments-audit-20261227.json)
+
+## 2026年12月27日 18:09 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,362／9,012 | 3,278 | 5,650 |
+| 育徳財団本節用集 | 5,779／7,752 | 5,722 | 1,081 |
+
+v136で言海585〜588コマの22項目23語義を隔離登録した。「股」と「百」は同じ読みの別項で、「百」は語義番号と用例の境界を保留した。「物忘」の遺忘・健忘を原画像の各列に結び、「百日」は日数と祝いの二義を分けた。節用集44〜45コマでは「唆」「賊」「蜆」「聳」を原画像座標付きで追加した。言海と節用集の29候補は保留理由を記録した。
+
+`scripts/verify-editorial 136 --since 135` で匿名検索37照会と全10,315件の詳細を9秒で照合した。前版の10,289件は一致し、辞書画面の表示エラーは0件。 [原文・出典・検索の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v136.json) [公開側の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-cohort-v136.json)
+
+## 2026年12月27日 18:00 JST
+
+7辞書の照合済み・公開登録・保留・残件を集計した。辞林は261コマ左まで7,778／32,639候補を照合済み。言海・節用集の隔離DBはv135までの検証を反映。 [18時の7辞書進捗](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261227-1800.md)
+
+## 2026年12月27日 17:58 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,340／9,012 | 3,278 | 5,672 |
+| 育徳財団本節用集 | 5,775／7,752 | 5,722 | 1,085 |
+
+v134で言海582〜584コマの18項目20語義を隔離登録した。「夢想」と「元金」の二義を分け、「望潮」の用例を閉じ括弧まで出典に結んだ。「木犀」「本立」は本文または用例の未確定字を保留。匿名検索22照会と全10,281件の詳細を確認した。 [言海の原文語義・検索](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v134.json)
+
+v135で節用集40〜43コマの「手繦」「醬」「大槩」「摺」「爛」「碎」「剽」「續隨子」を隔離登録し、残る33候補の保留理由を記録した。 `scripts/verify-editorial 135 --since 134` は匿名検索8照会と全10,289件の詳細を検証し、前版の10,281件は一致した。v134とv135とも画面表示の失敗0件。 [節用集の出典と検索](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v135.json) [公開側の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-cohort-v135.json)
+
+v128以降の累計は言海62項目69語義、節用集43見出し。v127の詳細10,182件はすべてv135と一致した。旧2 IDは匿名APIと辞書画面から確認した。 [v128〜135の照合記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-progress-v128-v135-20261227.json)
+
+## 2026年12月27日 17:50 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,322／9,012 | 3,278 | 5,690 |
+| 育徳財団本節用集 | 5,767／7,752 | 5,722 | 1,093 |
+
+v132で言海579〜581コマの20項目21語義を隔離登録した。「召物」「食物」の併記を両方の出典で保持し、貴人の飲食衣服と衣服の敬称の二義を分けた。「目安方」は隣列に続く本文末まで出典をつないだ。残る4候補は字形や語源注の範囲を保留した。 `scripts/verify-editorial 132 --since 131` で匿名検索27照会と全10,253件の詳細を検証した。前版の10,233件は一致。 [言海の原文・出典・検索](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v132.json)
+
+v133で節用集35〜37コマの「紙」「兜」「間絹」「嚼」「嚙」「奸」「旁」「拷」「餝」「葉」を隔離登録した。35〜39コマの残る46候補には保留理由を記録した。 `scripts/verify-editorial 133 --since 132` は匿名検索10照会と全10,263件の詳細を検証し、前版の10,253件は一致。v132とv133は画面表示の失敗0件。 [節用集の出典と検索](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v133.json) [公開側の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-cohort-v133.json)
+
+辞林は260コマ左頁まで7,767／32,639候補を原画像と照合し、照合残は24,872件。公開側で新規25見出しの出典と検索を確認し、その25見出しに含まれる5項目への原文語義追補を照合した。語義追補は見出しの増分に含めていない。 [25見出しの公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-public-jirin-25-headings-confirmed-20261227-1737.json) [5語義の公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-public-jirin-5-senses-confirmed-20261227-1746.json)
+
+## 2026年12月27日 17:38 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,302／9,012 | 3,278 | 5,710 |
+| 育徳財団本節用集 | 5,757／7,752 | 5,722 | 1,103 |
+
+v130で言海577〜578コマの21項目25語義を隔離登録した。器具と判断を表す二つの「めがね」は別IDで収録し、「名匠」「命數」「名簿」「妻子」はそれぞれ二義を分けた。「目方」の別表記は一字を保留。 `scripts/verify-editorial 130 --since 129` は匿名検索28照会と全10,217件の詳細を検証し、前版の10,196件は一致した。 [原文と検索の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v130.json)
+
+v131で節用集30〜34コマの16見出しを隔離登録した。33コマの「―助」「―允」は「掃部助」「掃部允」で引け、原表記・親見出し「掃部」・朱点の座標が残ることを確認した。朱引きの扱いや字形を決められない54候補を保留した。 `scripts/verify-editorial 131 --since 130` で匿名検索16照会と全10,233件の詳細を検証し、前版の10,217件は一致した。v130、v131とも画面表示の失敗は0件。公開反映待ちは言海24項目と節用集35見出し。 [原表記と匿名検索](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v131.json) [公開側の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-cohort-v131.json)
+
+辞林は259コマ左頁まで7,724／32,639候補を原画像と照合した。Dotが追補した「後架」「口氣」「工錢」「公選」「公德」「紅暾」の6語義は、版面の根拠となる原OCRの位置、既存語形、匿名検索を照合した。 [辞林の6語義の公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-public-jirin-6-senses-confirmed-20261227-1727.json)
+
+## 2026年12月27日 17:26 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,281／9,012 | 3,278 | 5,731 |
+| 育徳財団本節用集 | 5,741／7,752 | 5,722 | 1,119 |
+
+v129で言海560コマの「御鬮」「御首」「御髮」を隔離登録した。「御鬮」に混入していた「首」「頭」の傍訓を「御首」に戻し、二つの「みぐし」は語義と用例の範囲を分けた。旧2 IDの詳細・検索文書・語形を保存し、旧引用11箇所と旧IDからの検索先を照合した。公開側の旧記録も照合済みで、公開反映の際は傍訓を共有する2組をまとめて扱う。 `scripts/verify-editorial 129 --since 128` で全10,196件の詳細と匿名検索6照会を検証した。前版の10,191件は一致し、画面表示の失敗は0件。 [原画像の判定](/Users/dkc/Sites/Src/kojimaru/.runtime/scan-review/codex-review-v128-genkai-p560-20261227.json) [旧引用と検索の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-reference-search-v129.json) [公開反映用の引き継ぎ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-partition-queue-v129.json)
+
+辞林は258コマ左頁まで7,694／32,639候補を原画像と照合した。公開34,196見出しに含まれるDotの新規48見出しと、既存項目に追補された短い原文語義44件・語義抜粋33件を、公開側の詳細・原OCRの位置・匿名権限の検索で照合した。図版だけで保留した候補や後続の語義・用例は引き続き校訂する。 [辞林の公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-public-jirin-125-confirmed-20261227-1717.json)
+
+## 2026年12月27日 17:18 JST
+
+| 対象 | 隔離DBの登録済み／対象 | 公開反映を確認した内数 | 隔離DBの登録残 |
+|---|---:|---:|---:|
+| 言海 | 3,278／9,012 | 3,278 | 5,734 |
+| 育徳財団本節用集 | 5,741／7,752 | 5,722 | 1,119 |
+
+v128で節用集24〜29コマから「輪補繪」「莞」「拔」「墥」「嗚呼物」「杖」「進膳折敷」「頷」「覆」を原画像の朱点と座標付きで隔離登録した。34候補は原字、朱引きの扱い、注記との境界などの理由を記録して保留した。 `scripts/verify-editorial 128 --since 127` で9見出しを匿名検索し、全10,191件の詳細を確認した。前版の10,182件は一致し、画面表示の失敗は0件。公開DBの登録済み9,000項目と前項32件は隔離側と一致し、節用集19見出しが公開反映待ち。 [原画像の判定](/Users/dkc/Sites/Src/kojimaru/.runtime/scan-review/codex-review-v127-setsuyo-p24-p29-20261227.json) [登録後の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-combined-verification-v128.json) [公開側の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-registration-public-cohort-v128.json)
 
 ## 2026年12月27日 17:04 JST
 
