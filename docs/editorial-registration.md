@@ -1,0 +1,22 @@
+# 隔離登録の再実行
+
+Pillowを使える既存のOCR環境で `scripts.prepare_editorial_registration` を実行する。Dotの原画像切り出しの所在を `--dot`、判定表の保存先を `--output` で渡す。判定表には16,764候補それぞれの出典・保留理由を記録する。
+
+`scripts.stage_editorial_registration` は辞書DBを複製したネットワーク隔離コンテナ内の `kojimaru_editorial_qa` に接続する。判定表と `--sha256` を渡して競合を確認し、`--apply` で登録と検証を1トランザクションで行う。追補には直前の登録・詳細のハッシュが必要で、傍訓のv31はv29、語義・注記のv32はv31までの隔離登録を前提とする。同じ判定表で再実行すると、登録済みの項目と出典を照合する。`scripts.check_editorial_registration_http` には判定表とDBの登録記録を渡し、同じコンテナのネットワーク内にあるPostgRESTへ匿名検索を実行する。今回の全件確認も `--workers 1` で実行した。
+
+既存の「六親」の追補は、原本の2列を検証した証拠と今回の判定表を scripts.stage_setsuyo_baseline_annotation に渡して再実行できる。原本確認は Pillow のある環境で --verify-images を実行し、保存した確認結果のSHA-256を指定して隔離DBへ取り込む。判定表の7,752候補とは別に既存IDの更新を照合する。
+
+## 追補時の匿名検索を差分に絞る
+
+隔離DBで前回の匿名検索が成功していれば、`--since` に前回の判定表とDBの登録記録を渡す。たとえば、隔離APIに接続できるETL環境でv96からv97への変更を確認するには、次のように実行する。
+
+```sh
+base=.runtime/dictionary-editorial-20261220/codex-registration
+python -m scripts.check_editorial_registration_http \
+  "$base-plan-v97.jsonl" "$base-replayed-v97.json" \
+  --since "$base-plan-v96.jsonl" "$base-replayed-v96.json" --workers 1
+```
+
+新規登録、判定表や詳細が変わった項目、分割を共有する項目を照合し、新たな取り下げ・見出し対象外の候補が非表示かも確認する。出力の `scope` が `changes` のとき、`expected_entries` と `found_entries` は今回の検証対象だけを数える。`total_entries` は登録総数。変更のない項目の検索結果に生じた退行は検出できない。初回や検索仕様の変更後、全件の検証記録を作るときは `--since` を省く。
+
+DB登録前後の照合では同一トランザクション内で PostgreSQL の行バージョンを比較する。対象外の既存行は同じ内容で上書きしても変更として扱う。

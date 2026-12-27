@@ -1884,13 +1884,20 @@ def verified_legacy_forms(old, forms, detail, audit):
     """Account for every archived surface and the provenance of inflections."""
     expected = {(old[k],k):(None,{'artifact_id':old['artifact_id']}) for k in ('headword','reading')}
     if old.get('forms'):
-        if 'draft_transfer' not in audit:
+        paradigm = audit.get('retained_paradigm', {})
+        retained_paradigm = (audit.get('method') == 'image_verified_same_printed_entry'
+                            and audit.get('definition_only') is True and bool(paradigm)
+                            and ('old_box_slice' in audit or 'printed_quote' in paradigm))
+        if not retained_paradigm and 'draft_transfer' not in audit:
             return False
         for form in old['forms']:
-            if form['type'] != 'inflected' or not any(
+            if form['type'] != 'inflected':
+                return False
+            linked = form in detail['forms'] if retained_paradigm else any(
                     f['type'] == 'inflected' and f['text'] == form['text']
                     and f.get('derivation',{}).get('printed_ending') == form['evidence']['printed_ending']
-                    for f in detail['forms']):
+                    for f in detail['forms'])
+            if not linked:
                 return False
             expected[form['text'],form['type']] = form['conjugation'],form['evidence']
     return len(forms) == len(expected) and expected == {

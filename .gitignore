@@ -17,6 +17,10 @@ frontend/test-results-lx/
 frontend/playwright-report/
 .runtime/
 tests/
+!/etl/tests/
+/etl/tests/*
+!/etl/tests/test_editorial_registration.py
+!/etl/tests/test_registration_checks.py
 
 /frontend/unidic/*
 !/frontend/unidic/empty.json
