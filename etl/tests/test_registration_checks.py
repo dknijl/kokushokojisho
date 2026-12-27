@@ -205,6 +205,28 @@ class EditorialEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release_checks(preview, applied, dict(replay, checked_legacy_archives=1))
 
+    def test_application_after_registration_rehearsal(self):
+        from scripts.check_editorial_chain import release_checks
+        retained = [dict(id='12', key='earlier', detail_sha256='unchanged')]
+        baseline = dict(status='verified', plan_sha256='previous', conflicts={},
+                        registered=retained, excluded_non_headwords=3)
+        applied = dict(status='applied', plan_sha256='next', conflicts={},
+                       registered=self.rows, retained=retained, excluded_non_headwords=4,
+                       redirects={}, enriched=[], withdrawn=[], indexed_tail_archives={})
+        rehearsal = dict(status='rolled_back', plan_sha256='next', baseline='previous',
+                         scope='anonymous SQL in isolation transaction', written=1,
+                         verified=1, excluded=1, queries=1)
+        for trial in (rehearsal, dict(rehearsal, registered=self.rows)):
+            release_checks(trial, applied, dict(applied, status='verified'), baseline)
+        for wrong in (dict(rehearsal, baseline='other'), dict(rehearsal, plan_sha256='other'),
+                      dict(rehearsal, verified=0), dict(rehearsal, excluded=0),
+                      dict(rehearsal, registered=[])):
+            with self.assertRaises(ValueError):
+                release_checks(wrong, applied, dict(applied, status='verified'), baseline)
+        for wrong in (dict(applied, retained=[]), dict(applied, redirects={'11': '18'})):
+            with self.assertRaises(ValueError):
+                release_checks(rehearsal, wrong, dict(wrong, status='verified'), baseline)
+
     @patch('scripts.verify_editorial_release.run')
     def test_live_verification_rejects_future_baseline(self, run):
         from scripts.verify_editorial_release import verify

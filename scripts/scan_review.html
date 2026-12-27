@@ -44,7 +44,7 @@ footer{border-top:1px solid var(--line);border-bottom:0}footer button{flex:1;pad
 <button id="restore">読込</button><input type="file" id="upload" hidden accept=".json"><button id="download">判定を書き出す ↓</button></header>
 <main>
 <aside><div><select id="book" aria-label="辞書"></select><div class="row"><input type="number" id="page" min="1" placeholder="コマ" aria-label="コマ番号"><select id="filter" aria-label="状態"><option value="">全候補</option><option value="new">未判定</option><option value="hold">保留</option><option value="done">判定済</option></select></div>
-<select id="overlap" aria-label="出典の重なり"><option value="">出典の重なり・すべて</option><option value="clear">重複候補なし</option><option value="prior">重複候補あり</option></select><select id="aiFilter" aria-label="AI校訂" hidden><option value="">AI校訂・すべて</option><option value="hold">AI保留のみ</option><option value="partial">保留中・部分校訂あり</option><option value="ready">判定済み・未登録</option><option value="paired">UniDic 表記・読み対応</option></select><select id="ocrFilter" aria-label="原画像とOCRの照合" hidden><option value="">画像照合・すべて</option><option value="attention">文字差・判読注意のみ</option><option value="conflict">再読2種が同じ異読</option><option value="gap">欠字あり</option><option value="uncertain">再読が不一致</option><option value="missing">照合不可・画質注意</option><option value="same">全欄で文字が一致</option></select><input id="query" type="search" placeholder="語・読み・IDで絞り込み"><div class="row"><small class="grow" id="total"></small><button id="back">←</button><button id="forward">→</button></div></div><div id="list"></div></aside>
+<select id="overlap" aria-label="出典の重なり"><option value="">出典の重なり・すべて</option><option value="clear">重複候補なし</option><option value="prior">重複候補あり</option></select><select id="dictionaryFilter" aria-label="辞書照合" hidden><option value="">辞書照合・すべて</option><option value="aligned">言海・抜粋全文と一致</option><option value="linked">別資料と一致・UniDic 語彙素が一つ</option><option value="other">別資料と表記・読み一致</option><option value="pending">語彙素未同定</option></select><select id="aiFilter" aria-label="AI校訂" hidden><option value="">AI校訂・すべて</option><option value="hold">AI保留のみ</option><option value="partial">保留中・部分校訂あり</option><option value="ready">判定済み・未登録</option><option value="paired">UniDic 表記・読み対応</option></select><select id="ocrFilter" aria-label="原画像とOCRの照合" hidden><option value="">画像照合・すべて</option><option value="attention">文字差・判読注意のみ</option><option value="conflict">再読2種が同じ異読</option><option value="gap">欠字あり</option><option value="uncertain">再読が不一致</option><option value="missing">照合不可・画質注意</option><option value="same">全欄で文字が一致</option></select><input id="query" type="search" placeholder="語・読み・IDで絞り込み"><div class="row"><small class="grow" id="total"></small><button id="back">←</button><button id="forward">→</button></div></div><div id="list"></div></aside>
 <section><div class="tools"><b id="where" class="grow"></b><button id="batchBtn" hidden>候補一覧</button><button id="galleryBtn">同じコマ</button><button id="spread">続き</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="focusBtn">対象</button><button id="fit">全体</button></div>
 <div id="stage"><canvas id="view"></canvas><div id="pager" class="row" hidden><button id="older">← 前の48件</button><span id="range"></span><button id="newer">次の48件 →</button></div><div id="gallery" hidden></div><div id="message"></div></div>
 <div id="caption" class="small"></div></section>
@@ -80,8 +80,12 @@ function persist(){
 function fillList(keep){
  const q=$('query').value.trim(), status=$('filter').value, p=Number($('page').value);
  const mode=$('overlap').value,filter=$('ocrFilter').value;
- const ai=$('aiFilter').value;
+ const ai=$('aiFilter').value, dictionary=$('dictionaryFilter').value;
  function match(x){
+  if(dictionary==='aligned'&&!x.aligned)return false;
+  if(dictionary==='linked'&&!x.lemma_link)return false;
+  if(dictionary==='other'&&!x.related?.length)return false;
+  if(dictionary==='pending'&&x.lemma_link)return false;
   if(ai==='paired'&&!x.unidic?.paired)return false;
   if(ai==='ready'&&x.ai?.action==='hold')return false;
   if((ai==='hold'||ai==='partial')&&x.ai?.action!=='hold')return false;
@@ -113,7 +117,23 @@ function fragment(page,box,role){
  const a=line(page,box);return {page,box,role,sha:meta(page).sha,xyxy:a.slice(0,4),ocr:a[4],quote:a[4]}
 }
 function showAI(x){
- const root=$('aiStatus');root.replaceChildren();if(!x.ai)return;
+ const root=$('aiStatus');root.replaceChildren();
+ if(x.aligned){
+  const a=x.aligned;
+  const details=el('details','');
+  details.append(el('summary','抜粋全文と一致　本文 '+a.quotes.length+' 欄・原画像で要確認'));
+  a.quotes.forEach((q,i)=>details.append(el('div','語義案 '+a.roles[i]+'　'+q),el('small','OCR 3通りのうち '+a.support[i]+' 通りが一致')));
+  root.append(details)
+ }
+ if(x.related?.length){
+  const links=el('details','');
+  links.append(el('summary','別資料と表記・読み一致　'+x.related.length+' 件'));
+  for(const [word,id,pid,reading] of x.related)
+   links.append(el('small',(data.titles[pid]||'資料 '+pid)+'　'+word+'（'+reading+'） 項目 '+id));
+  if(x.lemma_link)root.append(el('b','語彙素ID '+x.lemma_link+'　語義・原字は要確認'));
+  root.append(links)
+ }
+ if(x.ai){
  const a=x.ai,values=Object.values(a.edits);
  root.append(el('b',a.action==='hold'?'AI保留　'+values.length+' 欄を校訂':a.action==='non_headword'?'AI判定・注記などの朱点':'AI判定・登録候補'));
  if(a.reasons.length)root.append(el('div',a.reasons.join(' ／ ')));
@@ -121,6 +141,7 @@ function showAI(x){
   const changes=el('details','');changes.append(el('summary','訂正前と校訂案'));
   for(const e of values)changes.append(el('div',e.before+' → '+e.after),el('small',e.basis));
   root.append(changes)
+ }
  }
  if(x.unidic){
   const u=x.unidic.sample;
@@ -131,7 +152,7 @@ function showAI(x){
    el('small',u.editions.join(' / ')),
    el('small','歴史系 UniDic 2026.12 ・ 国立国語研究所「通時コーパス」プロジェクト・小木曽智信 ／ CC BY-NC-SA 4.0 ／ 国書古辞書が照合用に抽出'));
   root.append(details)
- }else root.append(el('small','UniDic の該当表記なし'));
+ }else if('unidic' in x)root.append(el('small','UniDic の該当表記なし'));
 }
 function initial(x){
  const a=x.focus,m=meta(x.page);
@@ -479,7 +500,7 @@ $('upload').onchange=async()=>{try{
 }catch(e){error(e.message)}finally{$('upload').value=''}};
 function overlapFilter(){$('overlap').hidden=!data.items.some(x=>x.pid===$('book').value&&x.overlaps);$('overlap').value=''}
 $('book').onchange=()=>{$('ocrFilter').value='';overlapFilter();$('page').value=$('query').value='';fillList()};
-for(const id of ['page','query','filter','overlap','ocrFilter','aiFilter'])$(id).oninput=()=>fillList();
+for(const id of ['page','query','filter','overlap','ocrFilter','aiFilter','dictionaryFilter'])$(id).oninput=()=>fillList();
 window.onkeydown=e=>{
  if(e.isComposing||!item)return;
  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save(false);return}
@@ -495,6 +516,8 @@ for(const pid of new Set(data.items.map(x=>x.pid)))$('book').add(new Option(data
 try{restore(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{alert('保存済みの記録を読み込めませんでした')}
 $('ocrFilter').hidden=!data.ocr;$('aiFilter').hidden=!data.ocr?.auto;
 const params=new URLSearchParams(location.hash.slice(1));
+$('dictionaryFilter').hidden=!data.items.some(x=>'related' in x);
+$('dictionaryFilter').value=params.get('dictionary')||'';
 if(data.ocr?.auto)$('aiFilter').value=params.get('ai')||'hold';
 if(data.ocr)$('ocrFilter').value=params.get('check')||'';
 if(data.titles[params.get('pid')])$('book').value=params.get('pid');

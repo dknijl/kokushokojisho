@@ -8,18 +8,43 @@ from pathlib import Path
 
 from kokusho_etl.storage import canonical, digest
 from scripts.check_editorial_registration_http import compare_inventories, inventory
+from scripts.stage_editorial_registration import release_entries
 
 ROOT = Path('.runtime/dictionary-editorial-20261220')
 
 
-def release_checks(preview, applied, replay):
-    if (preview['status'], applied['status'], replay['status']) != ('preview', 'applied', 'verified'):
+def release_checks(preview, applied, replay, baseline=None):
+    if (applied['status'], replay['status']) != ('applied', 'verified'):
         raise ValueError('Missing preview, application or replay')
-    if (dict(applied, status='verified') != replay or replay['conflicts']
-            or any(applied.get(k) != v for k, v in preview.items() if k != 'status')
+    if dict(applied, status='verified') != replay or replay['conflicts']:
+        raise ValueError('Application and replay differ')
+    if preview['status'] == 'rolled_back':
+        rehearsal_checks(preview, applied, baseline)
+        return
+    if preview['status'] != 'preview':
+        raise ValueError('Missing preview, application or replay')
+    if (any(applied.get(k) != v for k, v in preview.items() if k != 'status')
             or set(applied) - set(preview) != {
                 'checked_legacy_archives', 'checked_indexed_tail_splits', 'unregistered_checks'}):
         raise ValueError('Registration decisions differ between preview, application and replay')
+
+
+def rehearsal_checks(rehearsal, applied, baseline):
+    baseline_bound = (baseline is not None and baseline['status'] == 'verified' and not baseline['conflicts']
+                      and rehearsal['baseline'] == baseline['plan_sha256'])
+    if not baseline_bound or rehearsal['plan_sha256'] != applied['plan_sha256']:
+        raise ValueError('Registration rehearsal differs from the applied plan or verified baseline')
+    additions = len(applied['registered'])
+    exclusions = applied['excluded_non_headwords'] - baseline['excluded_non_headwords']
+    if (rehearsal['scope'] != 'anonymous SQL in isolation transaction'
+            or rehearsal['written'] != additions or rehearsal['verified'] != additions
+            or rehearsal['excluded'] != exclusions or exclusions < 0
+            or (additions and rehearsal['queries'] <= 0)
+            or any(applied[field] for field in ('redirects', 'enriched', 'withdrawn', 'indexed_tail_archives'))
+            or sorted(applied['retained'], key=lambda row: row['id']) !=
+               sorted(release_entries(baseline), key=lambda row: row['id'])
+            or ('registered' in rehearsal and rehearsal['registered'] != applied['registered'])):
+        raise ValueError('Registration rehearsal differs from the applied additions')
 
 
 def check_search(report, release, previous, candidates, rows, selected):
@@ -122,7 +147,11 @@ def audit(root, anchor, target):
             return json.loads(data) if extension == 'json' else data
 
         release = read('replayed')
-        release_checks(read('preview'), read('applied'), release)
+        preview = read('preview')
+        baseline = None
+        if preview['status'] == 'rolled_back':
+            baseline = json.loads((root / f'codex-registration-replayed-v{version - 1}.json').read_bytes())
+        release_checks(preview, read('applied'), release, baseline)
         candidates, entries = inventory(read('plan', 'jsonl'), release)
         if Counter(row['dictionary'] for row in candidates.values()) != release['reviewed']:
             raise ValueError(f'Candidate count differs at v{version}')

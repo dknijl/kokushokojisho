@@ -493,11 +493,11 @@
                       >{String(i + 1).padStart(2, "0")}</span
                     >
                     <h2>{sense.extraction_status === 'structured_import' ? '原辞書の注文（翻刻）' : '現代語の説明'}</h2>
-                    <span class="tag">{sense.extraction_status === 'structured_import' ? (entry.transcription ? 'KRM翻刻' : '公開翻刻') : sense.review_status === "human_verified" ? "人手確認済み" : "機械抽出・未校正"}</span>
+                    <span class="tag">{sense.extraction_status === 'structured_import' ? (entry.transcription ? 'KRM翻刻' : '公開翻刻') : sense.review_status === "human_verified" ? "人手確認済み" : entry.machine_extraction?.engine === 'editorial-registration' ? '暫定登録' : "機械抽出・未校正"}</span>
                   </div>
                   {#if sense.extraction_status !== 'structured_import'}<p class="definition"><Highlight text={sense.definition_modern || "現代語の説明は未作成です。下の原辞書の語義をご覧ください。"} positions={sense.modern_highlights} /></p>
                   <p class="processing">
-                    {sense.modernization_status === "reviewed" ? "人による審査済みの説明です。" : sense.modernization_status === "ai_draft" ? "AIによる現代語の説明案です。人による審査は未実施です。" : entry.machine_extraction?.image_reference ? "原画像からのAI補正翻刻を機械抽出しました。未校正です。" : "見出し語と語義はOCRから機械抽出しています。読み順や項目の区切りに誤りを含む可能性があります。"}
+                    {sense.modernization_status === "reviewed" ? "人による審査済みの説明です。" : sense.modernization_status === "ai_draft" ? "AIによる現代語の説明案です。人による審査は未実施です。" : entry.machine_extraction?.engine === 'editorial-registration' ? "校訂記録と原本の出典を照合しています。" : entry.machine_extraction?.image_reference ? "原画像からのAI補正翻刻を機械抽出しました。未校正です。" : "見出し語と語義はOCRから機械抽出しています。読み順や項目の区切りに誤りを含む可能性があります。"}
                   </p>{/if}
                   <div class="original">
                     <h3>{sense.extraction_status === 'structured_import' ? sense.source_label : '原辞書の語義'}</h3>

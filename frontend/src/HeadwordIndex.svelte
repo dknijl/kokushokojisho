@@ -4,7 +4,8 @@
 </script>
 <section class="headword-index" aria-label="国語研の見出し索引">
  <p><span class="tag">見出し索引</span> <strong>{index.entry_id}</strong> · 底本 {index.location}</p>
- {#if index.definition_status==='unlinked'}<p>語義未照合。この索引には語義が含まれていません。原典の記述を確認してください。</p>
+ {#if machine?.engine==='editorial-registration' && machine.definition_status==='extracted'}<p>校訂記録と原本の出典を照合した語義を掲載しています。</p>
+ {:else if index.definition_status==='unlinked'}<p>語義未照合。この索引には語義が含まれていません。原典の記述を確認してください。</p>
  {:else if machine?.index_binding?.policy==='same_tier_image_order_pair_v1'}
   <p>同じ見出しの2項目を原画像の掲載順と索引順で区別しています（未校正）。</p>
  {:else if machine?.image_reference}<p>見出し・読み・品詞を原画像の翻刻と照合しました（未校正）。</p>

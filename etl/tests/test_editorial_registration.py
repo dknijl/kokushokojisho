@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 from kokusho_etl.storage import canonical, digest
 from scripts.prepare_editorial_registration import (
     SETSUYO_NON_HEADWORD, follow_genkai_receipts, genkai_inflected_reference, genkai_named_reference,
-    genkai_next_reference, genkai_previous_reference, genkai_relocated_definition,
+    genkai_next_reference, genkai_partition_page_marks, genkai_previous_reference, genkai_relocated_definition,
     genkai_reviewed_glyph, genkai_scan_fields, genkai_senses, genkai_senses_and_quotations,
     image_genkai_fields, newest_setsuyo, review_region, setsuyo_adjudicated_marker, setsuyo_bound_citation,
     setsuyo_heading_bounds, setsuyo_image_statement,
@@ -15,8 +15,9 @@ from scripts.prepare_editorial_registration import (
 )
 from scripts.stage_setsuyo_baseline_annotation import add_annotation, check_unmarked_columns
 from scripts.stage_editorial_registration import (
-    comparable_genkai_legacy_text, contains_legacy_source, genkai_archived_inflections, genkai_definition_only_archive,
-    genkai_image_note_update, genkai_indexed_peer, genkai_peer_ruby_matches, genkai_quote_update, genkai_sense_source_matches,
+    comparable_genkai_legacy_text, contains_legacy_source, genkai_archived_inflections, genkai_citation_frame_update, genkai_definition_only_archive,
+    genkai_image_note_update, genkai_indexed_peer, genkai_peer_has_corrected_source, genkai_peer_ruby_matches,
+    genkai_partition_order, genkai_quote_update, genkai_sense_source_matches,
     genkai_sense_transfers,
     indexed_tail_lookup_forms_match,
     indexed_tail_transfer, legacy_citations_match, make_item, prepare_legacy_partitions,
@@ -28,6 +29,76 @@ from scripts.stage_editorial_registration import (
 
 
 class EditorialRegistrationTests(unittest.TestCase):
+    def test_genkai_corrected_neighbour_can_own_an_exact_variant_citation(self):
+        source = dict(page=306, source_id='992954', source_url='page-306')
+        span = dict(char_start=1950, char_end=1953, raw_text='夏枯草')
+        relative = dict(source, ocr_ranges=[span])
+        old = dict(source, span_start=1950, span_end=1953, quote='夏枯草')
+        receipt = dict(corrected_legacy_ocr=dict(previous_id='old-neighbour'))
+        extracted = dict(editorial_receipt=receipt, fields=[dict(name='variants', values=[dict(citations=[relative])])])
+        entry = dict(senses=[], machine_extraction=extracted)
+        peer = dict(corrected_legacy_previous_id='old-neighbour')
+        self.assertTrue(genkai_peer_has_corrected_source(entry, peer, [old]))
+        self.assertFalse(genkai_peer_has_corrected_source(entry, peer, [dict(old, span_start=1951)]))
+        extracted['fields'][0]['name'] = 'citations'
+        self.assertFalse(genkai_peer_has_corrected_source(entry, peer, [old]))
+
+    def test_genkai_partition_neighbour_must_own_the_exact_cited_source(self):
+        key = 'GENKAI:019230'
+        coords = dict(page=335, source_id='992954', source_url='page-335')
+        span = dict(char_start=1750, char_end=1754, raw_text='薄ク織ル')
+        peer = dict(index_id=key, partition_legacy_previous_id='owner')
+        citation = dict(coords, span_start=1750, span_end=1754, quote='薄ク織ル')
+        detail = dict(senses=[dict(citations=[dict(coords, ocr_ranges=[span])])],
+                      machine_extraction=dict(image_correction=dict(previous_id='owner', parts=[key])))
+        self.assertTrue(genkai_peer_has_corrected_source(detail, peer, [citation]))
+        self.assertFalse(genkai_peer_has_corrected_source(detail, peer, [dict(citation, page=336)]))
+        detail['machine_extraction']['image_correction']['parts'] = []
+        self.assertFalse(genkai_peer_has_corrected_source(detail, peer, [citation]))
+
+    def test_genkai_partition_orders_and_checks_shared_citations(self):
+        key = 'GENKAI:019230'
+        groups = {'donor': {'GENKAI:019231': {}}, 'owner': {key: {}}}
+        index = {key: {'id': '5'}}
+        peer = dict(index_id=key, id='5', partition_legacy_previous_id='owner')
+        partitions = {'donor': {'archived_peer': {'indexed_peer': peer}}, 'owner': {}}
+        held = {key: ['donor', 'owner']}
+        self.assertEqual(genkai_partition_order(groups, partitions, held, index), ['owner', 'donor'])
+        self.assertEqual(held[key], ['owner'])
+        held = {key: ['donor', 'other', 'owner']}
+        with self.assertRaisesRegex(ValueError, 'unaccounted overlaps'):
+            genkai_partition_order(groups, partitions, held, index)
+        self.assertEqual(held[key], ['donor', 'other', 'owner'])
+
+    @patch('scripts.prepare_editorial_registration.genkai_scan_fields')
+    @patch('scripts.prepare_editorial_registration.genkai_reviewed_legacy_source')
+    def test_genkai_partition_verifies_multi_page_marks_in_legacy_order(self, source, review):
+        first, second = 'GENKAI:000001', 'GENKAI:000002'
+        pages = {284: {}, 285: {}}
+        scans = Path('/scans')
+        fields = {'image_sha256': {284: 'first-image'}}
+        transcriptions = {first: {'review': 'first'}, second: {'review': 'second'}}
+        reviews = {second: {'index_id': second}}
+        second_fields = {'image_sha256': {285: 'second-image'}}
+        review.return_value = second_fields
+        first_proof = {'old_boxes': [[284, 356]]}
+        second_proof = {'old_boxes': [[285, 189]], 'reviewed_by': second}
+        spans = [{'page': 284, 'raw_text': '325'}, {'page': 285, 'raw_text': '二'}]
+        source.side_effect = lambda proof, *_: [spans[proof['old_boxes'][0][0] - 284]]
+        mark = {'image_reviews': [first_proof, second_proof], 'old_source_sha256': digest(canonical(spans))}
+        group = {'members': {first: {}, second: {}}}
+        self.assertEqual(genkai_partition_page_marks(mark, first, group, fields, reviews, transcriptions, pages, scans),
+                         spans)
+        review.assert_called_once_with(transcriptions[second], reviews[second], pages, scans)
+        source.assert_any_call(first_proof, transcriptions[first], fields, pages)
+        source.assert_any_call(second_proof, transcriptions[second], second_fields, pages)
+        with self.assertRaisesRegex(ValueError, 'order or source changed'):
+            genkai_partition_page_marks(dict(mark, image_reviews=[second_proof, first_proof]),
+                                       first, group, fields, reviews, transcriptions, pages, scans)
+        with self.assertRaisesRegex(ValueError, 'unrelated image review'):
+            genkai_partition_page_marks(mark, first, {'members': {first: {}}},
+                                       fields, reviews, transcriptions, pages, scans)
+
     def test_genkai_image_note_amendment_changes_only_the_audited_note(self):
         key = 'GENKAI:001744'
         prior = dict(key=key, dictionary='genkai', image_note='右丁から左丁', scan_transcription_heading=[{'page': 94}])
@@ -145,6 +216,42 @@ class EditorialRegistrationTests(unittest.TestCase):
                      source_segments=[dict(revised, image_region=[100, 21, 40, 44])])])
         with self.assertRaisesRegex(ValueError, 'source proof'):
             genkai_quote_update(wrong, old, 'new')
+
+    def test_genkai_citation_frame_amendment_preserves_legacy_evidence_and_modern_sense(self):
+        key = 'GENKAI:024637'
+        heading = dict(source_id='992954', page=412, volume='本文', source_url='scan', iiif_canvas_id='canvas',
+                       char_start=0, char_end=2, raw_text='務勤', image_region=[100, 20, 40, 44],
+                       evidence_kind='image_transcription_unreviewed', ocr_ranges=[dict(box=1, raw_text='務勤')])
+        citation = dict(heading, raw_text='役目。', char_end=3, image_region=[100, 65, 40, 35],
+                        ocr_ranges=[dict(box=2, raw_text='役目。')])
+        before = dict(key=key, dictionary='genkai', reading='つとめ', headword='務勤', receipt='dot',
+                      receipt_sha256='digest', receipt_ordinal=0, image_sha256={'412':'scan-hash'},
+                      scan_transcription_heading=[heading], senses=[dict(text='役目。', source_segments=[citation])])
+        base = dict(id='1', extraction_id=key, headword='務勤', reading='つとめ', forms=[], senses=[])
+        detail = make_item(before, base, 'earlier')['detail']
+        detail['senses'][0]['definition_modern'] = '役割。'
+        evidence = detail['machine_extraction']
+        archive = dict(name='citations', values=[dict(text='役目。', citations=evidence['citations'])])
+        evidence['fields'].append(archive)
+        evidence['editorial_receipt']['corrected_legacy_ocr'] = dict(previous_id='2')
+        proof = dict(note='活字と句点を囲み直した。', image_sha256=before['image_sha256'],
+                     previous_detail_sha256=digest(canonical(detail)),
+                     corrections=[dict(field='senses', value=0, part=0, box=2, page=412, quote='役目。',
+                                       old_xyxy=[100, 65, 140, 100], new_xyxy=[100, 65, 140, 105])])
+        target = dict(before, senses=[dict(text='役目。', source_segments=[dict(
+                      citation, image_region=[100, 65, 40, 40])])], citation_frame_amendment=proof)
+        after = genkai_citation_frame_update(target, detail)
+        self.assertEqual(after['senses'][0]['definition_modern'], '役割。')
+        new_evidence = after['machine_extraction']
+        self.assertEqual(new_evidence['fields'][-1], archive)
+        self.assertEqual(new_evidence['editorial_receipt']['corrected_legacy_ocr'], dict(previous_id='2'))
+        for copies in (after['senses'][0]['citations'], new_evidence['citations'],
+                       new_evidence['fields'][0]['values'][0]['citations']):
+            self.assertEqual(copies[0]['bbox'], [100, 65, 40, 40])
+        self.assertEqual(evidence['citations'][0]['bbox'], [100, 65, 40, 35])
+        self.assertIsNone(genkai_citation_frame_update(target, after))
+        with self.assertRaisesRegex(ValueError, 'different prior detail'):
+            genkai_citation_frame_update(dict(target, reading='つとむ'), detail)
 
     def test_indexed_page_mark_stays_in_archive_between_two_active_ranges(self):
         span = dict(source_id='992954', page=133, source_url='scan', iiif_canvas_id='canvas',
@@ -724,6 +831,27 @@ class EditorialRegistrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'disagree with the printed table'):
             genkai_archived_inflections(row, dict(forms=forms[:-1]), pin)
 
+    def test_genkai_inflections_retain_only_the_old_forms_between_misread_endings(self):
+        printed, ocr = 'つた・ふ・フ・ヘ・ハ・ヒ・ヘ', 'つた·ふ·ラ·ヘ·ム·ヒ·ヘ'
+        citation = dict(start=10, end=10 + len(ocr), bbox=[1, 2, 3, 4], page=411,
+                        quote=ocr, page_id='992954_411')
+        segment = dict(raw_text=printed, source_id='992954', page=411, image_region=citation['bbox'],
+                       ocr_ranges=[dict(char_start=citation['start'], char_end=citation['end'], raw_text=ocr)])
+        row = dict(key='GENKAI:024524', reading='つたふ', scan_transcription_heading=[segment])
+        conjugation = 'ハ行四段活用・原辞書の活用表'
+        forms = [dict(text=surface, type='inflected', conjugation=conjugation, evidence=dict(
+            stem='つた', surface=surface, printed_ending=ending, citations=[citation]))
+            for surface, ending in [('つたへ', 'ヘ'), ('つたひ', 'ヒ')]]
+        paradigm = dict(quote=ocr, printed_quote=printed, conjugation=conjugation,
+                        unindexed_ocr_positions=[1, 3])
+        pin = dict(definition_only=True, retained_paradigm=paradigm)
+        self.assertEqual(genkai_archived_inflections(row, dict(forms=forms), pin), forms)
+        with self.assertRaisesRegex(ValueError, 'different damaged OCR endings'):
+            genkai_archived_inflections(row, dict(forms=forms),
+                dict(pin, retained_paradigm=dict(paradigm, unindexed_ocr_positions=[1, 4])))
+        with self.assertRaisesRegex(ValueError, 'disagree with the printed table'):
+            genkai_archived_inflections(row, dict(forms=forms[:-1]), pin)
+
     def test_genkai_partition_requires_identical_citations_in_repeated_ocr_senses(self):
         old_id = '17'
         first = dict(definition_modern=None, ocr_status='uncorrected', citations=[{'quote': '炙'}])
@@ -769,6 +897,22 @@ class EditorialRegistrationTests(unittest.TestCase):
         pinned['citations_sha256'] = digest(canonical([wrong]))
         with self.assertRaisesRegex(ValueError, 'does not cover the old citation'):
             genkai_indexed_peer(conn, dict(indexed_peer=pinned), [lead, wrong])
+
+    def test_genkai_corrected_peer_must_cover_the_interleaved_source(self):
+        context = dict(page=203, source_id='992954', source_url='scan')
+        middle = dict(context, span_start=175, span_end=178, quote='長短ア')
+        legacy = [dict(context, quote='衆人'), middle, dict(context, quote='凶歲')]
+        source = dict(context, ocr_ranges=[dict(char_start=175, char_end=178, raw_text='長短ア')])
+        peer = dict(id='2', headword_index=dict(entry_id='GENKAI:009708'), senses=[dict(citations=[source])],
+                    machine_extraction=dict(editorial_receipt=dict(corrected_legacy_ocr=dict(previous_id='3'))))
+        pin = dict(id='2', index_id='GENKAI:009708', corrected_legacy_previous_id='3', citation_count=1,
+                   citation_positions=[1], citations_sha256=digest(canonical([middle])))
+        self.assertEqual(genkai_indexed_peer(None, dict(indexed_peer=pin), legacy, peer),
+                         (peer, [legacy[0], legacy[2]]))
+        with self.assertRaisesRegex(ValueError, 'does not cover the old citation'):
+            genkai_indexed_peer(None, dict(indexed_peer=dict(pin, corrected_legacy_previous_id='4')), legacy, peer)
+        with self.assertRaisesRegex(ValueError, 'Indexed Genkai neighbour has changed'):
+            genkai_indexed_peer(None, dict(indexed_peer=dict(pin, citation_positions=[2])), legacy, peer)
 
     def test_literal_genkai_senses_keep_intervals_across_scan_boundary(self):
         first = 'あかす(他動)明(一)アキラカ'

@@ -99,7 +99,8 @@ def process(plan, prior, receipt, batch, *, apply_sha=None):
                 baseline=batch['plan'], written=len(report['registered']), verified=checks['found_entries'],
                 excluded=checks['checked_excluded_non_headwords'], queries=checks['queries'],
                 scope='anonymous SQL in isolation transaction', write_seconds=written-start,
-                transaction_seconds=elapsed, **({'receipt': report} if apply_sha is not None else {}))
+                transaction_seconds=elapsed, **({'receipt': report} if apply_sha is not None else
+                                                {'registered': report['registered']}))
 
 
 if __name__ == '__main__':

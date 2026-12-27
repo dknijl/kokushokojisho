@@ -114,8 +114,8 @@ def add_annotation(detail, pin, segments, identity):
     x, y, width, height = pin['marker']
     page = pin['prior_headword_citation']['page']
     coordinate_id = f"3439535_{page}_{x + width // 2}_{y + height // 2}"
-    same_marker = evidence.get('red_mark') == pin['marker'] or (
-        'red_mark' not in evidence and pin['extraction_id'] == coordinate_id)
+    mark = evidence.get('red_mark')
+    same_marker = mark == pin['marker'] or (mark is None and pin['extraction_id'] == coordinate_id)
     if (detail['id'] != pin['id'] or detail['extraction_id'] != pin['extraction_id']
             or detail['headword'] != pin['headword'] or evidence['engine'] != 'NDL-coordinate'
             or not same_marker or evidence['citations'][0] != pin['prior_headword_citation']

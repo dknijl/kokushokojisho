@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts import scan_review as review
 from scripts.prepare_editorial_registration import with_scan_additions
@@ -39,6 +39,45 @@ class ScanReviewTests(TestCase):
                     convert(definition | change)
             validate.assert_called_once()
 
+    def test_compile_review_loads_a_continuation_missing_from_the_old_receipt(self):
+        from PIL import Image
+
+        row = dict(key='A', dictionary='genkai', page=10, reading='はな', headword='花', receipt_sha256='receipt')
+        next_page = review.reg.next_spread(row['page'])
+        pages = [dict(page=n, raw_text=quote, line_regions=[[0, len(quote), 0, 0, 20, 30]])
+                 for n, quote in [(10, '花'), (next_page, '咲ク。')]]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for page in pages:
+                Image.new('RGB', (20, 30), 'white').save(root / f"{page['page']}.jpg")
+            sha = {p['page']: review.digest((root / f"{p['page']}.jpg").read_bytes()) for p in pages}
+
+            def heading_record(rows, images, sources, setsuyo):
+                review.register_image(images, '992954', 10, root / '10.jpg', sha[10], sources[10])
+                return [dict(key='A', pid='992954', page=10, receipt='receipt')]
+
+            def part(n, role, quote):
+                return dict(page=n, box=0, role=role, ocr=quote, quote=quote, xyxy=[0, 0, 20, 30], sha=sha[n])
+
+            heading = part(10, 'H', '花')
+            continuation = part(next_page, '1', '咲ク。')
+            with (patch.object(review, 'GENKAI', root), patch.object(review, 'read_plan', return_value=('pin', [row])),
+                  patch.object(review, 'load_profile'), patch.object(review, 'source_pages', return_value=pages),
+                  patch.object(review, 'source_records', side_effect=heading_record),
+                  patch.object(review.reg, 'genkai_scan_fields')):
+                def compile_parts(parts):
+                    return review.compile_review(dict(version=1, plan='pin', decisions=[dict(
+                        key='A', receipt='receipt', sha=sha[10], action='transcribe', inspected=True, note='改ページ',
+                        parts=parts)]))
+
+                pin = compile_parts([heading, continuation])[review.FILES['992954'].name]['A']
+                self.assertEqual(pin['image_sha256'], {str(n): value for n, value in sha.items()})
+                self.assertEqual(pin['senses'][0][0]['page'], next_page)
+                with self.assertRaisesRegex(ValueError, 'Image changed'):
+                    compile_parts([heading, dict(continuation, sha='incorrect')])
+                with self.assertRaisesRegex(ValueError, 'Incorrect source page'):
+                    compile_parts([heading, dict(continuation, page=next_page + 1)])
+
     def test_merge_is_additive_and_does_not_modify_ledger(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'ledger.json'
@@ -47,6 +86,22 @@ class ScanReviewTests(TestCase):
             with self.assertRaises(ValueError):
                 with_scan_additions(path, {'old': 3})
             self.assertEqual(json.loads(path.read_text()), {'old': 1})
+
+    @patch.object(review.reg, 'setsuyo_adjudicated_marker')
+    @patch.object(review.reg, 'load_rgb_scan')
+    def test_abbreviation_and_exemplar_reach_source_validation(self, load, validate):
+        load.return_value = Mock(size=(500, 800))
+        load.return_value.crop.return_value.tobytes.return_value = b'scan'
+        row = dict(headword=None, review_status='保留', page=98, receipt_sha256='receipt')
+        proof = dict(printed='―少輔', prefix='兵部', exemplar=dict(quote='兵部', xyxy=[0, 1, 70, 250]))
+        draft = dict(action='headword', word='兵部少輔', frame=[0, 0, 180, 700],
+                     heading=[15, 330, 145, 640], note='原字と省略', abbreviation=proof)
+        item = dict(marker=[20, 335, 35, 25])
+        pin = review.adjudicate(row, draft, item, {}, Path('98.jpg'), 'source')
+        self.assertEqual(pin['abbreviation'], proof)
+        validate.assert_called_once_with(pin, Path('98.jpg'), row, {}, 'source', item['marker'])
+        with self.assertRaises(ValueError):
+            review.adjudicate(row, dict(draft, abbreviation=[]), item, {}, Path('98.jpg'), 'source')
 
     @patch.object(review, 'read_plan', return_value=('pin', []))
     def test_no_unverified_version_or_duplicate_decisions(self, read):

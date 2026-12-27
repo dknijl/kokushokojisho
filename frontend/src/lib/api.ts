@@ -43,6 +43,7 @@ const citation = z.object({
   quote: z.string(),
   source_url: externalUrl,
   canvas_id: externalUrl.nullable(),
+  bbox: z.tuple([z.number(), z.number(), z.number(), z.number()]).nullish(),
   rights,
   span_start: z.number().int().nonnegative().optional(),
   span_end: z.number().int().positive().optional(),
@@ -73,7 +74,7 @@ export const indexBindingSchema = z.discriminatedUnion('policy',[
   return [a.index_id,b.index_id].includes(value.entry_id) && a.index_id<b.index_id
     && a.quote_sha256!==b.quote_sha256 && !a.boxes.some(box=>b.boxes.includes(box));
 });
-export const machineExtractionSchema = z.object({
+const machineEvidenceSchema = z.object({
   image_correction:z.object({
     targets:z.array(z.object({id:identifier,headword:z.string(),reading:z.string(),
       part_of_speech:z.string().nullable()})).optional(),
@@ -83,14 +84,31 @@ export const machineExtractionSchema = z.object({
   image_reference:z.object({category:z.string(),ocr_boxes:z.array(z.number().int()),review_status:z.literal('ai_unreviewed'),
     deferred_field:z.enum(['reading','annotations','side_note']).optional()}).optional(),
   source_entry_key:z.string(),record_sha256:z.string(),run_id:z.string(),import_id:z.string(),
-  engine:z.enum(['LangExtract','NDL-coordinate']),engine_version:z.string(),provider:z.string(),model:z.string(),
-  model_versions:z.array(z.string()),prompt_version:z.string(),review_status:z.literal('provisional'),
+  review_status:z.literal('provisional'),
   definition_status:z.enum(['extracted','not_extracted']),raw_text:z.string(),raw_highlights:positions,
   citations:z.array(citation).min(1),
   index_binding:indexBindingSchema.optional(),
-  fields:z.array(z.object({name:z.enum(['headword','reading','historical_reading','definition','part_of_speech','variants','onyomi','kunyomi','examples','citations','category','annotations']),
+  fields:z.array(z.object({name:z.enum(['headword','reading','historical_reading','definition','part_of_speech','variants','onyomi','kunyomi','examples','citations','category','annotations','printed_context']),
     values:z.array(z.object({text:z.string(),highlights:positions,citations:z.array(citation).min(1)}))})),
 });
+export const machineExtractionSchema = z.discriminatedUnion('engine', [
+  machineEvidenceSchema.extend({
+    engine:z.enum(['LangExtract','NDL-coordinate']),engine_version:z.string(),provider:z.string(),model:z.string(),
+    model_versions:z.array(z.string()),prompt_version:z.string(),
+  }),
+  machineEvidenceSchema.extend({
+    engine:z.literal('editorial-registration'),
+    editorial_receipt:z.object({
+      receipt:z.string().min(1),receipt_ordinal:z.number().int().nonnegative(),
+      receipt_sha256:z.string().regex(/^[0-9a-f]{64}$/),
+      image_note:z.string().optional(),scan_transcription_heading:z.array(citation).min(1).optional(),
+      reference_target_heading:z.array(citation).min(1).optional(),
+      indexed_reference:z.object({
+        index_id:indexKey,word:z.string().min(1),part_of_speech:z.string().nullable(),
+      }).optional(),
+    }),
+  }),
+]);
 const example = z.object({
   id: identifier,
   lexeme_id: identifier,
@@ -124,6 +142,7 @@ const unidicSchema = z.object({
 export const entrySchema = z.object({
   unidic: unidicSchema.optional(),
   id: identifier,
+  previous_entry_id: identifier.optional(),
   headword: z.string(),
   reading: z.string().nullable(),
   part_of_speech: z.string().nullable(),
@@ -147,7 +166,7 @@ export const entrySchema = z.object({
         definition_original: z.string(),
         original_highlights: positions, modern_highlights: positions,
         source_label: z.string().nullable(),
-        ocr_status: z.enum(["uncorrected", "corrected", "human_verified", "not_applicable"]),
+        ocr_status: z.enum(["uncorrected", "corrected", "human_verified", "not_applicable", "image_transcription_unreviewed"]),
         review_status: z.enum(["human_verified", "provisional", "source_transcription"]),
         modernization_status: z.enum(["reviewed", "ai_draft", "not_created"]),
         extraction_status: z.enum(["machine_extracted", "structured_import"]),
@@ -334,8 +353,18 @@ export async function searchEntries(
   );
   return { rows: rows.slice(0, PAGE_SIZE), hasMore: rows.length > PAGE_SIZE };
 }
-export const getEntry = (id: string, signal?: AbortSignal, q = "", mode: Mode = "literal") =>
-  rpc("get_entry", { entry_id: id, q, query_mode: mode }, entrySchema.nullable(), signal);
+export async function getEntry(id: string, signal?: AbortSignal, q = "", mode: Mode = "literal") {
+  const index = indexKey.safeParse(id);
+  let entryId = id;
+  if (index.success) {
+    const { rows, hasMore } = await searchEntries(index.data, "literal", 0, signal, ["992954"]);
+    if (hasMore || rows.length !== 1) return null;
+    entryId = rows[0].id;
+  }
+  const entry = await rpc("get_entry", { entry_id: entryId, q, query_mode: mode }, entrySchema.nullable(), signal);
+  if (index.success && entry?.headword_index?.entry_id !== index.data) return null;
+  return entry;
+}
 export const getSources = (signal?: AbortSignal) =>
   rpc("get_sources", {}, z.array(sourceSchema), signal);
 export const getRelease = (signal?: AbortSignal) =>

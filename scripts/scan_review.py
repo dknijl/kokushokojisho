@@ -212,7 +212,7 @@ def fetch_prior():
     return index
 
 
-def build(version, qa=False, renderer=None, ocr=False, auto=False, vision=None):
+def build(version, qa=False, renderer=None, ocr=False, auto=False, vision=None, dictionary=False):
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(fetch_prior) if qa else None
         plan, rows = read_plan(version)
@@ -235,6 +235,16 @@ def build(version, qa=False, renderer=None, ocr=False, auto=False, vision=None):
     if ocr or auto:
         from scripts.scan_ocr import compare
         report = compare(items, images, version, plan, OUT, reg.GENKAI_SCAN_TRANSCRIPTIONS, auto=auto, vision=vision)
+    if dictionary and not auto:
+        from scripts.scan_unidic import attach
+        attach(items)
+    if dictionary:
+        from scripts.scan_senses import attach as align_senses
+        print('Full excerpt matches:', align_senses(items, images))
+        from scripts.scan_unidic import register_links
+        print('Verified QA lexical links:', register_links(items, plan))
+    if dictionary or auto:
+        print('Unique lexical links:', Counter(TITLES[i['pid']] for i in items if i.get('lemma_link')))
     if renderer:
         from scripts.scan_review_tiles import render
         print('Rendered thumbnails:', render(items, images, OUT, renderer))
@@ -242,7 +252,7 @@ def build(version, qa=False, renderer=None, ocr=False, auto=False, vision=None):
         image.pop('path')
     data = dict(version=version, plan=plan, titles=TITLES, images=images, items=items, ocr=report)
     template = Path(__file__).with_suffix('.html').read_text()
-    out = OUT / f'v{version}.html'
+    out = OUT / (f'v{version}-dictionary.html' if dictionary else f'v{version}.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     temp = out.with_suffix('.tmp')
@@ -315,6 +325,9 @@ def adjudicate(row, draft, item, page, scan, sha):
     if draft.get('heading'):
         require(inside(draft['heading'], *image.size), 'Invalid heading bounds')
         pin['headword_xyxy'] = draft['heading']
+    if 'abbreviation' in draft:
+        require(isinstance(draft['abbreviation'], dict), 'Invalid Setsuyo abbreviation proof')
+        pin['abbreviation'] = draft['abbreviation']
     reg.setsuyo_adjudicated_marker(pin, scan, row, page, sha, item['marker'])
     return pin
 
@@ -358,8 +371,11 @@ def compile_review(batch):
         require('auto' in batch or draft.get('inspected') is True, 'Visual confirmation required')
         if pid == '992954':
             require(action == 'transcribe', k)
-            require(all(f['page'] in {n, reg.next_spread(n)} and f['sha'] == images[f"992954/{f['page']}"]['sha']
-                        for f in draft['parts']), 'Incorrect source page')
+            allowed_pages = {n, reg.next_spread(n)}
+            for part in draft['parts']:
+                page = part['page']
+                require(type(page) is int and page in allowed_pages and page in pages, 'Incorrect source page')
+                register_image(images, pid, page, GENKAI / f'{page}.jpg', part['sha'], pages[page])
             pin = transcribe(by_key[k], draft, pages, images)
         else:
             page, canvas = setsuyo[n]
@@ -374,6 +390,7 @@ def main():
     commands = parser.add_subparsers(dest='mode', required=True)
     create = commands.add_parser('build')
     create.add_argument('version', type=int)
+    create.add_argument('--dictionary', action='store_true', help='Match QA dictionaries via PGroonga without requiring OCR')
     create.add_argument('--qa', action='store_true', help='Show preliminary citation overlaps in the isolation DB')
     create.add_argument('--rehearse', action='store_true', help='Run the complete QA write and search checks, then roll back')
     create.add_argument('--vision', type=Path, help='Supplement with separately image-read AI transcriptions')
@@ -388,7 +405,7 @@ def main():
         if (args.vision or args.rehearse) and not args.auto:
             parser.error('--vision and --rehearse require --auto')
         start = perf_counter()
-        report = build(args.version, args.qa or args.auto, args.renderer, args.ocr, args.auto, args.vision)
+        report = build(args.version, args.qa or args.auto, args.renderer, args.ocr, args.auto, args.vision, args.dictionary)
         if args.rehearse:
             prepared = perf_counter()
             rehearse(args.version, report)

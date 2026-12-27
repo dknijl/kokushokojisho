@@ -37,18 +37,31 @@ Pillowを使える既存のOCR環境で `scripts.prepare_editorial_registration`
 
 ## 追補時の匿名検索を差分に絞る
 
-隔離DBで前回の匿名検索が成功していれば、`--since` に前回の判定表とDBの登録記録を渡す。たとえば、隔離APIに接続できるETL環境でv96からv97への変更を確認するには、次のように実行する。
+隔離DBで登録を適用した後は、`scripts/verify-editorial` で再実行時の照合、匿名検索、全詳細の取得を一度に検証する。以下はv108からv109への変更を検証する例。
 
 ```sh
-base=.runtime/dictionary-editorial-20261220/codex-registration
-python -m scripts.check_editorial_registration_http \
-  "$base-plan-v97.jsonl" "$base-replayed-v97.json" \
-  --since "$base-plan-v96.jsonl" "$base-replayed-v96.json" --workers 1
+scripts/verify-editorial 109 --since 108
 ```
+
+v109は追加19項目の匿名検索19件と匿名詳細9,921件の取得を含めて12秒だった。登録済み項目は計8,770件。
 
 新規登録、判定表や詳細が変わった項目、分割を共有する項目を照合し、新たな取り下げ・見出し対象外の候補が非表示かも確認する。出力の `scope` が `changes` のとき、`expected_entries` と `found_entries` は今回の検証対象だけを数える。`total_entries` は登録総数。変更のない項目の検索結果に生じた退行は検出できない。初回や検索仕様の変更後、全件の検証記録を作るときは `--since` を省く。
 
 DB登録前後の照合では同一トランザクション内で PostgreSQL の行バージョンを比較する。対象外の既存行は同じ内容で上書きしても変更として扱う。
+
+言海の二つの旧OCR記録に同じ見出しの本文が分かれていた場合は、原文と一致する座標・文字範囲を確認し、関連する旧IDを同じトランザクションで保存する。
+
+## 匿名詳細の一括取得
+
+詳細一覧は、再実行で検証済みの判定表と登録記録を `scripts.export_editorial_registration_details` に渡してJSONLで取得する。隔離DB内の読み取り専用トランザクションで匿名ユーザーの権限を適用し、PostgRESTと同じ `api.get_entry` を呼ぶ。v99のHTTP応答9,471件と一括取得結果を比較し、全件の値が一致した。
+
+```sh
+base=.runtime/dictionary-editorial-20261220/codex-registration
+python -m scripts.export_editorial_registration_details \
+  "$base-plan-v102.jsonl" "$base-replayed-v102.json"
+```
+
+v102は詳細9,651件を取得し、v101の9,582件と値が一致した。追加分は新規登録41項目と旧IDからの参照28件。
 
 ## 大日本国語辞典・辞林・下學集・色葉字類抄・類聚名義抄の確認
 
@@ -66,3 +79,18 @@ DB登録前後の照合では同一トランザクション内で PostgreSQL の
 指定したID以外の変更や取り下げ、原資料との一致はこの確認の対象外。座標付きの登録全件を原資料から再照合する場合は `--key` を省く。類聚名義抄の全10巻は `scripts/check_krm.py` で別途照合する。KRMの登録元を特定するハッシュには取り込みコードも含まれるため、既存の版を検証する際はその版のコードを使う。
 
 登録用の索引は `053_registration_indexes.sql` で追加する。抽出ID・取り込み元・先頭の引用資料・翻刻版の検索に使う。座標の重複判定では引き続き個々の引用範囲を照合する。
+
+## 原文語義と公開反映の一括処理
+
+言海の見出し索引と旧OCRでは一項の範囲が異なる。旧OCRの一件をそのまま一語義とは数えない。v123〜124では校訂済みの隣接項目をまとめて照合した。旧OCRが二つ以上の見出しを含む場合のほか、欄外の柱や隣の傍訓が混入した場合もある。前項の末尾に次の項目の本文が含まれていれば、前項の修正と次項の登録を一緒に反映する。
+
+- `scripts.publish_genkai_partitions` は、隔離版の書き出しと公開前の全行、校訂記録を使う。v123では独立して反映できた190組を処理した。v124の `--complete` では追加の前項データと隣接項目を照合し、依存する組を処理した。専用の入力には `preceding-v124.json`、`corrected-v124.json`、`peer-v124.json` がある。旧ID、全文、検索文書、語形と校訂根拠は `published.entry_redirects` に保存する。
+- `scripts.publish_editorial_delta` は旧IDの変更も既存語義の置換もない追加版に使う。隔離DBの検証、原文検索、画面検証、`scripts.check_editorial_chain` の出力を揃える。検証記録のハッシュ、前版の登録済みID、両DBの出典ページを照合し、今回の登録IDだけを取得する。
+- 公開処理はこのMacのColima上の `kojimaru-db-1`、DB名 `kokusho` に限定する。引数に版番号のみを渡した場合、実際の書き込みと匿名詳細の検査をトランザクション内で行い、最後にロールバックする。`--apply` と試験時のSHA-256を指定した場合のみコミットする。公開済みの版は再適用しない。前後のデータを含む試験SQL、判定表、公開記録は `.runtime/dictionary-editorial-20261220` に保存する。既存台帳のファイル名は互換性のため維持し、実行者は記録内の `operator` に記載した。
+
+v126の実行例。公開済みのため履歴の参照用。
+
+```sh
+.venv/bin/python -m scripts.check_editorial_chain 99 126 > .runtime/dictionary-editorial-20261220/codex-verified-chain-v126.json
+.venv/bin/python -m scripts.publish_editorial_delta 126
+```

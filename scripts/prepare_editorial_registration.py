@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from copy import deepcopy
 from functools import cache, lru_cache
 import json
 from pathlib import Path
@@ -449,6 +450,41 @@ def genkai_scan_fields(pin, row, pages, scans):
     return dict(image_sha256=hashes, image_note=pin['note'], scan_transcription_heading=heading, **fields)
 
 
+def genkai_citation_position(change, key):
+    field, value, part = (change[k] for k in ('field', 'value', 'part'))
+    if (field not in ('printed_heading', 'senses', 'variants', 'printed_context')
+            or any(type(i) is not int or i < 0 for i in (value, part))
+            or (field == 'printed_heading' and value != 0)):
+        raise ValueError(f'Invalid Genkai citation frame position: {key}')
+    return field, value, part
+
+
+def genkai_corrected_frame_fields(pin, amendment, row, pages, scans):
+    """Rebind only the reviewed rectangles. Keep the old scan proof for archived OCR."""
+    key = row['index_id']
+    changes = amendment['corrections']
+    if (not changes or not amendment['note'].strip()
+            or amendment['image_sha256'] != pin['image_sha256']):
+        raise ValueError(f'Genkai citation frame amendment lost its source proof: {key}')
+    corrected = deepcopy(pin)
+    seen = set()
+    for change in changes:
+        position = genkai_citation_position(change, key)
+        field, value, part = position
+        groups = [corrected['printed_heading']] if field == 'printed_heading' else corrected.get(field, [])
+        if position in seen or value >= len(groups) or part >= len(groups[value]):
+            raise ValueError(f'Invalid or repeated Genkai citation frame position: {key}')
+        fragment = groups[value][part]
+        if (any(fragment[k] != change[k] for k in ('page', 'box', 'quote'))
+                or fragment['xyxy'] != change['old_xyxy'] or 'rgb_sha256' in fragment
+                or fragment['xyxy'] == change['new_xyxy']
+                or any(type(n) is not int for n in change['new_xyxy'])):
+            raise ValueError(f'Genkai citation frame amendment changed its original fragment: {key}')
+        fragment['xyxy'] = change['new_xyxy']
+        seen.add(position)
+    return genkai_scan_fields(corrected, row, pages, scans)
+
+
 def genkai_image_tail(tail, parts, page, scan, key):
     """Cite the printed end of a definition when OCR skipped the next column."""
     rect = tail['xyxy']
@@ -577,6 +613,24 @@ def genkai_corrected_legacy_source(pin, scan, fields, pages):
     return dict(audit=pin, source_segments=[span for group in reviewed for span in group], sense_sources=reviewed)
 
 
+def genkai_original_scan(scan):
+    return {k: v for k, v in scan.items() if k not in ('image_note_amendment', 'citation_frame_amendment')}
+
+
+def genkai_partition_page_marks(mark, key, group, fields, reviews, transcriptions, pages, scans):
+    spans = []
+    for proof in mark.get('image_reviews', [mark]):
+        witness = proof.get('reviewed_by', key)
+        if witness not in group['members']:
+            raise ValueError(f'Genkai archived page mark uses an unrelated image review: {key}')
+        scan = genkai_original_scan(transcriptions[witness])
+        witness_fields = fields if witness == key else genkai_scan_fields(scan, reviews[witness], pages, scans)
+        spans.extend(genkai_reviewed_legacy_source(proof, scan, witness_fields, pages))
+    if not spans or digest(canonical(spans)) != mark['old_source_sha256']:
+        raise ValueError(f'Genkai archived page mark order or source changed: {key}')
+    return spans
+
+
 def genkai_indexed_tail_evidence(pin, child, scan, fields, catalog, pages, scans):
     parent_key = pin['previous_index_id']
     entry = catalog[parent_key]
@@ -698,9 +752,8 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
             continue
         if scan_transcription:
             note_amendment = scan_transcription.get('image_note_amendment')
-            if note_amendment:
-                scan_transcription = {k: v for k, v in scan_transcription.items()
-                                      if k != 'image_note_amendment'}
+            frame_amendment = scan_transcription.get('citation_frame_amendment')
+            scan_transcription = genkai_original_scan(scan_transcription)
             fields = genkai_scan_fields(scan_transcription, row, pages, scans)
             if key in corrected_merges:
                 pin = corrected_merges[key]
@@ -712,14 +765,8 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
                         pin, scan_transcription, fields, pages))
                 group = partitions[old_id]
                 if key == group['parts'][0] and (mark := group.get('archived_page_marks')):
-                    witness = mark.get('reviewed_by', key)
-                    if witness not in group['members']:
-                        raise ValueError(f'Genkai archived page mark uses an unrelated image review: {key}')
-                    mark_scan = scan_transcriptions[witness]
-                    mark_fields = fields if witness == key else genkai_scan_fields(
-                        mark_scan, reviews[witness], pages, scans)
-                    fields['legacy_ocr_partition']['archived_page_marks'] = genkai_reviewed_legacy_source(
-                        mark, mark_scan, mark_fields, pages)
+                    fields['legacy_ocr_partition']['archived_page_marks'] = genkai_partition_page_marks(
+                        mark, key, group, fields, reviews, scan_transcriptions, pages, scans)
                 if key == group['parts'][0] and (peer := group.get('archived_peer')):
                     fields['legacy_ocr_partition']['archived_peer_citations'] = genkai_reviewed_legacy_source(
                         peer, scan_transcription, fields, pages)
@@ -754,6 +801,14 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
             if note_amendment:
                 fields.update(image_note=note_amendment['corrected_note'],
                               image_note_amendment=note_amendment)
+            if frame_amendment:
+                if note_amendment or 'quote_amendment' in fields or 'indexed_tail_split' in fields:
+                    raise ValueError(f'Genkai citation frame amendment needs an independent scan proof: {key}')
+                corrected = genkai_corrected_frame_fields(scan_transcription, frame_amendment, row, pages, scans)
+                for name in ('scan_transcription_heading', 'senses', 'variants', 'printed_context'):
+                    if name in corrected:
+                        fields[name] = corrected[name]
+                fields['citation_frame_amendment'] = frame_amendment
             yield dict(decision, result='ready', **fields)
             continue
         prior = record.get('prior_record') or {}

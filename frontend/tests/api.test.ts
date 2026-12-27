@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError,
   entrySchema,
+  getEntry,
   searchEntries,
   sourceUrl,
   machineExtractionSchema,
@@ -37,8 +38,44 @@ describe('grounded extraction contract',()=>{
   expect(entrySchema.safeParse({...entry,machine_extraction:{...extraction,definition_status:'extracted'}}).success).toBe(false);
   expect(machineExtractionSchema.safeParse({...extraction,fields:[{name:'reading',values:[{text:'いでゆ',citations:[]}]}]}).success).toBe(false);
  });
+ it('preserves the original page and image bounds of an annotation on the following page',()=>{
+  const cite={id:'1',source_id:'3439535',title:'節用集',edition_label:'1937',page:71,quote:'五音',
+   source_url:'https://dl.ndl.go.jp/pid/3439535/1/71',canvas_id:'https://dl.ndl.go.jp/api/iiif/3439535/canvas/71',
+   rights:{label:'PDM',url:'https://creativecommons.org/publicdomain/mark/1.0/'}};
+  const note={...cite,id:'2',page:72,quote:'宮土',bbox:[3925,506,150,177],
+   source_url:'https://dl.ndl.go.jp/pid/3439535/1/72',canvas_id:'https://dl.ndl.go.jp/api/iiif/3439535/canvas/72'};
+  const parsed=machineExtractionSchema.parse({source_entry_key:'test',record_sha256:'a',run_id:'b',import_id:'c',
+   engine:'NDL-coordinate',engine_version:'1',provider:'fixture',model:'fixture',model_versions:[],prompt_version:'test',
+   review_status:'provisional',definition_status:'not_extracted',raw_text:'五音',citations:[cite,note],
+   fields:[{name:'annotations',values:[{text:'宮土',citations:[note]}]}]});
+  expect(parsed.citations[0]).toMatchObject({page:71});
+  expect(parsed.citations[0].bbox).toBeUndefined();
+  expect(parsed.fields[0].values[0].citations[0]).toMatchObject({page:72,bbox:[3925,506,150,177]});
+ });
 });
 describe("public search contract", () => {
+  it.each([0, 1, 2])("resolves a Genkai reference only with one match (%i)", async (count) => {
+    const key = "GENKAI:001687";
+    const row = { id: "667681531275774356", headword: "仰", reading: "あをむく",
+      part_of_speech: "自動・規・一", summary: "上ヘ向ク。", source_count: 1, exact_rank: 1, score: 0 };
+    const matches = [row, { ...row, id: "150833670363788153", part_of_speech: "他動・規・二" }].slice(0, count);
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(Response.json(matches))
+      .mockResolvedValueOnce(Response.json(null));
+    vi.stubGlobal("fetch", fetcher);
+
+    await expect(getEntry(key)).resolves.toBeNull();
+    const [endpoint, options] = fetcher.mock.calls[0];
+    expect(endpoint).toBe("/api/rpc/search_entries");
+    expect(JSON.parse(options.body)).toMatchObject({ q: key, query_mode: "literal", source_ids: ["992954"] });
+    expect(fetcher).toHaveBeenCalledTimes(count === 1 ? 2 : 1);
+    if (count === 1) {
+      const [detailEndpoint, detailOptions] = fetcher.mock.calls[1];
+      expect(detailEndpoint).toBe("/api/rpc/get_entry");
+      expect(JSON.parse(detailOptions.body).entry_id).toBe(row.id);
+    }
+  });
+
   it("preserves an optional NDL page in the app and public client", async () => {
     const url = "https://dl.ndl.go.jp/pid/2586891/1/6";
     const row = {

@@ -27,6 +27,7 @@ def verify(root, version, since, output, workers):
     plan = path('plan', extension='jsonl').read_bytes()
     applied = load_json(path('applied'))
     preview = load_json(path('preview'))
+    rehearsal_base = load_json(path('replayed', version - 1)) if preview['status'] == 'rolled_back' else None
     baseline = None
     if since is not None:
         baseline = path('plan', since, 'jsonl').read_bytes(), load_json(path('replayed', since))
@@ -38,7 +39,7 @@ def verify(root, version, since, output, workers):
     with ThreadPoolExecutor(max_workers=1) as pool:
         http = pool.submit(check, partial(rpc, 3000), plan, applied, workers, since=baseline)
         replay = run(plan, applied['plan_sha256'], False, replay_only=True)
-        release_checks(preview, applied, replay)
+        release_checks(preview, applied, replay, rehearsal_base)
         responses = b''.join((json.dumps(row, ensure_ascii=False) + '\n').encode()
                              for row in export_details(plan, replay))
         packed = gzip.compress(responses, compresslevel=1, mtime=0)

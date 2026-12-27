@@ -16,7 +16,8 @@ from scripts.prepare_editorial_registration import (
     GENKAI_INDEXED_TAIL_SPLITS, GENKAI_LEGACY_PARTITIONS, read_rows, setsuyo_note_segments,
 )
 from scripts.stage_editorial_registration import (
-    SOURCE_IDS, genkai_peer_ruby_matches, intervals, release_entries, source, stable_id,
+    GENKAI_REVIEWED_PEER_KEYS, SOURCE_IDS, genkai_peer_has_corrected_source, genkai_peer_ruby_matches, intervals,
+    release_entries, source, stable_id,
 )
 
 
@@ -274,12 +275,18 @@ def check(call, plan, release, workers=6, *, since=None):
                     quoted = [(c['page'], c['span_start'], c['span_end'], c['quote']) for c in archived['citations']]
                     expected = [(s['page'], s['char_start'], s['char_end'], s['raw_text'])
                                 for s in proof['archived_peer_citations']]
+                    if GENKAI_REVIEWED_PEER_KEYS & peer.keys():
+                        evidence_matches = genkai_peer_has_corrected_source(neighbour, peer, archived['citations'])
+                        groups[pid, neighbour['headword']].add(peer['id'])
+                    else:
+                        evidence_matches = (digest(canonical(neighbour)) == peer['detail_sha256']
+                                            and len(archived['citations']) == len(peer['ruby'])
+                                            and all(genkai_peer_ruby_matches(neighbour, c, r)
+                                                    for c, r in zip(archived['citations'], peer['ruby'])))
                     if (archived['id'] != peer['id'] or archived['index_id'] != peer['index_id']
-                            or digest(canonical(neighbour)) != peer['detail_sha256'] or quoted != expected
-                            or len(archived['citations']) != len(peer['ruby'])
-                            or not all(genkai_peer_ruby_matches(neighbour, c, r)
-                                       for c, r in zip(archived['citations'], peer['ruby']))):
-                        raise ValueError(f"Partitioned Genkai entry lost the indexed neighbour's ruby for {previous}")
+                            or quoted != expected or digest(canonical(archived['citations'])) != peer['citations_sha256']
+                            or not evidence_matches):
+                        raise ValueError(f"Partitioned Genkai entry lost the indexed neighbour's source for {previous}")
                 checked_partition_redirects += 1
         if split := candidate.get('indexed_tail_split'):
             old_id = split['previous_id']
@@ -435,6 +442,12 @@ def check(call, plan, release, workers=6, *, since=None):
                     raise ValueError(f"Search detail lost a Genkai image transcription field for {row['id']}")
             for variant in candidate.get('variants', []):
                 groups[pid, variant['text']].add(row['id'])
+            if amendment := candidate.get('citation_frame_amendment'):
+                if (extraction['editorial_receipt'].get('citation_frame_amendment') != amendment
+                        or extraction['citations'] != public_citations(intervals(candidate), origin)
+                        or [sense['citations'] for sense in detail['senses']]
+                        != [value['citations'] for value in verified['definition']]):
+                    raise ValueError(f"Search detail lost the amended Genkai citation frames for {row['id']}")
             checked_scan_transcriptions += 1
         cited_pages = sorted({s['page'] for s in intervals(candidate)})
         if len(cited_pages) > 1:

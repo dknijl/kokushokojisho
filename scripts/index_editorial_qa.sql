@@ -25,3 +25,26 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS editorial_machine_source
     ON published.entry_details ((detail#>>'{machine_extraction,citations,0,source_id}'))
     WHERE detail#>>'{machine_extraction,citations,0,source_id}' IS NOT NULL;
 ANALYZE published.entry_details;
+
+-- Direct literal lookup of inflected forms as well as headwords.
+CREATE INDEX CONCURRENTLY IF NOT EXISTS editorial_forms_pgroonga
+    ON published.entry_documents USING pgroonga (forms pgroonga_text_array_term_search_ops_v2)
+    WITH (normalizers='');
+
+-- Private, pinned results only. No entry or search API reads this schema.
+CREATE SCHEMA IF NOT EXISTS editorial_lookup;
+CREATE TABLE IF NOT EXISTS editorial_lookup.unidic (
+    artifact text NOT NULL,
+    spelling text NOT NULL,
+    variants jsonb NOT NULL,
+    PRIMARY KEY (artifact, spelling)
+);
+
+-- Immutable lexical evidence per scan plan. Separate from published senses.
+CREATE TABLE IF NOT EXISTS editorial_lookup.links (
+    plan text NOT NULL,
+    artifact text NOT NULL,
+    candidate text NOT NULL,
+    evidence jsonb NOT NULL,
+    PRIMARY KEY (plan, artifact, candidate)
+);
