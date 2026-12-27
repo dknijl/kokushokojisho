@@ -1,0 +1,46 @@
+#!/bin/sh
+# Generate an isolated preview for a batch of explicitly reviewed decisions.
+set -eu
+if [ "$#" -ne 1 ]; then
+  echo 'Usage: scripts/preview-scan-review review-vNNN.json' >&2
+  exit 2
+fi
+case "$1" in
+  /*) batch=$1 ;;
+  *) batch="$PWD/$1" ;;
+esac
+cd "$(dirname "$0")/.."
+export DOCKER_CONTEXT="${DOCKER_CONTEXT:-colima}"
+mkdir -p .runtime/scan-review
+out=$(mktemp -d "$PWD/.runtime/scan-review/preview-XXXXXXXX")
+printf 'Output: %s\n' "$out"
+.venv/bin/python -m scripts.prepare_editorial_registration --dot "${DOT_GENKAI:-$HOME/temp/dot/genkai}" \
+  --scan-review "$batch" --output "$out/plan.jsonl"
+sha=$(shasum -a 256 "$out/plan.jsonl" | cut -d' ' -f1)
+docker run --rm --network container:kojimaru-editorial-qa \
+  -v "$PWD/scripts:/workspace/scripts:ro" -v "$PWD/data/editorial:/workspace/data/editorial:ro" \
+  -v "$PWD/data/sources.yml:/workspace/data/sources.yml:ro" -v "$out:/review:ro" \
+  -e DATABASE_URL=postgresql://postgres@127.0.0.1/kojimaru_editorial_qa \
+  --entrypoint python kojimaru-etl:0.1.0 -B -m scripts.stage_editorial_registration \
+  /review/plan.jsonl --sha256 "$sha" > "$out/report.json"
+.venv/bin/python - "$batch" "$out/report.json" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+batch, report = [json.loads(Path(path).read_bytes()) for path in sys.argv[1:]]
+if report['status'] != 'preview':
+    sys.exit('Expected a new preview. Check the latest registration plan.')
+accepted = {item['key'] for item in report['registered']}
+pending = set()
+for decision in batch['decisions']:
+    key = decision['key']
+    if decision['action'] in ('transcribe', 'headword') and key not in accepted:
+        pending.add(key)
+print('判定表 SHA-256', report['plan_sha256'])
+print('登録候補', len(accepted), '件（未適用）')
+for key in sorted(pending | report['conflicts'].keys()):
+    print(key, '要確認', ', '.join(report['conflicts'].get(key, [])))
+if report['conflicts'] or pending:
+    sys.exit(1)
+PY

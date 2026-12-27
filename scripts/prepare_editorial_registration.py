@@ -599,7 +599,16 @@ def genkai_indexed_tail_evidence(pin, child, scan, fields, catalog, pages, scans
     return correction
 
 
-def verify_genkai(dot, receipts):
+def with_scan_additions(path, additions):
+    existing = json.loads(path.read_bytes())
+    if additions:
+        if existing.keys() & additions.keys():
+            raise ValueError(f'Already reviewed entries in {path.name}')
+        existing.update(additions)
+    return existing
+
+
+def verify_genkai(dot, receipts, *, additions=None):
     raw = (dot / 'genkai-9012-review-consolidated-20261224-0419.jsonl').read_bytes()
     manifest = json.loads((dot / 'genkai-9012-review-consolidated-20261224-0419-receipt.json').read_bytes())
     queue = (dot / '9012-unlinked-queue-20261221.json').read_bytes()
@@ -627,7 +636,7 @@ def verify_genkai(dot, receipts):
     glyph_reviews = json.loads(GENKAI_REVIEWED_GLYPHS.read_bytes())
     detached_reviews = json.loads(GENKAI_DETACHED_DEFINITIONS.read_bytes())
     relocated_reviews = json.loads(GENKAI_RELOCATED_DEFINITIONS.read_bytes())
-    scan_transcriptions = json.loads(GENKAI_SCAN_TRANSCRIPTIONS.read_bytes())
+    scan_transcriptions = with_scan_additions(GENKAI_SCAN_TRANSCRIPTIONS, additions)
     corrected_merges = json.loads(GENKAI_CORRECTED_MERGES.read_bytes())
     partitions = json.loads(GENKAI_LEGACY_PARTITIONS.read_bytes())
     indexed_tails = json.loads(GENKAI_INDEXED_TAIL_SPLITS.read_bytes())
@@ -1197,14 +1206,14 @@ def setsuyo_adjudicated_marker(pin, scan, decision, page, image_sha, marker):
     return dict(data, result='ready', registration_basis=basis, headword_citation=citation)
 
 
-def verify_setsuyo(dot, receipts):
+def verify_setsuyo(dot, receipts, *, additions=None):
     raw = (setsuyo_original.ROOT / 'held.jsonl').read_bytes()
     held_sha = digest(raw)
     report = json.loads((setsuyo_original.ROOT / 'report.json').read_bytes())
     held = {marker_key(r): r for r in read_rows(raw)}
     registration_holds = json.loads(SETSUYO_REGISTRATION_HOLDS.read_bytes())
     frame_reviews = json.loads(SETSUYO_FRAME_REVIEWS.read_bytes())
-    adjudications = json.loads(SETSUYO_ADJUDICATIONS.read_bytes())
+    adjudications = with_scan_additions(SETSUYO_ADJUDICATIONS, additions)
     readings = json.loads(SETSUYO_READING_SUPPLEMENTS.read_bytes())
     notes = json.loads(SETSUYO_NOTE_SUPPLEMENTS.read_bytes())
     unread = set(readings)
@@ -1349,10 +1358,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dot', type=Path, required=True, help='Directory of Dot image crops and Genkai inventory')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--scan-review', type=Path, help='Include validated visual decisions without changing the ledgers')
     args = parser.parse_args()
+    extra = {}
+    if args.scan_review:
+        from scripts.scan_review import compile_review
+        extra = compile_review(json.loads(args.scan_review.read_bytes()))
+        if not extra.keys() & {GENKAI_SCAN_TRANSCRIPTIONS.name, SETSUYO_ADJUDICATIONS.name}:
+            raise ValueError('This review contains only holds or notes')
     prepared = {
-        'genkai': list(verify_genkai(args.dot, Path('.runtime/genkai-resume-20261219'))),
-        'setsuyo': list(verify_setsuyo(args.dot, Path('.runtime/dictionary-editorial-20261220'))),
+        'genkai': list(verify_genkai(args.dot, Path('.runtime/genkai-resume-20261219'),
+                                     additions=extra.get(GENKAI_SCAN_TRANSCRIPTIONS.name))),
+        'setsuyo': list(verify_setsuyo(args.dot, Path('.runtime/dictionary-editorial-20261220'),
+                                       additions=extra.get(SETSUYO_ADJUDICATIONS.name))),
     }
     with args.output.open('x', encoding='utf-8') as out:
         for dictionary, rows in prepared.items():

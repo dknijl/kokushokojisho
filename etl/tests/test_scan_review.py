@@ -1,0 +1,55 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from scripts import scan_review as review
+from scripts.prepare_editorial_registration import with_scan_additions
+
+
+class ScanReviewTests(TestCase):
+    def test_source_index_ignores_touching_and_same_index(self):
+        spans = {('992954', 10): [(7, 10, '1', '春', 'a'), (9, 15, '2', '夏', 'b'),
+                                 (10, 13, '3', '秋', None), (12, 17, '4', '冬', None)]}
+        self.assertEqual(review.prior_hits(spans, '992954', 'b', [(10, 10, 12)]), {'3': '秋'})
+        self.assertEqual(review.prior_hits(spans, '992954', 'b', [(11, 10, 12)]), {})
+
+    def test_marker_overlap_includes_threshold_and_unknown_location(self):
+        spans = {('3439535', 5): [(12, 12, '1', '甲', None), (13, 8, '2', '乙', None),
+                                 (None, 70, '3', '丙', None)]}
+        self.assertEqual(review.prior_hits(spans, '3439535', 'k', [(5, 0, 0)]), {'1': '甲', '3': '丙'})
+
+    def test_transcription_retains_original_slice_and_source(self):
+        row = dict(key='A', page=10, reading='はな', headword='花', receipt_sha256='receipt')
+        line = dict(page=10, box=0, ocr='花ハナ', role='H', quote='花', xyxy=[0, 0, 20, 20], slice=[0, 1])
+        definition = dict(line, role='1', quote='ハナ。', xyxy=[0, 20, 20, 60], slice=[1, 3])
+        pages = {10: dict(raw_text='花ハナ', line_regions=[[0, 3, 0, 0, 20, 60]])}
+        images = {'992954/10': dict(w=20, h=60, sha='scan')}
+        with patch.object(review.reg, 'genkai_scan_fields') as validate:
+            def convert(part):
+                return review.transcribe(row, dict(note='校訂', parts=[line, part]), pages, images)
+            pin = convert(definition)
+            self.assertEqual(pin['image_sha256'], {'10': 'scan'})
+            self.assertEqual(pin['senses'][0][0]['ocr_slice'], [1, 3])
+            self.assertEqual(pin['senses'][0][0]['ocr'], '花ハナ')
+            for change in [dict(slice=[0, 2]), dict(xyxy=[0, 0, 21, 60]), dict(role='2'),
+                           dict(quote=''), dict(ocr='別項')]:
+                with self.assertRaises(ValueError):
+                    convert(definition | change)
+            validate.assert_called_once()
+
+    def test_merge_is_additive_and_does_not_modify_ledger(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'ledger.json'
+            path.write_text('{"old":1}')
+            self.assertEqual(with_scan_additions(path, {'new': 2}), {'old': 1, 'new': 2})
+            with self.assertRaises(ValueError):
+                with_scan_additions(path, {'old': 3})
+            self.assertEqual(json.loads(path.read_text()), {'old': 1})
+
+    @patch.object(review, 'read_plan', return_value=('pin', []))
+    def test_no_unverified_version_or_duplicate_decisions(self, read):
+        for plan, decisions in [('other', [{'key': 'a'}]), ('pin', []), ('pin', [{'key': 'a'}]*2)]:
+            with self.assertRaises(ValueError):
+                review.compile_review(dict(version=2, plan=plan, decisions=decisions))

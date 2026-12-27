@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原画像校訂 ｜ 国書古辞書</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Hiragino Sans",sans-serif;color:#212e2d;background:#fffefa;--teal:#116154;--line:#d9deda;--soft:#eff4ef}
+header,.row,.tools,footer{display:flex;align-items:center;gap:8px}header{background:#153c38;color:white;padding:12px 20px;height:62px}
+header b{font:600 20px "Hiragino Mincho ProN",serif;letter-spacing:2px}header small{color:#c3d6cf}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #cdd5d0;background:#fff;border-radius:6px;padding:6px 10px;min-width:0}
+button,select{cursor:pointer;white-space:nowrap}button:hover,select:hover{background:#e6f0eb}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus,textarea:focus{outline:2px solid #579b90}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover{background:#104c43}header button{background:#fffefa;color:#173f39}
+.grow{flex:1;min-width:0}main{display:grid;grid-template-columns:240px minmax(320px,1fr) clamp(350px,30vw,510px);height:calc(100dvh - 62px)}
+aside,article,section{display:flex;flex-direction:column;min-height:0;min-width:0}
+aside{border-right:1px solid var(--line);background:#f6f7f3}aside>div:first-child{padding:14px;display:grid;gap:8px}#list,#forms{overflow:auto;flex:1}#list{border-top:1px solid var(--line)}
+#list button{width:100%;border:0;border-bottom:1px solid #e0e4dd;border-radius:0;text-align:left;background:none;padding:10px 14px;display:block;overflow:hidden;text-overflow:ellipsis}
+#list button:hover{background:#edf1ea}#list .current{background:#deeee6;box-shadow:inset 4px 0 var(--teal)}#list b{font:600 17px "Hiragino Mincho ProN",serif}#list span{float:right;font-size:11px;color:#14614e}
+small,.small{font-size:12px;color:#637571}section{background:#e8e8df}article{border-left:1px solid var(--line)}
+.tools,footer{background:#f9faf6;border-bottom:1px solid var(--line);padding:9px 12px;flex-wrap:wrap}
+.tools button,article .row button{font-size:13px;padding:5px 9px}
+#stage{position:relative;min-height:160px;flex:1;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#message{position:absolute;inset:0;display:grid;place-items:center;color:#84442c;background:#eeeae2}#message:empty{display:none}
+#caption{padding:8px 12px;background:#f3f3ec;min-height:38px;border-top:1px solid var(--line)}
+h1{font:600 25px "Hiragino Mincho ProN",serif;margin:4px 0 6px}h1 small{margin-left:10px}#forms{padding:18px}
+details{background:#f1f3ed;padding:9px 12px;margin:12px 0;border-radius:6px;font-size:13px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+label{display:block;font-weight:600;margin:10px 0 5px;font-size:13px}textarea,input{width:100%;display:block;resize:vertical}textarea{font-size:16px;line-height:1.55}
+#parts>div{padding:9px;border:1px solid var(--line);border-radius:7px;margin-top:9px}#parts .active{border-color:var(--teal);background:#f0f7f3}
+#parts small{display:block;overflow-wrap:anywhere;margin:6px 0}#parts select{font-size:13px;padding:4px}
+footer{border-top:1px solid var(--line);border-bottom:0}footer button{flex:1;padding:7px 4px}#accept{flex:2}#filter{min-width:94px}#error{font-size:13px;color:#9b4024;white-space:pre-wrap;padding:0 12px}#error:not(:empty){padding:9px 12px;background:#fff2e4}
+.activeTool{background:#ddede5;border-color:#508b78}#gallery{height:100%;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));grid-auto-rows:285px;align-content:start;gap:12px}#gallery button{background:#fffdf7;overflow:hidden;text-overflow:ellipsis}#gallery canvas{height:230px;object-fit:contain;cursor:pointer;margin-bottom:6px}
+[hidden]{display:none!important}@media(max-width:1000px){main{grid-template-columns:180px minmax(270px,1fr) 320px}header small{display:none}}
+@media(max-width:780px){main{display:flex;height:auto}main{flex-direction:column}aside>div:first-child{grid-template-columns:1fr 1fr}#list{display:none}section{height:60vh}header{padding:6px}header b{font-size:15px}header button{font-size:12px}#forms{overflow:visible}}
+</style>
+<header><b>原画像校訂</b><small id="edition"></small><div class="grow"></div><span id="progress"></span>
+<button id="restore">読込</button><input type="file" id="upload" hidden accept=".json"><button id="download">判定を書き出す ↓</button></header>
+<main>
+<aside><div><select id="book" aria-label="辞書"></select><div class="row"><input type="number" id="page" min="1" placeholder="コマ" aria-label="コマ番号"><select id="filter" aria-label="状態"><option value="">全候補</option><option value="new">未判定</option><option value="hold">保留</option><option value="done">判定済</option></select></div>
+<select id="overlap" aria-label="出典の重なり"><option value="">出典の重なり・すべて</option><option value="clear">重複候補なし</option><option value="prior">重複候補あり</option></select><input id="query" type="search" placeholder="語・読み・IDで絞り込み"><div class="row"><small class="grow" id="total"></small><button id="back">←</button><button id="forward">→</button></div></div><div id="list"></div></aside>
+<section><div class="tools"><b id="where" class="grow"></b><button id="galleryBtn">同じコマ</button><button id="spread">続き</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="focusBtn">対象</button><button id="fit">全体</button></div>
+<div id="stage"><canvas id="view"></canvas><div id="gallery" hidden></div><div id="message"></div></div>
+<div id="caption" class="small"></div></section>
+<article><div id="forms"><div class="small" id="identifier"></div><h1 id="heading"></h1>
+<div id="prior" style="color:#99572d;overflow-wrap:anywhere"></div><details open><summary>前回の判定・参考情報</summary><div id="past"></div></details>
+<div id="genkai"><div class="row"><b class="grow">翻刻と語義</b><button id="draw">枠を調整</button></div>
+<small>原画像の欄をクリックして追加。原文を読み順に並べ、同じ語義の続きは同じ番号にします。</small><div id="parts"></div></div>
+<div id="setsuyo"><label for="outcome">朱点の判定</label><select id="outcome"><option value="">選択してください</option><option value="headword">独立見出し</option><option value="non_headword">見出し対象外</option></select>
+<div id="wordFields"><label for="word">見出し</label><input id="word"><label for="reading">傍訓（印刷がある場合）</label><input id="reading"></div>
+<label>出典範囲</label><div class="row"><button id="frame">全体</button><button id="headBox">見出し</button><button id="ruby">傍訓</button></div><small id="rects"></small></div>
+<div id="extra"><label for="memo">原画像からの翻刻案</label><textarea rows="5" id="memo"></textarea><small>この資料は校訂メモとして保存します。</small></div>
+<label for="note">判定理由・保留箇所</label><textarea rows="2" id="note" placeholder="原字や隣の項目との境界など"></textarea>
+<div class="row" style="margin-top:12px"><button id="undo">判定を取り消す</button><button id="reset">初期値に戻す</button></div>
+</div><div id="error" role="alert"></div><footer><button id="skip">次へ →</button><button id="hold">保留</button><button id="accept" class="primary">目視確認して次へ</button></footer></article>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), el=(tag,text)=>{let node=document.createElement(tag);node.textContent=text;return node};
+const all=new Map(data.items.map(x=>[x.key,x])), storage='kojimaru.scan.'+data.plan;
+const records=new Map(), drafts=new Map(), labels={transcribe:'翻刻',headword:'見出し',non_headword:'対象外',hold:'保留',memo:'メモ'};
+let rows=[], item, pos=0, draft, img, imagePage, scale=1, cx, cy, active=0, tool='', drag=null, seen=new Set(), gallery=false;
+const line=(p,i)=>data.images['992954/'+p].lines[i], meta=(p=imagePage)=>data.images[item.pid+'/'+p];
+const ctx=$('view').getContext('2d');
+function error(text){$('error').textContent=text}
+function display(x){return x.title || x.reading || (x.marker?'朱点 '+x.marker.slice(0,2).join('・'):'要確認')}
+function progress(){$('progress').textContent=records.size+' 件保存';$('download').disabled=!records.size}
+function persist(){
+ progress();
+ try{localStorage.setItem(storage,JSON.stringify([...records.values()]));return true}
+ catch{error('ブラウザに保存できません。判定を書き出してください。');return false}
+}
+function fillList(keep){
+ const q=$('query').value.trim(), status=$('filter').value, p=Number($('page').value);
+ const mode=$('overlap').value;
+ rows=data.items.filter(x=>(!mode||(x.overlaps&&(!!Object.keys(x.overlaps).length===(mode==='prior'))))&&x.pid===$('book').value&&(!p||x.page===p)&&(!q||[x.key,x.title,x.reading,x.excerpt].some(v=>v?.includes(q)))&&
+ (!status||(status==='new'?!records.has(x.key):status==='hold'?records.get(x.key)?.action==='hold':records.has(x.key)&&records.get(x.key).action!=='hold')));
+ let i=keep?rows.findIndex(x=>x.key===keep):-1;
+ select(i<0?0:i)
+}
+function list(){
+ const root=$('list');root.replaceChildren();$('total').textContent=(rows.length?pos+1:0)+' / '+rows.length+' 件';
+ $('back').disabled=!pos;$('forward').disabled=$('skip').disabled=pos>=rows.length-1;
+ for(let i=Math.max(0,pos-35);i<Math.min(pos+55,rows.length);i++){
+  const x=rows[i], b=el('button',''), status=records.get(x.key);
+  b.append(el('span',status?labels[status.action]:drafts.has(x.key)?'編集中':Object.keys(x.overlaps||{}).length?'重複候補':''),el('small',x.page+' コマ'),el('br',''),el('b',display(x)));
+  if(x.reading&&x.title)b.append(el('small','　'+x.reading));b.className=i===pos?'current':'';
+  b.onclick=()=>select(i);root.append(b)
+ }
+ const b=root.querySelector('.current');if(b)root.scrollTop=b.offsetTop-root.offsetTop-root.clientHeight/2
+}
+function fragment(page,box,role){
+ const a=line(page,box);return {page,box,role,sha:meta(page).sha,xyxy:a.slice(0,4),ocr:a[4],quote:a[4]}
+}
+function initial(x){
+ const a=x.focus,m=meta(x.page);
+ return {key:x.key,receipt:x.receipt,sha:m.sha,note:'',word:x.title||'',reading:'',memo:'',
+  frame:[Math.max(0,a[0]-155),Math.max(0,a[1]-170),Math.min(m.w,a[2]+155),Math.min(m.h,a[3]+390)],
+  parts:(x.boxes||[]).map(([p,i],n)=>fragment(p,i,n?'1':'H'))}
+}
+function select(i){
+ if(rows.length&&(i<0||i>=rows.length))return;
+ pos=i;item=rows[i];error('');list();tool='';drag=null;active=0;seen=new Set();gallery=false;
+ $('gallery').hidden=true;$('view').hidden=false;$('galleryBtn').textContent='同じコマ';
+ $('forms').hidden=!item;$('accept').disabled=$('hold').disabled=!item;img=null;
+ if(!item){$('message').textContent='該当する候補がありません';$('where').textContent='';$('caption').textContent='';return}
+ draft=structuredClone(drafts.get(item.key)||records.get(item.key)||initial(item));
+ $('identifier').textContent=item.key;$('heading').replaceChildren(display(item),el('small',item.title?item.reading:''));
+ const overlaps=Object.entries(item.overlaps||{});
+ $('prior').textContent=overlaps.length?'出典の重複候補　'+overlaps.map(([k,v])=>v+'（'+k+'）').join('、'):'';
+ $('past').textContent=[item.excerpt,item.note].filter(Boolean).join('　')||'記録なし';
+ $('genkai').hidden=!item.boxes;$('setsuyo').hidden=!item.marker;$('extra').hidden=!!(item.marker||item.boxes);
+ for(const id of ['note','word','reading','memo'])$(id).value=draft[id]||'';
+ $('outcome').value=draft.outcome||'';$('forms').scrollTop=0;$('spread').hidden=!item.boxes||!item.boxes.some(([p])=>p!==item.page);
+ renderParts();updateTools();showPage(item.page)
+}
+const cache=new Map();
+function load(p){
+ const url=meta(p).url;
+ if(!cache.has(url)){
+  const im=new Image();im.src=url;cache.set(url,im);
+  if(cache.size>3)cache.delete(cache.keys().next().value)
+ }
+ return cache.get(url)
+}
+async function showPage(p){
+ imagePage=p;img=null;$('message').textContent='原画像を読み込み中…';
+ const current=item,im=load(p);$('where').textContent=data.titles[item.pid]+'　'+p+' コマ';
+ try{await im.decode(); if(current!==item||p!==imagePage)return;
+  if(im.naturalWidth!==meta().w||im.naturalHeight!==meta().h)throw Error();
+  img=im;$('message').textContent='';seen.add(p);focusImage();
+  const next=rows[pos+1];if(next&&next.page!==p)load(next.page)
+ }catch{if(item===current&&p===imagePage)$('message').textContent='原画像を開けません。保存場所を確認してください。'}
+}
+function focusImage(){
+ if(!img)return;const a=item.focus;
+ let box=draft.frame;
+ if(item.boxes){
+  const f=draft.parts.find(x=>x.page===imagePage)?.xyxy||a;
+  box=[f[0]-280,Math.max(0,f[1]-110),f[2]+170,Math.min(meta().h,f[1]+910)]
+ }else if(!item.marker)box=[a[0]-160,a[1]-80,a[2]+160,a[3]+180];
+ cx=(box[0]+box[2])/2;cy=(box[1]+box[3])/2;
+ scale=Math.min($('stage').clientWidth/(box[2]-box[0]+48),$('stage').clientHeight/(box[3]-box[1]+48));paint()
+}
+function paint(){
+ if(!img||gallery)return;
+ const c=$('view'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ c.width=w*d;c.height=h*d;ctx.setTransform(d*scale,0,0,d*scale,d*(w/2-cx*scale),d*(h/2-cy*scale));ctx.drawImage(img,0,0);
+ function box(r,col,width=2){if(!r)return;ctx.strokeStyle=col;ctx.lineWidth=width/scale;ctx.strokeRect(r[0]-2,r[1]-2,r[2]-r[0]+4,r[3]-r[1]+4)}
+ if(item.boxes)draft.parts.forEach((part,i)=>{if(part.page===imagePage)box(part.xyxy,i===active?'#c04720':'#177c71',i===active?2.5:1.3)});
+ else{box(item.focus,'#ce4025');if(item.marker){box(draft.frame,'#167369');box(draft.heading,'#1263ad');box(draft.ruby,'#804fa2')}}
+ if(drag?.box)box(drag.box,'#de4320');
+ $('caption').textContent=Math.round(100*scale)+'%　'+(tool?'原画像上でドラッグして範囲を指定':'ドラッグで移動　ホイールで拡大・縮小　← → で移動')
+}
+function point(e){const b=$('view').getBoundingClientRect();return [Math.round(cx+(e.clientX-b.x-b.width/2)/scale),Math.round(cy+(e.clientY-b.y-b.height/2)/scale)]}
+function zoom(f,e){if(!img)return;const old=scale;scale=Math.max(.08,Math.min(6,scale*f));if(e){const [x,y]=point(e);cx+=(x-cx)*(scale/old-1);cy+=(y-cy)*(scale/old-1)}paint()}
+$('view').onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.002),e)};
+$('view').onpointerdown=e=>{if(!img)return;$('view').setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,cx,cy,start:point(e)}};
+$('view').onpointermove=e=>{
+ if(!drag)return;
+ if(tool){const [x,y]=point(e),[u,v]=drag.start;drag.box=[Math.max(0,Math.min(x,u)),Math.max(0,Math.min(y,v)),Math.min(meta().w,Math.max(x,u)),Math.min(meta().h,Math.max(y,v))]}
+ else{cx=drag.cx-(e.clientX-drag.x)/scale;cy=drag.cy-(e.clientY-drag.y)/scale}paint()
+};
+$('view').onpointercancel=()=>{drag=null;paint()};
+$('view').onpointerup=e=>{
+ if(!drag)return;const d=drag;drag=null;
+ if(tool){
+  const b=d.box;if(!b||b[2]-b[0]<4||b[3]-b[1]<4)return;
+  if(tool==='part'){const part=draft.parts[active];if(!part||part.page!==imagePage)return error('先にこのコマの欄を選択してください');part.xyxy=b;part.adjusted=true}
+  else draft[tool]=b;
+  tool='';dirty();updateTools();if(item.boxes)renderParts()
+ }else if(item.boxes&&Math.hypot(d.x-e.clientX,d.y-e.clientY)<5){
+  const [x,y]=point(e);const i=meta().lines.findIndex(([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b);
+  if(i<0)return;
+  active=draft.parts.findIndex(f=>f.page===imagePage&&f.box===i);
+  if(active<0){active=draft.parts.length;draft.parts.push(fragment(imagePage,i,'1'));dirty()}
+  renderParts();$('parts').children[active].scrollIntoView({block:'nearest'})
+ }
+ paint()
+};
+function dirty(){
+ error('');drafts.set(item.key,draft);
+ if(records.delete(item.key)){persist();list()}
+}
+function renderParts(){
+ const root=$('parts');root.replaceChildren();
+ draft.parts.forEach((part,i)=>{
+  const node=el('div',''),row=el('div',''),sel=el('select',''),input=el('textarea','');row.className='row';
+  node.className=i===active?'active':'';
+  for(const [key,text] of [['H','見出し'],...Array.from({length:12},(_,n)=>[String(n+1),'語義 '+(n+1)]),['V','異表記'],['C','補足']])sel.add(new Option(text,key));
+  sel.value=part.role;sel.onchange=()=>{part.role=sel.value;dirty()};row.append(sel,el('span','#'+part.box));row.lastChild.className='grow small';
+  const btn=(label,title,fn)=>{const b=el('button',label);b.title=title;b.onclick=fn;row.append(b)};
+  const move=j=>{if(j<0||j>=draft.parts.length)return;draft.parts.splice(i,1);draft.parts.splice(j,0,part);active=j;dirty();renderParts();paint()};
+  btn('↑','前へ',()=>move(i-1));btn('↓','後へ',()=>move(i+1));
+  btn('分割','元のOCRの文字位置で分ける',()=>{
+   const [a,b]=part.slice||[0,[...part.ocr].length],raw=[...part.ocr].slice(a,b);
+   if(part.quote!==raw.join(''))return error('分割は訂正前のOCRに対して行ってください');
+   const at=[...input.value.slice(0,input.selectionStart)].length;
+   if(at<1||at>=raw.length)return error('文字の間にカーソルを置いてから分割してください');
+   part.adjusted=false;const next={...part,slice:[a+at,b],quote:raw.slice(at).join(''),role:part.role==='H'?'1':part.role};
+   part.quote=raw.slice(0,at).join('');part.slice=[a,a+at];draft.parts.splice(i+1,0,next);active=i+1;dirty();renderParts();paint()
+  });
+  btn('×','欄を外す',()=>{draft.parts.splice(i,1);active=Math.max(0,i-1);dirty();renderParts();paint()});
+  const hint=el('small',(part.slice?(part.adjusted?'枠指定済　':'要枠指定　'):'')+part.page+' コマ　OCR　'+(part.slice?[...part.ocr].slice(...part.slice).join(''):part.ocr));
+  input.rows=Math.max(1,Math.ceil([...part.quote].length/18));input.value=part.quote;
+  input.oninput=()=>{part.quote=input.value;dirty()};
+  node.addEventListener('focusin',()=>{active=i;Array.from(root.children).forEach((x,j)=>x.classList.toggle('active',j===i));
+   if(imagePage!==part.page)showPage(part.page);else paint()});
+  node.append(row,hint,input);root.append(node)
+ })
+}
+function updateTools(){
+ const independent=draft.outcome==='headword';$('wordFields').hidden=$('headBox').hidden=$('ruby').hidden=!independent;
+ for(const [id,t] of [['frame','frame'],['headBox','heading'],['ruby','ruby'],['draw','part']])$(id).classList.toggle('activeTool',tool===t);
+ $('view').style.cursor=tool?'crosshair':'grab';
+ $('rects').textContent='朱点を含む範囲を指定　'+(draft.heading?'見出し ✓ ':'')+(draft.ruby?'傍訓 ✓':'')
+}
+function save(hold){
+ if(!item||!img||gallery)return;
+ if(!draft.note.trim())return error('判定理由または保留箇所を記入してください');
+ let action='hold';
+ if(!hold){
+  if(item.boxes){
+   if(!draft.parts.some(p=>p.role==='H')||!draft.parts.some(p=>p.role==='1')||draft.parts.some(p=>!p.quote.trim()))return error('見出しと第一義を指定し、空の欄を除いてください');
+   if(draft.parts.some(p=>p.slice&&!p.adjusted))return error('分割した欄は一つずつ選び、「枠を調整」で原画像の範囲を指定してください');
+   if(draft.parts.some(p=>!seen.has(p.page)))return error('「続き」で次のコマも確認してください');
+   action='transcribe'
+  }else if(item.marker){
+   action=draft.outcome;
+   if(!action)return error('朱点の判定を選択してください');
+   const contains=([l,t,r,b],[x,y,u,v])=>l<=x&&t<=y&&r>=u&&b>=v;
+   if(!contains(draft.frame,item.focus))return error('全体の枠に朱点を含めてください');
+   if(action==='headword'){
+    if(!draft.word.trim()||!draft.heading||!contains(draft.frame,draft.heading)||!contains(draft.heading,item.focus))return error('見出しを入力し、朱点を含む見出しの枠を指定してください');
+    if(!/^[㐀-䶿一-鿿々]+$/.test(draft.word.trim()))return error('略記や特殊な表記は保留にしてください');
+    if(draft.reading&&(!draft.ruby||!contains(draft.frame,draft.ruby)))return error('傍訓の枠を指定してください')
+   }else{draft.word='';draft.reading='';delete draft.heading;delete draft.ruby}
+  }else{if(!draft.memo.trim())return error('翻刻案を入力してください');action='memo'}
+ }
+ records.set(item.key,{...structuredClone(draft),action,inspected:!hold});drafts.delete(item.key);if(!persist())return;
+ const next=rows[pos+1]?.key;
+ if($('filter').value)fillList(next);else if(next)select(pos+1);else{list();error('この範囲の最後です。判定を書き出してください。')}
+}
+function toggleGallery(){
+ if(!img)return;gallery=!gallery;$('view').hidden=gallery;$('gallery').hidden=!gallery;$('galleryBtn').textContent=gallery?'個別に戻る':'同じコマ';
+ if(!gallery){paint();return}
+ const g=$('gallery');g.replaceChildren();$('caption').textContent='画像を選択して個別に校訂';
+ rows.forEach((x,i)=>{
+  if(x.page!==imagePage)return;
+  const b=el('button',''),c=el('canvas',''),a=x.focus; c.width=340;c.height=460;
+  const width=x.marker?410:Math.max(340,a[2]-a[0]+170),height=x.marker?560:Math.max(960,a[3]-a[1]+100),s=Math.min(340/width,460/height);
+  const context=c.getContext('2d');context.setTransform(s,0,0,s,170-(a[0]+a[2])/2*s,35-a[1]*s);
+  context.drawImage(img,0,0);context.strokeStyle='#c04625';context.lineWidth=2/s;context.strokeRect(a[0]-3,a[1]-3,a[2]-a[0]+6,a[3]-a[1]+6);
+  b.append(c,el('b',display(x)));b.onclick=()=>select(i);g.append(b)
+ })
+}
+for(const [id,t] of [['frame','frame'],['headBox','heading'],['ruby','ruby'],['draw','part']])$(id).onclick=()=>{tool=tool===t?'':t;updateTools();paint()};
+for(const id of ['note','word','reading','memo','outcome'])$(id).oninput=()=>{draft[id]=$(id).value;dirty();updateTools()};
+$('focusBtn').onclick=focusImage;$('fit').onclick=()=>{if(!img)return;cx=img.width/2;cy=img.height/2;scale=Math.min($('stage').clientWidth/img.width,$('stage').clientHeight/img.height);paint()};
+$('zoomIn').onclick=()=>zoom(1.25);$('zoomOut').onclick=()=>zoom(.8);
+$('spread').onclick=()=>{if(item?.boxes)showPage(imagePage===item.page?item.boxes.at(-1)[0]:item.page)};
+$('galleryBtn').onclick=toggleGallery;
+$('back').onclick=()=>select(pos-1);$('forward').onclick=$('skip').onclick=()=>select(pos+1);
+$('accept').onclick=()=>save(false);$('hold').onclick=()=>save(true);
+$('undo').onclick=()=>{dirty();list();error('判定を取り消しました。編集中の内容は残っています。')};
+$('reset').onclick=()=>{if(confirm('この候補の判定と入力を消しますか？')){records.delete(item.key);drafts.delete(item.key);persist();select(pos)}};
+$('download').onclick=()=>{
+ const a=el('a',''),content={plan:data.plan,version:data.version,decisions:[...records.values()]};
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));a.download='review-v'+data.version+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+function restore(entries){
+ for(const d of entries){
+  const x=all.get(d.key);if(!x||d.receipt!==x.receipt||d.sha!==data.images[x.pid+'/'+x.page].sha||!Object.hasOwn(labels,d.action))throw Error('記録が一致しません')
+ }
+ for(const d of entries)records.set(d.key,d)
+}
+$('restore').onclick=()=>$('upload').click();
+$('upload').onchange=async()=>{try{
+ const v=JSON.parse(await $('upload').files[0].text());if(v.plan!==data.plan)throw Error('判定表の版が違います');
+ if(v.decisions.some(d=>records.has(d.key)||drafts.has(d.key))&&!confirm('同じ候補の判定を読み込み内容で置き換えますか？'))return;
+ restore(v.decisions);for(const d of v.decisions)drafts.delete(d.key);persist();fillList(item?.key)
+}catch(e){error(e.message)}finally{$('upload').value=''}};
+function overlapFilter(){$('overlap').hidden=!data.items.some(x=>x.pid===$('book').value&&x.overlaps);$('overlap').value=''}
+$('book').onchange=()=>{overlapFilter();$('page').value=$('query').value='';fillList()};
+for(const id of ['page','query','filter','overlap'])$(id).oninput=()=>fillList();
+window.onkeydown=e=>{
+ if(e.isComposing||!item)return;
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save(false);return}
+ if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowLeft')select(pos-1);if(e.key==='ArrowRight')select(pos+1);
+ if(e.key==='Escape'){if(gallery)toggleGallery();tool='';updateTools();paint()}
+};
+window.onbeforeunload=e=>{if(drafts.size){e.preventDefault();e.returnValue=''}};
+new ResizeObserver(paint).observe($('stage'));
+$('edition').textContent='判定表 v'+data.version+'　／　'+data.items.length.toLocaleString()+' 候補';
+for(const pid of new Set(data.items.map(x=>x.pid)))$('book').add(new Option(data.titles[pid]+'　'+data.items.filter(x=>x.pid===pid).length,pid));
+try{restore(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{alert('保存済みの記録を読み込めませんでした')}
+const params=new URLSearchParams(location.hash.slice(1));
+if(data.titles[params.get('pid')])$('book').value=params.get('pid');
+$('page').value=params.get('page')||'';overlapFilter();progress();fillList(params.get('key'))
+</script></html>
