@@ -58,9 +58,11 @@ def _write_index(packets, output):
                     json.dumps(task, ensure_ascii=False, separators=(',', ':')).encode() for task in tasks)))
 
 
-def review_packets(path, keys, limit):
+def review_packets(path, keys, limit, workers=8):
     if path.suffix != '.sqlite':
-        for packet in rows(path):
+        from scripts.editorial_native import selected_rows
+        selected = selected_rows(path, keys, workers)
+        for packet in (rows(path) if selected is None else selected):
             key = packet['source_id'], packet['page']
             if key in keys:
                 yield key, packet['url'], packet['canvas_id'], selected_tasks(packet, limit)
@@ -162,8 +164,13 @@ def write_sheet(output, i, group, cache=None, key=None):
         draw_heading_pointer(draw,(offset,24),record['crop_bounds'],heading)
         cards.append(dict(record,slot=n,sheet=name,sheet_x=offset,sheet_y=24))
         offset += pic.width+12
-    sheet.save(output/name,compress_level=2)
-    data = (output / name).read_bytes()
+    from scripts.editorial_native import encode_sheet
+    data = encode_sheet(sheet)
+    if data is None:
+        sheet.save(output / name, compress_level=2)
+        data = (output / name).read_bytes()
+    else:
+        (output / name).write_bytes(data)
     result = cards, name, digest(data)
     if cache:
         cache.sheets.put(key, (result, data), len(data) + len(json.dumps(result)))
@@ -185,33 +192,86 @@ def write_sheets(output, assembled, workers):
         return collect_sheets(f.result() for f in futures)
 
 
-def reusable_sheets(output, proof_sha256, grouped, workers, executor=None):
-    """Use only pinned records with identical ordered tasks and intact files."""
+def read_proof(output, proof_sha256):
     raw = (output / 'proof.json').read_bytes()
     if digest(raw) != proof_sha256:
         raise ValueError('Previous proof does not match its pinned SHA-256')
-    proof = json.loads(raw)
+    return json.loads(raw)
+
+
+def matching_sheets(proof, grouped):
     expected = [dict(task, source_id=key[0], page=key[1], url=spec['url'],
                      image_sha256=spec['sha256'])
                 for key, spec in grouped.items() for task in spec['tasks']]
     derived = {'crop_bounds', 'rgb_sha256', 'slot', 'sheet', 'sheet_x', 'sheet_y'}
 
-    def check(i):
+    for i in range(0, len(expected), 4):
         name = f'review-{i//4+1:02}.png'
         cards = proof['cards'][i:i+4]
         if any(c['sheet'] != name or c['slot'] != n for n, c in enumerate(cards, i+1)):
-            return None
+            continue
         if [{k: v for k, v in c.items() if k not in derived} for c in cards] != expected[i:i+4]:
-            return None
+            continue
+        yield i // 4, cards, name, proof['sheet_sha256'].get(name)
+
+
+def reusable_sheets(output, proof_sha256, grouped, workers, executor=None):
+    """Use only pinned records with identical ordered tasks and intact files."""
+    proof = read_proof(output, proof_sha256)
+
+    def check(item):
+        index, cards, name, checksum = item
         try:
-            checksum = digest((output / name).read_bytes())
+            if digest((output / name).read_bytes()) == checksum:
+                return index, (cards, name, checksum)
         except FileNotFoundError:
-            return None
-        if proof['sheet_sha256'].get(name) == checksum:
-            return cards, name, checksum
+            pass
 
     with (nullcontext(executor) if executor else ThreadPoolExecutor(max_workers=workers)) as pool:
-        return {i: item for i, item in enumerate(pool.map(check, range(0, len(expected), 4))) if item}
+        return dict(item for item in pool.map(check, matching_sheets(proof, grouped)) if item)
+
+
+def verify_files(files, workers, executor):
+    from scripts.editorial_native import verify_hashes
+
+    verified = verify_hashes(files, workers)
+    if verified is not None:
+        return verified
+
+    def check(item):
+        path, checksum = item
+        try:
+            return digest(path.read_bytes()) == checksum
+        except FileNotFoundError:
+            return False
+
+    with (nullcontext(executor) if executor else ThreadPoolExecutor(max_workers=workers)) as pool:
+        return all(pool.map(check, files))
+
+
+def verify_uncached(args, keys, selected, executor):
+    """Rebuild the task list from disk and hash all original images and PNGs."""
+    proof = read_proof(args.output, args.reuse_proof_sha256)
+    files, grouped = [], {}
+    for key, url, canvas, tasks in selected:
+        spec = keys[key]
+        if canvas != spec['canvas']:
+            raise ValueError(f'Changed source image: {key}')
+        files.append((Path(spec['path']), spec['sha256']))
+        if tasks:
+            grouped[key] = dict(tasks=tasks, url=url, sha256=spec['sha256'])
+    count = sum(len(spec['tasks']) for spec in grouped.values())
+    if (not count or count != len(proof['cards']) or count != proof['crops']
+            or len(grouped) != proof['scans']):
+        return None
+    sheets = {name: checksum for _, _, name, checksum in matching_sheets(proof, grouped)}
+    if len(sheets) != (count+3)//4 or sheets != proof['sheet_sha256']:
+        return None
+    files.extend((args.output / name, checksum) for name, checksum in sheets.items())
+    if verify_files(files, args.workers, executor):
+        return dict(scans=len(grouped), crops=count, sheet_sha256=sheets,
+                    reused_sheets=len(sheets), verification='sha256',
+                    proof_sha256=args.reuse_proof_sha256)
 
 
 def sheet_keys(grouped):
@@ -271,7 +331,7 @@ def render_sheets(output, inputs, grouped, workers, reused=None, cache=None):
 
 
 def load_scans(packets, keys, limit, workers):
-    return load_selected(review_packets(packets, keys, limit), keys, workers)
+    return load_selected(review_packets(packets, keys, limit, workers), keys, workers)
 
 
 def load_selected(selected, keys, workers, executor=None):
@@ -304,13 +364,14 @@ def main():
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument('--reuse-proof-sha256', help='Trusted digest of the previous output/proof.json')
     parser.add_argument('--watch-local', action='store_true', help='Use kqueue for unchanged local files after hash verification')
+    parser.add_argument('--no-cache', action='store_true', help='Disable all resident image and proof caches')
     parser.add_argument('--serve', action='store_true', help='Process JSON lines on stdin until EOF')
     parser.add_argument('--compare', action='store_true')
     args = parser.parse_args()
     if args.watch_local:
         import select
-        if not args.serve or not hasattr(select, 'kqueue'):
-            parser.error('--watch-local requires --serve and kqueue')
+        if args.no_cache or not args.serve or not hasattr(select, 'kqueue'):
+            parser.error('--watch-local requires --serve with caching and kqueue')
     if args.serve and (args.compare or args.index or args.reuse_proof_sha256):
         parser.error('--serve accepts normal render requests only')
     if args.reuse_proof_sha256 and (args.index or args.compare):
@@ -326,7 +387,8 @@ def main():
         parser.error('--per-scan and --workers must be positive')
     if args.serve:
         from scripts.editorial_cache import RenderCache
-        with closing(RenderCache(args.watch_local)) as cache, ThreadPoolExecutor(max_workers=args.workers) as executor:
+        session = nullcontext(None) if args.no_cache else closing(RenderCache(args.watch_local))
+        with session as cache, ThreadPoolExecutor(max_workers=args.workers) as executor:
             serve(args, executor, cache)
     else:
         print(json.dumps(run_request(args), ensure_ascii=False, indent=2))
@@ -358,7 +420,19 @@ def run_request(args, cache=None, executor=None):
     keys = {(r['source_id'],r['page']):r for r in manifest}
     if len(keys) != len(manifest):
         raise ValueError('Repeated source image')
-    selected = list(review_packets(args.packets, keys, args.per_scan))
+    # On a fresh render, load Pillow while the native JSONL reader releases the GIL.
+    if not args.reuse_proof_sha256 and args.workers > 1 and 'PIL.ImageDraw' not in sys.modules and args.packets.suffix != '.sqlite':
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pending = pool.submit(list, review_packets(args.packets, keys, args.per_scan, args.workers))
+            from PIL import Image, ImageDraw
+            Image.preinit()
+            selected = pending.result()
+    else:
+        selected = list(review_packets(args.packets, keys, args.per_scan, args.workers))
+    if args.no_cache and args.reuse_proof_sha256:
+        result = verify_uncached(args, keys, selected, executor)
+        if result:
+            return dict(result, prepare_seconds=perf_counter()-start)
     if cache and args.reuse_proof_sha256:
         result = cache.verify(args.reuse_proof_sha256, keys, selected, executor)
         if result:

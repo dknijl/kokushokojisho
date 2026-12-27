@@ -114,7 +114,10 @@ class PacketTests(TestCase):
             self.skipTest('Requires kqueue')
         self.exercise_worker(True)
 
-    def exercise_worker(self, watch):
+    def test_uncached_validation(self):
+        self.exercise_worker(False, no_cache=True)
+
+    def exercise_worker(self, watch, no_cache=False):
         import os
         import subprocess
         import sys
@@ -132,6 +135,8 @@ class PacketTests(TestCase):
                    self.index, manifest, '--output', output, '--serve']
         if watch:
             command.append('--watch-local')
+        if no_cache:
+            command.append('--no-cache')
         with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as worker:
             def send(**request):
                 worker.stdin.write(json.dumps(request) + '\n')
@@ -181,3 +186,43 @@ class PacketTests(TestCase):
         cache.put('a', 'large', 11)
         self.assertIsNone(cache.get('a'))
         self.assertEqual(cache.size, 5)
+
+    def test_jsonl_selection_matches_python_for_numeric_keys(self):
+        from unittest.mock import patch
+        from scripts import editorial_native
+        packet = json.loads(self.source.read_text().splitlines()[0])
+        keys = [('123', 1), ('123', 2)]
+        records = [dict(packet, source_id='123', page=n) for n in (2, 3, 1)]
+        records[1]['body'] = '語' * 800000
+        self.source.write_text('\n'.join(json.dumps(v, ensure_ascii=False) for v in records))
+        if editorial_native.library():
+            self.assertEqual(list(editorial_native.selected_rows(self.source, keys, 4)),
+                             [records[0], records[2]])
+        selected = list(review_packets(self.source, keys, 4))
+        with patch('scripts.editorial_native.library', return_value=None):
+            self.assertEqual(selected, list(review_packets(self.source, keys, 4)))
+        with self.source.open('a') as out:
+            out.write('\n{bad}')
+        with self.assertRaises(json.JSONDecodeError):
+            list(review_packets(self.source, keys, 4))
+
+    def test_native_png_and_sha256_match_references(self):
+        import random
+        from scripts import editorial_native
+        from kokusho_etl.storage import digest
+        if not editorial_native.library():
+            self.skipTest('Optional macOS library not installed')
+        files = []
+        for n, size in enumerate(((1, 1), (217, 111), (641, 480))):
+            raw = random.Random(n).randbytes(size[0]*size[1]*3)
+            sheet = Image.frombytes('RGB', size, raw)
+            png = self.root / f'試験-{n}.png'
+            sheet.save(png, compress_level=2)
+            files.append((png, digest(png.read_bytes())))
+            if editorial_native._encoder():
+                self.assertEqual(editorial_native.encode_sheet(sheet), png.read_bytes())
+        self.assertIs(editorial_native.verify_hashes(files, 2), True)
+        png.write_bytes(b'corrupt')
+        self.assertIs(editorial_native.verify_hashes(files, 2), False)
+        png.unlink()
+        self.assertIsNone(editorial_native.verify_hashes(files, 2))

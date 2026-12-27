@@ -53,6 +53,25 @@ PYTHONPATH=.:etl .venv/bin/python -m scripts.benchmark_editorial_packets scan-pa
 
 同じ6コマ・53候補の7回の中央値は、起動を含む初回生成128.38ミリ秒、常駐中の全枚再出力7.77ミリ秒、1枚欠落からの復元8.76ミリ秒、全ファイルを再照合した変更なしの応答2.58ミリ秒。監視確立後に変更がない場合は0.465ミリ秒だった。初回以外は依頼の送信から応答の読み取りまでを測り、出力の検算は別に行った。索引作成は別途0.39秒。計測対象は校訂票生成で、目視判定やDB登録は含まない。
 
+### キャッシュを使わずに初回生成と全ファイル照合を測る
+
+macOS では、Command Line Tools と Homebrew の simdjson が入っていれば、リポジトリのルートで `scripts/build_editorial_native` を実行できる。`.runtime/editorial-native.dylib` を作成後、新しく起動したプロセスが自動で読み込む。C++ のソースを変更したときは再ビルドする。未導入の場合は Python と Pillow で処理できる。
+
+- JSONL 全行を simdjson で並列解析し、対象コマを原順で Python に渡す。未対応のキーや解析エラーがあれば従来の読み込みで再確認する。
+- Pillow が同梱する zlib-ng を利用できる場合は、RGB 校訂票の PNG フィルター選択と圧縮をネイティブ処理で行う。圧縮レベルは従来と同じ 2。
+- `--serve --no-cache` では切り出し画像・PNG・前回の判定結果をプロセス内に保持しない。`--watch-local` とは併用できない。`{}` を渡すと毎回生成する。`reuse_proof_sha256` を渡すと、一覧と校訂記録を読み直し、候補・順序・出典・キャンバスを照合し、原画像・全校訂票・記録の SHA-256 を再計算する。全件一致なら既存の記録を更新せず、応答に `"verification":"sha256"` を含める。欠落・破損した PNG は従来の差分生成処理で復元する。
+
+```sh
+export PYTHONPATH=.:etl
+.venv/bin/python -m scripts.render_editorial_packets scan-packets.jsonl images.json --output cards --serve --no-cache
+# 別途、ベンチマークを実行する場合
+.venv/bin/python -m scripts.benchmark_editorial_packets scan-packets.jsonl images.json --no-cache
+```
+
+ベンチマークは JSONL と SQLite の順序を交互に変え、各7回、新しいプロセスと空の出力先を使う。初回は起動から応答まで、全ファイル照合は同じプロセスへ次の依頼を送信してから応答までを測る。各回の後に候補の記録と全 PNG の内容を検算する。OS のファイルキャッシュは消去しない。
+
+6コマ・53候補の中央値は、JSONL 直接入力で初回137.8ミリ秒、全ファイル照合12.06ミリ秒。作成済み索引を使うと初回138.2ミリ秒、全ファイル照合3.57ミリ秒。索引作成は別途0.49秒。別の単発コマンド比較では JSONL から起動・保存・プロセス終了まで当初894.7ミリ秒、前回377.0ミリ秒、今回152.2ミリ秒だった。
+
 ## 一覧を作る
 
 リポジトリのルートで、隔離DBで再照合した判定表の版番号を指定する。以下はv108の例。

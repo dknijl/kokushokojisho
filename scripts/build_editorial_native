@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p .runtime
+prefix=$(brew --prefix simdjson)
+target=.runtime/editorial-native.dylib
+clang++ -std=c++20 -O3 -dynamiclib scripts/editorial_png.cpp -I"$prefix/include" scripts/editorial_native.cpp \
+    "$prefix/lib/libsimdjson_static.a" -o "$target.tmp"
+mv "$target.tmp" "$target"
