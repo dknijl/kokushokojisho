@@ -104,3 +104,80 @@ class PacketTests(TestCase):
         path.write_bytes(b'changed')
         with self.assertRaisesRegex(ValueError, 'Changed source image'):
             load_scans(self.index, keys, 5, 2)
+
+    def test_resident_validation(self):
+        self.exercise_worker(False)
+
+    def test_local_watch_validation(self):
+        import select
+        if not hasattr(select, 'kqueue'):
+            self.skipTest('Requires kqueue')
+        self.exercise_worker(True)
+
+    def exercise_worker(self, watch):
+        import os
+        import subprocess
+        import sys
+        from kokusho_etl.storage import digest
+
+        source = self.root / 'image.jpg'
+        Image.new('RGB', (128, 128), 'white').save(source)
+        raw = source.read_bytes()
+        images = [dict(source_id=s, page=p, path=str(source), sha256=digest(raw), canvas='canvas')
+                  for s, p in self.keys]
+        manifest = self.root / 'manifest.json'
+        manifest.write_text(json.dumps(dict(images=images)))
+        output = self.root / 'cards'
+        command = [sys.executable, '-m', 'scripts.render_editorial_packets',
+                   self.index, manifest, '--output', output, '--serve']
+        if watch:
+            command.append('--watch-local')
+        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as worker:
+            def send(**request):
+                worker.stdin.write(json.dumps(request) + '\n')
+                worker.stdin.flush()
+                return json.loads(worker.stdout.readline())
+
+            self.assertIn('error', send(per_scan=-1))
+            original = send()
+            pin = original['proof_sha256']
+            self.assertIn('error', send(reuse_proof_sha256='0'*64))
+            self.assertEqual(send(reuse_proof_sha256=pin)['verification'], 'sha256')
+            mode = 'local_watch' if watch else 'sha256'
+            self.assertEqual(send(reuse_proof_sha256=pin)['verification'], mode)
+            self.assertEqual(digest((output / 'proof.json').read_bytes()), pin)
+            sheet = output / 'review-02.png'
+            old = sheet.stat()
+            sheet.write_bytes(b'!' * old.st_size)
+            os.utime(sheet, ns=(old.st_atime_ns, old.st_mtime_ns))
+            repaired = send(reuse_proof_sha256=pin)
+            self.assertEqual(repaired['reused_sheets'], 2)
+            self.assertEqual(digest(sheet.read_bytes()), original['sheet_sha256'][sheet.name])
+            pin = repaired['proof_sha256']
+            self.assertEqual(send(reuse_proof_sha256=pin)['verification'], 'sha256')
+            replacement = self.root / 'replacement.jpg'
+            replacement.write_bytes(b'x' * len(raw))
+            replacement.replace(source)
+            self.assertIn('Changed source image', send(reuse_proof_sha256=pin)['error'])
+            source.write_bytes(raw)
+            changed = send(per_scan=2, reuse_proof_sha256=pin)
+            self.assertEqual(changed['crops'], 4)
+            self.assertEqual(send()['sheet_sha256'], original['sheet_sha256'])
+            pin = digest((output / 'proof.json').read_bytes())
+            send(reuse_proof_sha256=pin)
+            (output / 'proof.json').write_text('{}')
+            self.assertIn('error', send(reuse_proof_sha256=pin))
+            worker.stdin.close()
+            self.assertEqual(worker.wait(timeout=5), 0)
+
+    def test_cache_budget_and_eviction(self):
+        from scripts.editorial_cache import ByteCache
+        cache = ByteCache(10)
+        cache.put('a', 'first', 5)
+        cache.put('b', 'second', 4)
+        self.assertEqual(cache.get('a'), 'first')
+        cache.put('c', 'third', 5)
+        self.assertIsNone(cache.get('b'))
+        cache.put('a', 'large', 11)
+        self.assertIsNone(cache.get('a'))
+        self.assertEqual(cache.size, 5)

@@ -1,7 +1,7 @@
 """Make compact original-image review sheets with one JPEG decode per source scan."""
 import argparse
 from collections import defaultdict
-from contextlib import closing
+from contextlib import closing, nullcontext
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import sqlite3
 from io import BytesIO
@@ -11,6 +11,7 @@ from time import perf_counter
 import json
 import math
 import os
+import sys
 
 from kokusho_etl.storage import digest
 from scripts.editorial_packets import PRIORITY, rows
@@ -85,25 +86,36 @@ def crop_bounds(image, rect):
     return bounds
 
 
-def render_scan(raw, key, spec, *, partial=True):
+def render_scan(raw, key, spec, *, partial=True, cache=None):
     from PIL import Image
     from scripts.editorial_jpeg import decode_region
 
     result = []
     with Image.open(BytesIO(raw)) as origin:
         boxes = [crop_bounds(origin, task['bounds']) for task in spec['tasks']]
+        pixels = {}
+        if cache:
+            for box in boxes:
+                if entry := cache.crops.get((spec['sha256'], box)):
+                    pixels[box] = entry
+        missing = [box for box in boxes if box not in pixels]
         region = None
-        if partial and boxes and origin.format == 'JPEG' and origin.mode == 'RGB' and raw.endswith(b'\xff\xd9'):
-            region = decode_region(raw, origin.size, boxes)
+        if partial and missing and origin.format == 'JPEG' and origin.mode == 'RGB' and raw.endswith(b'\xff\xd9'):
+            region = decode_region(raw, origin.size, missing)
         scan, x, y = region or (origin, 0, 0)
         for task, bounds in zip(spec['tasks'], boxes, strict=True):
-            l, t, r, b = bounds
-            crop = scan.crop((l-x, t-y, r-x, b-y))
-            if crop.mode != 'RGB':
-                crop = crop.convert('RGB')
+            if bounds not in pixels:
+                l, t, r, b = bounds
+                crop = scan.crop((l-x, t-y, r-x, b-y))
+                if crop.mode != 'RGB':
+                    crop = crop.convert('RGB')
+                pixels[bounds] = crop, digest(crop.tobytes())
+                if cache:
+                    cache.crops.put((spec['sha256'], bounds), pixels[bounds], crop.width*crop.height*4 + 512)
+            crop, checksum = pixels[bounds]
             record = dict(task, source_id=key[0], page=key[1], url=spec['url'],
                           image_sha256=spec['sha256'], crop_bounds=bounds,
-                          rgb_sha256=digest(crop.tobytes()))
+                          rgb_sha256=checksum)
             result.append((record, crop))
     return result
 
@@ -134,7 +146,7 @@ def draw_heading_pointer(draw, origin, bounds, heading):
         draw.polygon(((gutter+8,y-4),(gutter+8,y+4),(gutter+1,y)),fill=color)
 
 
-def write_sheet(output, i, group):
+def write_sheet(output, i, group, cache=None, key=None):
     from PIL import Image, ImageDraw
 
     cards = []
@@ -151,7 +163,11 @@ def write_sheet(output, i, group):
         cards.append(dict(record,slot=n,sheet=name,sheet_x=offset,sheet_y=24))
         offset += pic.width+12
     sheet.save(output/name,compress_level=2)
-    return cards, name, digest((output/name).read_bytes())
+    data = (output / name).read_bytes()
+    result = cards, name, digest(data)
+    if cache:
+        cache.sheets.put(key, (result, data), len(data) + len(json.dumps(result)))
+    return result
 
 
 def collect_sheets(results):
@@ -169,7 +185,7 @@ def write_sheets(output, assembled, workers):
         return collect_sheets(f.result() for f in futures)
 
 
-def reusable_sheets(output, proof_sha256, grouped, workers):
+def reusable_sheets(output, proof_sha256, grouped, workers, executor=None):
     """Use only pinned records with identical ordered tasks and intact files."""
     raw = (output / 'proof.json').read_bytes()
     if digest(raw) != proof_sha256:
@@ -194,11 +210,19 @@ def reusable_sheets(output, proof_sha256, grouped, workers):
         if proof['sheet_sha256'].get(name) == checksum:
             return cards, name, checksum
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with (nullcontext(executor) if executor else ThreadPoolExecutor(max_workers=workers)) as pool:
         return {i: item for i, item in enumerate(pool.map(check, range(0, len(expected), 4))) if item}
 
 
-def render_sheets(output, inputs, grouped, workers, reused=None):
+def sheet_keys(grouped):
+    # The slot determines both label numbering and sheet name.
+    records = [(key, spec['sha256'], spec['url'], task)
+               for key, spec in grouped.items() for task in spec['tasks']]
+    for i in range(0, len(records), 4):
+        yield digest(json.dumps([i, records[i:i+4]], ensure_ascii=False).encode())
+
+
+def render_sheets(output, inputs, grouped, workers, reused=None, cache=None):
     """Start PNGs as their crops arrive, retaining the original slot order."""
     reused = reused or {}
     count = sum(len(spec['tasks']) for spec in grouped.values())
@@ -213,14 +237,20 @@ def render_sheets(output, inputs, grouped, workers, reused=None):
     with TemporaryDirectory(dir=output) as temp, ThreadPoolExecutor(max_workers=workers) as pool:
         staged = Path(temp)
         slots, writes = {}, {}
+        keys = list(sheet_keys(grouped)) if cache else []
+        for index, key in enumerate(keys):
+            if index not in sheets and (entry := cache.sheets.get(key)):
+                result, data = entry
+                (staged / result[1]).write_bytes(data)
+                sheets[index] = result
         offset = 0
         for key, spec in grouped.items():
             needed = [(n, task) for n, task in enumerate(spec['tasks'], offset)
-                      if n // 4 not in reused]
+                      if n // 4 not in sheets]
             offset += len(spec['tasks'])
             if needed:
                 positions, tasks = zip(*needed)
-                job = pool.submit(render_scan, inputs[key], key, dict(spec, tasks=tasks))
+                job = pool.submit(render_scan, inputs[key], key, dict(spec, tasks=tasks), cache=cache)
                 slots[job] = positions
         for scan in as_completed(slots):
             for slot, item in zip(slots.pop(scan), scan.result(), strict=True):
@@ -228,18 +258,23 @@ def render_sheets(output, inputs, grouped, workers, reused=None):
                 group = groups[index]
                 group[pos] = item
                 if None not in group:
-                    writes[index] = pool.submit(write_sheet, staged, index*4, group)
+                    writes[index] = pool.submit(write_sheet, staged, index*4, group,
+                                                cache, keys[index] if cache else None)
                     groups[index] = None
         prepared = perf_counter()
         for index, job in writes.items():
             sheets[index] = job.result()
-        for index in writes:
+        for index in sheets.keys() - reused.keys():
             name = sheets[index][1]
             (staged / name).replace(output / name)
     return (*collect_sheets(sheets[i] for i in range(len(groups))), prepared)
 
 
 def load_scans(packets, keys, limit, workers):
+    return load_selected(review_packets(packets, keys, limit), keys, workers)
+
+
+def load_selected(selected, keys, workers, executor=None):
     def load(packet):
         key, url, canvas, tasks = packet
         spec = keys[key]
@@ -249,8 +284,8 @@ def load_scans(packets, keys, limit, workers):
         return key, raw, dict(tasks=tasks, url=url, sha256=spec['sha256'])
 
     inputs, grouped = {}, {}
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for key, raw, spec in pool.map(load, review_packets(packets, keys, limit)):
+    with (nullcontext(executor) if executor else ThreadPoolExecutor(max_workers=workers)) as pool:
+        for key, raw, spec in pool.map(load, selected):
             if spec['tasks']:
                 inputs[key] = raw
                 grouped[key] = spec
@@ -268,8 +303,16 @@ def main():
     parser.add_argument('--per-scan', type=int, default=12)
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument('--reuse-proof-sha256', help='Trusted digest of the previous output/proof.json')
+    parser.add_argument('--watch-local', action='store_true', help='Use kqueue for unchanged local files after hash verification')
+    parser.add_argument('--serve', action='store_true', help='Process JSON lines on stdin until EOF')
     parser.add_argument('--compare', action='store_true')
     args = parser.parse_args()
+    if args.watch_local:
+        import select
+        if not args.serve or not hasattr(select, 'kqueue'):
+            parser.error('--watch-local requires --serve and kqueue')
+    if args.serve and (args.compare or args.index or args.reuse_proof_sha256):
+        parser.error('--serve accepts normal render requests only')
     if args.reuse_proof_sha256 and (args.index or args.compare):
         parser.error('Proof reuse is only available for normal rendering')
     if args.index:
@@ -281,12 +324,47 @@ def main():
         parser.error('rendering requires images and --output')
     if args.per_scan < 1 or args.workers < 1:
         parser.error('--per-scan and --workers must be positive')
+    if args.serve:
+        from scripts.editorial_cache import RenderCache
+        with closing(RenderCache(args.watch_local)) as cache, ThreadPoolExecutor(max_workers=args.workers) as executor:
+            serve(args, executor, cache)
+    else:
+        print(json.dumps(run_request(args), ensure_ascii=False, indent=2))
+
+
+def serve(args, executor, cache):
+    default = args.per_scan
+    for line in sys.stdin:
+        try:
+            request = json.loads(line)
+            if not isinstance(request, dict) or request.keys() - {'per_scan', 'reuse_proof_sha256'}:
+                raise ValueError('Expected per_scan and/or reuse_proof_sha256')
+            limit = request.get('per_scan', default)
+            if type(limit) is not int or limit < 1 or limit > sys.maxsize:
+                raise ValueError('Invalid per_scan')
+            pin = request.get('reuse_proof_sha256')
+            if pin is not None and (not isinstance(pin, str) or len(pin) != 64):
+                raise ValueError('Invalid proof digest')
+            args.per_scan, args.reuse_proof_sha256 = limit, pin
+            result = run_request(args, cache, executor)
+        except Exception as exc:
+            result = {'error': str(exc)}
+        print(json.dumps(result, ensure_ascii=False), flush=True)
+
+
+def run_request(args, cache=None, executor=None):
     start = perf_counter()
     manifest = json.loads(args.images.read_bytes())['images']
     keys = {(r['source_id'],r['page']):r for r in manifest}
     if len(keys) != len(manifest):
         raise ValueError('Repeated source image')
-    inputs, grouped = load_scans(args.packets, keys, args.per_scan, args.workers)
+    selected = list(review_packets(args.packets, keys, args.per_scan))
+    if cache and args.reuse_proof_sha256:
+        result = cache.verify(args.reuse_proof_sha256, keys, selected, executor)
+        if result:
+            return dict(result, prepare_seconds=perf_counter()-start,
+                        reused_sheets=len(result['sheet_sha256']))
+    inputs, grouped = load_selected(selected, keys, args.workers, executor)
     args.output.mkdir(parents=True, exist_ok=True)
     report = dict(scans=len(grouped), crops=sum(len(spec['tasks']) for spec in grouped.values()))
     if args.compare:
@@ -308,10 +386,10 @@ def main():
     else:
         reused = {}
         if args.reuse_proof_sha256:
-            reused = reusable_sheets(args.output, args.reuse_proof_sha256, grouped, args.workers)
+            reused = reusable_sheets(args.output, args.reuse_proof_sha256, grouped, args.workers, executor)
             report['reused_sheets'] = len(reused)
         report['cards'], report['sheet_sha256'], prepared = render_sheets(
-            args.output, inputs, grouped, args.workers, reused)
+            args.output, inputs, grouped, args.workers, reused, cache)
         report['prepare_seconds'] = prepared - start
     proof = (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode()
     with TemporaryDirectory(dir=args.output) as temp:
@@ -319,7 +397,10 @@ def main():
         staged.write_bytes(proof)
         staged.replace(args.output / 'proof.json')
     report['proof_sha256'] = digest(proof)
-    print(json.dumps({k:v for k,v in report.items() if k!='cards'},ensure_ascii=False,indent=2))
+    del report['cards']
+    if cache:
+        cache.remember(report, keys, selected, args.output)
+    return report
 
 
 if __name__ == '__main__':

@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import select
 import subprocess
 import sys
 from pathlib import Path
@@ -9,10 +10,56 @@ from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from kokusho_etl.storage import digest
 from scripts.render_editorial_packets import index_packets, review_packets
 
 
-def benchmark_render(index, images, limit):
+def benchmark_worker(command, env, output, evidence, watch):
+    """Measure client round trips. Check bytes outside the timed interval."""
+    args = command + ['--serve']
+    if watch:
+        args.append('--watch-local')
+    samples = {name: [] for name in ('cold', 'rewrite', 'repair', 'unchanged')}
+    name = next(iter(evidence[1]))
+    for _ in range(7):
+        start = perf_counter()
+        with subprocess.Popen(args, env=env, stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True) as worker:
+            def request(payload):
+                worker.stdin.write(json.dumps(payload) + '\n')
+                worker.stdin.flush()
+                response = json.loads(worker.stdout.readline())
+                if 'error' in response:
+                    raise ValueError(response['error'])
+                return response
+
+            try:
+                result = request({})
+                samples['cold'].append(perf_counter() - start)
+                for mode in ('rewrite', 'repair', 'unchanged'):
+                    if mode == 'repair':
+                        (output / name).unlink()
+                    if mode == 'unchanged':
+                        # Establish the watch only after verifying all bytes.
+                        request({'reuse_proof_sha256': result['proof_sha256']})
+                    start = perf_counter()
+                    result = request({} if mode == 'rewrite' else
+                                     {'reuse_proof_sha256': result['proof_sha256']})
+                    samples[mode].append(perf_counter() - start)
+                    if mode == 'unchanged' and result.get('verification') != ('local_watch' if watch else 'sha256'):
+                        raise ValueError('Requested verification mode unavailable')
+                    raw = (output / 'proof.json').read_bytes()
+                    if (digest(raw) != result['proof_sha256'] or json.loads(raw)['cards'] != evidence[0]
+                            or result['sheet_sha256'] != evidence[1]
+                            or any(digest((output / file).read_bytes()) != sha
+                                   for file, sha in evidence[1].items())):
+                        raise ValueError('Resident output differs from standalone rendering')
+            finally:
+                worker.stdin.close()
+    return {mode + '_seconds': median(values) for mode, values in samples.items()}
+
+
+def benchmark_render(index, images, limit, resident=False):
     """Time complete CLI invocations, including interpreter startup and disk I/O."""
     output = index.parent / 'cards'
     root = Path(__file__).resolve().parents[1]
@@ -38,7 +85,12 @@ def benchmark_render(index, images, limit):
                 raise ValueError('Different cards or PNG checksums')
             if mode == 'reuse' and summary['reused_sheets'] != len(evidence[1]):
                 raise ValueError('Expected full reuse of verified sheets')
-    return {mode + '_seconds': median(samples) for mode, samples in timings.items()}
+    report = {mode + '_seconds': median(samples) for mode, samples in timings.items()}
+    if resident:
+        report['resident'] = benchmark_worker(command, env, output, expected, False)
+        if hasattr(select, 'kqueue') and len(expected[1]) + len(json.loads(images.read_bytes())['images']) + 1 <= 128:
+            report['resident_watch'] = benchmark_worker(command, env, output, expected, True)
+    return report
 
 
 def main():
@@ -47,6 +99,7 @@ def main():
     parser.add_argument('images', type=Path)
     parser.add_argument('--per-scan', type=int, default=12)
     parser.add_argument('--render', action='store_true', help='Also time PNG generation and verified reuse')
+    parser.add_argument('--resident', action='store_true', help='Include standalone and resident rendering')
     args = parser.parse_args()
     if args.per_scan < 1 or args.packets.suffix == '.sqlite':
         parser.error('Expected JSONL input and a positive per-scan limit')
@@ -74,8 +127,8 @@ def main():
         report = dict(scans=len(expected), crops=count, index_bytes=index.stat().st_size,
                       build_seconds=build, jsonl_seconds=full, sqlite_seconds=indexed,
                       selection_speedup=full / indexed)
-        if args.render:
-            report.update(benchmark_render(index, args.images, args.per_scan))
+        if args.render or args.resident:
+            report.update(benchmark_render(index, args.images, args.per_scan, args.resident))
         print(json.dumps(report, indent=2))
 
 
