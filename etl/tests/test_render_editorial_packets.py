@@ -56,3 +56,51 @@ class PacketTests(TestCase):
         serial = render(images, grouped, repeated=True, workers=1)
         parallel = render(images, grouped, workers=2)
         self.assertEqual(write_sheets(self.root, serial, 1), write_sheets(self.root, parallel, 2))
+
+    def test_partial_jpeg_matches_full_decode_at_edges(self):
+        import random
+        from unittest.mock import patch
+        from scripts.render_editorial_packets import render_scan
+
+        size = (511, 387)
+        image = Image.frombytes('RGB', size, random.Random(0).randbytes(511*387*3))
+        for subsampling in (0, 1, 2):
+            buf = BytesIO()
+            image.save(buf, 'JPEG', subsampling=subsampling)
+            for bounds in ([0, 0, 14, 31], [155, 96, 191, 171], [457, 333, 511, 387]):
+                spec = dict(tasks=[dict(bounds=bounds)], url='url', sha256='test')
+                args = buf.getvalue(), ('a', 1), spec
+                expected, pixels = render_scan(*args, partial=False)[0]
+                self.assertEqual(render_scan(*args)[0][1].tobytes(), pixels.tobytes())
+                self.assertEqual(render_scan(*args)[0][0], expected)
+                with patch('scripts.editorial_jpeg._library', return_value=None):
+                    self.assertEqual(render_scan(*args)[0][0], expected)
+
+    def test_verified_reuse_and_partial_repair(self):
+        from kokusho_etl.storage import digest
+        from scripts.render_editorial_packets import load_scans, render_sheets, reusable_sheets
+
+        path = self.root / 'source.jpg'
+        Image.new('RGB', (80, 100), 'white').save(path)
+        spec = dict(path=str(path), canvas='canvas', sha256=digest(path.read_bytes()))
+        keys = dict.fromkeys(self.keys, spec)
+        images, grouped = load_scans(self.index, keys, 5, 2)
+        cards, hashes, _ = render_sheets(self.root, images, grouped, 2)
+        proof = json.dumps(dict(cards=cards, sheet_sha256=hashes)).encode()
+        (self.root / 'proof.json').write_bytes(proof)
+        pin = digest(proof)
+        with self.assertRaises(ValueError):
+            reusable_sheets(self.root, 'wrong', grouped, 2)
+        self.assertEqual(set(reusable_sheets(self.root, pin, grouped, 2)), {0, 1, 2})
+        (self.root / 'review-02.png').write_bytes(b'bad')
+        (self.root / 'review-03.png').unlink()
+        reused = reusable_sheets(self.root, pin, grouped, 2)
+        self.assertEqual(set(reused), {0})
+        repaired, sums, _ = render_sheets(self.root, images, grouped, 2, reused)
+        self.assertEqual(json.dumps(repaired), json.dumps(cards))
+        self.assertEqual(sums, hashes)
+        grouped['a', 1]['tasks'][0]['headword'] = '変更'
+        self.assertEqual(set(reusable_sheets(self.root, pin, grouped, 2)), {0, 2})
+        path.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'Changed source image'):
+            load_scans(self.index, keys, 5, 2)

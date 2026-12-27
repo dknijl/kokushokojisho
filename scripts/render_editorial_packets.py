@@ -2,17 +2,15 @@
 import argparse
 from collections import defaultdict
 from contextlib import closing
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import sqlite3
 from io import BytesIO
 from pathlib import Path
-from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
 import json
 import math
-
-from PIL import Image, ImageDraw
+import os
 
 from kokusho_etl.storage import digest
 from scripts.editorial_packets import PRIORITY, rows
@@ -77,22 +75,32 @@ def review_packets(path, keys, limit):
         yield key, url, canvas, json.loads(b'[' + prefix + b']')
 
 
-def tile(image, rect):
+def crop_bounds(image, rect):
     left, top, right, bottom = rect
     bounds = (max(0, math.floor(left) - 38), max(0, math.floor(top) - 14),
               min(image.width, math.ceil(right) + 55), min(image.height, math.ceil(bottom) + 45))
     l, t, r, b = bounds
     if not (l < r and t < b):
         raise ValueError(f'OCR crop falls outside the source image: {rect}')
-    return image.crop(bounds), bounds
+    return bounds
 
 
-def render_scan(raw, key, spec):
+def render_scan(raw, key, spec, *, partial=True):
+    from PIL import Image
+    from scripts.editorial_jpeg import decode_region
+
     result = []
     with Image.open(BytesIO(raw)) as origin:
-        scan = origin if origin.mode == 'RGB' else origin.convert('RGB')
-        for task in spec['tasks']:
-            crop, bounds = tile(scan, task['bounds'])
+        boxes = [crop_bounds(origin, task['bounds']) for task in spec['tasks']]
+        region = None
+        if partial and boxes and origin.format == 'JPEG' and origin.mode == 'RGB' and raw.endswith(b'\xff\xd9'):
+            region = decode_region(raw, origin.size, boxes)
+        scan, x, y = region or (origin, 0, 0)
+        for task, bounds in zip(spec['tasks'], boxes, strict=True):
+            l, t, r, b = bounds
+            crop = scan.crop((l-x, t-y, r-x, b-y))
+            if crop.mode != 'RGB':
+                crop = crop.convert('RGB')
             record = dict(task, source_id=key[0], page=key[1], url=spec['url'],
                           image_sha256=spec['sha256'], crop_bounds=bounds,
                           rgb_sha256=digest(crop.tobytes()))
@@ -105,7 +113,7 @@ def render(images, grouped, *, repeated=False, workers=4):
         spec = grouped[key]
         if repeated:
             return [item for task in spec['tasks']
-                    for item in render_scan(images[key], key, dict(spec, tasks=[task]))]
+                    for item in render_scan(images[key], key, dict(spec, tasks=[task]), partial=False)]
         return render_scan(images[key], key, spec)
 
     # map preserves queue order, including the slot numbers on each sheet.
@@ -126,31 +134,129 @@ def draw_heading_pointer(draw, origin, bounds, heading):
         draw.polygon(((gutter+8,y-4),(gutter+8,y+4),(gutter+1,y)),fill=color)
 
 
-def write_sheets(output, assembled, workers):
-    def write_sheet(i):
-        cards = []
-        group = assembled[i:i+4]
-        sheet = Image.new('RGB',(sum(p.width+12 for _,p in group),
-                                max(p.height for _,p in group)+28),'white')
-        draw = ImageDraw.Draw(sheet)
-        offset = 0
-        name = f'review-{i//4+1:02}.png'
-        for n,(record,pic) in enumerate(group,i+1):
-            draw.text((offset+1,2),f"{n} / {record['source_id']} / {record['page']}",fill='black')
-            sheet.paste(pic,(offset,24))
-            heading = next(rect for page, _a, _b, rect in record['source_spans'] if page == record['page'] and rect)
-            draw_heading_pointer(draw,(offset,24),record['crop_bounds'],heading)
-            cards.append(dict(record,slot=n,sheet=name,sheet_x=offset,sheet_y=24))
-            offset += pic.width+12
-        sheet.save(output/name,compress_level=2)
-        return cards, name, digest((output/name).read_bytes())
+def write_sheet(output, i, group):
+    from PIL import Image, ImageDraw
 
+    cards = []
+    sheet = Image.new('RGB',(sum(p.width+12 for _,p in group),
+                            max(p.height for _,p in group)+28),'white')
+    draw = ImageDraw.Draw(sheet)
+    offset = 0
+    name = f'review-{i//4+1:02}.png'
+    for n,(record,pic) in enumerate(group,i+1):
+        draw.text((offset+1,2),f"{n} / {record['source_id']} / {record['page']}",fill='black')
+        sheet.paste(pic,(offset,24))
+        heading = next(rect for page, _a, _b, rect in record['source_spans'] if page == record['page'] and rect)
+        draw_heading_pointer(draw,(offset,24),record['crop_bounds'],heading)
+        cards.append(dict(record,slot=n,sheet=name,sheet_x=offset,sheet_y=24))
+        offset += pic.width+12
+    sheet.save(output/name,compress_level=2)
+    return cards, name, digest((output/name).read_bytes())
+
+
+def collect_sheets(results):
     records, hashes = [], {}
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for cards, name, checksum in pool.map(write_sheet, range(0, len(assembled), 4)):
-            records.extend(cards)
-            hashes[name] = checksum
+    for cards, name, checksum in results:
+        records.extend(cards)
+        hashes[name] = checksum
     return records, hashes
+
+
+def write_sheets(output, assembled, workers):
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(write_sheet, output, i, assembled[i:i+4])
+                   for i in range(0, len(assembled), 4)]
+        return collect_sheets(f.result() for f in futures)
+
+
+def reusable_sheets(output, proof_sha256, grouped, workers):
+    """Use only pinned records with identical ordered tasks and intact files."""
+    raw = (output / 'proof.json').read_bytes()
+    if digest(raw) != proof_sha256:
+        raise ValueError('Previous proof does not match its pinned SHA-256')
+    proof = json.loads(raw)
+    expected = [dict(task, source_id=key[0], page=key[1], url=spec['url'],
+                     image_sha256=spec['sha256'])
+                for key, spec in grouped.items() for task in spec['tasks']]
+    derived = {'crop_bounds', 'rgb_sha256', 'slot', 'sheet', 'sheet_x', 'sheet_y'}
+
+    def check(i):
+        name = f'review-{i//4+1:02}.png'
+        cards = proof['cards'][i:i+4]
+        if any(c['sheet'] != name or c['slot'] != n for n, c in enumerate(cards, i+1)):
+            return None
+        if [{k: v for k, v in c.items() if k not in derived} for c in cards] != expected[i:i+4]:
+            return None
+        try:
+            checksum = digest((output / name).read_bytes())
+        except FileNotFoundError:
+            return None
+        if proof['sheet_sha256'].get(name) == checksum:
+            return cards, name, checksum
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return {i: item for i, item in enumerate(pool.map(check, range(0, len(expected), 4))) if item}
+
+
+def render_sheets(output, inputs, grouped, workers, reused=None):
+    """Start PNGs as their crops arrive, retaining the original slot order."""
+    reused = reused or {}
+    count = sum(len(spec['tasks']) for spec in grouped.values())
+    groups = [[None] * min(4, count-i) for i in range(0, count, 4)]
+    sheets = dict(reused)
+    if len(reused) == len(groups):
+        return (*collect_sheets(reused[i] for i in range(len(groups))), perf_counter())
+    # Initialize Pillow once before starting concurrent plugin loads.
+    from PIL import Image
+    Image.preinit()
+    # A late decode error must not leave earlier sheets paired with an old proof.
+    with TemporaryDirectory(dir=output) as temp, ThreadPoolExecutor(max_workers=workers) as pool:
+        staged = Path(temp)
+        slots, writes = {}, {}
+        offset = 0
+        for key, spec in grouped.items():
+            needed = [(n, task) for n, task in enumerate(spec['tasks'], offset)
+                      if n // 4 not in reused]
+            offset += len(spec['tasks'])
+            if needed:
+                positions, tasks = zip(*needed)
+                job = pool.submit(render_scan, inputs[key], key, dict(spec, tasks=tasks))
+                slots[job] = positions
+        for scan in as_completed(slots):
+            for slot, item in zip(slots.pop(scan), scan.result(), strict=True):
+                index, pos = divmod(slot, 4)
+                group = groups[index]
+                group[pos] = item
+                if None not in group:
+                    writes[index] = pool.submit(write_sheet, staged, index*4, group)
+                    groups[index] = None
+        prepared = perf_counter()
+        for index, job in writes.items():
+            sheets[index] = job.result()
+        for index in writes:
+            name = sheets[index][1]
+            (staged / name).replace(output / name)
+    return (*collect_sheets(sheets[i] for i in range(len(groups))), prepared)
+
+
+def load_scans(packets, keys, limit, workers):
+    def load(packet):
+        key, url, canvas, tasks = packet
+        spec = keys[key]
+        raw = Path(spec['path']).read_bytes()
+        if digest(raw) != spec['sha256'] or canvas != spec['canvas']:
+            raise ValueError(f'Changed source image: {key}')
+        return key, raw, dict(tasks=tasks, url=url, sha256=spec['sha256'])
+
+    inputs, grouped = {}, {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for key, raw, spec in pool.map(load, review_packets(packets, keys, limit)):
+            if spec['tasks']:
+                inputs[key] = raw
+                grouped[key] = spec
+    if not grouped:
+        raise ValueError('No source-aligned candidates in the selected scans')
+    return inputs, grouped
 
 
 def main():
@@ -160,9 +266,12 @@ def main():
     parser.add_argument('images', type=Path, nargs='?', help='Pinned IIIF source images')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--per-scan', type=int, default=12)
-    parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
+    parser.add_argument('--reuse-proof-sha256', help='Trusted digest of the previous output/proof.json')
     parser.add_argument('--compare', action='store_true')
     args = parser.parse_args()
+    if args.reuse_proof_sha256 and (args.index or args.compare):
+        parser.error('Proof reuse is only available for normal rendering')
     if args.index:
         if args.images or args.output or args.compare:
             parser.error('--index is a separate preparation step')
@@ -177,22 +286,14 @@ def main():
     keys = {(r['source_id'],r['page']):r for r in manifest}
     if len(keys) != len(manifest):
         raise ValueError('Repeated source image')
-    inputs = {}
-    grouped = {}
-    for key, url, canvas, tasks in review_packets(args.packets, keys, args.per_scan):
-        spec = keys[key]
-        path = Path(spec['path'])
-        raw = path.read_bytes()
-        if digest(raw) != spec['sha256'] or canvas != spec['canvas']:
-            raise ValueError(f'Changed source image: {key}')
-        if tasks:
-            inputs[key] = raw
-            grouped[key] = dict(tasks=tasks, url=url, sha256=spec['sha256'])
-    if not grouped:
-        raise ValueError('No source-aligned candidates in the selected scans')
-    assembled = render(inputs, grouped, workers=args.workers)
-    report = dict(scans=len(grouped), crops=len(assembled), prepare_seconds=perf_counter()-start)
+    inputs, grouped = load_scans(args.packets, keys, args.per_scan, args.workers)
+    args.output.mkdir(parents=True, exist_ok=True)
+    report = dict(scans=len(grouped), crops=sum(len(spec['tasks']) for spec in grouped.values()))
     if args.compare:
+        from statistics import median
+
+        assembled = render(inputs, grouped, workers=args.workers)
+        report['prepare_seconds'] = perf_counter()-start
         timings = defaultdict(list)
         expected = [r for r, _ in assembled]
         for repeat in (False, True, True, False, False, True):
@@ -203,9 +304,21 @@ def main():
                 raise ValueError('The two crop methods do not produce the same pixels')
         report['trials'] = dict(timings)
         report['speedup'] = median(timings['per_crop']) / median(timings['per_scan'])
-    args.output.mkdir(parents=True, exist_ok=True)
-    report['cards'], report['sheet_sha256'] = write_sheets(args.output, assembled, args.workers)
-    (args.output/'proof.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+        report['cards'], report['sheet_sha256'] = write_sheets(args.output, assembled, args.workers)
+    else:
+        reused = {}
+        if args.reuse_proof_sha256:
+            reused = reusable_sheets(args.output, args.reuse_proof_sha256, grouped, args.workers)
+            report['reused_sheets'] = len(reused)
+        report['cards'], report['sheet_sha256'], prepared = render_sheets(
+            args.output, inputs, grouped, args.workers, reused)
+        report['prepare_seconds'] = prepared - start
+    proof = (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode()
+    with TemporaryDirectory(dir=args.output) as temp:
+        staged = Path(temp) / 'proof.json'
+        staged.write_bytes(proof)
+        staged.replace(args.output / 'proof.json')
+    report['proof_sha256'] = digest(proof)
     print(json.dumps({k:v for k,v in report.items() if k!='cards'},ensure_ascii=False,indent=2))
 
 
