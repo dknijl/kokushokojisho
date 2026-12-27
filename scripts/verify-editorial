@@ -1,0 +1,43 @@
+#!/bin/sh
+# Usage: scripts/verify-editorial VERSION [--since PREVIOUS] [--workers N]
+set -eu
+cd "$(dirname "$0")/.."
+export DOCKER_CONTEXT="${DOCKER_CONTEXT:-colima}"
+root="$PWD/.runtime/dictionary-editorial-20261220"
+test -d "$root"
+# Only the fresh output directory is writable inside the verification container.
+out=$(mktemp -d "$root/verification-XXXXXXXX")
+printf 'Output: %s\n' "$out" >&2
+docker run --rm --network container:kojimaru-editorial-qa \
+  -v "$PWD/scripts:/workspace/scripts:ro" \
+  -v "$PWD/data/editorial:/workspace/data/editorial:ro" \
+  -v "$PWD/data/sources.yml:/workspace/data/sources.yml:ro" \
+  -v "$root:/qa:ro" -v "$out:/out" \
+  -e DATABASE_URL=postgresql://postgres@127.0.0.1/kojimaru_editorial_qa \
+  -e PGOPTIONS=-cdefault_transaction_read_only=on \
+  --entrypoint python kojimaru-etl:0.1.0 -B -m scripts.verify_editorial_release \
+  "$@" --root /qa --output /out
+# Link new results into the usual inventory. Keep prior compressed evidence
+# even when a fresh gzip stream uses a different timestamp or compression level.
+for file in "$out"/codex-registration-*; do
+  dest="$root/${file##*/}"
+  if [ -e "$dest" ]; then
+    case "$file" in
+      *.gz) .venv/bin/python -c 'import gzip, sys
+with gzip.open(sys.argv[1]) as a, gzip.open(sys.argv[2]) as b:
+    while True:
+        chunk = a.read(1048576)
+        if chunk != b.read(1048576):
+            sys.exit("Different existing evidence: " + sys.argv[2])
+        if not chunk:
+            break' "$file" "$dest" ;;
+      *) cmp "$file" "$dest" ;;
+    esac
+  fi
+done
+for file in "$out"/codex-registration-*; do
+  dest="$root/${file##*/}"
+  if [ ! -e "$dest" ]; then
+    ln "$file" "$dest"
+  fi
+done

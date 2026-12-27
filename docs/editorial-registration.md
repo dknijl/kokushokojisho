@@ -1,5 +1,34 @@
 # 隔離登録の再実行
 
+## 登録後の確認をまとめて実行する
+
+このMacでは、判定表・プレビュー・適用記録が揃ったら、リポジトリのルートで次を実行する。例はv100の検索に成功し、v101の登録が完了した時点のもの。
+
+```sh
+scripts/verify-editorial 101 --since 100
+```
+
+隔離DBを読み取り専用で再照合しながら、追加・変更分を匿名HTTPで検索する。全詳細を匿名権限で取得し、登録記録のハッシュ、分割元、旧IDの参照先も確認する。初回や検索仕様の変更後は `--since` を省いて全件検索する。公開DBや隔離DBへの登録・更新は行わない。
+
+結果は `.runtime/dictionary-editorial-20261220/verification-*` に保存する。成功時に再照合記録・匿名検索結果・圧縮した詳細の3ファイルを従来の保存場所にもリンクする。既存の結果があれば比較し、相違があるときは上書きせず停止する。
+
+続いて各版固有の語義・参照先の確認と画面テストを実施する。全件検索を実施した版から最新の版まで、保存済みの記録を一括で照合できる。
+
+```sh
+.venv/bin/python -m scripts.check_editorial_chain 99 101
+```
+
+各版のプレビュー・適用・再照合の一致、前版との接続、検索対象数、匿名詳細の全件、参照先と画面の検証記録を確認する。実行中に内容が完全に同じ詳細が再出現した場合だけ、その照合に使ったハッシュを再利用する。保存済みの記録の照合では現在のDB・APIや原画像は確認しない。
+
+隔離DBを作り直した場合は次のコマンドで照合用の索引を追加できる。現在の隔離DBには適用済み。
+
+```sh
+docker --context colima exec -i kojimaru-editorial-qa psql -X -U postgres \
+  -d kojimaru_editorial_qa < scripts/index_editorial_qa.sql
+```
+
+## 判定表の作成と登録
+
 Pillowを使える既存のOCR環境で `scripts.prepare_editorial_registration` を実行する。Dotの原画像切り出しの所在を `--dot`、判定表の保存先を `--output` で渡す。判定表には16,764候補それぞれの出典・保留理由を記録する。
 
 `scripts.stage_editorial_registration` は辞書DBを複製したネットワーク隔離コンテナ内の `kojimaru_editorial_qa` に接続する。判定表と `--sha256` を渡して競合を確認し、`--apply` で登録と検証を1トランザクションで行う。追補には直前の登録・詳細のハッシュが必要で、傍訓のv31はv29、語義・注記のv32はv31までの隔離登録を前提とする。同じ判定表で再実行すると、登録済みの項目と出典を照合する。`scripts.check_editorial_registration_http` には判定表とDBの登録記録を渡し、同じコンテナのネットワーク内にあるPostgRESTへ匿名検索を実行する。今回の全件確認も `--workers 1` で実行した。

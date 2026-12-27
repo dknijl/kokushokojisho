@@ -67,7 +67,10 @@ def changed_keys(by_key, rows, release, since):
     old_plan, old_release = since
     if any(r.get('status') not in ('verified', 'applied') for r in (release, old_release)):
         raise ValueError('Incremental checks require applied or verified releases')
-    old_candidates, old_rows = inventory(old_plan, old_release)
+    return compare_inventories(by_key, rows, *inventory(old_plan, old_release))
+
+
+def compare_inventories(by_key, rows, old_candidates, old_rows):
     if old_candidates.keys() != by_key.keys():
         raise ValueError('Candidate inventory changed, run a full check')
     previous = {row['key']: row for row in old_rows}

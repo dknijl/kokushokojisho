@@ -1,0 +1,149 @@
+"""Compare saved registration evidence from a full HTTP check through later deltas."""
+import argparse
+from collections import Counter
+import gzip
+from io import BytesIO
+import json
+from pathlib import Path
+
+from kokusho_etl.storage import canonical, digest
+from scripts.check_editorial_registration_http import compare_inventories, inventory
+
+ROOT = Path('.runtime/dictionary-editorial-20261220')
+
+
+def release_checks(preview, applied, replay):
+    if (preview['status'], applied['status'], replay['status']) != ('preview', 'applied', 'verified'):
+        raise ValueError('Missing preview, application or replay')
+    if (dict(applied, status='verified') != replay or replay['conflicts']
+            or any(applied.get(k) != v for k, v in preview.items() if k != 'status')
+            or set(applied) - set(preview) != {
+                'checked_legacy_archives', 'checked_indexed_tail_splits', 'unregistered_checks'}):
+        raise ValueError('Registration decisions differ between preview, application and replay')
+
+
+def check_search(report, release, previous, candidates, rows, selected):
+    count = sum(row['key'] in selected for row in rows)
+    states = Counter(candidates[k]['result'] for k in selected)
+    expected = dict(status='passed', anonymous=True, scope='changes' if previous else 'full',
+                    plan_sha256=release['plan_sha256'], previous_plan_sha256=previous,
+                    total_entries=len(rows), expected_entries=count, found_entries=count,
+                    failures=[], checked_withdrawals=states['registration_hold'],
+                    checked_excluded_non_headwords=states['excluded_non_headword'])
+    if any(k not in report or report[k] != v for k, v in expected.items()) or (count and report['queries'] <= 0):
+        raise ValueError('Anonymous search evidence does not cover the selected entries')
+    return count
+
+
+def detail_signature(line):
+    row = json.loads(line)
+    detail = row['actual']
+    requested = row['id']
+    target = detail['id']
+    if requested != target:
+        if detail.pop('previous_entry_id', None) != requested:
+            raise ValueError(f'Invalid redirect: {requested}')
+    elif 'previous_entry_id' in detail:
+        raise ValueError(f'Unexpected redirect: {requested}')
+    return requested, target, digest(canonical(detail))
+
+
+def verify_details(raw, candidates, entries, release, previous):
+    # Reuse canonical hashes only for byte-identical responses within this audit.
+    signatures = {}
+    active = {r['id']: r['detail_sha256'] for r in entries}
+    predecessors = {c['indexed_tail_split']['previous_id'] for c in candidates.values() if 'indexed_tail_split' in c}
+    redirects = {}
+    for row in entries:
+        c = candidates[row['key']]
+        pin = c.get('legacy_ocr_merge') or c.get('corrected_legacy_ocr', {}).get('audit') or c.get('legacy_ocr_partition')
+        if pin:
+            redirects.setdefault(pin['previous_id'], set()).add(row['id'])
+    expected = active.keys() | predecessors | redirects.keys()
+    if (len(redirects) != release['checked_legacy_archives']
+            or len(predecessors) != release['checked_indexed_tail_splits']
+            or redirects.keys() & (active.keys() | predecessors)):
+        raise ValueError('Archive and indexed split inventories disagree')
+    new = {}
+    with gzip.GzipFile(fileobj=BytesIO(raw)) as stream:
+        for line in stream:
+            sha = digest(line)
+            signature = previous.get(sha) or detail_signature(line)
+            identifier, target, actual = signature
+            if identifier not in expected:
+                raise ValueError(f'Unexpected or duplicate detail: {identifier}')
+            expected.remove(identifier)
+            if identifier in redirects:
+                if target not in redirects[identifier] or actual != active[target]:
+                    raise ValueError(f'Wrong redirect or different content: {identifier}')
+            elif target != identifier or (identifier in active and active[identifier] != actual):
+                raise ValueError(f'Anonymous detail differs from receipt: {identifier}')
+            signatures[sha] = signature
+            new[identifier] = (target, actual)
+    if expected:
+        raise ValueError(f'Missing anonymous details: {len(expected)}')
+    for alias, target in release['redirects'].items():
+        if new[alias][0] != target:
+            raise ValueError(f'New redirect differs from receipt: {alias}')
+    for identifier, target, actual in previous.values():
+        if identifier in predecessors and new[identifier] != (target, actual) and identifier not in release['indexed_tail_archives']:
+            raise ValueError(f'Unexplained predecessor change: {identifier}')
+        if identifier in redirects and new[identifier][0] != target and identifier not in release['redirects']:
+            raise ValueError(f'Unexplained redirect change: {identifier}')
+    return signatures
+
+
+def check_render(frontend, references, release, total, records):
+    genkai = [r for r in release['registered'] if r['key'].startswith('GENKAI:')]
+    routes = [(r['index_id'], r['path'], r['target_entry']['id']) for r in references['reference_routes']]
+    rendered = [(r['index_id'], r['path'], r['id']) for r in frontend['verified_genkai_reference_routes']]
+    if (references['status'] != 'passed' or references['new_genkai'] != len(genkai)
+            or references['verified_original_senses'] != sum(r['sense_count'] for r in genkai)
+            or routes != rendered or frontend['failures'] or frontend['failure_count'] != 0
+            or frontend['records'] != records or frontend['entries'] != total
+            or frontend['redirects'] != release['checked_legacy_archives']):
+        raise ValueError('Reference or frontend evidence differs from the release')
+
+
+def audit(root, anchor, target):
+    if not 0 < anchor <= target:
+        raise ValueError('Expected a positive full-check version followed by consecutive versions')
+    prior = None
+    previous_hash = None
+    signatures = {}
+    steps = []
+    for version in range(anchor, target + 1):
+        hashes = {}
+
+        def read(name, extension='json'):
+            path = root / f'codex-registration-{name}-v{version}.{extension}'
+            data = path.read_bytes()
+            hashes[path.name] = digest(data)
+            return json.loads(data) if extension == 'json' else data
+
+        release = read('replayed')
+        release_checks(read('preview'), read('applied'), release)
+        candidates, entries = inventory(read('plan', 'jsonl'), release)
+        if Counter(row['dictionary'] for row in candidates.values()) != release['reviewed']:
+            raise ValueError(f'Candidate count differs at v{version}')
+        selected = compare_inventories(candidates, entries, *prior) if prior else candidates.keys()
+        search = read('http-delta' if prior else 'http')
+        checked = check_search(search, release, previous_hash, candidates, entries, selected)
+        current = verify_details(read('detail-responses', 'jsonl.gz'), candidates, entries, release, signatures)
+        check_render(read('frontend'), read('reference-search'), release, len(entries), len(current))
+        steps.append(dict(version=version, scope=search['scope'], queries=search['queries'],
+                          checked=checked, registered=len(entries), details=len(current),
+                          identical=len(signatures.keys() & current.keys()), sha256=hashes))
+        previous_hash = release['plan_sha256']
+        signatures = current
+        prior = candidates, entries
+    return dict(status='passed', scope='saved evidence only', steps=steps)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('anchor', type=int, help='Version with a full anonymous HTTP report')
+    parser.add_argument('target', type=int)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    args = parser.parse_args()
+    print(json.dumps(audit(args.root, args.anchor, args.target), indent=2))

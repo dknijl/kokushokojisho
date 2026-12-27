@@ -142,3 +142,72 @@ class DictionaryRegistrationChecks(unittest.TestCase):
         self.assertEqual([r[:3] for r in rows], [(7, '花', 'headword'), (7, 'はな', 'reading'), (7, '花', 'headword')])
         self.assertEqual(rows[0][-1].obj, {})
         self.assertEqual(rows[-1][-1].obj, {'source': 'secondary'})
+
+
+class EditorialEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.detail = dict(id='18', headword='花')
+        self.alias = dict(self.detail, previous_entry_id='11')
+        self.rows = [dict(id='18', key='a', detail_sha256=digest(json.dumps(
+            self.detail, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()))]
+        self.candidates = {'a': dict(legacy_ocr_merge=dict(previous_id='11'))}
+        self.release = dict(checked_legacy_archives=1, checked_indexed_tail_splits=0,
+                            redirects={'11': '18'}, indexed_tail_archives={})
+
+    def verify(self, rows, previous=None):
+        import gzip
+        from scripts.check_editorial_chain import verify_details
+        raw = gzip.compress(b''.join(json.dumps(dict(id=k, actual=v)).encode() + b'\n' for k, v in rows))
+        return verify_details(raw, self.candidates, self.rows, self.release, previous or {})
+
+    def test_reuse_does_not_hide_changed_receipt_or_redirect(self):
+        rows = [('18', self.detail), ('11', self.alias)]
+        previous = self.verify(rows)
+        self.assertEqual(self.verify(rows[::-1], previous), previous)
+        for wrong in [rows[:1], rows + rows[:1], [('18', self.detail), ('11', dict(self.alias, id='19'))],
+                      [('18', self.detail), ('11', dict(self.alias, headword='葉'))]]:
+            with self.assertRaises(ValueError):
+                self.verify(wrong, previous)
+        self.rows[0]['detail_sha256'] = 'wrong'
+        with self.assertRaises(ValueError):
+            self.verify(rows, previous)
+
+    def test_search_delta_must_cover_exclusions_and_follow_previous_plan(self):
+        from scripts.check_editorial_chain import check_search
+        candidates = {'a': dict(result='ready'), 'b': dict(result='excluded_non_headword')}
+        report = dict(status='passed', anonymous=True, scope='changes', plan_sha256='now',
+                      previous_plan_sha256='then', total_entries=1, expected_entries=1, found_entries=1,
+                      failures=[], queries=1, checked_withdrawals=0, checked_excluded_non_headwords=1)
+        args = dict(plan_sha256='now'), 'then', candidates, self.rows, set(candidates)
+        self.assertEqual(check_search(report, *args), 1)
+        for change in [dict(previous_plan_sha256='other'), dict(checked_excluded_non_headwords=0),
+                       dict(queries=0), dict(scope='full'), dict(failures=[1])]:
+            with self.assertRaises(ValueError):
+                check_search(report | change, *args)
+
+    def test_replay_rejects_missing_records_and_resets_role(self):
+        from scripts.stage_editorial_registration import verify_replayed_search
+        conn = Mock()
+        conn.execute.side_effect = [None, [], None]
+        with self.assertRaisesRegex(ValueError, 'Missing or changed'):
+            verify_replayed_search(conn, self.rows)
+        conn.execute.assert_called_with('RESET ROLE')
+
+    def test_preview_application_replay_disagreement(self):
+        from scripts.check_editorial_chain import release_checks
+        preview = dict(status='preview', conflicts={}, registered=self.rows)
+        applied = dict(preview, status='applied', unregistered_checks={}, checked_legacy_archives=0,
+                       checked_indexed_tail_splits=0)
+        replay = dict(applied, status='verified')
+        release_checks(preview, applied, replay)
+        with self.assertRaises(ValueError):
+            release_checks(dict(preview, registered=[]), applied, replay)
+        with self.assertRaises(ValueError):
+            release_checks(preview, applied, dict(replay, checked_legacy_archives=1))
+
+    @patch('scripts.verify_editorial_release.run')
+    def test_live_verification_rejects_future_baseline(self, run):
+        from scripts.verify_editorial_release import verify
+        with self.assertRaises(ValueError):
+            verify(None, 100, 101, None, 1)
+        run.assert_not_called()

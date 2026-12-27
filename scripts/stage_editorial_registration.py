@@ -63,11 +63,12 @@ def legacy_source_segments(row):
     return (proof['source_segments'] + proof.get('previous_ocr', [])) if proof else []
 
 
-def index_details(conn, expected):
-    rows = conn.execute("""SELECT detail, detail#>>'{headword_index,entry_id}' AS key
+def index_details(conn, expected, *, keys_only=False):
+    rows = conn.execute("""SELECT CASE WHEN %s THEN NULL ELSE detail END AS detail,
+        detail#>>'{headword_index,entry_id}' AS key
         FROM published.entry_details WHERE detail ? 'headword_index'
         AND (detail->'senses' = '[]'::jsonb OR detail#>>'{machine_extraction,engine}' = 'editorial-registration')
-        AND coalesce(detail#>>'{machine_extraction,image_correction,indexed_tail_role}','') <> 'preceding'""")
+        AND coalesce(detail#>>'{machine_extraction,image_correction,indexed_tail_role}','') <> 'preceding'""", (keys_only,))
     details = {}
     for row in rows:
         if row['key'] in details:
@@ -1198,15 +1199,55 @@ def check_public_search(conn, items):
             for item, result in zip(batch, results, strict=True):
                 if result['detail'] != item['detail']:
                     raise ValueError(f"Anonymous dictionary detail mismatch: {item['detail']['id']}")
-        for pid in SOURCE_IDS.values():
-            sample = next((i['detail'] for i in items if i['detail']['machine_extraction']['citations'][0]['source_id'] == pid
-                           and len(i['detail']['headword']) >= 2), None)
-            if sample is None:
-                continue
-            hits = conn.execute("SELECT id FROM api.search_entries(%s,'literal',100,0,ARRAY[%s])",
-                                (sample['headword'], pid)).fetchall()
-            if sample['id'] not in {r['id'] for r in hits}:
-                raise ValueError(f"Anonymous filtered search could not find {sample['id']}")
+        check_sample_search(conn, items)
+    finally:
+        conn.execute('RESET ROLE')
+
+
+def check_sample_search(conn, items):
+    for pid in SOURCE_IDS.values():
+        sample = next((i['detail'] for i in items if i['detail']['machine_extraction']['citations'][0]['source_id'] == pid
+                       and len(i['detail']['headword']) >= 2), None)
+        if sample is None:
+            continue
+        hits = conn.execute("SELECT id FROM api.search_entries(%s,'literal',100,0,ARRAY[%s])",
+                            (sample['headword'], pid)).fetchall()
+        if sample['id'] not in {r['id'] for r in hits}:
+            raise ValueError(f"Anonymous filtered search could not find {sample['id']}")
+
+
+def verify_replayed_search(conn, entries):
+    """Check every public projection in one statement under the anonymous role."""
+    expected = {int(r['id']): r['detail_sha256'] for r in entries}
+    if len(expected) != len(entries):
+        raise ValueError('Duplicate release identity')
+    conn.execute('SET LOCAL ROLE kokusho_anon')
+    try:
+        rows = conn.execute("""SELECT d.lexeme_id, d.detail FROM published.entry_details d
+            JOIN published.entry_documents e USING (lexeme_id)
+            WHERE d.lexeme_id=ANY(%s)
+              AND e.headword=d.detail->>'headword'
+              AND EXISTS (SELECT 1 FROM published.lookup_forms f WHERE f.lexeme_id=d.lexeme_id
+                  AND f.form_type='headword' AND f.surface=e.headword
+                  AND f.match_key=published.word_key(e.headword))
+              AND (NOT coalesce((d.detail#>'{machine_extraction,editorial_receipt}') ? 'reading_supplement',false)
+                  OR (e.reading=d.detail->>'reading' AND e.sort_key=e.reading AND e.reading=ANY(e.forms)
+                      AND EXISTS (SELECT 1 FROM published.lookup_forms f WHERE f.lexeme_id=d.lexeme_id
+                          AND f.form_type='reading' AND f.surface=e.reading
+                          AND f.match_key=published.word_key(e.reading))))
+              AND api.get_entry(d.lexeme_id::text)=d.detail""", (list(expected),))
+        samples = {}
+        for row in rows:
+            detail = row['detail']
+            if (detail['id'] != str(row['lexeme_id'])
+                    or expected.pop(row['lexeme_id']) != digest(canonical(detail))):
+                raise ValueError(f"Existing isolation release differs from its receipt: {row['lexeme_id']}")
+            if len(detail['headword']) >= 2:
+                pid = detail['machine_extraction']['citations'][0]['source_id']
+                samples.setdefault(pid, row)
+        if expected:
+            raise ValueError(f'Missing or changed anonymous search records: {len(expected)}, first {next(iter(expected))}')
+        check_sample_search(conn, samples.values())
     finally:
         conn.execute('RESET ROLE')
 
@@ -1331,23 +1372,37 @@ def check_legacy_merge_archives(conn, rows, registered_rows):
              for row in rows if 'legacy_ocr_merge' in row}
     known.update({row['key']: (row['corrected_legacy_ocr']['audit'], 'image_verified_same_printed_entry')
                   for row in rows if 'corrected_legacy_ocr' in row})
+    registered = {r['key']: r['id'] for r in registered_rows}
+    partitions = json.loads(GENKAI_LEGACY_PARTITIONS.read_bytes())
+    old_ids = {int(known[key][0]['previous_id']) for key in registered.keys() & known.keys()}
+    surface_ids = {int(registered[key]) for key in registered.keys() & known.keys()
+                   if 'corrected_legacy_ocr' in rows_by_key[key]}
+    for old_id, pin in partitions.items():
+        members = set(pin['parts']) & registered.keys()
+        if members:
+            old_ids.add(int(old_id))
+            surface_ids.update(int(registered[k]) for k in members)
+    archives = {str(r['previous_id']): r for r in conn.execute("""
+        SELECT previous_id,current_id,previous_detail,previous_forms,audit FROM published.entry_redirects r
+        WHERE r.previous_id=ANY(%s::bigint[]) AND NOT EXISTS (
+            SELECT 1 FROM published.entry_documents e WHERE e.lexeme_id=r.previous_id)""", (sorted(old_ids),))}
+    surfaces = defaultdict(set)
+    for form in conn.execute("""SELECT lexeme_id,surface FROM published.lookup_forms
+            WHERE lexeme_id=ANY(%s::bigint[])""", (sorted(surface_ids),)):
+        surfaces[str(form['lexeme_id'])].add(form['surface'])
     confirmed = 0
     for row in registered_rows:
         if row['key'] not in known:
             continue
         pin, method = known[row['key']]
-        archived = conn.execute('''SELECT current_id,previous_detail,previous_forms,audit FROM published.entry_redirects r
-            WHERE r.previous_id=%s AND NOT EXISTS (
-                SELECT 1 FROM published.entry_documents e WHERE e.lexeme_id=r.previous_id)''',
-                                (int(pin['previous_id']),)).fetchone()
+        archived = archives.get(pin['previous_id'])
         if (not archived or str(archived['current_id']) != row['id'] or not archived['previous_forms']
                 or archived['audit'] != dict(pin, method=method)
                 or digest(canonical(archived['previous_detail'])) != pin['previous_sha256']):
             raise ValueError(f"Genkai legacy archive changed for {row['key']}")
         if method == 'image_verified_same_printed_entry':
             former = {form['surface'] for form in archived['previous_forms']}
-            current = {form['surface'] for form in conn.execute(
-                'SELECT surface FROM published.lookup_forms WHERE lexeme_id=%s', (int(row['id']),))}
+            current = surfaces[row['id']]
             if former - current != set(pin['archive_ocr_surfaces']) or former & current != set(pin['retained_surfaces']):
                 raise ValueError(f"Genkai OCR lookup archive changed for {row['key']}")
             if 'indexed_peer' in pin:
@@ -1372,26 +1427,20 @@ def check_legacy_merge_archives(conn, rows, registered_rows):
                        or lookup[f['text']]['provenance'].get('derivation') != f['evidence'] for f in forms):
                     raise ValueError(f"Genkai archived inflection is missing from search for {row['key']}")
         confirmed += 1
-    registered = {r['key']: r['id'] for r in registered_rows}
-    partitions = json.loads(GENKAI_LEGACY_PARTITIONS.read_bytes())
     for old_id, pin in partitions.items():
         keys = pin['parts']
         if not set(keys) & registered.keys():
             continue
         if set(keys) - registered.keys():
             raise ValueError(f'Incomplete registered Genkai partition: {old_id}')
-        archive = conn.execute('''SELECT current_id,previous_detail,previous_forms,audit FROM published.entry_redirects r
-            WHERE r.previous_id=%s AND NOT EXISTS (
-                SELECT 1 FROM published.entry_documents e WHERE e.lexeme_id=r.previous_id)''', (int(old_id),)).fetchone()
+        archive = archives.get(old_id)
         if (not archive or str(archive['current_id']) != registered[keys[0]] or not archive['previous_forms']
                 or digest(canonical(archive['previous_detail'])) != pin['previous_sha256']
                 or archive['audit']['audit_sha256'] != digest(canonical(pin))
                 or archive['audit'].get('indexed_recipient') != pin.get('indexed_recipient')
                 or [t['id'] for t in archive['audit']['targets']] != [registered[k] for k in keys]):
             raise ValueError(f'Genkai OCR partition archive changed: {old_id}')
-        current = {f['surface'] for f in conn.execute(
-            'SELECT surface FROM published.lookup_forms WHERE lexeme_id=ANY(%s)',
-            ([int(registered[key]) for key in keys],))}
+        current = set().union(*(surfaces[registered[key]] for key in keys))
         former = {form['surface'] for form in archive['previous_forms']}
         if former - current != set(pin['archive_ocr_surfaces']) or former & current != set(pin['retained_surfaces']):
             raise ValueError(f'Genkai OCR partition lookup archive changed: {old_id}')
@@ -1482,7 +1531,7 @@ def check_indexed_tail_splits(conn, pins, registered_rows, current_archives):
     return confirmed
 
 
-def run(raw, expected, write):
+def run(raw, expected, write, *, replay_only=False):
     plan = digest(raw)
     if expected != plan:
         raise ValueError('Registration input digest mismatch')
@@ -1496,23 +1545,25 @@ def run(raw, expected, write):
     with connect() as conn:
         if conn.info.dbname != DATABASE or conn.info.host != '127.0.0.1':
             raise ValueError('This command requires the dedicated isolation database')
+        if replay_only:
+            if write:
+                raise ValueError('Cannot write during a read-only replay')
+            conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
         if write:
             conn.execute('SELECT pg_advisory_xact_lock(724019)')
         check_source_pages(conn, [*ready, *previous_rows.values()])
         tail_pins = json.loads(GENKAI_INDEXED_TAIL_SPLITS.read_bytes())
-        index = index_details(conn, {r['key'] for r in rows if r['dictionary'] == 'genkai'})
         release_key = 'editorial-qa:' + plan
         previous = conn.execute('SELECT detail FROM published.provisional_releases WHERE source_id=%s',
                                 (release_key,)).fetchone()
+        if replay_only and not previous:
+            raise ValueError('Missing isolation release for replay')
+        index = index_details(conn, {r['key'] for r in rows if r['dictionary'] == 'genkai'},
+                              keys_only=bool(previous))
         if previous:
             report = previous['detail']
             expected_entries = release_entries(report)
-            current = {str(r['lexeme_id']): r['detail'] for r in conn.execute(
-                'SELECT * FROM published.entry_details WHERE lexeme_id=ANY(%s)',
-                ([int(r['id']) for r in expected_entries],))}
-            if any(r['detail_sha256'] != digest(canonical(current[r['id']])) for r in expected_entries):
-                raise ValueError('Existing isolation release differs from its receipt')
-            check_public_search(conn, [dict(detail=d) for d in current.values()])
+            verify_replayed_search(conn, expected_entries)
             quote_pins = {row['key']: row['quote_amendment'] for row in ready if 'quote_amendment' in row}
             for entry in expected_entries:
                 if entry['key'] in quote_pins:
