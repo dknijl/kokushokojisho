@@ -102,6 +102,8 @@ def source_records(rows, images, pages=None, setsuyo=None):
                 image = register_image(images, pid, m, GENKAI / f'{m}.jpg', image_sha, pages[m])
                 target = [*map(int, region['xyxy']), region['ocr_quote']]
                 matches = [i for i, line in enumerate(image['lines']) if line == target]
+                if not matches:
+                    base['unlocated'] = True
                 if matches and [m, matches[0]] not in boxes:
                     boxes.append([m, matches[0]])
             if not boxes or boxes[0][0] != n:
@@ -116,6 +118,7 @@ def source_records(rows, images, pages=None, setsuyo=None):
             x, y, w, h = marker
             base['_positions'] = [(n, x + w//2, y + h//2)]
             yield dict(base, marker=marker, focus=rect(marker), note=record.get('visual_note'),
+                       ocr_lines=[[*rect(c['bbox']), c['quote']] for c in markers[k]['candidates']],
                        excerpt=' ／ '.join(c['quote'] for c in markers[k]['candidates']))
 
 
@@ -147,7 +150,8 @@ def jirin_holds(images):
         focus = rect(cited[0]['bbox']) if cited else list(map(int, row['crops'][0]['xyxy']))
         yield dict(pid='863016', key=key, receipt=sha, page=n, title=row.get('headword') or '',
                    reading=row.get('reading') or '', focus=focus, reason='hold',
-                   note=row.get('note'), excerpt=row.get('checked_excerpt'))
+                   note=row.get('note'), excerpt=row.get('checked_excerpt'),
+                   ocr_lines=[[*rect(c['bbox']), c['quote']] for c in cited])
 
 
 def other_volumes(images):
@@ -178,7 +182,8 @@ def other_volumes(images):
             register_image(images, pid, n, scan, proof['sha256'])
             yield dict(pid=pid, page=n, key=f'{pid}:{index}', receipt=sha, title=citation['quote'],
                        reading='', focus=rect(citation['bbox']), reason=row['reason'],
-                       note=row.get('recovery_reason') or row['reason'], excerpt=row.get('text', ''))
+                       note=row.get('recovery_reason') or row['reason'], excerpt=row.get('text', ''),
+                       ocr_lines=[[*rect(citation['bbox']), citation['quote']]])
 
 
 def prior_hits(index, pid, key, positions):
@@ -206,7 +211,7 @@ def fetch_prior():
     return index
 
 
-def build(version, qa=False, renderer=None):
+def build(version, qa=False, renderer=None, ocr=False):
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(fetch_prior) if qa else None
         plan, rows = read_plan(version)
@@ -225,12 +230,16 @@ def build(version, qa=False, renderer=None):
         require(inside(item['focus'], image['w'], image['h']), item['key'])
     items.sort(key=lambda x: (list(TITLES).index(x['pid']), x['page'],
                               x['key'] if x['pid'] == '992954' else (-x['focus'][0], x['focus'][1])))
+    report = None
+    if ocr:
+        from scripts.scan_ocr import compare
+        report = compare(items, images, version, plan, OUT, reg.GENKAI_SCAN_TRANSCRIPTIONS)
     if renderer:
         from scripts.scan_review_tiles import render
         print('Rendered thumbnails:', render(items, images, OUT, renderer))
     for image in images.values():
         image.pop('path')
-    data = dict(version=version, plan=plan, titles=TITLES, images=images, items=items)
+    data = dict(version=version, plan=plan, titles=TITLES, images=images, items=items, ocr=report)
     template = Path(__file__).with_suffix('.html').read_text()
     out = OUT / f'v{version}.html'
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -351,13 +360,14 @@ def main():
     create = commands.add_parser('build')
     create.add_argument('version', type=int)
     create.add_argument('--qa', action='store_true', help='Show preliminary citation overlaps in the isolation DB')
+    create.add_argument('--ocr', action='store_true', help='Check OCR against original scans with OpenCV and Metal')
     create.add_argument('--renderer', choices=('metal', 'cpu', 'compare', 'opencv'), help='Precompute thumbnails on macOS')
     validate = commands.add_parser('check')
     validate.add_argument('batch', type=Path)
     validate.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.mode == 'build':
-        build(args.version, args.qa, args.renderer)
+        build(args.version, args.qa, args.renderer, args.ocr)
     else:
         output = compile_review(load_json(args.batch))
         for filename, additions in output.items():

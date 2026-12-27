@@ -32,18 +32,23 @@ footer{border-top:1px solid var(--line);border-bottom:0}footer button{flex:1;pad
 .tile img{width:100%;display:block}.tile i{position:absolute;outline:1.5px solid #bf4423;outline-offset:1px}
 #gallery button{min-height:0}#gallery small{display:block}#stage{display:flex;flex-direction:column}
 #stage>canvas,#gallery{min-height:0;flex:1}#pager{padding:5px 10px;background:#f8f9f6;justify-content:center}
+#ocrSummary:not(:empty){background:#f3f1e7;padding:10px;border-radius:6px;margin:10px 0;font-size:13px}
+.comparison{overflow-wrap:anywhere;padding:5px 0;font-size:13px}.comparison b{color:#a34220}.comparison b.agree{color:var(--teal)}
+.comparison mark{background:#ffdbad;color:#692706;padding:1px 0}
+#ocrSummary button,.comparison button{font-size:12px;padding:2px 7px;margin:2px 5px}
+#parts details{margin:0;padding:3px 0;background:none}#parts summary{overflow-wrap:anywhere}
 </style>
 <header><b>原画像校訂</b><small id="edition"></small><div class="grow"></div><span id="progress"></span>
 <button id="restore">読込</button><input type="file" id="upload" hidden accept=".json"><button id="download">判定を書き出す ↓</button></header>
 <main>
 <aside><div><select id="book" aria-label="辞書"></select><div class="row"><input type="number" id="page" min="1" placeholder="コマ" aria-label="コマ番号"><select id="filter" aria-label="状態"><option value="">全候補</option><option value="new">未判定</option><option value="hold">保留</option><option value="done">判定済</option></select></div>
-<select id="overlap" aria-label="出典の重なり"><option value="">出典の重なり・すべて</option><option value="clear">重複候補なし</option><option value="prior">重複候補あり</option></select><input id="query" type="search" placeholder="語・読み・IDで絞り込み"><div class="row"><small class="grow" id="total"></small><button id="back">←</button><button id="forward">→</button></div></div><div id="list"></div></aside>
+<select id="overlap" aria-label="出典の重なり"><option value="">出典の重なり・すべて</option><option value="clear">重複候補なし</option><option value="prior">重複候補あり</option></select><select id="ocrFilter" aria-label="原画像とOCRの照合" hidden><option value="">画像照合・すべて</option><option value="attention">文字差・判読注意のみ</option><option value="conflict">再読2種が同じ異読</option><option value="gap">欠字あり</option><option value="uncertain">再読が不一致</option><option value="missing">照合不可・画質注意</option><option value="same">全欄で文字が一致</option></select><input id="query" type="search" placeholder="語・読み・IDで絞り込み"><div class="row"><small class="grow" id="total"></small><button id="back">←</button><button id="forward">→</button></div></div><div id="list"></div></aside>
 <section><div class="tools"><b id="where" class="grow"></b><button id="batchBtn" hidden>候補一覧</button><button id="galleryBtn">同じコマ</button><button id="spread">続き</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="focusBtn">対象</button><button id="fit">全体</button></div>
 <div id="stage"><canvas id="view"></canvas><div id="pager" class="row" hidden><button id="older">← 前の48件</button><span id="range"></span><button id="newer">次の48件 →</button></div><div id="gallery" hidden></div><div id="message"></div></div>
 <div id="caption" class="small"></div></section>
 <article><div id="forms"><div class="small" id="identifier"></div><h1 id="heading"></h1>
 <div id="prior" style="color:#99572d;overflow-wrap:anywhere"></div><details open><summary>前回の判定・参考情報</summary><div id="past"></div></details>
-<div id="genkai"><div class="row"><b class="grow">翻刻と語義</b><button id="draw">枠を調整</button></div>
+<div id="ocrSummary"></div><div id="genkai"><div class="row"><b class="grow">翻刻と語義</b><button id="draw">枠を調整</button></div>
 <small>原画像の欄をクリックして追加。原文を読み順に並べ、同じ語義の続きは同じ番号にします。</small><div id="parts"></div></div>
 <div id="setsuyo"><label for="outcome">朱点の判定</label><select id="outcome"><option value="">選択してください</option><option value="headword">独立見出し</option><option value="non_headword">見出し対象外</option></select>
 <div id="wordFields"><label for="word">見出し</label><input id="word"><label for="reading">傍訓（印刷がある場合）</label><input id="reading"></div>
@@ -72,8 +77,16 @@ function persist(){
 }
 function fillList(keep){
  const q=$('query').value.trim(), status=$('filter').value, p=Number($('page').value);
- const mode=$('overlap').value;
- rows=data.items.filter(x=>(!mode||(x.overlaps&&(!!Object.keys(x.overlaps).length===(mode==='prior'))))&&x.pid===$('book').value&&(!p||x.page===p)&&(!q||[x.key,x.title,x.reading,x.excerpt].some(v=>v?.includes(q)))&&
+ const mode=$('overlap').value,filter=$('ocrFilter').value;
+ function match(x){
+  if(!filter)return true;
+  const same=['equal','indexed'].includes(x.priority);
+  if(filter==='same')return same;
+  if(filter==='attention')return !same;
+  if(filter==='missing')return x.unlocated||!x.checks.length||x.checks.some(c=>['quality','missing'].includes(c.status));
+  return x.checks.some(c=>c.status===filter)
+ }
+ rows=data.items.filter(x=>(!mode||(x.overlaps&&(!!Object.keys(x.overlaps).length===(mode==='prior'))))&&x.pid===$('book').value&&match(x)&&(!p||x.page===p)&&(!q||[x.key,x.title,x.reading,x.excerpt].some(v=>v?.includes(q)))&&
  (!status||(status==='new'?!records.has(x.key):status==='hold'?records.get(x.key)?.action==='hold':records.has(x.key)&&records.get(x.key).action!=='hold')));
  let i=keep?rows.findIndex(x=>x.key===keep):-1;
  select(i<0?0:i)
@@ -84,7 +97,7 @@ function list(){
  for(let i=Math.max(0,pos-35);i<Math.min(pos+55,rows.length);i++){
   const x=rows[i], b=el('button',''), status=records.get(x.key);
   b.append(el('span',status?labels[status.action]:drafts.has(x.key)?'編集中':Object.keys(x.overlaps||{}).length?'重複候補':''),el('small',x.page+' コマ'),el('br',''),el('b',display(x)));
-  if(x.reading&&x.title)b.append(el('small','　'+x.reading));b.className=i===pos?'current':'';
+  if(x.priority)b.append(el('small','　'+checkLabels[x.priority]+'　'),el('br',''));if(x.reading&&x.title)b.append(el('small','　'+x.reading));b.className=i===pos?'current':'';
   b.onclick=()=>select(i);root.append(b)
  }
  const b=root.querySelector('.current');if(b)root.scrollTop=b.offsetTop-root.offsetTop-root.clientHeight/2
@@ -98,14 +111,19 @@ function initial(x){
   frame:[Math.max(0,a[0]-155),Math.max(0,a[1]-170),Math.min(m.w,a[2]+155),Math.min(m.h,a[3]+390)],
   parts:(x.boxes||[]).map(([p,i],n)=>fragment(p,i,n?'1':'H'))}
 }
+let diffCursor=-1,extraFocus=null;
 function select(i){
  if(rows.length&&(i<0||i>=rows.length))return;
- pos=i;item=rows[i];error('');list();tool='';drag=null;active=0;seen=new Set();gallery=false;
+ diffCursor=-1;extraFocus=null;pos=i;item=rows[i];error('');list();tool='';drag=null;active=0;seen=new Set();gallery=false;
  document.querySelector('main').classList.remove('browsing');$('gallery').replaceChildren();
  $('pager').hidden=true;$('batchBtn').hidden=!item?.tile;$('gallery').hidden=true;$('view').hidden=false;$('galleryBtn').textContent='同じコマ';
  $('forms').hidden=!item;$('accept').disabled=$('hold').disabled=!item;img=null;
  if(!item){$('message').textContent='該当する候補がありません';$('where').textContent='';$('caption').textContent='';return}
  draft=structuredClone(drafts.get(item.key)||records.get(item.key)||initial(item));
+ if(item.boxes&&item.checks){
+  const start=firstConcern();
+  if(start>=0&&draft.parts[start].page===item.page)active=start
+ }
  $('identifier').textContent=item.key;$('heading').replaceChildren(display(item),el('small',item.title?item.reading:''));
  const overlaps=Object.entries(item.overlaps||{});
  $('prior').textContent=overlaps.length?'出典の重複候補　'+overlaps.map(([k,v])=>v+'（'+k+'）').join('、'):'';
@@ -113,7 +131,7 @@ function select(i){
  $('genkai').hidden=!item.boxes;$('setsuyo').hidden=!item.marker;$('extra').hidden=!!(item.marker||item.boxes);
  for(const id of ['note','word','reading','memo'])$(id).value=draft[id]||'';
  $('outcome').value=draft.outcome||'';$('forms').scrollTop=0;$('spread').hidden=!item.boxes||!item.boxes.some(([p])=>p!==item.page);
- renderParts();updateTools();showPage(item.page)
+ prioritySummary();renderParts();updateTools();showPage(item.page)
 }
 const cache=new Map(),decoded=new WeakSet();
 function load(p){
@@ -147,7 +165,7 @@ function focusImage(){
  if(!img)return;const a=item.focus;
  let box=draft.frame;
  if(item.boxes){
-  const f=draft.parts.find(x=>x.page===imagePage)?.xyxy||a;
+  const f=draft.parts[active]?.page===imagePage?draft.parts[active].xyxy:(draft.parts.find(x=>x.page===imagePage)?.xyxy||a);
   box=[f[0]-280,Math.max(0,f[1]-110),f[2]+170,Math.min(meta().h,f[1]+910)]
  }else if(!item.marker)box=[a[0]-160,a[1]-80,a[2]+160,a[3]+180];
  cx=(box[0]+box[2])/2;cy=(box[1]+box[3])/2;
@@ -158,8 +176,11 @@ function paint(){
  const c=$('view'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
  c.width=w*d;c.height=h*d;ctx.setTransform(d*scale,0,0,d*scale,d*(w/2-cx*scale),d*(h/2-cy*scale));ctx.drawImage(img,0,0);
  function box(r,col,width=2){if(!r)return;ctx.strokeStyle=col;ctx.lineWidth=width/scale;ctx.strokeRect(r[0]-2,r[1]-2,r[2]-r[0]+4,r[3]-r[1]+4)}
- if(item.boxes)draft.parts.forEach((part,i)=>{if(part.page===imagePage)box(part.xyxy,i===active?'#c04720':'#177c71',i===active?2.5:1.3)});
- else{box(item.focus,'#ce4025');if(item.marker){box(draft.frame,'#167369');box(draft.heading,'#1263ad');box(draft.ruby,'#804fa2')}}
+ if(item.boxes)draft.parts.forEach((part,i)=>{
+  const c=checkOf(part),flag=c&&needsText(c);
+  if(part.page===imagePage)box(part.xyxy,i===active?'#b72d13':flag?'#d58925':'#177c71',i===active?2.5:1.3)
+ });
+ else{box(item.focus,'#ce4025');box(extraFocus,'#156b97');if(item.marker){box(draft.frame,'#167369');box(draft.heading,'#1263ad');box(draft.ruby,'#804fa2')}}
  if(drag?.box)box(drag.box,'#de4320');
  $('caption').textContent=Math.round(100*scale)+'%　'+(tool?'原画像上でドラッグして範囲を指定':'ドラッグで移動　ホイールで拡大・縮小　← → で移動')
 }
@@ -193,6 +214,88 @@ function dirty(){
  error('');drafts.set(item.key,draft);
  if(records.delete(item.key)){persist();list()}
 }
+const checkLabels={indexed:'索引とも一致',equal:'OCR一致',short:'短い文字列',conflict:'異読候補',uncertain:'読みが不安定',quality:'画質注意',gap:'欠字あり',missing:'照合不可'};
+const needsText=c=>!['indexed','equal'].includes(c.status);
+function firstConcern(){
+ return draft.parts.findIndex(part=>!checkOf(part)||needsText(checkOf(part))||part.adjusted||part.slice)
+}
+function checkOf(part){
+ return item.checks?.find(c=>c.page===part.page&&c.box===part.box&&c.original===part.ocr)
+}
+function showDiff(parent,original,reading){
+ const text=[...reading.text];let last=0;
+ for(const [a,b,c,d] of reading.changes){
+  parent.append(text.slice(last,c).join(''));
+  const mark=el('mark',text.slice(c,d).join('')||'∅');
+  mark.title='元のOCR　'+([...original].slice(a,b).join('')||'∅');parent.append(mark);
+  last=d
+ }
+ parent.append(text.slice(last).join('')||(!reading.text?'（空欄）':''))
+}
+function readingComparison(check,part){
+ const panel=el('div','');panel.className='comparison';
+ const label=el('b',checkLabels[check.status]);if(!needsText(check))label.className='agree';
+ panel.append(label);
+ if(!part)panel.append(el('div','元のOCR　'+check.original));
+ if(part?.slice||part?.adjusted){panel.append(el('div','欄の範囲を変更済み。原画像で再確認'));return panel}
+ check.readings.forEach((reading,i)=>{
+  if(reading.text===check.original)return;
+  const row=el('div',check.readings.length===1?'再読　':i?'二値　':'濃淡　');
+  showDiff(row,check.original,reading);
+  if(part&&reading.text.trim()){
+   const use=el('button','転記');use.title='この再読結果を編集欄に転記';
+   use.onclick=()=>{
+    if(part.quote!==part.ocr&&!confirm('入力済みの翻刻を置き換えますか？'))return;
+    part.quote=reading.text;dirty();renderParts();paint()
+   };
+   row.append(use)
+  }
+  panel.append(row)
+ });
+ return panel
+}
+function prioritySummary(){
+ const root=$('ocrSummary');root.replaceChildren();
+ if(!item.checks)return;
+ const required=item.checks.filter(needsText).length;
+ root.append(el('b',item.checks.length?'再読 '+item.checks.length+' 欄　差分・注意 '+required+' 欄':'対応するOCRなし。原画像で確認'));
+ if(item.unlocated)root.append(el('div','位置が特定できない欄があります'));
+ if(!item.boxes){
+  for(const [i,c] of item.checks.entries()){
+   if(!needsText(c)&&$('ocrFilter').value==='attention')continue;
+   const panel=readingComparison(c);
+   const jump=el('button','位置');
+   jump.onclick=()=>{if(!img)return;extraFocus=item.ocr_lines[i].slice(0,4);centerRegion(extraFocus);paint()};
+   panel.prepend(jump);root.append(panel)
+  }
+ }else{
+  const next=el('button','次の差分 ↓');next.onclick=nextDifference;next.title='Dキーで次の欄へ';
+  next.disabled=!required;root.append(next);
+  const folded=item.checks.filter(c=>c.status==='indexed').length;
+  if(folded)root.append(el('div','索引・元OCR・両方の再読が一致 '+folded+' 欄'));
+ }
+ root.append(el('small','文字の一致は参考情報です。見出し・語義の区切りは原画像で確認してください。'))
+}
+function centerRegion(r){
+ cx=(r[0]+r[2])/2;cy=(r[1]+r[3])/2;
+ scale=Math.min(3,$('stage').clientWidth/(r[2]-r[0]+160),$('stage').clientHeight/(r[3]-r[1]+80))
+}
+async function nextDifference(){
+ if(!item?.checks||!img||gallery)return;
+ if(!item.boxes){
+  const i=item.checks.findIndex((c,i)=>i>diffCursor&&needsText(c));
+  if(i<0){diffCursor=-1;return error('この候補の差分は末尾です。判定はまだ保存されていません。')}
+  diffCursor=i;extraFocus=item.ocr_lines[i].slice(0,4);centerRegion(extraFocus);paint();return
+ }
+ const i=draft.parts.findIndex((p,i)=>i>diffCursor&&(!checkOf(p)||needsText(checkOf(p))||p.adjusted||p.slice));
+ if(i<0){diffCursor=-1;return error('この候補の差分は末尾です。判定はまだ保存されていません。')}
+ const current=item,part=draft.parts[i];diffCursor=i;active=i;
+ if(part.page!==imagePage)await showPage(part.page);
+ if(current!==item||!img)return;
+ error('');centerRegion(part.xyxy);renderParts();paint();
+ $('parts').children[i].scrollIntoView({block:'nearest'})
+}
+
 function renderParts(){
  const root=$('parts');root.replaceChildren();
  draft.parts.forEach((part,i)=>{
@@ -217,7 +320,16 @@ function renderParts(){
   input.oninput=()=>{part.quote=input.value;dirty()};
   node.addEventListener('focusin',()=>{active=i;Array.from(root.children).forEach((x,j)=>x.classList.toggle('active',j===i));
    if(imagePage!==part.page)showPage(part.page);else paint()});
-  node.append(row,hint,input);root.append(node)
+  const check=checkOf(part);
+  if((check?.status==='indexed'||(check?.status==='equal'&&$('ocrFilter').value==='attention'))&&!part.slice&&!part.adjusted&&part.quote===part.ocr){
+   const fold=el('details','');fold.dataset.status=check.status;fold.open=i===active;
+   fold.append(el('summary',sel.selectedOptions[0].text+' ・ '+checkLabels[check.status]+'　'+part.ocr),row,hint,input);node.append(fold)
+  }else{
+   node.append(row,hint);if(check)node.append(readingComparison(check,part));
+   else if(item.checks)node.append(el('small','未照合の追加欄'));
+   node.append(input)
+  }
+  root.append(node)
  })
 }
 function updateTools(){
@@ -232,6 +344,10 @@ function save(hold){
  let action='hold';
  if(!hold){
   if(item.boxes){
+   if(item.checks&&$('ocrFilter').value==='attention'&&$('parts').querySelector('details[data-status=equal]:not([open])')){
+    for(const d of $('parts').querySelectorAll('details'))d.open=true;
+    return error('一致した欄を展開しました。見出しと語義の区切りを確認してから確定してください。')
+   }
    if(!draft.parts.some(p=>p.role==='H')||!draft.parts.some(p=>p.role==='1')||draft.parts.some(p=>!p.quote.trim()))return error('見出しと第一義を指定し、空の欄を除いてください');
    if(draft.parts.some(p=>p.slice&&!p.adjusted))return error('分割した欄は一つずつ選び、「枠を調整」で原画像の範囲を指定してください');
    if(draft.parts.some(p=>!seen.has(p.page)))return error('「続き」で次のコマも確認してください');
@@ -322,12 +438,13 @@ $('upload').onchange=async()=>{try{
  restore(v.decisions);for(const d of v.decisions)drafts.delete(d.key);persist();fillList(item?.key)
 }catch(e){error(e.message)}finally{$('upload').value=''}};
 function overlapFilter(){$('overlap').hidden=!data.items.some(x=>x.pid===$('book').value&&x.overlaps);$('overlap').value=''}
-$('book').onchange=()=>{overlapFilter();$('page').value=$('query').value='';fillList()};
-for(const id of ['page','query','filter','overlap'])$(id).oninput=()=>fillList();
+$('book').onchange=()=>{$('ocrFilter').value='';overlapFilter();$('page').value=$('query').value='';fillList()};
+for(const id of ['page','query','filter','overlap','ocrFilter'])$(id).oninput=()=>fillList();
 window.onkeydown=e=>{
  if(e.isComposing||!item)return;
  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save(false);return}
  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='d'&&item.checks&&!e.metaKey&&!e.ctrlKey)nextDifference();
  if(e.key==='ArrowLeft')select(pos-1);if(e.key==='ArrowRight')select(pos+1);
  if(e.key==='Escape'){if(gallery)toggleGallery();tool='';updateTools();paint()}
 };
@@ -336,7 +453,9 @@ new ResizeObserver(paint).observe($('stage'));
 $('edition').textContent='判定表 v'+data.version+'　／　'+data.items.length.toLocaleString()+' 候補';
 for(const pid of new Set(data.items.map(x=>x.pid)))$('book').add(new Option(data.titles[pid]+'　'+data.items.filter(x=>x.pid===pid).length,pid));
 try{restore(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{alert('保存済みの記録を読み込めませんでした')}
+$('ocrFilter').hidden=!data.ocr;
 const params=new URLSearchParams(location.hash.slice(1));
+if(data.ocr)$('ocrFilter').value=params.get('check')||'';
 if(data.titles[params.get('pid')])$('book').value=params.get('pid');
 $('page').value=params.get('page')||'';overlapFilter();progress();fillList(params.get('key'))
 </script></html>

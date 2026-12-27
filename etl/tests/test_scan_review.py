@@ -82,3 +82,57 @@ class ThumbnailTests(TestCase):
             image['sha'] = 'b'
             self.assertEqual(render(items, images, root, 'metal'), 1)
             self.assertNotIn('inspected', items[0])
+
+
+class VisualOCRTests(TestCase):
+    def test_exact_text_preserves_punctuation_and_variant_characters(self):
+        from scripts.scan_ocr import assess, differences
+        self.assertEqual(assess('國語。', ['read', '国語。', '国語。']), 'conflict')
+        self.assertEqual(assess('國語。', ['read', '國語', '國語。']), 'uncertain')
+        self.assertEqual(assess('國語。', ['read', '國語。', '國語。']), 'equal')
+        self.assertEqual(assess('花', ['read', '花', '花']), 'short')
+        self.assertEqual(assess('花〓', ['read', '花〓', '花〓']), 'gap')
+        self.assertEqual(assess('花火', ['read', '', '花火']), 'missing')
+        self.assertEqual(assess('花火', ['quality']), 'quality')
+        self.assertEqual(differences('𠮷野山。', '𠮷野山'), [[3, 4, 3, 3]])
+
+    def test_suppression_requires_matching_index_and_validation(self):
+        from scripts.scan_ocr import annotate, can_fold
+        checked = dict(indexed=110, false_indexed=0)
+        self.assertFalse(can_fold({'even': checked}))
+        self.assertFalse(can_fold({'even': checked, 'odd': dict(checked, false_indexed=1)}))
+        self.assertTrue(can_fold({'even': checked, 'odd': checked}))
+        row = dict(pid='992954', key='x', reading='はな', title='花')
+        refs = {'x': [('a', 'はな', 10, 1), ('b', '花火', 10, 2)]}
+        result = {'a': ['read', 'はな', 'はな'], 'b': ['read', '花火', '花火']}
+        annotate([row], refs, result, fold=True)
+        self.assertEqual([c['status'] for c in row['checks']], ['indexed', 'equal'])
+        self.assertNotIn('inspected', row)
+        annotate([row], refs, result, fold=False)
+        self.assertEqual([c['status'] for c in row['checks']], ['equal', 'equal'])
+        row['unlocated'] = True
+        annotate([row], refs, result, fold=True)
+        self.assertEqual(row['priority'], 'missing')
+        self.assertNotIn('indexed', [c['status'] for c in row['checks']])
+
+    def test_visual_cache_uses_image_and_rectangle_not_expected_text(self):
+        from scripts.scan_ocr import inputs
+        item = dict(pid='863016', key='a', page=15, ocr_lines=[[0, 1, 2, 3, '山']])
+        image = dict(path='file', sha='v1', h=10, w=10)
+        def identity(row, scan):
+            return inputs([row], {'863016/15': scan})[1]['a'][0][0]
+        key = identity(item, image)
+        self.assertEqual(key, identity(dict(item, ocr_lines=[[0, 1, 2, 3, '海']]), image))
+        self.assertNotEqual(key, identity(item, dict(image, sha='v2')))
+        self.assertNotEqual(key, identity(dict(item, ocr_lines=[[0, 1, 2, 4, '山']]), image))
+
+    def test_missing_ocr_and_false_agreement_remain_accounted_for(self):
+        from scripts.scan_ocr import annotate, evaluate
+        gold = {'a': {('あめ', 'あま', 71, True)}, 'b': {('甲', '乙', 1, False), ('甲', '丁', 1, False)}}
+        report = evaluate(gold, {'a': ['read', 'あめ', 'あめ']})
+        self.assertEqual(report['odd']['false_indexed'], 1)
+        self.assertEqual(report['excluded']['ambiguous'], 1)
+        marker = dict(pid='3439535', key='marker')
+        counts = annotate([marker], {'marker': []}, {}, True)
+        self.assertEqual(marker['priority'], 'missing')
+        self.assertEqual(counts['3439535']['no_ocr'], 1)
