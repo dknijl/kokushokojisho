@@ -1,0 +1,29 @@
+#!/bin/sh
+# By default, run a real write + anonymous SQL verification, then roll back.
+set -eu
+if [ "$#" -ne 1 ] && ! { [ "$#" -eq 3 ] && [ "$2" = --apply ] && [ -n "$3" ]; }; then
+  echo 'Usage: scripts/register-scan-review batch.json [--apply REHEARSAL_SHA256]' >&2
+  exit 2
+fi
+case "$1" in
+  /*) batch=$1 ;;
+  *) batch="$PWD/$1" ;;
+esac
+shift
+cd "$(dirname "$0")/.."
+export DOCKER_CONTEXT="${DOCKER_CONTEXT:-colima}"
+mkdir -p .runtime/scan-review
+out=$(mktemp -d "$PWD/.runtime/scan-review/run-XXXXXXXX")
+echo "$out"
+cp "$batch" "$out/batch.json"
+version=$(.venv/bin/python -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["version"]))' "$out/batch.json")
+base=.runtime/dictionary-editorial-20261220/codex-registration
+cp "$base-plan-v$version.jsonl" "$out/prior.jsonl"
+cp "$base-replayed-v$version.json" "$out/receipt.json"
+.venv/bin/python -m scripts.scan_delta "$out/batch.json" --out "$out/plan.jsonl" --dot "${DOT_GENKAI:-$HOME/temp/dot/genkai}"
+docker run --rm --network container:kojimaru-editorial-qa \
+  -v "$PWD/scripts:/workspace/scripts:ro" -v "$PWD/data/editorial:/workspace/data/editorial:ro" \
+  -v "$PWD/data/sources.yml:/workspace/data/sources.yml:ro" -v "$out:/review:ro" \
+  -e DATABASE_URL=postgresql://postgres@127.0.0.1/kojimaru_editorial_qa \
+  --entrypoint python kojimaru-etl:0.1.0 -B -m scripts.scan_transaction "$@" > "$out/result.json"
+.venv/bin/python -c 'import json,sys; r=json.load(open(sys.argv[1]));r.pop("receipt",None);print(json.dumps(r,indent=2))' "$out/result.json"

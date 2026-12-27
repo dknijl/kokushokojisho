@@ -193,7 +193,7 @@ def annotate(items, references, results, fold=False):
     return dict(by_book)
 
 
-def compare(items, images, version, plan, output, gold_file):
+def compare(items, images, version, plan, output, gold_file, *, auto=False, vision=None):
     jobs, refs = inputs(items, images)
     gold = reviewed(jobs, dict(images), load_json(gold_file))
     engine, results = recognize(jobs)
@@ -203,6 +203,10 @@ def compare(items, images, version, plan, output, gold_file):
     totals = sum(books.values(), Counter())
     report = dict(version=version, plan_sha256=plan, engine=engine, validation=validation,
                   fold_index_matches=fold, totals=totals, books=books)
+    if auto:
+        from scripts import scan_auto
+        report['auto'] = scan_auto.apply(items, images, scan_auto.noun_validation(gold, results),
+                                         version, plan, engine, output, vision)
     output.mkdir(parents=True, exist_ok=True)
     target = output / f'ocr-v{version}.json'
     with tempfile.NamedTemporaryFile(dir=output, delete=False) as tmp:

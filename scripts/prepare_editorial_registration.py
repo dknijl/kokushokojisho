@@ -608,7 +608,7 @@ def with_scan_additions(path, additions):
     return existing
 
 
-def verify_genkai(dot, receipts, *, additions=None):
+def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
     raw = (dot / 'genkai-9012-review-consolidated-20261224-0419.jsonl').read_bytes()
     manifest = json.loads((dot / 'genkai-9012-review-consolidated-20261224-0419-receipt.json').read_bytes())
     queue = (dot / '9012-unlinked-queue-20261221.json').read_bytes()
@@ -629,6 +629,10 @@ def verify_genkai(dot, receipts, *, additions=None):
     for entry in catalog.values():
         for word in {entry['reading'], *entry['headwords']}:
             targets[word].append(entry)
+    if only_additions:
+        rows = [row for row in rows if row['index_id'] in additions]
+        if len(rows) != len(additions):
+            raise ValueError('Genkai addition outside the review inventory')
     pages = {p['page']: p for p in source_pages(profile)}
     scans = Path('data/processed/genkai-992954')
     image_reviews = json.loads(GENKAI_IMAGE_REVIEWS.read_bytes())
@@ -1206,7 +1210,7 @@ def setsuyo_adjudicated_marker(pin, scan, decision, page, image_sha, marker):
     return dict(data, result='ready', registration_basis=basis, headword_citation=citation)
 
 
-def verify_setsuyo(dot, receipts, *, additions=None):
+def verify_setsuyo(dot, receipts, *, additions=None, only_additions=False):
     raw = (setsuyo_original.ROOT / 'held.jsonl').read_bytes()
     held_sha = digest(raw)
     report = json.loads((setsuyo_original.ROOT / 'report.json').read_bytes())
@@ -1218,6 +1222,9 @@ def verify_setsuyo(dot, receipts, *, additions=None):
     notes = json.loads(SETSUYO_NOTE_SUPPLEMENTS.read_bytes())
     unread = set(readings)
     unused_notes = set(notes)
+    if only_additions:
+        unread.intersection_update(additions)
+        unused_notes.intersection_update(additions)
     if held_sha != report['sha256']['held'] or len(held) != report['counts']['held_markers']:
         raise ValueError('Setsuyo held-marker inventory changed')
     if (registration_holds.keys() | frame_reviews.keys() | adjudications.keys() | readings.keys() | notes.keys()) - held.keys():
@@ -1258,6 +1265,8 @@ def verify_setsuyo(dot, receipts, *, additions=None):
         return row
 
     for key, (_, name, ordinal, sha, receipt, record), versions in newest_setsuyo(receipts, held):
+        if only_additions and key not in additions:
+            continue
         n = receipt['page']
         page, _ = pages[n]
         status = record['status']

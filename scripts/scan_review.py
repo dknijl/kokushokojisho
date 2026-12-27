@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 import json
 import subprocess
+from time import perf_counter
 from pathlib import Path
 
 from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -211,7 +212,7 @@ def fetch_prior():
     return index
 
 
-def build(version, qa=False, renderer=None, ocr=False):
+def build(version, qa=False, renderer=None, ocr=False, auto=False, vision=None):
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(fetch_prior) if qa else None
         plan, rows = read_plan(version)
@@ -231,9 +232,9 @@ def build(version, qa=False, renderer=None, ocr=False):
     items.sort(key=lambda x: (list(TITLES).index(x['pid']), x['page'],
                               x['key'] if x['pid'] == '992954' else (-x['focus'][0], x['focus'][1])))
     report = None
-    if ocr:
+    if ocr or auto:
         from scripts.scan_ocr import compare
-        report = compare(items, images, version, plan, OUT, reg.GENKAI_SCAN_TRANSCRIPTIONS)
+        report = compare(items, images, version, plan, OUT, reg.GENKAI_SCAN_TRANSCRIPTIONS, auto=auto, vision=vision)
     if renderer:
         from scripts.scan_review_tiles import render
         print('Rendered thumbnails:', render(items, images, OUT, renderer))
@@ -249,7 +250,18 @@ def build(version, qa=False, renderer=None, ocr=False):
     temp.replace(out)
     if qa:
         print('Overlaps:', Counter(TITLES[r['pid']] for r in items if r.get('overlaps')))
-    print(out, len(items), len(images), Counter(TITLES[r['pid']] for r in items))
+    print(out, len(items), len(images), Counter(TITLES[r['pid']] for r in items), flush=True)
+    return report
+
+
+def rehearse(version, report):
+    audit = report['auto']
+    if not audit['ready']:
+        print('No complete decisions. All candidates remain on hold.')
+        return
+    batches = [path.parent for path in OUT.glob(f'ai-v{version}-*/summary.json') if load_json(path) == audit]
+    require(len(batches) == 1, 'Ambiguous or missing AI decision batch')
+    subprocess.run([Path('scripts/register-scan-review'), batches[0] / 'review.json'], check=True)
 
 
 def transcribe(row, draft, pages, images):
@@ -312,6 +324,9 @@ def compile_review(batch):
     require(type(version) is int and version > 0, 'Invalid version')
     plan, rows = read_plan(version)
     require(plan == batch['plan'], 'Registration plan changed')
+    if 'auto' in batch:
+        from scripts.scan_auto import verify_saved
+        verify_saved(batch, OUT)
     by_key = {row['key']: row for row in rows}
     drafts = {d['key']: d for d in batch['decisions']}
     require(drafts and len(drafts) == len(batch['decisions']), 'Empty or duplicate decisions')
@@ -340,7 +355,7 @@ def compile_review(batch):
             require(action == 'hold' or (action == 'memo' and draft.get('memo', '').strip()), 'Unsupported decision')
             output.setdefault('review-notes.json', {})[k] = dict(draft, source=item)
             continue
-        require(draft.get('inspected') is True, 'Visual confirmation required')
+        require('auto' in batch or draft.get('inspected') is True, 'Visual confirmation required')
         if pid == '992954':
             require(action == 'transcribe', k)
             require(all(f['page'] in {n, reg.next_spread(n)} and f['sha'] == images[f"992954/{f['page']}"]['sha']
@@ -360,6 +375,9 @@ def main():
     create = commands.add_parser('build')
     create.add_argument('version', type=int)
     create.add_argument('--qa', action='store_true', help='Show preliminary citation overlaps in the isolation DB')
+    create.add_argument('--rehearse', action='store_true', help='Run the complete QA write and search checks, then roll back')
+    create.add_argument('--vision', type=Path, help='Supplement with separately image-read AI transcriptions')
+    create.add_argument('--auto', action='store_true', help='Apply calibrated source-bound corrections, keep unresolved holds')
     create.add_argument('--ocr', action='store_true', help='Check OCR against original scans with OpenCV and Metal')
     create.add_argument('--renderer', choices=('metal', 'cpu', 'compare', 'opencv'), help='Precompute thumbnails on macOS')
     validate = commands.add_parser('check')
@@ -367,7 +385,14 @@ def main():
     validate.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.mode == 'build':
-        build(args.version, args.qa, args.renderer, args.ocr)
+        if (args.vision or args.rehearse) and not args.auto:
+            parser.error('--vision and --rehearse require --auto')
+        start = perf_counter()
+        report = build(args.version, args.qa or args.auto, args.renderer, args.ocr, args.auto, args.vision)
+        if args.rehearse:
+            prepared = perf_counter()
+            rehearse(args.version, report)
+            print(f'Preparation {prepared-start:.3f}s; total {perf_counter()-start:.3f}s')
     else:
         output = compile_review(load_json(args.batch))
         for filename, additions in output.items():

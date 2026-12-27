@@ -136,3 +136,88 @@ class VisualOCRTests(TestCase):
         counts = annotate([marker], {'marker': []}, {}, True)
         self.assertEqual(marker['priority'], 'missing')
         self.assertEqual(counts['3439535']['no_ocr'], 1)
+
+
+class AutomaticReviewTests(TestCase):
+    def test_unidic_pairs_surface_with_its_own_reading(self):
+        from scripts.scan_unidic import evidence, project
+        data = [['1', '例', 'レイ', '名詞-普通名詞-一般'],
+                [dict(editions=['qkana'], variants=[['', '', '例', 'レイ', '例', 'レイ', 'レイ'],
+                                                     ['', '', '例', 'レイ', '別', 'ベツ', 'ベツ']])]]
+        lex = project([json.dumps(data)], {'例'})
+        self.assertTrue(evidence(dict(title='例', reading='れい'), lex)['paired'])
+        self.assertFalse(evidence(dict(title='例', reading='べつ'), lex)['paired'])
+        self.assertIsNone(evidence(dict(title='他', reading='れい'), lex))
+
+    def test_historical_kana_and_old_forms_are_not_silently_replaced(self):
+        from scripts.scan_unidic import match, evidence
+        self.assertEqual(match('りよしゆく', 'リョシュク'), 'size')
+        self.assertEqual(match('わう', 'オウ'), 'surface')
+        self.assertIsNone(evidence(dict(title='黃', reading='き'), {'黄': []}))
+        lex = {'橋': [['a', '橋', '名詞-普通名詞-一般', 'ハシ', '', '', ['qkana']],
+                     ['b', '橋', '名詞-固有名詞', 'ハシ', '', '', ['novel']]]}
+        self.assertFalse(evidence(dict(title='橋', reading='はし'), lex)['unambiguous'])
+
+    def test_noun_label_and_body_need_separate_evidence(self):
+        from scripts.scan_auto import propose_genkai
+        def check(text):
+            return dict(readings=[dict(text=text)])
+        lines = [[20, 10, 80, 137, 'はな'], [30, 140, 66, 200, '〓'], [22, 202, 76, 370, '草ノ名。']]
+        images = {'992954/7': dict(sha='sha', lines=lines)}
+        row = dict(page=7, reason='literal_body_or_sense_boundary', overlaps={}, boxes=[[7,0],[7,1],[7,2]],
+                   checks=list(map(check, ['はな', '(名)', '草ノ名。'])), title='', reading='はな', excerpt='草ノ名。')
+        verified = dict(examples=50, odd=25, even=25)
+        parts, edits, holds = propose_genkai(row, images, verified)
+        self.assertFalse(holds)
+        self.assertEqual(parts[1]['quote'], '（名）')
+        self.assertEqual(edits['1']['before'], '〓')
+        for changes in [dict(overlaps={'9':'旧項目'}), dict(excerpt='現代語の説明'),
+                        dict(title='花'), dict(reason='editorial_hold'), dict(unlocated=True)]:
+            self.assertTrue(propose_genkai(row | changes, images, verified)[2])
+        self.assertTrue(propose_genkai(row, images, dict(verified, errors=1))[2])
+
+    def test_marker_votes_cannot_exclude_uncertain_headword(self):
+        from scripts.scan_auto import resolve
+        row = dict(pid='3439535', key='m', page=66, receipt='r', marker=[230,200,30,20],
+                   title='', overlaps={}, note='小字だが字形未確定')
+        images = {'3439535/66':dict(w=500,h=980,sha='sha')}
+        score = dict(selected=100,errors=0,scores={'m':.01})
+        self.assertEqual(resolve(row, images, {}, score)[0]['action'], 'hold')
+        row['note'] = '片仮名注記で独立見出し扱いしない。'
+        decision = resolve(row, images, {}, score)[0]
+        self.assertEqual(decision['action'], 'non_headword')
+        self.assertNotIn('inspected', decision)
+        self.assertEqual(resolve(row, images, {}, dict(score,errors=1))[0]['action'], 'hold')
+
+
+class ScanTransactionTests(TestCase):
+    def test_only_listed_changes_are_checked(self):
+        from scripts.scan_transaction import changed_lines
+        before = dict(key='changed', result='editorial_hold', dictionary='genkai')
+        after = dict(before, result='ready')
+        batch = dict(decisions=[dict(key='changed', action='transcribe')])
+        def raw(row):
+            return (json.dumps(row)+'\n').encode()
+        common = raw(dict(key='same', result='ready'))
+        self.assertEqual(changed_lines(common+raw(before), common+raw(after), batch), raw(after))
+        for wrong in (before, dict(after, key='other'), dict(after, dictionary='setsuyo')):
+            with self.assertRaises(ValueError):
+                changed_lines(raw(before), raw(wrong), batch)
+        with self.assertRaises(ValueError):
+            changed_lines(common+raw(before),raw(after),batch)
+
+    def test_reject_unexpected_legacy_update(self):
+        from scripts.scan_transaction import verify_scope
+        prior = dict(registered=[dict(id='1', key='prior')])
+        batch = dict(decisions=[dict(key='changed', action='transcribe')])
+        report = dict(status='applied', registered=[dict(id='2', key='changed')], retained=prior['registered'],
+                      conflicts={}, withdrawn=[], enriched=[], redirects={}, indexed_tail_archives={})
+        verify_scope(report, prior, batch)
+        for update in [dict(retained=[]), dict(withdrawn=[1]), dict(registered=[]), dict(conflicts={'a':['b']})]:
+            with self.assertRaises(ValueError):
+                verify_scope(report | update, prior, batch)
+
+    @patch('scripts.scan_review.subprocess.run')
+    def test_all_holds_do_not_open_writer(self, run):
+        review.rehearse(1, dict(auto=dict(ready=0)))
+        run.assert_not_called()

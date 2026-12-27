@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 from copy import deepcopy
 from functools import cache
 import json
@@ -1531,7 +1532,7 @@ def check_indexed_tail_splits(conn, pins, registered_rows, current_archives):
     return confirmed
 
 
-def run(raw, expected, write, *, replay_only=False):
+def run(raw, expected, write, *, replay_only=False, transaction=None):
     plan = digest(raw)
     if expected != plan:
         raise ValueError('Registration input digest mismatch')
@@ -1542,7 +1543,9 @@ def run(raw, expected, write, *, replay_only=False):
     ready = [r for r in rows if r['result'] == 'ready']
     previous_rows = {row['indexed_tail_split']['previous_id']: row['indexed_tail_split']['previous']
                      for row in ready if 'indexed_tail_split' in row}
-    with connect() as conn:
+    if transaction is not None and transaction.info.transaction_status.name != 'INTRANS':
+        raise ValueError('Expected an open caller-owned transaction')
+    with (connect() if transaction is None else nullcontext(transaction)) as conn:
         if conn.info.dbname != DATABASE or conn.info.host != '127.0.0.1':
             raise ValueError('This command requires the dedicated isolation database')
         if replay_only:
