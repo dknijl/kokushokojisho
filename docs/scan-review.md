@@ -2,14 +2,28 @@
 
 ## 一覧を作る
 
-リポジトリのルートで、隔離DBで再照合した判定表の版番号を指定する。以下はv104の例。
+リポジトリのルートで、隔離DBで再照合した判定表の版番号を指定する。以下はv107の例。
 
 ```sh
-.venv/bin/python -m scripts.scan_review build 104 --qa
-open .runtime/scan-review/v104.html
+.venv/bin/python -m scripts.scan_review build 107 --qa --renderer metal
+open .runtime/scan-review/v107.html
 ```
 
 `--qa` はこのMacのColima上にある隔離DBから、現在の引用範囲と朱点位置を読み取る。省くと画像と校訂記録だけで一覧を作る。画面は原画像をローカルのパスから読むので、生成したHTMLだけを移動しない。言海と節用集は指定版の未確定項目から校訂台帳に追記済みのものを除く。辞林・大日本国語辞典・下學集・色葉字類抄は原画像と位置が揃う保留記録を表示する。辞林はこのMacの `~/temp/dot/genkai` にある原画像も使用する。候補は保留記録の単位で、異なる記録が同じ見出しを指すことがある。類聚名義抄は既に全10巻を照合済みのため対象外。
+
+## 画像一覧を高速化する
+
+「候補一覧」で複数コマの候補を48件ずつ表示できる。絞り込んでから一覧を開き、画像を選ぶと元のコマを表示する。一覧の縮小画像は判定の保存や出典には使わない。
+
+| `--renderer` | 処理と必要な環境 |
+|---|---|
+| `metal` | このMac向け。C++でJPEGを並列展開し、Metalで同一コマの候補を一括縮小する。初回はXcode Command Line ToolsとHomebrewのjpeg-turboでビルドする。Metalシェーダーは実行時にコンパイルする。 |
+| `cpu` | 同じ画素計算をC++で行う。GPUの利用が制限されている場合も使える。 |
+| `compare` | キャッシュを使わずC++とMetalの全画素を圧縮前に比較する。差があれば停止する。 |
+| `opencv` | OpenCVの面積平均で縮小する。`.runtime/ndl-env/bin/python` があればそれを使い、なければ実行中のPythonを使う。NumPyとOpenCV 4.11で確認した。 |
+| 省略 | 事前生成は行わずブラウザで同じコマの候補を描画する。 |
+
+縮小画像は `.runtime/scan-review/previews` に保存する。元画像のSHA-256、表示範囲、生成コードが同じなら次回も再利用する。C++とMetalはキャッシュを共有し、OpenCVは別に保存する。元画像の場所やファイルを変更したら一覧を作り直す。
 
 ## 画像を確認する
 
@@ -23,8 +37,8 @@ open .runtime/scan-review/v104.html
 ## 判定ファイルを検査する
 
 ```sh
-.venv/bin/python -m scripts.scan_review check ~/Downloads/review-v104.json \
-  --output .runtime/scan-review/check-104
+.venv/bin/python -m scripts.scan_review check ~/Downloads/review-v107.json \
+  --output .runtime/scan-review/check-107
 ```
 
 判定表、画像、校訂記録のハッシュと出典座標を調べる。言海・節用集は登録用の追加データ、保留とほかの資料は `review-notes.json` に分ける。読みそのものの正誤は機械検査の対象外。再検査には別の出力先を指定する。
@@ -32,7 +46,7 @@ open .runtime/scan-review/v104.html
 ## 複数の判定をまとめて登録前に確認する
 
 ```sh
-scripts/preview-scan-review ~/Downloads/review-v104.json
+scripts/preview-scan-review ~/Downloads/review-v107.json
 ```
 
 言海・節用集の追加分を既存の全件判定表の作成時にメモリ上で合流させる。元の台帳を上書きせず、隔離DBでプレビューする。作業ディレクトリに `plan.jsonl` と `report.json` を保存する。競合や未採用の見出しがあるときは対象IDを表示して終了コード1を返す。元画像の切り出し記録は `DOT_GENKAI` で指定できる。

@@ -1,16 +1,17 @@
 -- Read-only hints for visual review. Final checks run again on the submitted spans.
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 WITH prior AS MATERIALIZED (
-    SELECT lexeme_id, detail FROM published.entry_details
+    SELECT lexeme_id, detail->>'headword' AS heading, detail#>>'{headword_index,entry_id}' AS owner,
+           jsonb_path_query_array(detail,'$.senses[*].citations[*]') ||
+           coalesce(detail#>'{machine_extraction,citations}','[]') AS citations
+    FROM published.entry_details
     WHERE detail#>>'{senses,0,citations,0,source_id}'='992954'
        OR detail#>>'{machine_extraction,citations,0,source_id}'='992954'
 )
-SELECT DISTINCT jsonb_build_array('992954',(c->>'page')::integer,
+SELECT jsonb_build_array('992954',(c->>'page')::integer,
     (span->>'char_start')::integer,(span->>'char_end')::integer,
-    lexeme_id::text, detail->>'headword', detail#>>'{headword_index,entry_id}')
-FROM prior CROSS JOIN LATERAL jsonb_array_elements(
-    jsonb_path_query_array(detail,'$.senses[*].citations[*]') ||
-    coalesce(detail#>'{machine_extraction,citations}','[]')) c
+    lexeme_id::text, heading, owner)
+FROM prior CROSS JOIN LATERAL jsonb_array_elements(citations) c
 CROSS JOIN LATERAL jsonb_array_elements(CASE
     WHEN jsonb_typeof(c->'ocr_ranges')='array' THEN c->'ocr_ranges'
     WHEN coalesce(c->>'evidence_kind','ndl_ocr')='ndl_ocr' THEN jsonb_build_array(

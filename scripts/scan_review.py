@@ -1,11 +1,11 @@
 """Offline facsimile review. Export only explicitly checked, source-bound additions."""
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 import json
 import subprocess
 from pathlib import Path
-
 
 from kokusho_etl.langextract.corpus import load_profile, source_pages
 from kokusho_etl.storage import digest, load_json, save_immutable
@@ -54,14 +54,14 @@ def register_image(images, pid, page, path, expected, ocr=None):
         require(digest(path.read_bytes()) == expected, f'Image changed: {path}')
         with Image.open(path) as image:
             w, h = image.size
-        images[key] = dict(url=path.as_uri() if path.is_absolute() else '../../' + str(path), sha=expected, w=w, h=h)
+        images[key] = dict(path=str(path), url=path.as_uri() if path.is_absolute() else '../../' + str(path), sha=expected, w=w, h=h)
         if ocr:
             images[key]['lines'] = [[*map(int, box), ocr['raw_text'][a:b]] for a, b, *box in ocr['line_regions']]
     require(expected == images[key]['sha'], f'Conflicting source image: {key}')
     return images[key]
 
 
-def source_records(rows, images, pages=None, setsuyo=None, overlaps=None):
+def source_records(rows, images, pages=None, setsuyo=None):
     @cache
     def receipt(name, folder=Path('.runtime/genkai-resume-20261219')):
         require(Path(name).name == name, 'Invalid receipt path')
@@ -106,18 +106,15 @@ def source_records(rows, images, pages=None, setsuyo=None, overlaps=None):
                     boxes.append([m, matches[0]])
             if not boxes or boxes[0][0] != n:
                 raise ValueError(f'No reliable heading position: {k}')
-            if overlaps is not None:
-                spans = [(p, *pages[p]['line_regions'][i][:2]) for p, i in boxes]
-                base['overlaps'] = prior_hits(overlaps, pid, k, spans)
+            base['_positions'] = [(p, *pages[p]['line_regions'][i][:2]) for p, i in boxes]
             yield dict(base, boxes=boxes, note=record.get('note'), excerpt=record.get('checked_excerpt'))
         else:
             require(record['source'] == markers[k] and doc['page'] == n, k)
             marker = markers[k]['marker_bbox']
             expected = doc['image_sha256']
             register_image(images, pid, n, setsuyo_scan(n, expected), expected)
-            if overlaps is not None:
-                x, y, w, h = marker
-                base['overlaps'] = prior_hits(overlaps, pid, k, [(n, x + w//2, y + h//2)])
+            x, y, w, h = marker
+            base['_positions'] = [(n, x + w//2, y + h//2)]
             yield dict(base, marker=marker, focus=rect(marker), note=record.get('visual_note'),
                        excerpt=' ／ '.join(c['quote'] for c in markers[k]['candidates']))
 
@@ -209,19 +206,30 @@ def fetch_prior():
     return index
 
 
-def build(version, qa=False):
-    plan, rows = read_plan(version)
-    images = {}
-    items = list(source_records(rows, images, overlaps=fetch_prior() if qa else None))
-    items.extend(other_volumes(images))
+def build(version, qa=False, renderer=None):
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(fetch_prior) if qa else None
+        plan, rows = read_plan(version)
+        images = {}
+        items = list(source_records(rows, images))
+        items.extend(other_volumes(images))
+        overlaps = future.result() if future else None
     require(len(items) == len({x['key'] for x in items}), 'Duplicate review identity')
     for item in items:
+        positions = item.pop('_positions', None)
+        if positions is not None and overlaps is not None:
+            item['overlaps'] = prior_hits(overlaps, item['pid'], item['key'], positions)
         image = images[f"{item['pid']}/{item['page']}"]
         if 'boxes' in item:
             item['focus'] = image['lines'][item['boxes'][0][1]][:4]
         require(inside(item['focus'], image['w'], image['h']), item['key'])
     items.sort(key=lambda x: (list(TITLES).index(x['pid']), x['page'],
                               x['key'] if x['pid'] == '992954' else (-x['focus'][0], x['focus'][1])))
+    if renderer:
+        from scripts.scan_review_tiles import render
+        print('Rendered thumbnails:', render(items, images, OUT, renderer))
+    for image in images.values():
+        image.pop('path')
     data = dict(version=version, plan=plan, titles=TITLES, images=images, items=items)
     template = Path(__file__).with_suffix('.html').read_text()
     out = OUT / f'v{version}.html'
@@ -313,6 +321,7 @@ def compile_review(batch):
     require(drafts.keys() == items.keys(), 'Unknown, withdrawn or already processed candidate')
     output = {}
     for k, item in items.items():
+        item.pop('_positions', None)
         draft = drafts[k]
         n, pid = item['page'], item['pid']
         sha = images[f'{pid}/{n}']['sha']
@@ -342,12 +351,13 @@ def main():
     create = commands.add_parser('build')
     create.add_argument('version', type=int)
     create.add_argument('--qa', action='store_true', help='Show preliminary citation overlaps in the isolation DB')
+    create.add_argument('--renderer', choices=('metal', 'cpu', 'compare', 'opencv'), help='Precompute thumbnails on macOS')
     validate = commands.add_parser('check')
     validate.add_argument('batch', type=Path)
     validate.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.mode == 'build':
-        build(args.version, args.qa)
+        build(args.version, args.qa, args.renderer)
     else:
         output = compile_review(load_json(args.batch))
         for filename, additions in output.items():

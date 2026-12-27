@@ -53,3 +53,32 @@ class ScanReviewTests(TestCase):
         for plan, decisions in [('other', [{'key': 'a'}]), ('pin', []), ('pin', [{'key': 'a'}]*2)]:
             with self.assertRaises(ValueError):
                 review.compile_review(dict(version=2, plan=plan, decisions=decisions))
+
+
+class ThumbnailTests(TestCase):
+    def test_frame_contains_focus_and_retains_source_coordinates(self):
+        from scripts.scan_review_tiles import crop
+        for box in [[0, 0, 24, 28], [712, 1354, 786, 1980], [100, 250, 1600, 980]]:
+            x, y, w, h = crop(dict(focus=box))
+            self.assertLessEqual(x, box[0])
+            self.assertLessEqual(y, box[1])
+            self.assertGreaterEqual(x + w, box[2])
+            self.assertGreaterEqual(y + h, box[3])
+
+    def test_cached_tiles_do_not_decide_and_are_bound_to_source(self):
+        from scripts.scan_review_tiles import render
+        with TemporaryDirectory() as directory, patch('scripts.scan_review_tiles.compile_renderer'), \
+                patch('scripts.scan_review_tiles.subprocess.run') as run:
+            root = Path(directory)
+            image = dict(path='source.jpg', w=1000, h=800, sha='a')
+            images = {'992954/5': image}
+            items = [dict(pid='992954', page=5, focus=[1, 2, 40, 61], key=k) for k in ['a', 'b']]
+            self.assertEqual(render(items, images, root, 'metal'), 1)
+            self.assertEqual(items[0]['tile'], items[1]['tile'])
+            (root / items[0]['tile'][0]).write_bytes(b'cached')
+            self.assertEqual(render(items, images, root, 'cpu'), 0)
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(render(items, images, root, 'compare'), 1)
+            image['sha'] = 'b'
+            self.assertEqual(render(items, images, root, 'metal'), 1)
+            self.assertNotIn('inspected', items[0])

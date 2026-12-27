@@ -13,7 +13,7 @@ aside,article,section{display:flex;flex-direction:column;min-height:0;min-width:
 aside{border-right:1px solid var(--line);background:#f6f7f3}aside>div:first-child{padding:14px;display:grid;gap:8px}#list,#forms{overflow:auto;flex:1}#list{border-top:1px solid var(--line)}
 #list button{width:100%;border:0;border-bottom:1px solid #e0e4dd;border-radius:0;text-align:left;background:none;padding:10px 14px;display:block;overflow:hidden;text-overflow:ellipsis}
 #list button:hover{background:#edf1ea}#list .current{background:#deeee6;box-shadow:inset 4px 0 var(--teal)}#list b{font:600 17px "Hiragino Mincho ProN",serif}#list span{float:right;font-size:11px;color:#14614e}
-small,.small{font-size:12px;color:#637571}section{background:#e8e8df}article{border-left:1px solid var(--line)}
+small,.small{font-size:12px;color:#637571}section{background:#e8e8df}main.browsing{grid-template-columns:240px minmax(0,1fr)}main.browsing article,main.browsing .tools button:not(#galleryBtn){display:none}article{border-left:1px solid var(--line)}
 .tools,footer{background:#f9faf6;border-bottom:1px solid var(--line);padding:9px 12px;flex-wrap:wrap}
 .tools button,article .row button{font-size:13px;padding:5px 9px}
 #stage{position:relative;min-height:160px;flex:1;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -28,14 +28,18 @@ footer{border-top:1px solid var(--line);border-bottom:0}footer button{flex:1;pad
 .activeTool{background:#ddede5;border-color:#508b78}#gallery{height:100%;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));grid-auto-rows:285px;align-content:start;gap:12px}#gallery button{background:#fffdf7;overflow:hidden;text-overflow:ellipsis}#gallery canvas{height:230px;object-fit:contain;cursor:pointer;margin-bottom:6px}
 [hidden]{display:none!important}@media(max-width:1000px){main{grid-template-columns:180px minmax(270px,1fr) 320px}header small{display:none}}
 @media(max-width:780px){main{display:flex;height:auto}main{flex-direction:column}aside>div:first-child{grid-template-columns:1fr 1fr}#list{display:none}section{height:60vh}header{padding:6px}header b{font-size:15px}header button{font-size:12px}#forms{overflow:visible}}
+#gallery .tile{position:relative;width:100%;max-width:167px;aspect-ratio:256/352;margin:0 auto 5px;overflow:hidden}
+.tile img{width:100%;display:block}.tile i{position:absolute;outline:1.5px solid #bf4423;outline-offset:1px}
+#gallery button{min-height:0}#gallery small{display:block}#stage{display:flex;flex-direction:column}
+#stage>canvas,#gallery{min-height:0;flex:1}#pager{padding:5px 10px;background:#f8f9f6;justify-content:center}
 </style>
 <header><b>原画像校訂</b><small id="edition"></small><div class="grow"></div><span id="progress"></span>
 <button id="restore">読込</button><input type="file" id="upload" hidden accept=".json"><button id="download">判定を書き出す ↓</button></header>
 <main>
 <aside><div><select id="book" aria-label="辞書"></select><div class="row"><input type="number" id="page" min="1" placeholder="コマ" aria-label="コマ番号"><select id="filter" aria-label="状態"><option value="">全候補</option><option value="new">未判定</option><option value="hold">保留</option><option value="done">判定済</option></select></div>
 <select id="overlap" aria-label="出典の重なり"><option value="">出典の重なり・すべて</option><option value="clear">重複候補なし</option><option value="prior">重複候補あり</option></select><input id="query" type="search" placeholder="語・読み・IDで絞り込み"><div class="row"><small class="grow" id="total"></small><button id="back">←</button><button id="forward">→</button></div></div><div id="list"></div></aside>
-<section><div class="tools"><b id="where" class="grow"></b><button id="galleryBtn">同じコマ</button><button id="spread">続き</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="focusBtn">対象</button><button id="fit">全体</button></div>
-<div id="stage"><canvas id="view"></canvas><div id="gallery" hidden></div><div id="message"></div></div>
+<section><div class="tools"><b id="where" class="grow"></b><button id="batchBtn" hidden>候補一覧</button><button id="galleryBtn">同じコマ</button><button id="spread">続き</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="focusBtn">対象</button><button id="fit">全体</button></div>
+<div id="stage"><canvas id="view"></canvas><div id="pager" class="row" hidden><button id="older">← 前の48件</button><span id="range"></span><button id="newer">次の48件 →</button></div><div id="gallery" hidden></div><div id="message"></div></div>
 <div id="caption" class="small"></div></section>
 <article><div id="forms"><div class="small" id="identifier"></div><h1 id="heading"></h1>
 <div id="prior" style="color:#99572d;overflow-wrap:anywhere"></div><details open><summary>前回の判定・参考情報</summary><div id="past"></div></details>
@@ -97,7 +101,8 @@ function initial(x){
 function select(i){
  if(rows.length&&(i<0||i>=rows.length))return;
  pos=i;item=rows[i];error('');list();tool='';drag=null;active=0;seen=new Set();gallery=false;
- $('gallery').hidden=true;$('view').hidden=false;$('galleryBtn').textContent='同じコマ';
+ document.querySelector('main').classList.remove('browsing');$('gallery').replaceChildren();
+ $('pager').hidden=true;$('batchBtn').hidden=!item?.tile;$('gallery').hidden=true;$('view').hidden=false;$('galleryBtn').textContent='同じコマ';
  $('forms').hidden=!item;$('accept').disabled=$('hold').disabled=!item;img=null;
  if(!item){$('message').textContent='該当する候補がありません';$('where').textContent='';$('caption').textContent='';return}
  draft=structuredClone(drafts.get(item.key)||records.get(item.key)||initial(item));
@@ -110,7 +115,7 @@ function select(i){
  $('outcome').value=draft.outcome||'';$('forms').scrollTop=0;$('spread').hidden=!item.boxes||!item.boxes.some(([p])=>p!==item.page);
  renderParts();updateTools();showPage(item.page)
 }
-const cache=new Map();
+const cache=new Map(),decoded=new WeakSet();
 function load(p){
  const url=meta(p).url;
  if(!cache.has(url)){
@@ -122,11 +127,21 @@ function load(p){
 async function showPage(p){
  imagePage=p;img=null;$('message').textContent='原画像を読み込み中…';
  const current=item,im=load(p);$('where').textContent=data.titles[item.pid]+'　'+p+' コマ';
- try{await im.decode(); if(current!==item||p!==imagePage)return;
+ try{if(!decoded.has(im)){await im.decode();decoded.add(im)} if(current!==item||p!==imagePage)return;
   if(im.naturalWidth!==meta().w||im.naturalHeight!==meta().h)throw Error();
   img=im;$('message').textContent='';seen.add(p);focusImage();
-  const next=rows[pos+1];if(next&&next.page!==p)load(next.page)
+  if(current.tile) preloadTiles();
+  for(let i=pos+1;i<rows.length;i++){
+   if(rows[i].page===p)continue;
+   const next=load(rows[i].page);if(!decoded.has(next))next.decode().then(()=>decoded.add(next)).catch(()=>{});
+   break
+  }
  }catch{if(item===current&&p===imagePage)$('message').textContent='原画像を開けません。保存場所を確認してください。'}
+}
+let nearby=[];
+function preloadTiles(){
+ if(gallery)return;
+ nearby=rows.slice(pos,pos+8).map(x=>{const im=new Image();im.src=x.tile[0];return im})
 }
 function focusImage(){
  if(!img)return;const a=item.focus;
@@ -237,25 +252,55 @@ function save(hold){
  const next=rows[pos+1]?.key;
  if($('filter').value)fillList(next);else if(next)select(pos+1);else{list();error('この範囲の最後です。判定を書き出してください。')}
 }
-function toggleGallery(){
- if(!img)return;gallery=!gallery;$('view').hidden=gallery;$('gallery').hidden=!gallery;$('galleryBtn').textContent=gallery?'個別に戻る':'同じコマ';
- if(!gallery){paint();return}
- const g=$('gallery');g.replaceChildren();$('caption').textContent='画像を選択して個別に校訂';
- rows.forEach((x,i)=>{
-  if(x.page!==imagePage)return;
-  const b=el('button',''),c=el('canvas',''),a=x.focus; c.width=340;c.height=460;
+function fallback(x){
+ const a=x.focus,c=el('canvas','');c.width=340;c.height=460;
   const width=x.marker?410:Math.max(340,a[2]-a[0]+170),height=x.marker?560:Math.max(960,a[3]-a[1]+100),s=Math.min(340/width,460/height);
   const context=c.getContext('2d');context.setTransform(s,0,0,s,170-(a[0]+a[2])/2*s,35-a[1]*s);
   context.drawImage(img,0,0);context.strokeStyle='#c04625';context.lineWidth=2/s;context.strokeRect(a[0]-3,a[1]-3,a[2]-a[0]+6,a[3]-a[1]+6);
-  b.append(c,el('b',display(x)));b.onclick=()=>select(i);g.append(b)
- })
+ return c
 }
+function thumbnail(x){
+ if(!x.tile)return fallback(x);
+ const [url,l,t,w,h]=x.tile,a=x.focus,div=el('div',''),im=new Image(),border=el('i','');
+ div.className='tile';im.loading='lazy';im.decoding='async';im.alt='';im.src=url;
+ border.style.cssText='left:'+100*(a[0]-l)/w+'%;top:'+100*(a[1]-t)/h+'%;width:'+100*(a[2]-a[0])/w+'%;height:'+100*(a[3]-a[1])/h+'%';
+ im.onerror=()=>{if(x.page===imagePage&&img)div.replaceWith(fallback(x));else div.textContent='原画像を開く'};
+ div.append(im,border);return div
+}
+let offset=0;
+function grid(first){
+ offset=first;const g=$('gallery');g.replaceChildren();g.scrollTop=0;
+ $('pager').hidden=gallery!=='batch';
+ const end=Math.min(rows.length,first+48);
+ $('range').textContent=(first+1)+'–'+end+' / '+rows.length;
+ $('older').disabled=first===0;$('newer').disabled=end>=rows.length;
+ const add=(x,i)=>{
+  const b=el('button','');b.append(thumbnail(x),el('b',display(x)),el('small',x.page+' コマ　'+(labels[records.get(x.key)?.action]||'')));
+  b.onclick=()=>select(i);g.append(b)
+ };
+ if(gallery==='batch'){for(let i=first;i<end;i++)add(rows[i],i)}
+ else rows.forEach((x,i)=>{if(x.page===item.page)add(x,i)});
+}
+function toggleGallery(mode='page'){
+ if(!img)return;
+ if(!gallery&&mode==='page'&&imagePage!==item.page){showPage(item.page);return}
+ gallery=gallery?false:mode;
+ document.querySelector('main').classList.toggle('browsing',!!gallery);
+ $('where').textContent=data.titles[item.pid]+'　'+(gallery==='batch'?'候補一覧':imagePage+' コマ');
+ $('view').hidden=!!gallery;$('gallery').hidden=!gallery;$('galleryBtn').textContent=gallery?'個別に戻る':'同じコマ';
+ $('batchBtn').hidden=!!gallery||!item.tile;$('pager').hidden=true;
+ if(!gallery){$('gallery').replaceChildren();paint();return}
+ $('caption').textContent='一覧は縮小画像です。選択して原画像を確認してください。';
+ grid(Math.floor(pos/48)*48)
+}
+$('older').onclick=()=>grid(offset-48);$('newer').onclick=()=>grid(offset+48);
+$('batchBtn').onclick=()=>toggleGallery('batch');
 for(const [id,t] of [['frame','frame'],['headBox','heading'],['ruby','ruby'],['draw','part']])$(id).onclick=()=>{tool=tool===t?'':t;updateTools();paint()};
 for(const id of ['note','word','reading','memo','outcome'])$(id).oninput=()=>{draft[id]=$(id).value;dirty();updateTools()};
 $('focusBtn').onclick=focusImage;$('fit').onclick=()=>{if(!img)return;cx=img.width/2;cy=img.height/2;scale=Math.min($('stage').clientWidth/img.width,$('stage').clientHeight/img.height);paint()};
 $('zoomIn').onclick=()=>zoom(1.25);$('zoomOut').onclick=()=>zoom(.8);
 $('spread').onclick=()=>{if(item?.boxes)showPage(imagePage===item.page?item.boxes.at(-1)[0]:item.page)};
-$('galleryBtn').onclick=toggleGallery;
+$('galleryBtn').onclick=()=>toggleGallery();
 $('back').onclick=()=>select(pos-1);$('forward').onclick=$('skip').onclick=()=>select(pos+1);
 $('accept').onclick=()=>save(false);$('hold').onclick=()=>save(true);
 $('undo').onclick=()=>{dirty();list();error('判定を取り消しました。編集中の内容は残っています。')};
