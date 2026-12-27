@@ -1,5 +1,22 @@
 # 原画像の目視校訂
 
+## 同じ校訂一覧から複数回切り出す
+
+Pillow のある環境で、一覧ごとに一度だけ SQLite 索引を作る。索引は作成時の候補・優先順位・座標を保持する。校訂一覧や候補選択規則が変わったら、新しいファイル名で作り直す。既存の索引は上書きしない。
+
+```sh
+export PYTHONPATH=.:etl
+.venv/bin/python -m scripts.render_editorial_packets scan-packets.jsonl --index scans.sqlite
+.venv/bin/python -m scripts.render_editorial_packets scans.sqlite images.json --output cards
+.venv/bin/python -m scripts.benchmark_editorial_packets scan-packets.jsonl images.json
+```
+
+一度だけ切り出す場合は、2番目のコマンドで `scans.sqlite` の代わりに `scan-packets.jsonl` を指定できる。どちらも原画像のハッシュとキャンバスを照合する。画像の展開と校訂票の保存は既定で4並列。メモリを抑えるには `--workers 1` を指定する。
+
+ベンチマークは候補抽出を各9回、順番を交互に変えて測り、出典・並び順・候補の一致を検査する。索引作成時間は別に表示する。画像の加工時間は含まない。
+
+2026年12月28日の `after-0615`（4,481コマ）と `source-dense-proof.json`（6コマ、53候補）では、索引作成が0.394秒、抽出の中央値が176.2ミリ秒から0.373ミリ秒になった。初期費用は同規模の抽出3回で回収できる。起動からPNGと記録の保存までの中央値は変更前0.731秒、索引作成済みで0.226秒（各7回）。14枚のPNGのSHA-256と全候補の記録が一致した。
+
 ## 一覧を作る
 
 リポジトリのルートで、隔離DBで再照合した判定表の版番号を指定する。以下はv108の例。
