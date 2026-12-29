@@ -1,0 +1,34 @@
+#!/bin/sh
+# Read-only database snapshot, local review files only.
+set -eu
+usage='Usage: prepare-genkai-proofs profile.jsonl new-output-directory'
+if [ "$#" -eq 1 ] && [ "$1" = --help ]; then
+    echo "$usage"
+    exit 0
+fi
+if [ "$#" -ne 2 ]; then
+    echo "$usage" >&2
+    exit 2
+fi
+case "$1" in
+    /*) profile=$1 ;;
+    *) profile="$PWD/$1" ;;
+esac
+case "$2" in
+    /*) out=$2 ;;
+    *) out="$PWD/$2" ;;
+esac
+test -r "$profile"
+root=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve().parents[1])' "$0")
+cd "$root"
+mkdir "$out"
+docker --context "${DOCKER_CONTEXT:-colima}" exec -i kojimaru-db-1 \
+    psql -U postgres -d kokusho -XqAt -v ON_ERROR_STOP=1 \
+    < scripts/genkai_proof_snapshot.sql > "$out/snapshot.jsonl"
+.venv/bin/python -m scripts.genkai_proof_batches "$out/snapshot.jsonl" "$profile" "$out/queue"
+if [ -s "$out/queue/ranked-ranges.jsonl" ]; then
+    .venv/bin/python -m scripts.genkai_review_sheets "$out/queue/ranked-ranges.jsonl" all \
+        "$out/sheets" --workers 4 --resume > "$out/render.json"
+else
+    echo '{"pages":0,"candidates":0,"sheets":0,"results":[]}' > "$out/render.json"
+fi
