@@ -1,12 +1,21 @@
 import json
 from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
 from kokusho_etl.storage import digest
+from scripts.check_dainihon_candidate_owners import selected_ranges
 from scripts.check_editorial_registration_http import changed_keys, check, inventory, rpc
+from scripts.genkai_transcription_hints import find_sense, scoped_lines
+from scripts.reconcile_kagaku_headings import reconcile
+from scripts.register_facsimile_review import (
+    check_candidate_heading_anchor, load_review, published_heading_overlap, separate_conflicting_fields,
+)
 from scripts.stage_editorial_registration import check_public_search, conflicts, stable_id
+from scripts.supplement_facsimile_fields import supplement
 
 
 def snapshot(*candidates, hashes=None):
@@ -20,6 +29,21 @@ class RegistrationChecks(unittest.TestCase):
     def setUp(self):
         self.a = dict(key='a', headword='秋', dictionary='genkai', result='ready', senses=[])
         self.b = dict(self.a, key='b', headword='夏')
+
+    def test_dainihon_owner_probe_retains_scope_and_deduplicates_ocr_ranges(self):
+        key = '1870620_190_1329_582'
+        heading = dict(page=190, start=3, end=9, quote='いろめいしょ')
+        draft = dict(page=190, start=9, end=12, quote='色名所')
+        candidate = dict(id=key, source_id='1870620', page=190, entry_citations=[heading],
+                         citations=[heading, draft, draft],
+                         geometry=dict(source_page_sha256='source',
+                                       locations=[dict(candidate_ids=[key], citation=heading)]))
+        card = dict(key=key, source_id='1870620', page=190, ocr_sha256='source',
+                    nearby=[dict(a=9, b=12, quote='色名所'), dict(a=12, b=15, quote='遊所。')])
+        self.assertEqual([(r['kind'], r['quote']) for r in selected_ranges([candidate], [card])],
+                         [('heading', 'いろめいしょ'), ('draft', '色名所'), ('window', '遊所。')])
+        with self.assertRaisesRegex(ValueError, 'Different Dainihon review window'):
+            selected_ranges([candidate], [dict(card, ocr_sha256='changed')])
 
     def test_default_checks_every_heading_and_incremental_checks_changed_digest(self):
         old = snapshot(self.a, self.b)
@@ -101,6 +125,184 @@ class RegistrationChecks(unittest.TestCase):
 
 
 class DictionaryRegistrationChecks(unittest.TestCase):
+    def test_genkai_transcription_hint_preserves_ocr_offsets_and_cited_scope(self):
+        first = dict(box=1,a=20,b=24,raw_text='原 文、',rect=[120,300,180,450],receipt=True)
+        second = dict(box=2,a=24,b=26,raw_text='續ク',rect=[45,20,100,150],receipt=False)
+        text, positions = scoped_lines(dict(g={'key':'GENKAI:0'},boxes=[first,second]))
+        hint = find_sense('原文、續ク',text,positions)
+        self.assertEqual(hint['status'],'unique_ocr_match')
+        self.assertEqual([(p['box'],p['start'],p['end'],p['ocr']) for p in hint['parts']],
+                         [(1,0,4,'原 文、'),(2,0,2,'續ク')])
+        self.assertEqual(find_sense('續ク',text,positions)['status'],'outside_cited_lines')
+        self.assertEqual(find_sense('原文',text+text,positions+positions)['status'],'ambiguous')
+        broken_text, broken_positions = scoped_lines(dict(g={'key':'GENKAI:0'},boxes=[
+            first,dict(second,a=25,b=27)]))
+        self.assertEqual(find_sense('原文、續ク',broken_text,broken_positions)['status'],'absent')
+
+    def test_candidate_anchor_accepts_ocr_correction_and_rejects_another_heading(self):
+        anchor = dict(page=349, bbox=[3842, 1425, 39, 93], start=20, end=23, quote='はい-')
+        reading = dict(page=349, image_region=[3842, 1425, 39, 93], raw_text='はい',
+                       ocr_ranges=[dict(char_start=20,char_end=23,raw_text='はい-')])
+        row = dict(key='1870700_349_3842_1425', source_id='1870700', page=349,
+                   candidate_heading_anchor=anchor,
+                   fields={'reading': [dict(text='はい',source_segments=[reading])]})
+        check_candidate_heading_anchor(row)
+        for changed in (dict(reading, image_region=[3706, 1374, 75, 208]),
+                        dict(reading, ocr_ranges=[dict(char_start=20,char_end=23,raw_text='ほい-')]),
+                        dict(reading, page=350)):
+            with self.subTest(citation=changed), self.assertRaisesRegex(ValueError, 'misses the candidate'):
+                check_candidate_heading_anchor(dict(row,fields={'reading': [dict(source_segments=[changed])]}))
+
+    def test_conflicting_definition_does_not_block_an_independently_cited_heading(self):
+        anchor = dict(page=349, bbox=[3842, 1425, 39, 93], start=20, end=23, quote='はい-')
+        reading = dict(page=349, image_region=anchor['bbox'], raw_text='はい',
+                       ocr_ranges=[dict(char_start=20, char_end=23, raw_text='はい-')])
+        heading = dict(page=349, image_region=[3842, 1550, 39, 100])
+        row = dict(key='1870700_349_3842_1425', source_id='1870700', page=349,
+                   candidate_heading_anchor=anchor, continuations=[dict(page=350)],
+                   fields=dict(headword=[dict(source_segments=[heading])],
+                               reading=[dict(source_segments=[reading])],
+                               definition=[dict(source_segments=[dict(page=350)])]))
+        def overlap(field):
+            return dict(overlap_evidence=[dict(key=row['key'], evidence=dict(field=field))])
+        partial = separate_conflicting_fields(row, overlap('definition'))
+        self.assertEqual(set(partial['fields']), {'headword', 'reading'})
+        self.assertEqual(partial['pending_fields'], {'definition': 'source_overlap'})
+        self.assertEqual(partial['continuations'], [])
+        self.assertIn('definition', row['fields'])
+        self.assertIsNone(separate_conflicting_fields(row, overlap('reading')))
+        self.assertIsNone(separate_conflicting_fields(row, overlap('headword')))
+        self.assertIsNone(separate_conflicting_fields(row, dict(overlap('definition'), duplicate=[row['key']])))
+
+    def test_facsimile_field_supplement_preserves_existing_heading_and_citations(self):
+        heading = dict(name='headword',values=[dict(text='月',citations=[dict(id='1',quote='月')])])
+        meaning = dict(name='definition',values=[dict(text='月光。',citations=[dict(id='1',quote='月光。')])])
+        before = dict(id='12', extraction_id='scan-key', headword='月', reading=None, part_of_speech=None,
+                      original_text='月', artifact_id='earlier', forms=[dict(text='月',type='headword')], senses=[],
+                      machine_extraction=dict(engine='editorial-registration', raw_text='月', fields=[heading],
+                                              citations=[dict(id='1',quote='月')],
+                                              editorial_receipt=dict(receipt='earlier',pending_fields={
+                                                  'definition':'要照合','reading':'傍訓未確定'})))
+        definition = dict(id='1', definition_original='月光。')
+        draft = dict(detail=dict(before,senses=[definition],artifact_id='new',machine_extraction=dict(
+            fields=[heading,meaning],editorial_receipt=dict(receipt='new',pending_fields={'reading':'傍訓未確定'}))),
+            record=dict(fields=dict(headword=[],definition=[])))
+        actual = supplement(before,draft)
+        detail = actual['detail']
+        self.assertEqual(detail['id'], before['id'])
+        self.assertEqual(detail['artifact_id'], before['artifact_id'])
+        self.assertEqual(detail['forms'], before['forms'])
+        self.assertEqual(detail['senses'], [definition])
+        self.assertEqual(detail['machine_extraction']['citations'],
+                         [dict(id='1',quote='月'),dict(id='2',quote='月光。')])
+        self.assertEqual(detail['machine_extraction']['editorial_receipt']['pending_fields'],
+                         {'reading':'傍訓未確定'})
+        self.assertEqual(before['machine_extraction']['editorial_receipt']['pending_fields'],
+                         {'definition':'要照合','reading':'傍訓未確定'})
+        with self.assertRaisesRegex(ValueError,'confirmed field'):
+            supplement(detail,draft)
+        with self.assertRaisesRegex(ValueError,'replace existing senses'):
+            supplement(dict(before,senses=[dict(id='1',definition_original='既存。')]),draft)
+
+    def test_red_mark_matches_a_published_heading_cut_out_of_an_ocr_line(self):
+        source_id = '2538644'
+        canvas_id = 'canvas/41'
+        quote = dict(start=491, end=495, quote='説草祭文', bbox=[1290, 1839, 201, 817])
+        frame = dict(page=41, canvas=canvas_id, image_sha256='scan', ocr_sha256='ocr', points=[
+            dict(id='41:1410:1834', status='未登録のOCR見出し候補',
+                 point=dict(x=1410, y=1834, ocr=quote)),
+        ])
+        heading = dict(source_id=source_id, page=41, canvas_id=canvas_id,
+                       bbox=[1300, 1840, 230, 430], evidence_kind='image_transcription_unreviewed',
+                       ocr_ranges=[dict(char_start=491, char_end=493, raw_text='説草')])
+        entry = dict(id='1', key='kagakushu:2538644_41:red:1410:1834', head='說草', reading=None,
+                     image_sha256='scan', engine='editorial-registration', headword_citations=[heading])
+        triage = json.dumps(frame)
+        result, = reconcile(triage, json.dumps(entry))
+        self.assertEqual((result['status'],result['headword']), ('published','說草'))
+        for mismatched in (dict(entry,key='different-mark'), dict(entry,image_sha256='different-scan')):
+            result, = reconcile(triage, json.dumps(mismatched))
+            self.assertEqual(result['status'], 'pending')
+
+    def test_facsimile_heading_continues_on_the_next_page(self):
+        source_id = '2538644'
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            images = []
+            for page in (18, 19):
+                filename = f'{page}.jpg'
+                contents = filename.encode()
+                (root / filename).write_bytes(contents)
+                images.append(dict(source_id=source_id, page=page, file=filename,
+                                   canvas=str(page), size=[100, 100], sha256=digest(contents)))
+            segments = [dict(source_id=source_id, page=image['page'], iiif_canvas_id=image['canvas'],
+                             image_region=[10, 20, 12, 16], raw_text=word)
+                        for image, word in zip(images, '柳營', strict=True)]
+            row = dict(key='willow', source_id=source_id, page=18, image_sha256=images[0]['sha256'],
+                       inspected=True, note='原画像で改ページを確認。', crop_bounds=[0, 0, 50, 50],
+                       continuations=[dict(page=19, image_sha256=images[1]['sha256'],
+                                           crop_file='19.jpg', crop_sha256=images[1]['sha256'],
+                                           crop_bounds=[0, 0, 50, 50])],
+                       fields={'headword': [dict(text='柳營', source_segments=segments)]})
+            receipt = root / 'review.json'
+
+            def load():
+                receipt.write_text(json.dumps(dict(images=images, entries=[row])))
+                return load_review(receipt)[1]
+
+            self.assertEqual(load(), [row])
+            self.assertTrue(published_heading_overlap(row, 19, [15, 22, 2, 2]))
+            self.assertFalse(published_heading_overlap(row, 20, [15, 22, 2, 2]))
+            row['fields']['headword'][0] = dict(text='營柳', source_segments=segments[::-1])
+            with self.assertRaisesRegex(ValueError, 'page order'):
+                load()
+
+    @patch('scripts.verify_original_review.reviewed_entries')
+    def test_shared_anonymous_probes_require_every_approval_and_sense(self, reviewed):
+        from scripts.verify_original_review import verify_batches
+
+        entries = {
+            str(i): dict(id=str(i), extraction_id=str(i), forms=[dict(text='梅')],
+                         senses=[dict(id=str(i + 10), definition_original='同じ原語義。')])
+            for i in (1, 2)
+        }
+        reviewed.side_effect = lambda path: (path, [('1870727', entries[path])])
+
+        def response(method, **body):
+            if method == 'get_entry':
+                return entries[body['entry_id']]
+            if method == 'search_entries':
+                return [dict(id=i) for i in entries]
+            return [dict(id=i, sense_id=entry['senses'][0]['id']) for i, entry in entries.items()]
+
+        call = Mock(side_effect=response)
+        report = verify_batches(['1','2'], call)
+        self.assertEqual((report['entries'], report['searches']), (2, 2))
+        self.assertEqual([b['details'][0]['entry']['id'] for b in report['batches']], ['1','2'])
+        self.assertEqual(call.call_count, 4)
+
+        def wrong_sense(method, **body):
+            if method == 'search_senses':
+                return [dict(id='1', sense_id='11'), dict(id='2', sense_id='11')]
+            return response(method, **body)
+
+        with self.assertRaisesRegex(ValueError, 'original senses are missing'):
+            verify_batches(['1','2'], wrong_sense)
+
+    def test_anonymous_sense_lookup_uses_a_bounded_query_for_the_same_sense_id(self):
+        from scripts.verify_published_search import sense_search_term, verification_query
+
+        definition = '語義\n' + '曆' * 605
+        entry = dict(id='11', headword='言葉', forms=[],
+                     senses=[dict(id='7', definition_original=definition)])
+        _, probes = verification_query([('1870727', entry)])
+        self.assertEqual(probes[-1]['term'], '語義 ' + '曆' * 509)
+        self.assertEqual(probes[-1]['sense_id'], '7')
+        self.assertTrue(probes[-1]['bounded'])
+        self.assertEqual(entry['senses'][0]['definition_original'], definition)
+        self.assertEqual(sense_search_term('　'.join(['本文'] * 17)), ' '.join(['本文'] * 16))
+        self.assertEqual(sense_search_term('短い語義。'), '短い語義。')
+
     def test_duplicate_or_missing_extraction_identity_fails_closed(self):
         from scripts.check_coordinate_import import selected_rows
         conn = Mock()
@@ -171,6 +373,26 @@ class EditorialEvidenceTests(unittest.TestCase):
         self.rows[0]['detail_sha256'] = 'wrong'
         with self.assertRaises(ValueError):
             self.verify(rows, previous)
+
+    def test_fresh_replay_signature_is_bound_to_exact_active_response_bytes(self):
+        import gzip
+        from scripts.check_editorial_chain import detail_signature, verify_details
+
+        def line(identifier, detail):
+            return json.dumps(dict(id=identifier, actual=detail)).encode() + b'\n'
+
+        active = line('18', self.detail)
+        alias = line('11', self.alias)
+        replayed = {digest(active): detail_signature(active)}
+        with patch('scripts.check_editorial_chain.detail_signature', wraps=detail_signature) as signed:
+            verified = verify_details(gzip.compress(active + alias), self.candidates, self.rows,
+                                      self.release, {}, replayed_active=replayed)
+            self.assertEqual(len(verified), 2)
+            signed.assert_called_once_with(alias)
+        corrupted = line('18', dict(self.detail, headword='葉'))
+        with self.assertRaisesRegex(ValueError, 'detail differs'):
+            verify_details(gzip.compress(corrupted + alias), self.candidates, self.rows,
+                           self.release, {}, replayed_active=replayed)
 
     def test_search_delta_must_cover_exclusions_and_follow_previous_plan(self):
         from scripts.check_editorial_chain import check_search
@@ -299,16 +521,37 @@ class IncrementalPerformanceChecks(unittest.TestCase):
         from scripts.stage_editorial_registration import check_source_pages
         for matches in ([], [dict(key='one'),dict(key='one')]):
             conn = Mock()
-            conn.execute.side_effect = [[dict(id='992954'),dict(id='3439535')], [], Mock(fetchall=lambda: matches)]
+            conn.execute.side_effect = [[dict(id='992954'),dict(id='3439535')], Mock(fetchall=lambda: matches)]
             with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
                 check_source_pages(conn, [dict(indexed_reference=dict(index_id='one'))])
 
     def test_variant_mismatch_identifies_the_row(self):
         from scripts.stage_editorial_registration import check_source_pages
         conn = Mock()
-        conn.execute.side_effect = [[dict(id='992954'),dict(id='3439535')], [],
+        conn.execute.side_effect = [[dict(id='992954'),dict(id='3439535')],
                                     Mock(fetchone=lambda: dict(key='bad'))]
         with self.assertRaisesRegex(ValueError, 'bad'):
             check_source_pages(conn, [dict(key='good',headword='梅',draft_headword='梅'),
                                       dict(key='bad',headword='梅',draft_headword='竹')])
-        self.assertEqual(conn.execute.call_count, 3)
+        self.assertEqual(conn.execute.call_count, 2)
+
+    def test_source_check_fetches_heading_and_archived_citation_pages(self):
+        from scripts.stage_editorial_registration import check_source_pages
+
+        def source(page):
+            return dict(source_id='992954', page=page, raw_text='本文',
+                        source_url=f'source/{page}', canvas_id=f'canvas/{page}')
+
+        def segment(page, quote='本文'):
+            return dict(source_id='992954', page=page, raw_text=quote, char_start=0, char_end=2,
+                        source_url=f'source/{page}', iiif_canvas_id=f'canvas/{page}')
+
+        conn = Mock()
+        conn.execute.side_effect = [[dict(id='992954'), dict(id='3439535')],
+                                    [source(1), source(2), source(3)]]
+        ready = [dict(key='entry', dictionary='genkai', senses=[dict(source_segments=[segment(2)])],
+                      scan_transcription_heading=[segment(1)],
+                      indexed_tail_split=dict(source_segments=[], previous_ocr=[segment(3, '別文')]))]
+        with self.assertRaisesRegex(ValueError, 'different legacy OCR: entry'):
+            check_source_pages(conn, ready)
+        self.assertEqual(conn.execute.call_args.args[1], (['992954'] * 3, [1, 2, 3]))

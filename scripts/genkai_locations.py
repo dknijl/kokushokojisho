@@ -66,6 +66,17 @@ def estimate(regions):
     return result
 
 
+def edit_row(kana, seen):
+    """Levenshtein distances to every prefix of the observed text."""
+    prev=list(range(len(seen)+1))
+    for i,a in enumerate(kana,1):
+        row=[i]
+        for j,b in enumerate(seen,1):
+            row.append(min(row[-1]+1,prev[j]+1,prev[j-1]+(a!=b)))
+        prev=row
+    return prev
+
+
 def similarity(kana,seen,*,whole=False):
     # Small edit distance on the search key only. Do not alter the stored OCR.
     if seen==kana or (not whole and seen.startswith(kana)):
@@ -74,12 +85,7 @@ def similarity(kana,seen,*,whole=False):
         return 0
     if not whole:
         seen=seen[:len(kana)+1]
-    prev=list(range(len(seen)+1))
-    for i,a in enumerate(kana,1):
-        row=[i]
-        for j,b in enumerate(seen,1):
-            row.append(min(row[-1]+1,prev[j]+1,prev[j-1]+(a!=b)))
-        prev=row
+    prev=edit_row(kana, seen)
     if whole:
         return 1-prev[-1]/max(len(kana),len(seen))
     return 1-min(prev[min(len(seen),len(kana)-1):])/len(kana)

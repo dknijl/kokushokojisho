@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+if [ "$#" -eq 0 ]; then
+  echo 'Usage: scripts/verify-original-review approved.json [approved.json ...]' >&2
+  exit 2
+fi
+mounts=()
+reviews=()
+for batch in "$@"; do
+  folder=$(cd -- "$(dirname -- "$batch")" && pwd -P)
+  location="/review-${#reviews[@]}"
+  mounts+=(--volume "$folder:$location:ro")
+  reviews+=("$location/$(basename -- "$batch")")
+done
+cd "$(dirname "$0")/.."
+export DOCKER_CONTEXT="${DOCKER_CONTEXT:-colima}"
+docker run --rm --network container:kojimaru-editorial-qa \
+  -v "$PWD/scripts:/workspace/scripts:ro" -v "$PWD/data/sources.yml:/workspace/data/sources.yml:ro" \
+  "${mounts[@]}" \
+  --entrypoint python kojimaru-etl:0.1.0 -B -m scripts.verify_original_review "${reviews[@]}"

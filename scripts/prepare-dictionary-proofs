@@ -1,0 +1,38 @@
+#!/bin/bash
+# Generate an offline review queue for all dictionaries in the OCR candidate DB.
+set -euo pipefail
+usage='Usage: prepare-dictionary-proofs editorial-plan.jsonl new-output-directory [review options]'
+if [[ ${1-} == --help ]]; then
+    echo "$usage"
+    echo 'Review options: --jirin-review, --facsimile-review, --section-review, --rescan-review'
+    exit 0
+fi
+if (( $# < 2 )); then echo "$usage" >&2; exit 2; fi
+plan=$1
+out=$2
+shift 2
+test -r "$plan"
+root=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve().parents[1])' "$0")
+mkdir -- "$out"
+# Run the two standalone exports in one transaction. Only the candidate
+# query needs the anonymous role. Keep connection diagnostics on stderr.
+query() {
+    echo 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;'
+    echo 'SELECT json_build_array(source_id,page,raw_text,source_url,canvas_id) FROM published.ocr_pages ORDER BY source_id,page;'
+    echo '\echo SENSES'
+    sed '/^BEGIN ISOLATION LEVEL/d; /^ROLLBACK;$/d' "$root/scripts/export_editorial_sense_reuse.sql"
+    echo '\echo CANDIDATES'
+    sed '/^BEGIN ISOLATION LEVEL/d; /^ROLLBACK;$/d' "$root/scripts/export_ocr_candidate_search.sql"
+    echo 'ROLLBACK;'
+}
+query | docker --context "${DOCKER_CONTEXT:-colima}" exec -i kojimaru-db-1 \
+    psql -U postgres -d kokusho -XqAt -v ON_ERROR_STOP=1 |
+    (cd -- "$out" && awk '
+        BEGIN { file="pages.jsonl" }
+        /^SENSES$/ { file="senses.jsonl"; next }
+        /^CANDIDATES$/ { file="candidates.jsonl"; next }
+        { print > file }
+    ')
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "$root/.venv/bin/python" -m scripts.editorial_review_queue \
+    "$out/candidates.jsonl" --source-pages "$out/pages.jsonl" --editorial-plan "$plan" \
+    --published-senses "$out/senses.jsonl" --output "$out/queue" "$@"

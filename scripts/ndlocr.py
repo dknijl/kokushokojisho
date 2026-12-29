@@ -186,13 +186,13 @@ def decode_groups(boxes, predict):
     return result
 
 
-def metal_engine(dictionary, *, calibrated=True, domain=True):
+def metal_engine(dictionary, *, calibrated=True, domain=True, short_prefix=False, lispect=None):
     args, paths, hashes = lite_files()
     if __package__:
         from .ndlocr_metal import MetalReader
     else:
         from ndlocr_metal import MetalReader
-    reader = MetalReader(paths,hashes,args.rec_classes,dictionary,calibrated)
+    reader = MetalReader(paths,hashes,args.rec_classes,dictionary,calibrated,lispect=lispect)
     adapter = None
     if dictionary == 'genkai' and calibrated and domain:
         if __package__:
@@ -210,7 +210,8 @@ def metal_engine(dictionary, *, calibrated=True, domain=True):
                 return reader.project(image,[boxes[i] for i in indices],size)
             return adapter.read(boxes,decode_groups(boxes,project))
         def read(length, indices):
-            return reader.read(image, [boxes[i] for i in indices], length)
+            return reader.read(image, [boxes[i] for i in indices], length,
+                               short_prefix=short_prefix)
         return cascade(len(boxes), read)
 
     return predict, dict(cli=LITE_VERSION, recognizer='PARSeq-MLX', weights_sha256=hashes,

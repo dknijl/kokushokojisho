@@ -25,12 +25,17 @@ def selected_tasks(packet, limit):
         boxes = [rect for page, _a, _b, rect in task['source_spans'] if page == packet['page'] and rect]
         if not boxes:
             continue
-        left, top = min(b[0] for b in boxes), min(b[1] for b in boxes)
-        right, bottom = max(b[2] for b in boxes), max(b[3] for b in boxes)
+        if len(boxes) == 1:
+            left, top, right, bottom = boxes[0]
+        else:
+            xs, ys, ends, bases = zip(*boxes)
+            left, top, right, bottom = min(xs), min(ys), max(ends), max(bases)
         if right - left > 470 or bottom - top > 950:
             continue
-        tasks.append(dict(task, bounds=[left, top, right, bottom]))
-    return sorted(tasks, key=lambda r: (PRIORITY[r['reason']], r['bounds'][1], -r['bounds'][0], r['id']))[:limit]
+        tasks.append(((PRIORITY[task['reason']], top, -left, task['id']),
+                      task, [left, top, right, bottom]))
+    tasks.sort(key=lambda item: item[0])
+    return [dict(task, bounds=bounds) for _, task, bounds in tasks[:limit]]
 
 
 def index_packets(packets, output):
@@ -414,8 +419,7 @@ def serve(args, executor, cache):
         print(json.dumps(result, ensure_ascii=False), flush=True)
 
 
-def run_request(args, cache=None, executor=None):
-    start = perf_counter()
+def request_selection(args):
     manifest = json.loads(args.images.read_bytes())['images']
     keys = {(r['source_id'],r['page']):r for r in manifest}
     if len(keys) != len(manifest):
@@ -429,6 +433,16 @@ def run_request(args, cache=None, executor=None):
             selected = pending.result()
     else:
         selected = list(review_packets(args.packets, keys, args.per_scan, args.workers))
+    return keys, selected
+
+
+def run_request(args, cache=None, executor=None):
+    start = perf_counter()
+    if cache:
+        keys, selected = cache.select((args.packets, args.images), args.per_scan,
+                                      lambda: request_selection(args))
+    else:
+        keys, selected = request_selection(args)
     if args.no_cache and args.reuse_proof_sha256:
         result = verify_uncached(args, keys, selected, executor)
         if result:

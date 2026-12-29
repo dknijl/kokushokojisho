@@ -73,7 +73,7 @@ def detail_signature(line):
     return requested, target, digest(canonical(detail))
 
 
-def verify_details(raw, candidates, entries, release, previous):
+def verify_details(raw, candidates, entries, release, previous, *, replayed_active=None):
     # Reuse canonical hashes only for byte-identical responses within this audit.
     signatures = {}
     active = {r['id']: r['detail_sha256'] for r in entries}
@@ -89,11 +89,13 @@ def verify_details(raw, candidates, entries, release, previous):
             or len(predecessors) != release['checked_indexed_tail_splits']
             or redirects.keys() & (active.keys() | predecessors)):
         raise ValueError('Archive and indexed split inventories disagree')
+    if replayed_active is None:
+        replayed_active = {}
     new = {}
     with gzip.GzipFile(fileobj=BytesIO(raw)) as stream:
         for line in stream:
             sha = digest(line)
-            signature = previous.get(sha) or detail_signature(line)
+            signature = previous.get(sha) or replayed_active.get(sha) or detail_signature(line)
             identifier, target, actual = signature
             if identifier not in expected:
                 raise ValueError(f'Unexpected or duplicate detail: {identifier}')

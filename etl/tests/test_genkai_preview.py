@@ -1,10 +1,185 @@
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from scripts import genkai_read_ahead as ahead
 from scripts.genkai_overlap_review import audit_preview,publish_checked,reviewed_boxes
 from scripts.genkai_preflight import is_published_carry, matches_numbered_carry
+
+
+class FreshOCRPreviewTests(unittest.TestCase):
+    def check_reader_pins(self, name):
+        import subprocess
+
+        binary = Path('.runtime', name).resolve()
+        with TemporaryDirectory() as directory:
+            bundle = Path(directory) / '.runtime/ocr-native/bundle.json'
+            bundle.parent.mkdir(parents=True)
+            bundle.write_text('{}')
+            result = subprocess.run([binary, 'genkai', '401'], cwd=directory, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b'fingerprint mismatch', result.stderr.lower())
+            self.assertFalse(result.stdout)
+        for args in (['genkai', '99999'], ['jirin', '51', '--preview'],
+                     ['genkai', '401', '--check', '--json']):
+            result = subprocess.run([binary, *args], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(result.stdout)
+
+    @unittest.skipUnless(Path('.runtime/kojimaru-ocr').is_file(), 'Run make ocr-native first')
+    def test_native_reader_rejects_unpinned_layouts_before_gpu_work(self):
+        self.check_reader_pins('kojimaru-ocr')
+
+    @unittest.skipUnless(Path('.runtime/lispect-ocr').is_file(), 'Run make ocr-lispect first')
+    def test_lispect_reader_rejects_unpinned_layouts_before_gpu_work(self):
+        self.check_reader_pins('lispect-ocr')
+
+    def test_lispect_encoder_partitions_cover_every_crop_once_in_order(self):
+        from scripts.ocr_inference import encoder_schedule
+
+        self.assertIsNone(encoder_schedule(False))
+        plan = encoder_schedule(None)
+        if plan is None:
+            self.skipTest('Run make ocr-inference for the native scheduler')
+        for width, limit in ((256, 192), (384, 96), (768, 32)):
+            for count in range(1, limit + 1):
+                cuts = plan(count, width)
+                self.assertEqual([i for cut in cuts for i in range(cut.start, cut.stop)],
+                                 list(range(count)))
+                self.assertTrue(all(0 < (cut.stop - cut.start) * width <= 3072 for cut in cuts))
+        for count, width in ((193, 256), (5, 512)):
+            with self.assertRaises(ValueError):
+                plan(count, width)
+
+    def test_encoder_recomputes_changed_pixels_with_the_same_schedule(self):
+        try:
+            from scripts.ndlocr_metal import PARSeq, mx
+        except ImportError as error:
+            self.skipTest(f'Local Metal OCR runtime unavailable: {error}')
+        model = object.__new__(PARSeq)
+        model.width = 256
+        model.schedule = lambda count, width: (slice(0, 8), slice(8, count))
+        calls = []
+
+        def encode(pixels):
+            calls.append(len(pixels))
+            return pixels + 1
+
+        model._encode = encode
+        for offset in (0, 100):
+            pixels = mx.arange(13) + offset
+            self.assertEqual(model.encode(pixels).tolist(), list(range(offset + 1, offset + 14)))
+        self.assertEqual(calls, [8, 5, 8, 5])
+
+    def test_fresh_output_cannot_use_or_overwrite_prior_receipts(self):
+        settings = dict(recognizer='PARSeq-MLX', version=2, inset_ratio=0.10)
+        page = dict(page=556, source_url='scan', input_sha256='ordered',
+                    printed_layout=dict(image_sha256='scan', ocr_sha256='ocr'))
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            existing = root / 'existing'
+            existing.mkdir()
+            old = existing / '556.json'
+            old.write_text('prior stays unchanged')
+            output = root / 'fresh'
+            with (
+                patch.object(ahead, 'source_pages', return_value=[page]),
+                patch.object(ahead, 'prepare_ahead', return_value=page),
+                patch.object(ahead, 'METAL_AHEAD', existing),
+                patch.object(ahead, 'metal_comparison',
+                             side_effect=AssertionError('Unexpected OCR result cache')),
+                patch.object(ahead, 'metal_engine', return_value=(None, settings)),
+                patch.object(ahead, 'recognize', return_value=[dict(ndlocr='萬')]) as recognize,
+            ):
+                ahead.run(556, 556, engine='metal', fresh_output=output)
+                with self.assertRaises(FileExistsError):
+                    ahead.run(556, 556, engine='metal', fresh_output=output)
+            recognize.assert_called_once()
+            self.assertEqual(old.read_text(), 'prior stays unchanged')
+            self.assertEqual(json.loads((output / '556.json').read_text())['lines'], [dict(ndlocr='萬')])
+
+    def test_no_output_if_later_scan_receipt_fails(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / 'fresh'
+            with (
+                patch.object(ahead, 'source_pages', return_value=[dict(page=556), dict(page=557)]),
+                patch.object(ahead, 'prepare_ahead', side_effect=[dict(page=556), ValueError('bad receipt')]),
+                patch.object(ahead, 'metal_engine', return_value=(None, {})),
+                patch.object(ahead, 'recognize') as recognize,
+            ):
+                with self.assertRaisesRegex(ValueError, 'bad receipt'):
+                    ahead.run(556, 557, engine='metal', fresh_output=output)
+                recognize.assert_not_called()
+            self.assertEqual(list(output.iterdir()), [])
+
+    def test_already_prepared_batch_does_not_initialize_metal(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / '556.json').write_text('{}')
+            page = dict(page=556)
+            with (
+                patch.object(ahead, 'METAL_AHEAD', root),
+                patch.object(ahead, 'source_pages', return_value=[page]),
+                patch.object(ahead, 'prepare_ahead', return_value=page),
+                patch.object(ahead, 'metal_comparison') as validation,
+                patch.object(ahead, 'metal_engine',
+                             side_effect=AssertionError('Unneeded GPU initialization')),
+            ):
+                ahead.run(556, 556, engine='metal')
+                validation.assert_called_once()
+
+    def test_metal_short_prefix_requires_both_eos_and_preserves_order(self):
+        try:
+            from scripts.ndlocr_metal import MetalReader
+        except ImportError as error:
+            self.skipTest(f'Local Metal OCR runtime unavailable: {error}')
+        reader = object.__new__(MetalReader)
+        reader.models = {30: object()}
+        reader.chars = '甲乙丙丁戊己庚'
+        boxes = [(0, 0, 2, 9), (1, 0, 2, 10), (2, 0, 2, 9), (3, 0, 2, 9)]
+        calls = []
+
+        def predict(_model, _, boxes, group, limit, size=None):
+            self.assertEqual(limit, 192)
+            calls.append(([boxes[i][0] for i in group], size))
+            if size == 10:
+                # Complete; greedy EOS only; refined EOS only.
+                yield group, [[1, 0], [5, 6], [7, 0]], [True, True, False]
+            else:
+                yield group, [[i + 1, 0] for i in group], None
+
+        with patch.object(reader, '_pipeline', side_effect=predict):
+            self.assertEqual(list(reader.read(None, boxes, 30, short_prefix=True)),
+                             list('甲乙丙丁'))
+        self.assertEqual(calls, [([0, 2, 3], 10), ([1, 2, 3], None)])
+
+    def test_metal_pipeline_does_not_queue_more_than_one_following_batch(self):
+        try:
+            from scripts.ndlocr_metal import MetalReader
+        except ImportError as error:
+            self.skipTest(f'Local Metal OCR runtime unavailable: {error}')
+        history = []
+
+        class Tokens:
+            def __init__(self, index):
+                self.index = index
+
+            def tolist(self):
+                history.append(('read', self.index))
+                return [[self.index]]
+
+        def submit(model, image, boxes, group, size):
+            index, = group
+            history.append(('submit', index))
+            return group, Tokens(index), None
+
+        with patch.object(MetalReader, '_queued_prediction', side_effect=submit):
+            rows = list(MetalReader._pipeline(None, None, None, [0, 1, 2], 1))
+        self.assertEqual(rows, [([i], [[i]], None) for i in range(3)])
+        self.assertEqual(history, [('submit', 0), ('submit', 1), ('read', 0),
+                                   ('submit', 2), ('read', 1), ('read', 2)])
 
 
 class PublishedCarryTests(unittest.TestCase):

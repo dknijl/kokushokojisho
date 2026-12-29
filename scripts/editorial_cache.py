@@ -75,14 +75,49 @@ class RenderCache:
         self.sheets = ByteCache(64 << 20)
         self.crops = ByteCache(96 << 20)
         self.last = None
+        self.selection = None
 
     def close(self):
+        self.close_proof_watch()
+        if self.selection:
+            self.selection[1].resources.close()
+            self.selection = None
+
+    def close_proof_watch(self):
         if self.watcher:
             self.watcher.resources.close()
             self.watcher = None
 
+    def select(self, paths, limit, load):
+        if not self.watch:
+            return load()
+        key = paths, limit
+        if self.selection:
+            previous, watcher, value = self.selection
+            try:
+                if key == previous and watcher.intact():
+                    return value
+            except OSError:
+                pass
+            watcher.resources.close()
+            self.selection = None
+
+        try:
+            watcher = LocalWatch([(path, None) for path in paths])
+        except OSError:
+            return load()
+        try:
+            value = load()
+            if not watcher.intact():
+                raise ValueError('Review inputs changed during selection')
+            self.selection = key, watcher, value
+            return value
+        finally:
+            if self.selection is None:
+                watcher.resources.close()
+
     def remember(self, report, keys, selected, output):
-        self.close()
+        self.close_proof_watch()
         files = [(Path(keys[k]['path']), keys[k]['sha256']) for k, *_ in selected]
         files.extend((output / name, sha) for name, sha in report['sheet_sha256'].items())
         files.append((output / 'proof.json', report['proof_sha256']))
@@ -100,14 +135,14 @@ class RenderCache:
                 if self.watcher:
                     if self.watcher.intact():
                         return dict(report, verification='local_watch')
-                    self.close()
+                    self.close_proof_watch()
                 self.watcher = LocalWatch(files)
                 if self.watcher.verify(executor):
                     return dict(report, verification='sha256')
-                self.close()
+                self.close_proof_watch()
                 return None
             except OSError:
-                self.close()
+                self.close_proof_watch()
 
         def unchanged(item):
             path, checksum = item

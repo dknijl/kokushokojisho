@@ -170,6 +170,23 @@ class PacketTests(TestCase):
             self.assertEqual(send()['sheet_sha256'], original['sheet_sha256'])
             pin = digest((output / 'proof.json').read_bytes())
             send(reuse_proof_sha256=pin)
+            if watch:
+                manifest_data = manifest.read_text()
+                images[0]['canvas'] = 'changed'
+                manifest.write_text(json.dumps(dict(images=images)))
+                self.assertIn('Changed source image', send(reuse_proof_sha256=pin)['error'])
+                manifest.write_text(manifest_data)
+                self.assertEqual(send(reuse_proof_sha256=pin)['crops'], 10)
+                packets = [json.loads(line) for line in self.source.read_text().splitlines()]
+                packets[-1]['tasks'].pop(0)
+                self.source.write_text(''.join(json.dumps(row) + '\n' for row in packets))
+                replacement_index = self.root / 'replacement.sqlite'
+                index_packets(self.source, replacement_index)
+                replacement_index.replace(self.index)
+                changed = send(reuse_proof_sha256=pin)
+                self.assertEqual(changed['crops'], 9)
+                self.assertNotEqual(changed['sheet_sha256'], original['sheet_sha256'])
+                pin = changed['proof_sha256']
             (output / 'proof.json').write_text('{}')
             self.assertIn('error', send(reuse_proof_sha256=pin))
             worker.stdin.close()

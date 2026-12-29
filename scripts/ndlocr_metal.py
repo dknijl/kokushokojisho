@@ -12,6 +12,11 @@ import yaml
 
 from kokusho_etl.storage import digest
 
+if __package__:
+    from .ocr_inference import encoder_schedule
+else:
+    from ocr_inference import encoder_schedule
+
 
 def weights(path):
     """Recover the shared parameters from the first step of each unrolled graph."""
@@ -52,8 +57,9 @@ def attention(q, k, v, count, mask=None):
 
 
 class PARSeq:
-    def __init__(self, path):
+    def __init__(self, path, schedule=None):
         self.w, self.width = weights(path)
+        self.schedule = schedule
         self.positions = self.w['positions']
         self.embedding = self.w['text_embed.embedding.weight'] * 192**0.5
         length = self.positions.shape[1]
@@ -75,6 +81,21 @@ class PARSeq:
         return mx.addmm(self.w[key + '.bias'], x, self.w[key + '.matrix'])
 
     def encode(self, images):
+        if self.schedule is None:
+            return self._encode(images)
+        cuts = self.schedule(len(images), self.width)
+        if len(cuts) == 1:
+            return self._encode(images)
+        # Submit each small working set before building the next MLX graph.
+        # Preserve the decoder's original batch shape, crop order and retries.
+        pieces = []
+        for cut in cuts:
+            memory = self._encode(images[cut])
+            mx.async_eval(memory)
+            pieces.append(memory)
+        return mx.concatenate(pieces, axis=0)
+
+    def _encode(self, images):
         kernel = self.w['encoder.patch_embed.proj.weight'].transpose(0, 2, 3, 1)
         x = mx.conv2d(images, kernel, stride=(4, 8)).reshape(images.shape[0], -1, 192)
         x = x + self.w['encoder.patch_embed.proj.bias'] + self.w['encoder.pos_embed']
@@ -160,7 +181,8 @@ DIGESTS = (
 
 
 class MetalReader:
-    def __init__(self, paths, hashes, charset, dictionary, calibrated):
+    # The training script constructs a reader directly. Only inference opts into scheduling.
+    def __init__(self, paths, hashes, charset, dictionary, calibrated, *, lispect=False):
         if not mx.metal.is_available() or mx.default_device() != mx.gpu:
             raise RuntimeError('Metal GPU unavailable. Run from a GPU-enabled session.')
         # MLX otherwise retains freed buffers for every new batch shape.
@@ -187,24 +209,68 @@ class MetalReader:
             [self.settings.get('eos_bias', 0)] + [bias.get(c, 0) for c in self.chars], dtype=mx.float16
         )
         self.models = {}
+        schedule = encoder_schedule(lispect)
         for size, path in zip((30, 50, 100), paths, strict=True):
-            model = PARSeq(path)
+            model = PARSeq(path, schedule)
             model.w['head.bias'] = model.w['head.bias'] + adjustment
             self.models[size] = model
 
-    def read(self, image, boxes, length):
+    @staticmethod
+    def _queued_prediction(model, image, boxes, group, size):
+        batch = inputs(image, [boxes[i] for i in group], model.width)
+        ids, _, prefix = model.decode(model.encode(batch), size)
+        complete = None if size is None else mx.any(prefix == 0, axis=1)
+        if complete is None:
+            mx.async_eval(ids)
+        else:
+            mx.async_eval(ids, complete)
+        return group, ids, complete
+
+    @classmethod
+    def _pipeline(cls, model, image, boxes, indices, limit, size=None):
+        """While reading one batch back, keep at most one additional batch queued."""
+        pending = None
+        for start in range(0, len(indices), limit):
+            active = cls._queued_prediction(model, image, boxes, indices[start : start + limit], size)
+            if pending is not None:
+                group, ids, complete = pending
+                yield group, ids.tolist(), complete.tolist() if complete is not None else None
+            pending = active
+        if pending is not None:
+            group, ids, complete = pending
+            yield group, ids.tolist(), complete.tolist() if complete is not None else None
+
+    def _rows(self, image, boxes, length, short_prefix):
         model = self.models[length]
         # Bound the attention working set even for unusually dense pages.
         limit = {30: 192, 50: 96, 100: 32}[length]
-        for start in range(0, len(boxes), limit):
-            batch = inputs(image, boxes[start : start + limit], model.width)
-            ids, _, _ = model.decode(model.encode(batch))
-            for row in ids.tolist():
-                end = row.index(0) if 0 in row else len(row)
-                text = ''.join(self.chars[i - 1] for i in row[:end])
-                for mark in '、。':
-                    text = text.replace(' ' + mark, mark).replace(mark + ' ', mark)
-                yield text
+        if not short_prefix:
+            for start in range(0, len(boxes), limit):
+                batch = inputs(image, boxes[start : start + limit], model.width)
+                ids, _, _ = model.decode(model.encode(batch))
+                yield from ids.tolist()
+            return
+        short = [i for i, (_, _, w, h) in enumerate(boxes) if length == 30 and h < 5 * w]
+        rows = [None] * len(boxes)
+        for group, ids, complete in self._pipeline(model, image, boxes, short, limit, 10):
+            for i, row, ended in zip(group, ids, complete, strict=True):
+                # Greedy EOS masks subsequent context; refined EOS proves that
+                # the shorter output is complete too. Otherwise rerun in full.
+                if ended and 0 in row:
+                    rows[i] = row
+        remaining = [i for i, row in enumerate(rows) if row is None]
+        for group, ids, _ in self._pipeline(model, image, boxes, remaining, limit):
+            for i, row in zip(group, ids, strict=True):
+                rows[i] = row
+        yield from rows
+
+    def read(self, image, boxes, length, *, short_prefix=False):
+        for row in self._rows(image, boxes, length, short_prefix):
+            end = row.index(0) if 0 in row else len(row)
+            text = ''.join(self.chars[i - 1] for i in row[:end])
+            for mark in '、。':
+                text = text.replace(' ' + mark, mark).replace(mark + ' ', mark)
+            yield text
 
     def project(self, image, boxes, size):
         """Expose the current batch's refined image features for domain decoding."""

@@ -82,7 +82,8 @@ def source_pages():
         yield page, canvas
 
 
-def image_path(page, canvas, pin):
+def image_location(page, canvas, pin):
+    """Check the pinned scan metadata and return the local image location."""
     n = page['page']
     url = image_url(canvas, page)
     if n in (101, 103):
@@ -96,8 +97,13 @@ def image_path(page, canvas, pin):
                 canvas=page['iiif_canvas_id'], url=url, batch_id=BATCH,
                 ocr_sha256=page['input_sha256'], sha256=pin):
             raise ValueError(f'Scan receipt differs on {n}')
+    return path
+
+
+def image_path(page, canvas, pin):
+    path = image_location(page, canvas, pin)
     if digest(path.read_bytes()) != pin:
-        raise ValueError(f'Image changed on {n}')
+        raise ValueError(f"Image changed on {page['page']}")
     return path
 
 

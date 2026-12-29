@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json
 from pathlib import Path
+from stat import S_ISREG
 import subprocess
 import tempfile
 import sys
@@ -46,8 +47,15 @@ def render(items, images, root, mode):
         name = digest(canonical([revision, image['sha'], rect])) + '.jpg'
         target = directory / name
         item['tile'] = ['previews/' + name, *rect]
-        if mode == 'compare' or not target.is_file() or not target.stat().st_size:
-            grouped[source][name] = dict(rect=rect, output=str(target.absolute()))
+        if mode != 'compare':
+            try:
+                cached = target.stat()
+            except FileNotFoundError:
+                pass
+            else:
+                if S_ISREG(cached.st_mode) and cached.st_size:
+                    continue
+        grouped[source][name] = dict(rect=rect, output=str(target.absolute()))
     jobs = []
     for source, tiles in grouped.items():
         image = images[source]

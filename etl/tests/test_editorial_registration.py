@@ -56,6 +56,21 @@ class EditorialRegistrationTests(unittest.TestCase):
         detail['machine_extraction']['image_correction']['parts'] = []
         self.assertFalse(genkai_peer_has_corrected_source(detail, peer, [citation]))
 
+    def test_genkai_partition_neighbour_covers_old_line_split_into_heading_and_sense(self):
+        key = 'GENKAI:009653'
+        origin = dict(page=202, source_id='992954', source_url='page-202')
+        heading = dict(origin, ocr_ranges=[dict(char_start=10, char_end=11, raw_text='脚')])
+        sense = dict(origin, ocr_ranges=[dict(char_start=11, char_end=15, raw_text='脚アル器')])
+        peer = dict(index_id=key, partition_legacy_previous_id='owner')
+        old = dict(origin, span_start=10, span_end=15, quote='脚脚アル器')
+        detail = dict(senses=[dict(citations=[sense])], machine_extraction=dict(
+            image_correction=dict(previous_id='owner', parts=[key]),
+            editorial_receipt=dict(scan_transcription_heading=[heading])))
+        self.assertTrue(genkai_peer_has_corrected_source(detail, peer, [old]))
+        self.assertFalse(genkai_peer_has_corrected_source(detail, peer, [dict(old, quote='脚足アル器')]))
+        sense['ocr_ranges'] = [dict(char_start=12, char_end=15, raw_text='アル器')]
+        self.assertFalse(genkai_peer_has_corrected_source(detail, peer, [old]))
+
     def test_genkai_partition_orders_and_checks_shared_citations(self):
         key = 'GENKAI:019230'
         groups = {'donor': {'GENKAI:019231': {}}, 'owner': {key: {}}}
@@ -1105,6 +1120,28 @@ class EditorialRegistrationTests(unittest.TestCase):
                                             'records': [{'source': marker, 'headword_draft': word}]}))
             with self.assertRaisesRegex(ValueError, 'Ambiguous newest Setsuyo review'):
                 list(newest_setsuyo(folder, {'3439535_3_marker_1_2_3_4': marker}))
+            with self.assertRaisesRegex(ValueError, 'Ambiguous newest Setsuyo review'):
+                list(newest_setsuyo(folder, {'3439535_3_marker_1_2_3_4': marker}, selected=set()))
+
+    def test_setsuyo_selected_receipt_keeps_the_full_inventory_and_source_digest(self):
+        left = {'page': 3, 'page_id': '3439535_3', 'marker_bbox': [1, 2, 3, 4]}
+        right = dict(left, marker_bbox=[7, 8, 9, 10])
+        key = '3439535_3_marker_1_2_3_4'
+        held = {key: left, '3439535_3_marker_7_8_9_10': right}
+        receipt = {'page': 3, 'reviewed_at': '2026-12-26T13:00:00+09:00',
+                   'records': [{'source': left, 'headword_draft': '石'},
+                               {'source': right, 'headword_draft': '右'}]}
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / 'setsuyo-ikutoku-page03.json'
+            path.write_bytes(canonical(receipt))
+            complete = list(newest_setsuyo(folder, held))
+            selected, = newest_setsuyo(folder, held, selected={key})
+            self.assertEqual(selected, complete[0])
+            self.assertEqual(selected[1][3], digest(path.read_bytes()))
+            path.write_bytes(canonical(dict(receipt, records=receipt['records'][:1])))
+            with self.assertRaisesRegex(ValueError, 'missing 1 markers'):
+                list(newest_setsuyo(folder, held, selected={key}))
 
     def test_setsuyo_separates_reviewed_annotation_from_heading(self):
         field = {'quote': '青陽春'}

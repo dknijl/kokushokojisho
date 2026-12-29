@@ -10,9 +10,30 @@ from kokusho_etl.langextract.genkai_binding import physical
 from kokusho_etl.langextract.image_page import SECTIONS
 from kokusho_etl.langextract.recovery import same_image_input, numbered_replay
 from scripts.genkai_locations import align, tier, locate, outer_column
+from scripts.render_genkai_review_context import plan_context
 
 
 class LocationTests(unittest.TestCase):
+    def test_review_context_follows_printed_columns_onto_next_spread(self):
+        left, right = [30, 210, 0, 50, 100, 150, 0, 0], [280, 470, 0, 50, 100, 150, 0, 0]
+        current = dict(iiif_canvas_id='current', raw_text='あ六指',
+                       line_regions=[[0, 1, 330, 108, 350, 139], [1, 3, 55, 108, 75, 140]])
+        successor = dict(iiif_canvas_id='next', raw_text='次欄',
+                         line_regions=[[0, 1, 355, 10, 375, 40], [1, 2, 325, 10, 345, 40]])
+        layout = {'spreads': {'572': [right, left], '573': [right, left]}}
+        packet = dict(slot=1, g={'page': 572}, canvas='current',
+                      boxes=[dict(box=1, a=1, b=3, rect=[55, 108, 75, 140], receipt=True, raw_text='六指')])
+
+        windows, holds = plan_context([packet], {572: current, 573: successor}, layout, following=2)
+        self.assertEqual(windows[572], [(packet, 5, [1])])
+        self.assertEqual(windows[573], [(packet, 0, [0, 1])])
+        self.assertEqual(holds, [])
+        _, missing = plan_context([packet], {572: current}, layout, following=2)
+        self.assertEqual(missing, [dict(slot=1, page=573, reason='next_original_missing')])
+        packet['boxes'][0]['raw_text'] = '誤記'
+        with self.assertRaisesRegex(ValueError, 'Different Genkai OCR span'):
+            plan_context([packet], {572: current, 573: successor}, layout, following=2)
+
     def test_noki_uses_both_edges_of_the_printed_frame(self):
         entries = [dict(reading='のき', part_of_speech='名', headwords=list('軒檐簷宇')),
                    dict(reading='のぎ', part_of_speech='名', headwords=['芒'])]
@@ -355,3 +376,71 @@ class LocationTests(unittest.TestCase):
             changed=deepcopy(current)
             changed['lineage']['slots'][0][field]='changed'
             self.assertFalse(same_image_input(parent,data['profile'],[changed]))
+
+
+class TierReviewTests(unittest.TestCase):
+    def test_review_index_preserves_corrected_page_order_and_checks_pins(self):
+        from kokusho_etl.langextract.corpus import load_profile
+        from kokusho_etl.langextract.genkai_binding import load_catalog, review_entries
+
+        profile = load_profile('genkai')
+        try:
+            entries = load_catalog(profile)['entries']
+        except FileNotFoundError:
+            self.skipTest('Requires the pinned NINJAL TSV')
+        for n in (70, 392, 396, 556, 632):
+            expected = [entry for entry in entries if entry['page'] == n]
+            for entry in expected:
+                del entry['raw_tsv'], entry['row']['_provenance']
+            self.assertEqual(review_entries(profile, n), expected)
+        with self.assertRaises(ValueError):
+            review_entries(dict(profile, source_id='other'), 556)
+
+    def test_session_reuses_one_snapshot_until_reload(self):
+        from io import StringIO
+        from unittest.mock import Mock, patch
+        from scripts.genkai_review_tiers import session
+
+        first, second = Mock(), Mock()
+        for review in (first, second):
+            review.ordered = dict(printed_layout=dict(leaves=[[]]))
+        first.blocks.return_value = ['original']
+        first.checks.report.return_value = 'flag'
+        second.blocks.return_value = ['updated']
+        load = Mock(side_effect=[first, second])
+        commands = '0\ncheck 1\n5\nreload\nall\nquit\nreload\n'
+        with patch('sys.stdin', StringIO(commands)), patch('sys.stdout', StringIO()) as out, \
+                patch('sys.stderr', StringIO()):
+            session(load)
+        self.assertEqual(out.getvalue(), 'original\nflag\nupdated\n')
+        first.blocks.assert_called_once_with(0)
+        first.checks.report.assert_called_once_with(1)
+        second.blocks.assert_called_once_with(None)
+        self.assertEqual(load.call_count, 2)
+
+    def test_native_checks_include_missing_lines_and_agreed_gaps_across_batches(self):
+        from scripts.ocr_check import LIBRARY, LineChecks, levels
+
+        if not LIBRARY.is_file():
+            self.skipTest('Run make ocr-check for Lispect tests')
+        pairs = [('甲', '甲'), ('甲。', '甲！'), ('甲乙丙丁戊', '甲乙丙丁己'),
+                 ('甲乙丙丁', '甲乙丙戊'), ('〓', '〓'), ('字', '。'), ('字', None)]
+        text, mapping, regions, readings = '', [], [], {}
+        for i, (source, reading) in enumerate(pairs * 5):
+            start = len(text)
+            text += source
+            if reading is not None:
+                readings[start] = reading
+            mapping.append(dict(start=start, end=len(text), tier=i // 7, ocr_boxes=[i]))
+            regions.append([start, len(text), 1, 2, 3, 4])
+        page = dict(page=556, raw_text=text, printed_layout=dict(mapping=mapping), line_regions=regions)
+        checks = LineChecks(page, readings, {1: '甲。'})
+        self.assertEqual(list(levels(checks.records)), list(range(7)) * 5)
+        report = checks.report(0).splitlines()
+        self.assertEqual([line.split()[0] for line in report[1:]],
+                         ['missing', 'blank', 'gap', 'major', 'text', 'marks'])
+        self.assertIn("tier=0 [1] boxes=1 xyxy=1,2,3,4 NDL='甲。' OCR='甲！' combined='甲。'", report[-1])
+        self.assertIn('agree=1', report[0])
+        checks.records[0] = 16
+        with self.assertRaisesRegex(ValueError, 'status 2'):
+            checks.report()

@@ -84,7 +84,9 @@ def _object_versions(batch):
         yield file_version(path.stat())
 
 
-@lru_cache(maxsize=1)
+# A review batch often alternates among the three Iroha volumes. Keep a
+# bounded set of decoded volumes so that selecting a page need not reload one.
+@lru_cache(maxsize=3)
 def _volume(batch_json, versions):
     manifest, raw, pages = read_ocr(json.loads(batch_json))
     canvases = {c['@id']: c for c in manifest['sequences'][0]['canvases']}

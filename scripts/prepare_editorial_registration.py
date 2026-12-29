@@ -86,10 +86,12 @@ def quote_segment(page, start, end, rect):
                 image_region=[x, y, right - x, bottom - y])
 
 
-def review_region(page, region, *, preserve_duplicates=False):
+def review_region(page, region, *, preserve_duplicates=False, positions=None):
     # Dot's review box numbers refer to its reading-order view. Identify the
     # retained OCR interval by the original rectangle AND the original text.
-    matches = [(i, box) for i, box in enumerate(page['line_regions']) if box[2:] == region['xyxy']
+    boxes = (enumerate(page['line_regions']) if positions is None
+             else positions.get(tuple(region['xyxy']), ()))
+    matches = [(i, box) for i, box in boxes if box[2:] == region['xyxy']
                and page['raw_text'][box[0]:box[1]] == region['ocr_quote']]
     if not matches or (len(matches) != 1 and not preserve_duplicates):
         return None
@@ -390,7 +392,7 @@ def image_size(path):
         return image.size
 
 
-def genkai_scan_fields(pin, row, pages, scans):
+def genkai_scan_fields(pin, row, pages, scans, *, source_positions=None):
     """Bind an independent reading to its scan and retain the original OCR evidence."""
     key, n = row['index_id'], row['page']
     hashes = {int(p): sha for p, sha in pin['image_sha256'].items()}
@@ -416,7 +418,16 @@ def genkai_scan_fields(pin, row, pages, scans):
                 or not 0 <= l < r <= w or not 0 <= t < d <= h
                 or not (max(l, rect[0]) < min(r, rect[2]) and max(t, rect[1]) < min(d, rect[3]))):
             raise ValueError(f'Genkai scan review fragment no longer matches its OCR source: {key}')
-        proof = review_region(page, dict(xyxy=rect, ocr_quote=original), preserve_duplicates=True)
+        positions = None
+        if source_positions is not None:
+            positions = source_positions.get(p)
+            if positions is None:
+                positions = defaultdict(list)
+                for ordinal, box in enumerate(page['line_regions']):
+                    positions[tuple(box[2:])].append((ordinal, box))
+                source_positions[p] = positions
+        proof = review_region(page, dict(xyxy=rect, ocr_quote=original), preserve_duplicates=True,
+                              positions=positions)
         ranges = proof.get('ocr_ranges', [dict(box=i, char_start=a)])
         ocr_ranges = [dict(box=span['box'], char_start=span['char_start'] + start,
                            char_end=span['char_start'] + end, raw_text=original[start:end]) for span in ranges]
@@ -688,6 +699,7 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
         if len(rows) != len(additions):
             raise ValueError('Genkai addition outside the review inventory')
     pages = {p['page']: p for p in source_pages(profile)}
+    source_positions = {}
     scans = Path('data/processed/genkai-992954')
     image_reviews = json.loads(GENKAI_IMAGE_REVIEWS.read_bytes())
     legacy_reviews = json.loads(GENKAI_REGISTRATION_MERGES.read_bytes())
@@ -754,7 +766,7 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
             note_amendment = scan_transcription.get('image_note_amendment')
             frame_amendment = scan_transcription.get('citation_frame_amendment')
             scan_transcription = genkai_original_scan(scan_transcription)
-            fields = genkai_scan_fields(scan_transcription, row, pages, scans)
+            fields = genkai_scan_fields(scan_transcription, row, pages, scans, source_positions=source_positions)
             if key in corrected_merges:
                 pin = corrected_merges[key]
                 fields['corrected_legacy_ocr'] = genkai_corrected_legacy_source(pin, scan_transcription, fields, pages)
@@ -768,8 +780,15 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
                     fields['legacy_ocr_partition']['archived_page_marks'] = genkai_partition_page_marks(
                         mark, key, group, fields, reviews, scan_transcriptions, pages, scans)
                 if key == group['parts'][0] and (peer := group.get('archived_peer')):
+                    peer_scan, peer_fields = scan_transcription, fields
+                    if peer_key := peer.get('reviewed_by'):
+                        if peer_key != peer['indexed_peer']['index_id']:
+                            raise ValueError(f'Genkai archived peer uses an unrelated image review: {key}')
+                        peer_scan = genkai_original_scan(scan_transcriptions[peer_key])
+                        peer_fields = genkai_scan_fields(peer_scan, reviews[peer_key], pages, scans,
+                                                         source_positions=source_positions)
                     fields['legacy_ocr_partition']['archived_peer_citations'] = genkai_reviewed_legacy_source(
-                        peer, scan_transcription, fields, pages)
+                        peer, peer_scan, peer_fields, pages)
             if key in indexed_tail_by_key:
                 fields['indexed_tail_split'] = genkai_indexed_tail_evidence(
                     indexed_tail_by_key[key], key, scan_transcription, fields, catalog, pages, scans)
@@ -896,12 +915,12 @@ def marker_key(row):
     return row['page_id'] + '_marker_' + '_'.join(map(str, row['marker_bbox']))
 
 
-def newest_setsuyo(receipts, held):
+def newest_setsuyo(receipts, held, *, selected=None):
     rows = defaultdict(list)
     for path in receipts.glob('setsuyo-ikutoku-*.json'):
         raw = path.read_bytes()
         receipt = json.loads(raw)
-        sha = digest(raw)
+        sha = None
         for i, record in enumerate(receipt.get('records', []), 1):
             if not isinstance(record.get('source'), dict) or 'marker_bbox' not in record['source']:
                 continue
@@ -909,6 +928,8 @@ def newest_setsuyo(receipts, held):
             if key in held:
                 if record['source'] != held[key] or record['source']['page'] != receipt['page']:
                     raise ValueError(f'Setsuyo marker or edition changed: {key}')
+                if sha is None and (selected is None or key in selected):
+                    sha = digest(raw)
                 rows[key].append((receipt['reviewed_at'], path.name, i, sha, receipt, record))
     if rows.keys() != held.keys():
         raise ValueError(f'Setsuyo review missing {len(held.keys() - rows.keys())} markers')
@@ -918,7 +939,8 @@ def newest_setsuyo(receipts, held):
             newest = versions[-1]
             if any(v[-1] != newest[-1] for v in versions[:-1] if v[0] == newest[0]):
                 raise ValueError(f'Ambiguous newest Setsuyo review: {key}')
-        yield key, versions[-1], len(versions)
+        if selected is None or key in selected:
+            yield key, versions[-1], len(versions)
 
 
 def setsuyo_reviewed_ocr_span(word, options, note):
@@ -1265,12 +1287,23 @@ def setsuyo_adjudicated_marker(pin, scan, decision, page, image_sha, marker):
     return dict(data, result='ready', registration_basis=basis, headword_citation=citation)
 
 
-def verify_setsuyo(dot, receipts, *, additions=None, only_additions=False):
+def setsuyo_remaining_registration_holds(resolved_holds=None):
+    registered = json.loads(SETSUYO_REGISTRATION_HOLDS.read_bytes())
+    for key, expected in (resolved_holds or {}).items():
+        if registered.get(key) != expected:
+            raise ValueError(f'Setsuyo registration hold changed before re-review: {key}')
+        del registered[key]
+    return registered
+
+
+def verify_setsuyo(dot, receipts, *, additions=None, only_additions=False, resolved_holds=None):
     raw = (setsuyo_original.ROOT / 'held.jsonl').read_bytes()
     held_sha = digest(raw)
     report = json.loads((setsuyo_original.ROOT / 'report.json').read_bytes())
     held = {marker_key(r): r for r in read_rows(raw)}
-    registration_holds = json.loads(SETSUYO_REGISTRATION_HOLDS.read_bytes())
+    if resolved_holds and resolved_holds.keys() - (additions or {}).keys():
+        raise ValueError('Resolving a Setsuyo registration hold requires a new adjudication')
+    registration_holds = setsuyo_remaining_registration_holds(resolved_holds)
     frame_reviews = json.loads(SETSUYO_FRAME_REVIEWS.read_bytes())
     adjudications = with_scan_additions(SETSUYO_ADJUDICATIONS, additions)
     readings = json.loads(SETSUYO_READING_SUPPLEMENTS.read_bytes())
@@ -1319,9 +1352,8 @@ def verify_setsuyo(dot, receipts, *, additions=None, only_additions=False):
             unused_notes.remove(key)
         return row
 
-    for key, (_, name, ordinal, sha, receipt, record), versions in newest_setsuyo(receipts, held):
-        if only_additions and key not in additions:
-            continue
+    selected = additions if only_additions else None
+    for key, (_, name, ordinal, sha, receipt, record), versions in newest_setsuyo(receipts, held, selected=selected):
         n = receipt['page']
         page, _ = pages[n]
         status = record['status']

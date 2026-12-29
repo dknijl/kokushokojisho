@@ -6,7 +6,7 @@ import gzip
 import json
 from pathlib import Path
 
-from kokusho_etl.storage import load_json, save_immutable
+from kokusho_etl.storage import digest, load_json, save_immutable
 from scripts.check_editorial_chain import ROOT, release_checks, verify_details
 from scripts.check_editorial_registration_http import check_inventory, inventory, rpc
 from scripts.export_editorial_registration_details import anonymous_details
@@ -36,12 +36,22 @@ def verify(root, version, since, output, workers):
     if applied['status'] != 'applied' or applied['conflicts']:
         raise ValueError('Expected an applied release without pending conflicts')
     candidates, entries = inventory(plan, applied)
+    expected_details = {row['id']: row['detail_sha256'] for row in entries}
     responses = None
+    replayed_active = {}
 
     def capture(conn, active):
         nonlocal responses
-        rows = anonymous_details(conn, candidates, entries, active=active)
-        responses = b''.join((json.dumps(row, ensure_ascii=False) + '\n').encode() for row in rows)
+        lines = []
+        for row in anonymous_details(conn, candidates, entries, active=active):
+            line = (json.dumps(row, ensure_ascii=False) + '\n').encode()
+            identifier = row['id']
+            # The replay compared each active detail to its receipt in this
+            # anonymous snapshot. Reuse that result only for the same bytes.
+            if identifier in active:
+                replayed_active[digest(line)] = (identifier, identifier, expected_details[identifier])
+            lines.append(line)
+        responses = b''.join(lines)
 
     with ThreadPoolExecutor(max_workers=1) as pool:
         http = pool.submit(check_inventory, partial(rpc, 3000), candidates, entries, applied, workers, since=baseline)
@@ -51,7 +61,7 @@ def verify(root, version, since, output, workers):
             raise ValueError('Missing anonymous detail capture')
         packed = gzip.compress(responses, compresslevel=1, mtime=0)
         del responses
-        details = verify_details(packed, candidates, entries, replay, {})
+        details = verify_details(packed, candidates, entries, replay, {}, replayed_active=replayed_active)
         report = http.result()
     if report['status'] != 'passed' or report['failures']:
         raise ValueError(f"Missing anonymous search hits: {report['failures'][:3]}")

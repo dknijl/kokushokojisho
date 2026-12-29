@@ -67,6 +67,36 @@ def load_catalog(profile):
     return {'version': '202510', 'sha256': checksum, 'entries': entries}
 
 
+def review_entries(profile, page):
+    """Read only the headings needed to locate one spread, never for citations."""
+    raw, rows, checksum = _verified_index(profile)
+    # This exact edition has one unquoted record per line. For any other
+    # contents use the full quote-aware parser, including its row count check.
+    if (checksum != '098b364e463e747ee18cfe7e6f98ab53188741591e957fc2b4f72c76e2c21baa'
+            or rows != 39409):
+        _, entries = _parse_verified(raw, rows)
+        return [e for e in entries if e['page'] == page]
+
+    # Some rows on 392 belong to 396. Apply physical() in original TSV order.
+    spans = [(0, raw.index(b'\n') + 1)]
+    for n in ([392, 396] if page == 396 else [page]):
+        target = f'\thttps://dl.ndl.go.jp/pid/992954/1/{n}\t'.encode()
+        end = 0
+        while (pos := raw.find(target, end)) != -1:
+            start = raw.rindex(b'\n', 0, pos) + 1
+            end = raw.index(b'\n', pos) + 1
+            spans.append((start, end))
+    selected = []
+    text = b''.join(raw[a:b] for a, b in sorted(spans)).decode()
+    for entry in parse_index(text):
+        # Offsets from a slice must never escape as source provenance.
+        del entry['row']['_provenance']
+        entry = physical(entry)
+        if entry['page'] == page:
+            selected.append(entry)
+    return selected
+
+
 def record_match_key(record):
     from .publication import reading_key
     fields = record['fields']

@@ -1,5 +1,6 @@
 """Prepare CPU Lite or Metal comparisons without registering new layouts."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from kokusho_etl.langextract.corpus import load_profile, source_pages
@@ -24,32 +25,61 @@ def prepare_ahead(raw, folder):
     return page
 
 
-def run(start, end, *, engine='lite'):
-    if not 1 <= start <= end:
-        raise ValueError('Expected an ascending range of scans')
-    if engine not in ('lite', 'metal'):
-        raise ValueError('Unknown OCR engine')
+def pending_pages(start, end, folder, directory, validate_existing_metal):
+    """Validate scan receipts before any recognition results are written."""
     pages = source_pages(load_profile('genkai'), list(range(start, end + 1)))
-    folder = Path('data/processed') / load_json(CONFIG)['992954']['folder']
-    directory = METAL_AHEAD if engine == 'metal' else AHEAD
     pending = []
     for raw in pages:
         page = prepare_ahead(raw, folder)
         path = directory / f"{raw['page']}.json"
-        if engine == 'metal' and path.is_file():
+        if validate_existing_metal and path.is_file():
             metal_comparison(raw, folder, estimated=page, path=path)
-            continue
-        pending.append(page)
-    if not pending:
-        return
-    predict, settings = metal_engine('genkai', domain=False) if engine == 'metal' else lite_engine()
+        else:
+            pending.append(page)
+    return pending
+
+
+def run(start, end, *, engine='lite', fresh_output=None):
+    if not 1 <= start <= end:
+        raise ValueError('Expected an ascending range of scans')
+    if engine not in ('lite', 'metal'):
+        raise ValueError('Unknown OCR engine')
+    directory = METAL_AHEAD if engine == 'metal' else AHEAD
+    if fresh_output is not None:
+        directory = Path(fresh_output)
+        directory.mkdir(mode=0o700)
+    folder = Path('data/processed') / load_json(CONFIG)['992954']['folder']
+    check_existing = fresh_output is None and engine == 'metal'
+    args = start, end, folder, directory, check_existing
+    if engine == 'metal' and (
+        fresh_output is not None or not any((directory / f'{n}.json').exists()
+                                            for n in range(start, end + 1))
+    ):
+        # Source checks can run while Metal verifies and loads its models.
+        # Leave Metal construction on the main thread.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            work = pool.submit(pending_pages, *args)
+            try:
+                predict, settings = metal_engine('genkai', domain=False, short_prefix=True)
+            except Exception:
+                work.result()  # Preserve source/receipt errors if both fail.
+                raise
+            pending = work.result()
+    else:
+        pending = pending_pages(*args)
+        if not pending:
+            return
+        if engine == 'metal':
+            predict, settings = metal_engine('genkai', domain=False, short_prefix=True)
+        else:
+            predict, settings = lite_engine()
     for page, image in scan_inputs(pending, folder, engine == 'metal'):
         n = page['page']
         path = directory / f'{n}.json'
         meta = dict(**settings, source_id='992954', page=n, geometry='estimated',
                     url=page['source_url'], image_sha256=page['printed_layout']['image_sha256'],
                     ordered_sha256=page['input_sha256'], ocr_sha256=page['printed_layout']['ocr_sha256'])
-        if path.is_file():
+        if fresh_output is None and path.is_file():
             check_completed(path, page, meta)
             continue
         lines = recognize(predict, folder / f'{n}.jpg', page, lite=True,
@@ -63,5 +93,7 @@ if __name__ == '__main__':
     parser.add_argument('start', type=int)
     parser.add_argument('end', type=int)
     parser.add_argument('--engine', choices=['lite','metal'], default='lite')
+    parser.add_argument('--fresh-output', type=Path,
+                        help='recognize from the scans, writing to a new directory without reading previous results')
     args = parser.parse_args()
-    run(args.start, args.end, engine=args.engine)
+    run(args.start, args.end, engine=args.engine, fresh_output=args.fresh_output)

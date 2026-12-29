@@ -1,9 +1,18 @@
+import gzip
+from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import select
+import shutil
 from tempfile import TemporaryDirectory
-from unittest import TestCase
+import time
+from types import SimpleNamespace
+from unittest import TestCase, skipUnless
 from unittest.mock import Mock, patch
 
+from scripts import cleanup_scan_images as cleanup
+from scripts import scan_delta
 from scripts import scan_review as review
 from scripts.prepare_editorial_registration import with_scan_additions
 
@@ -87,6 +96,26 @@ class ScanReviewTests(TestCase):
                 with_scan_additions(path, {'old': 3})
             self.assertEqual(json.loads(path.read_text()), {'old': 1})
 
+    def test_setsuyo_re_review_replaces_only_the_confirmed_hold(self):
+        from scripts import prepare_editorial_registration as registration
+
+        previous = dict(key='hold', page=77, dictionary='setsuyo', receipt='receipt.json',
+                        receipt_sha256='sha', receipt_ordinal=3, review_status='保留',
+                        result='registration_hold')
+        addition = dict(previous, result='ready')
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'holds.json'
+            original = {'hold': {'detail_sha256': 'earlier'}, 'other': {'detail_sha256': 'untouched'}}
+            path.write_text(json.dumps(original))
+            with patch.object(registration, 'SETSUYO_REGISTRATION_HOLDS', path):
+                result = registration.setsuyo_remaining_registration_holds({'hold': original['hold']})
+                self.assertEqual(result, {'other': original['other']})
+                with self.assertRaisesRegex(ValueError, 'hold changed'):
+                    registration.setsuyo_remaining_registration_holds({'hold': {'detail_sha256': 'stale'}})
+            self.assertEqual(json.loads(path.read_text()), original)
+        self.assertEqual(list(scan_delta.merge(
+            [previous], {'hold': addition}, [{'key': 'hold', 'action': 'headword'}])), [addition])
+
     @patch.object(review.reg, 'setsuyo_adjudicated_marker')
     @patch.object(review.reg, 'load_rgb_scan')
     def test_abbreviation_and_exemplar_reach_source_validation(self, load, validate):
@@ -137,6 +166,69 @@ class ThumbnailTests(TestCase):
             image['sha'] = 'b'
             self.assertEqual(render(items, images, root, 'metal'), 1)
             self.assertNotIn('inspected', items[0])
+
+
+@skipUnless(shutil.which('rg'), 'requires ripgrep for editorial evidence lookup')
+class ScanCleanupTests(TestCase):
+    def test_preserves_evidence_and_checks_download_before_deleting(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            folder = root / 'data/processed/genkai-992954'
+            folder.mkdir(parents=True)
+            batches = root / 'data/raw/batches'
+            batches.mkdir(parents=True)
+            batch = b'{"source":{"provider":"ndl","rights":"PDM","external_id":"992954"}}'
+            batch_id = sha256(batch).hexdigest()
+            (batches / f'{batch_id}.json').write_bytes(batch)
+            old = time.time() - 8 * 86400
+            cutoff = old + 86400
+            urls = {}
+            receipts = {}
+            bodies = {}
+            for page in range(1, 10):
+                image = folder / f'{page}.jpg'
+                body = b'\xff\xd8\xff' + bytes([page]) + b'\xff\xd9'
+                image.write_bytes(body)
+                if page != 9:
+                    os.utime(image, (old, old))
+                urls[page] = f'https://dl.ndl.go.jp/api/iiif/992954/R{page:07d}/full/full/0/default.jpg'
+                bodies[urls[page]] = body
+                receipts[page] = dict(url=urls[page], sha256=sha256(body).hexdigest(), batch_id=batch_id,
+                                      ocr_sha256='a' * 64, canvas=f'https://dl.ndl.go.jp/api/iiif/992954/canvas/{page}')
+                if page != 8:
+                    image.with_suffix('.iiif.json').write_text(json.dumps(receipts[page]))
+
+            (folder / '4.jpg.keep').touch()
+            (folder / '7.jpg').write_bytes(b'XXXXXX')
+            os.utime(folder / '7.jpg', (old, old))
+            evidence = root / '.runtime/dictionary-editorial-test/accepted.jsonl.gz'
+            evidence.parent.mkdir(parents=True)
+            evidence.write_bytes(gzip.compress(json.dumps(dict(image_sha256=receipts[2]['sha256'])).encode()))
+            (evidence.parent / 'approved.json').write_text(json.dumps(dict(image='data/processed/genkai-992954/3.jpg')))
+
+            def get(url):
+                if url == urls[5]:
+                    raise OSError('network unavailable')
+                if url == urls[6]:
+                    return bodies[urls[4]], {}
+                return bodies[url], {}
+
+            client = Mock()
+            client.get.side_effect = get
+            with patch.object(cleanup, 'scan_client', return_value=client):
+                preview = cleanup.clean_originals(root, cutoff, apply=False)
+                self.assertEqual((preview['files'], preview['referenced']), (4, 2))
+                self.assertEqual(len(list(folder.glob('*.jpg'))), 9)
+                client.get.assert_not_called()
+                report = cleanup.clean_originals(root, cutoff, apply=True)
+                self.assertEqual(report, dict(files=1, bytes=6, referenced=2, unavailable=2))
+
+            self.assertEqual({p.name for p in folder.glob('*.jpg')}, {f'{n}.jpg' for n in range(2, 10)})
+            self.assertEqual(json.loads((folder / '1.iiif.json').read_bytes()), receipts[1])
+            with (patch.object(cleanup, 'ROOT', root), patch.object(cleanup, 'scan_client', return_value=client),
+                  patch('builtins.print')):
+                cleanup.restore_originals([folder / '1.jpg'])
+            self.assertEqual((folder / '1.jpg').read_bytes(), bodies[urls[1]])
 
 
 class VisualOCRTests(TestCase):
@@ -276,3 +368,69 @@ class ScanTransactionTests(TestCase):
     def test_all_holds_do_not_open_writer(self, run):
         review.rehearse(1, dict(auto=dict(ready=0)))
         run.assert_not_called()
+
+
+class WholeQueueProofTests(TestCase):
+    @skipUnless(hasattr(select, 'kqueue'), 'local vnode monitoring is required')
+    def test_recreated_input_invalidates_the_full_queue_proof(self):
+        from scripts import editorial_review_queue as queue
+
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            snapshot = folder/'snapshot.jsonl'
+            pages = folder/'pages.jsonl'
+            plan = folder/'plan.jsonl'
+            output = folder/'scan-packets.jsonl'
+            for path in (snapshot, pages, plan, output):
+                path.write_bytes(b'old\n')
+            args = SimpleNamespace(snapshot=snapshot, source_pages=pages, editorial_plan=plan,
+                jirin_review=[], facsimile_review=[], section_review=None, rescan_review=None,
+                published_senses=None)
+            checksum = sha256(output.read_bytes()).hexdigest()
+            reports = []
+
+            def requests():
+                request = json.dumps(dict(proof_sha256=reports[0]['proof_sha256']))
+                yield request
+                original = plan.stat()
+                replacement = folder/'replacement.jsonl'
+                replacement.write_bytes(b'new\n')
+                os.utime(replacement, ns=(original.st_atime_ns, original.st_mtime_ns))
+                replacement.replace(plan)
+                yield request
+
+            summary = dict(scan_packets=1, packets_sha256=checksum)
+            with patch.object(queue, 'write_review', return_value=(summary, [(output, checksum)])) as build:
+                queue.serve_review(args, requests(), reports.append)
+            self.assertEqual([row['status'] for row in reports], ['sealed','passed','stale'])
+            build.assert_called_once_with(args)
+
+    def test_public_sense_reuses_exact_original_ranges_and_keeps_other_editions(self):
+        from scripts import editorial_review_queue as queue
+        from scripts.editorial_public_senses import index_public_senses
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = {('992954',1):dict(text='葉（秋）深い山',url='genkai',canvas='ga',sha256='ga'),
+                       ('863016',1):dict(text='深山。山の奥。',url='jirin',canvas='ji',sha256='ji')}
+            proof = root/'senses.jsonl'
+            sense = dict(source_id='992954',page=1,start=4,end=7,raw='深い山',printed='深い山',
+                         entry_id='1',sense_id='2',headword='深山',reading='シンザン',definition='深い山')
+            proof.write_text(json.dumps(sense,ensure_ascii=False)+'\n')
+            snapshot = root/'queue.jsonl'
+            origin = dict(source_id='992954',page=1,id='origin',url='genkai',category='region',
+                          headword='',reading='',body='深い山',citations=[dict(page=1,start=4,end=7)])
+            neighboring = dict(origin,id='neighbor',body='）深い山',citations=[dict(page=1,start=3,end=7)])
+            comparison = dict(source_id='863016',page=1,id='other',url='jirin',category='headword',
+                              headword='深山',reading='しんざん',body='山の奥。',citations=[
+                                  dict(page=1,start=0,end=2,quote='深山')])
+            snapshot.write_text(''.join(json.dumps(row,ensure_ascii=False)+'\n'
+                                        for row in (origin,neighboring,comparison)))
+            references = []
+            packets, counts = queue.build(snapshot,sources,set(),set(),
+                public_senses=index_public_senses(proof,sources),public_references=references)
+            self.assertEqual(counts['992954','covered_by_public_sense'],1)
+            self.assertEqual(counts['863016','with_public_comparisons'],1)
+            self.assertEqual([t['id'] for tasks in packets.values() for t in tasks],['neighbor','other'])
+            self.assertEqual([r['kind'] for r in references],['same_source','comparison'])
+            self.assertEqual(references[0]['senses'][0]['definition'],'深い山')

@@ -88,8 +88,6 @@ def check_source_pages(conn, ready):
         WHERE id=ANY(%s) AND detail#>>'{rights,label}'='PDM'""", (pids,))}
     if valid_sources != set(pids):
         raise ValueError('Missing PDM source in the isolation database')
-    pages = {(r['source_id'], r['page']): r for r in conn.execute("""SELECT source_id,page,raw_text,source_url,canvas_id
-        FROM published.ocr_pages WHERE source_id=ANY(%s)""", (pids,))}
     target_ids = {r['indexed_reference']['index_id'] for r in ready if 'indexed_reference' in r}
     if target_ids:
         # A large ANY array can be estimated as most of entry_details. Probe
@@ -108,27 +106,40 @@ def check_source_pages(conn, ready):
             tuple(map(list, zip(*variants)))).fetchone()
         if mismatch:
             raise ValueError(f"Setsuyo source and search variant diverged: {mismatch['key']}")
+    checks = []
+    page_keys = set()
     for row in ready:
         headings = row.get('scan_transcription_heading', []) + row.get('reference_target_heading', [])
         headings += row.get('reference_target_tail', [])
         split = row.get('indexed_tail_split') or row.get('legacy_ocr_partition', {})
         marks = split.get('archived_page_marks', [])
         old_spans = legacy_source_segments(row) + marks + split.get('archived_peer_citations', [])
-        for segment in intervals(row) + headings + old_spans:
-            page = pages[(SOURCE_IDS[row['dictionary']], segment['page'])]
-            if (segment['source_id'] != page['source_id'] or page['source_url'] != segment['source_url']
+        source_id = SOURCE_IDS[row['dictionary']]
+        segments = intervals(row) + headings
+        checks.append((row['key'], source_id, segments, old_spans))
+        page_keys.update((source_id, s['page']) for s in segments + old_spans)
+        page_keys.update((SOURCE_IDS['genkai'], s['page']) for s in old_spans)
+    sources, numbers = zip(*sorted(page_keys)) if page_keys else ((), ())
+    pages = {(r['source_id'], r['page']): r for r in conn.execute("""SELECT p.source_id,p.page,p.raw_text,p.source_url,p.canvas_id
+        FROM unnest(%s::text[],%s::integer[]) AS wanted(source_id,page)
+        JOIN published.ocr_pages p USING(source_id,page)""", (list(sources), list(numbers)))}
+    for key, source_id, segments, old_spans in checks:
+        for segment in segments + old_spans:
+            page = pages.get((source_id, segment['page']))
+            if (page is None or segment['source_id'] != page['source_id'] or page['source_url'] != segment['source_url']
                     or page['canvas_id'] != segment['iiif_canvas_id']):
-                raise ValueError(f"Isolation database has a different source: {row['key']}")
-        for pid, n, span in ocr_intervals(row, include_heading=True):
-            text = pages[pid, n]['raw_text']
-            a, b = span['char_start'], span['char_end']
-            if not 0 <= a < b <= len(text) or text[a:b] != span['raw_text']:
-                raise ValueError(f"Isolation database has different OCR: {row['key']}")
+                raise ValueError(f'Isolation database has a different source: {key}')
+        for segment in segments:
+            text = pages[source_id, segment['page']]['raw_text']
+            for span in segment.get('ocr_ranges', [segment]):
+                a, b = span['char_start'], span['char_end']
+                if not 0 <= a < b <= len(text) or text[a:b] != span['raw_text']:
+                    raise ValueError(f'Isolation database has different OCR: {key}')
         for span in old_spans:
             raw = pages[(SOURCE_IDS['genkai'], span['page'])]['raw_text']
             a, b = span['char_start'], span['char_end']
             if not 0 <= a < b <= len(raw) or raw[a:b] != span['raw_text']:
-                raise ValueError(f"Isolation database has different legacy OCR: {row['key']}")
+                raise ValueError(f'Isolation database has different legacy OCR: {key}')
 
 
 def setsuyo_marker_conflicts(conn, candidates):
@@ -184,16 +195,29 @@ def conflicts(conn, candidates):
         held[pair['key']].add(pair['other'])
     # Image transcriptions use their own character offsets. Only use their
     # explicit retained OCR ranges for overlap, never the transcription offsets.
-    sql = """WITH prior AS MATERIALIZED (
+    pids = list(SOURCE_IDS.values())
+    pages = [row['page'] for row in conn.execute('SELECT DISTINCT page FROM editorial_intervals ORDER BY page')]
+    params = (pids, pids)
+    page_filter = ''
+    if 0 < len(pages) <= 32:
+        # Match the citation-pages index for small batches. Historical rows
+        # use both numbers and strings for the same page.
+        page_filter = """AND (jsonb_path_query_array(detail,'$.senses[*].citations[*].page')
+          || jsonb_path_query_array(detail,'$.machine_extraction.citations[*].page')
+          || jsonb_path_query_array(detail,'$.headword_index.citations[*].page')
+          || jsonb_path_query_array(detail,'$.source_transcription.citations[*].page')) @> ANY(%s::jsonb[])"""
+        params += ([Jsonb([value]) for page in pages for value in (page, str(page))],)
+    sql = f"""WITH prior AS MATERIALIZED (
         SELECT lexeme_id, detail FROM published.entry_details
-        WHERE detail#>>'{senses,0,citations,0,source_id}'=ANY(%s)
-           OR detail#>>'{machine_extraction,citations,0,source_id}'=ANY(%s)
+        WHERE (detail#>>'{{senses,0,citations,0,source_id}}'=ANY(%s)
+           OR detail#>>'{{machine_extraction,citations,0,source_id}}'=ANY(%s))
+        {page_filter}
     ), citations AS (
         SELECT p.lexeme_id, c->>'source_id' AS pid, (c->>'page')::int AS page,
             (r->>'char_start')::int AS a, (r->>'char_end')::int AS b
         FROM prior p CROSS JOIN LATERAL jsonb_array_elements(
             jsonb_path_query_array(p.detail,'$.senses[*].citations[*]') ||
-            coalesce(p.detail#>'{machine_extraction,citations}', '[]'::jsonb)) c
+            coalesce(p.detail#>'{{machine_extraction,citations}}', '[]'::jsonb)) c
         CROSS JOIN LATERAL jsonb_array_elements(CASE
             WHEN jsonb_typeof(c->'ocr_ranges')='array' THEN c->'ocr_ranges'
             WHEN coalesce(c->>'evidence_kind','ndl_ocr')='ndl_ocr' THEN jsonb_build_array(
@@ -202,8 +226,7 @@ def conflicts(conn, candidates):
     ) SELECT DISTINCT s.key, c.lexeme_id::text AS other FROM citations c
       JOIN editorial_intervals s ON s.pid=c.pid AND s.page=c.page AND s.intended_id<>c.lexeme_id
       AND s.a < c.b AND c.a < s.b"""
-    pids = list(SOURCE_IDS.values())
-    for pair in conn.execute(sql, (pids, pids)):
+    for pair in conn.execute(sql, params):
         held[pair['key']].add(pair['other'])
     if any(row['dictionary'] == 'setsuyo' for row, _ in candidates):
         for pair in setsuyo_marker_conflicts(conn, candidates):
@@ -654,7 +677,7 @@ def genkai_peer_citations(legacy, peer):
 
 
 def genkai_peer_has_corrected_source(detail, peer, citations):
-    """Require the previous archive and exact OCR ranges of the published neighbour."""
+    """Require the previous archive and complete OCR coverage by the reviewed neighbour."""
     extraction = detail.get('machine_extraction', {})
     if previous := peer.get('partition_legacy_previous_id'):
         proof = extraction.get('image_correction', {})
@@ -664,14 +687,33 @@ def genkai_peer_has_corrected_source(detail, peer, citations):
         proof = extraction.get('editorial_receipt', {}).get('corrected_legacy_ocr', {})
         if proof.get('previous_id') != peer['corrected_legacy_previous_id']:
             return False
-    source_fields = [*detail['senses']]
+    heading = extraction.get('editorial_receipt', {}).get('scan_transcription_heading', [])
+    source_fields = [*detail['senses'], {'citations': heading}]
     source_fields.extend(value for field in extraction.get('fields', [])
                          if field['name'] in ('printed_context', 'variants') for value in field['values'])
-    source_spans = {(ref['page'], ref['source_id'], ref['source_url'], span['char_start'], span['char_end'], span['raw_text'])
-                    for field in source_fields for ref in field['citations']
-                    for span in ref.get('ocr_ranges', [])}
-    return all((c['page'], c['source_id'], c['source_url'], c['span_start'], c['span_end'], c['quote']) in source_spans
-               for c in citations)
+    source_spans = defaultdict(set)
+    for field in source_fields:
+        for ref in field['citations']:
+            origin = ref['page'], ref['source_id'], ref['source_url']
+            source_spans[origin].update((span['char_start'], span['char_end'], span['raw_text'])
+                                        for span in ref.get('ocr_ranges', []))
+    for citation in citations:
+        origin = citation['page'], citation['source_id'], citation['source_url']
+        first, last, quote = citation['span_start'], citation['span_end'], citation['quote']
+        spans = source_spans[origin]
+        if (first, last, quote) in spans:
+            continue
+        if last - first != len(quote):
+            return False
+        # An old OCR line can include a heading, a label, and part of a sense.
+        # Reassemble only contiguous pieces whose literal OCR text matches it.
+        cursor = first
+        for start, end, text in sorted(spans):
+            if first <= start <= cursor < end <= last and text == quote[start - first:end - first]:
+                cursor = end
+        if cursor != last:
+            return False
+    return True
 
 
 def genkai_indexed_peer(conn, pin, legacy, staged_peer=None):

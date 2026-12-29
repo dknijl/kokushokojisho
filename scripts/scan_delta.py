@@ -5,7 +5,7 @@ from pathlib import Path
 
 from kokusho_etl.storage import digest, load_json, save_immutable
 from scripts import prepare_editorial_registration as reg
-from scripts.scan_review import ROOT, compile_review, read_plan, require
+from scripts.scan_review import REVIEWABLE, ROOT, compile_review, read_plan, require
 
 
 def merge(previous, additions, decisions):
@@ -17,7 +17,8 @@ def merge(previous, additions, decisions):
             yield row
             continue
         after = additions[key]
-        require(row['result'] in ('literal_body_or_sense_boundary', 'editorial_hold', 'literal_headword_or_boundary')
+        require(row['result'] in REVIEWABLE
+                and (row['result'] != 'registration_hold' or row['dictionary'] == 'setsuyo')
                 and all(row[field] == after[field] for field in
                         ('key', 'page', 'dictionary', 'receipt', 'receipt_sha256', 'receipt_ordinal', 'review_status')),
                 f'Stale review or prior entry for {key}')
@@ -30,14 +31,18 @@ def merge(previous, additions, decisions):
 def prepare(batch, dot):
     plan, previous = read_plan(batch['version'])
     require(batch['plan'] == plan, 'Wrong base release')
-    extra = compile_review(batch)
+    extra = compile_review(batch, verified_plan=(plan, previous))
     changes = {}
     for name, file, folder, verify in (
             ('genkai', reg.GENKAI_SCAN_TRANSCRIPTIONS, Path('.runtime/genkai-resume-20261219'), reg.verify_genkai),
             ('setsuyo', reg.SETSUYO_ADJUDICATIONS, ROOT, reg.verify_setsuyo)):
         pins = extra.get(file.name)
         if pins:
-            for row in verify(dot, folder, additions=pins, only_additions=True):
+            options = {}
+            if name == 'setsuyo':
+                options['resolved_holds'] = {row['key']: row['withdrawal'] for row in previous
+                                             if row['key'] in pins and row['result'] == 'registration_hold'}
+            for row in verify(dot, folder, additions=pins, only_additions=True, **options):
                 require(row['key'] not in changes, 'Duplicate change')
                 changes[row['key']] = dict(row, dictionary=name)
     require(changes, 'No registration decisions')

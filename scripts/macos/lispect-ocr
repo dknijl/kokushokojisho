@@ -1,0 +1,29 @@
+#!/bin/sh
+# Keep all model and image lookups relative to the installed snapshot.
+set -eu
+assets="$HOME/Applications/Lispect OCR.app/Contents/Resources"
+if [ ! -x "$assets/.runtime/lispect-ocr" ]; then
+    echo "Lispect OCR is missing from $HOME/Applications. Reinstall the app." >&2
+    exit 1
+fi
+cd "$assets"
+case "${1-}" in
+  ""|-h|--help)
+    cat <<'HELP'
+Lispect OCR · Japanese dictionary scans
+
+  lispect-ocr genkai 401                         Read a scan as text
+  lispect-ocr genkai 401 421 --pipeline --time   Process scans together
+  lispect-ocr genkai 556 --preview --check       Rank OCR differences
+  lispect-ocr genkai 556 --preview --session     Start interactive review
+  lispect-ocr jirin 52 --json                    Include coordinates and metadata
+
+Use --tiers for Genkai headings and line offsets. In a session enter
+all, a tier number, check, check 0, reload, or quit. --time writes to stderr.
+Use --list to see the included scans. This reader uses the packaged dictionary
+layouts and cannot open arbitrary images or PDFs.
+HELP
+    ;;
+  --list) cat scans.txt ;;
+  *) exec ./.runtime/lispect-ocr "$@" ;;
+esac

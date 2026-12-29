@@ -15,3 +15,9 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS editorial_multiple_senses
 CREATE INDEX CONCURRENTLY IF NOT EXISTS editorial_defined_index
  ON published.entry_details (lexeme_id)
  WHERE detail#>>'{headword_index,entry_id}' IS NOT NULL AND detail->'senses'<>'[]';
+
+-- Resolve printed cross-references without scanning dictionary details. Keep
+-- all matching rows so validation can still detect duplicate index identities.
+CREATE INDEX CONCURRENTLY IF NOT EXISTS editorial_genkai_index_id
+ ON published.entry_details ((detail#>>'{headword_index,entry_id}'))
+ WHERE detail#>>'{headword_index,entry_id}' IS NOT NULL;

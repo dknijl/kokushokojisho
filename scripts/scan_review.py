@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
+from hashlib import file_digest
 import json
 import subprocess
 from time import perf_counter
@@ -20,6 +21,8 @@ TITLES = {'992954': '言海', '3439535': '節用集', '863016': '辞林', '25386
           '3438233': '色葉字類抄 上', '3438234': '色葉字類抄 中', '3438235': '色葉字類抄 下'}
 TITLES.update({pid: f"大日本国語辞典 {n}巻" for n, pid in enumerate(("1870620", "1870644", "1870670", "1870700", "1870727"), 1)})
 FILES = {'992954': reg.GENKAI_SCAN_TRANSCRIPTIONS, '3439535': reg.SETSUYO_ADJUDICATIONS}
+REVIEWABLE = ('literal_body_or_sense_boundary', 'editorial_hold',
+              'literal_headword_or_boundary', 'registration_hold')
 
 
 def require(condition, message):
@@ -52,9 +55,11 @@ def register_image(images, pid, page, path, expected, ocr=None):
     from PIL import Image
     key = f'{pid}/{page}'
     if key not in images:
-        require(digest(path.read_bytes()) == expected, f'Image changed: {path}')
-        with Image.open(path) as image:
-            w, h = image.size
+        with path.open('rb') as stream:
+            require(file_digest(stream, 'sha256').hexdigest() == expected, f'Image changed: {path}')
+            stream.seek(0)
+            with Image.open(stream) as image:
+                w, h = image.size
         images[key] = dict(path=str(path), url=path.as_uri() if path.is_absolute() else '../../' + str(path), sha=expected, w=w, h=h)
         if ocr:
             images[key]['lines'] = [[*map(int, box), ocr['raw_text'][a:b]] for a, b, *box in ocr['line_regions']]
@@ -77,14 +82,15 @@ def source_records(rows, images, pages=None, setsuyo=None):
 
     @cache
     def setsuyo_scan(n, sha):
-        return setsuyo_original.image_path(*setsuyo[n], sha)
+        return setsuyo_original.image_location(*setsuyo[n], sha)
 
+    line_indexes = {}
     existing = {pid: load_json(file) for pid, file in FILES.items()}
     for row in rows:
         n, k = row['page'], row['key']
         genkai = row['dictionary'] == 'genkai'
         pid = '992954' if genkai else '3439535'
-        if row['result'] not in ('literal_body_or_sense_boundary', 'editorial_hold', 'literal_headword_or_boundary'):
+        if row['result'] not in REVIEWABLE or (genkai and row['result'] == 'registration_hold'):
             continue
         if k in existing[pid]:
             continue
@@ -97,16 +103,22 @@ def source_records(rows, images, pages=None, setsuyo=None):
             require(record.get('index_id', record.get('index', {}).get('index_id')) == k, k)
             regions, pins, _ = reg.follow_genkai_receipts(record, doc, {}, receipt, k)
             boxes = []
+            seen = set()
             for region in regions:
                 m = region.get('page', n)
                 image_sha = pins['image_sha256' if n == m else 'continuation_image_sha256']
                 image = register_image(images, pid, m, GENKAI / f'{m}.jpg', image_sha, pages[m])
-                target = [*map(int, region['xyxy']), region['ocr_quote']]
-                matches = [i for i, line in enumerate(image['lines']) if line == target]
-                if not matches:
+                if m not in line_indexes:
+                    index = line_indexes[m] = {}
+                    for i, line in enumerate(image['lines']):
+                        index.setdefault(tuple(line), i)
+                target = (*map(int, region['xyxy']), region['ocr_quote'])
+                match = line_indexes[m].get(target)
+                if match is None:
                     base['unlocated'] = True
-                if matches and [m, matches[0]] not in boxes:
-                    boxes.append([m, matches[0]])
+                elif (m, match) not in seen:
+                    seen.add((m, match))
+                    boxes.append([m, match])
             if not boxes or boxes[0][0] != n:
                 raise ValueError(f'No reliable heading position: {k}')
             base['_positions'] = [(p, *pages[p]['line_regions'][i][:2]) for p, i in boxes]
@@ -132,10 +144,12 @@ def jirin_holds(images):
         doc = json.loads(raw)
         if doc.get('source_id') != '863016' or not doc.get('image_file'):
             continue
-        sha = digest(raw)
+        sha = None
         for row in doc.get('records', []):
             key = row.get('visual_record_key')
             if key and (key not in latest or doc['reviewed_at'] > latest[key][0]['reviewed_at']):
+                if sha is None and row.get('status') == 'hold' and row.get('crops'):
+                    sha = digest(raw)
                 latest[key] = doc, row, sha
     for key, (doc, row, sha) in latest.items():
         if row['status'] != 'hold' or not row.get('crops'):
@@ -170,17 +184,25 @@ def other_volumes(images):
         raw = path.read_bytes()
         require(digest(raw) == sha, f'Changed coordinate source: {pid}')
         data = json.loads(raw)
+        verified_scans = {}
         for index, row in enumerate(data['unresolved']):
             citation = row.get('first_segment') or row.get('citation') or row.get('proposed_heading')
             if not citation or not citation.get('bbox'):
                 continue
             n = citation['page']
-            scan = directory / f'{n}.jpg'
-            if not scan.is_file() or not scan.with_suffix('.iiif.json').is_file():
+            if n not in verified_scans:
+                scan = directory / f'{n}.jpg'
+                sidecar = scan.with_suffix('.iiif.json')
+                verified = False
+                if scan.is_file() and sidecar.is_file():
+                    proof = load_json(sidecar)
+                    require(proof['batch_id'] == data['batch_id'] and proof['canvas'].endswith(f'/{pid}/canvas/{n}'),
+                            str(scan))
+                    register_image(images, pid, n, scan, proof['sha256'])
+                    verified = True
+                verified_scans[n] = verified
+            if not verified_scans[n]:
                 continue
-            proof = load_json(scan.with_suffix('.iiif.json'))
-            require(proof['batch_id'] == data['batch_id'] and proof['canvas'].endswith(f'/{pid}/canvas/{n}'), str(scan))
-            register_image(images, pid, n, scan, proof['sha256'])
             yield dict(pid=pid, page=n, key=f'{pid}:{index}', receipt=sha, title=citation['quote'],
                        reading='', focus=rect(citation['bbox']), reason=row['reason'],
                        note=row.get('recovery_reason') or row['reason'], excerpt=row.get('text', ''),
@@ -332,10 +354,10 @@ def adjudicate(row, draft, item, page, scan, sha):
     return pin
 
 
-def compile_review(batch):
+def compile_review(batch, *, verified_plan=None):
     version = batch['version']
     require(type(version) is int and version > 0, 'Invalid version')
-    plan, rows = read_plan(version)
+    plan, rows = read_plan(version) if verified_plan is None else verified_plan
     require(plan == batch['plan'], 'Registration plan changed')
     if 'auto' in batch:
         from scripts.scan_auto import verify_saved
@@ -352,11 +374,17 @@ def compile_review(batch):
     setsuyo = {}
     if any(r['dictionary'] == 'setsuyo' for r in selected):
         setsuyo = {p['page']: (p, c) for p, c in setsuyo_original.source_pages()}
+
+    @cache
+    def checked_setsuyo_scan(n, sha):
+        return setsuyo_original.image_path(*setsuyo[n], sha)
+
     items = {r['key']: r for r in source_records(selected, images, pages, setsuyo)}
     if drafts.keys() - by_key.keys():
         items.update((r['key'], r) for r in other_volumes(images) if r['key'] in drafts)
     require(drafts.keys() == items.keys(), 'Unknown, withdrawn or already processed candidate')
     output = {}
+    resolved_holds = {}
     for k, item in items.items():
         item.pop('_positions', None)
         draft = drafts[k]
@@ -378,10 +406,16 @@ def compile_review(batch):
                 register_image(images, pid, page, GENKAI / f'{page}.jpg', part['sha'], pages[page])
             pin = transcribe(by_key[k], draft, pages, images)
         else:
-            page, canvas = setsuyo[n]
+            page, _canvas = setsuyo[n]
             require(action == 'non_headword' or draft.get('heading'), 'Missing headword bounds')
-            pin = adjudicate(by_key[k], draft, item, page, setsuyo_original.image_path(page, canvas, sha), sha)
+            prior = by_key[k]
+            pin = adjudicate(prior, draft, item, page, checked_setsuyo_scan(n, sha), sha)
+            if prior['result'] == 'registration_hold':
+                require(draft.get('inspected') is True and 'auto' not in batch, 'Manual re-review required')
+                resolved_holds[k] = prior['withdrawal']
         output.setdefault(FILES[pid].name, {})[k] = pin
+    if resolved_holds:
+        output[reg.SETSUYO_REGISTRATION_HOLDS.name] = reg.setsuyo_remaining_registration_holds(resolved_holds)
     return output
 
 

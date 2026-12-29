@@ -3,12 +3,13 @@
 No page text or dictionary fields are filled from these suggestions.
 """
 import argparse
+from functools import cached_property
 import json
 import sys
 from pathlib import Path
 from kokusho_etl.langextract.corpus import load_profile,source_pages
 from kokusho_etl.langextract.printed_layout import CONFIG, GENKAI_LAST_LEAF, prepare, reorder
-from kokusho_etl.langextract.genkai_binding import load_catalog
+from kokusho_etl.langextract.genkai_binding import review_entries
 from kokusho_etl.storage import digest
 if __package__:
     from .genkai_locations import locate,estimate
@@ -129,7 +130,8 @@ def metal_comparison(raw, folder, *, estimated=None, path=None):
                     image_sha256=estimated['printed_layout']['image_sha256'], ocr_sha256=raw['input_sha256']))
 
 
-def tiers(n,*,show_regions=False,trial=False,leaves=None,revision=None,lite=False,combined=False,metal=False,notify=False):
+def load_review(n, *, trial=False, leaves=None, revision=None, lite=False, combined=False,
+                metal=False, notify=False, show_regions=False):
     profile=load_profile('genkai')
     raw,=source_pages(profile,[n])
     if trial or metal:
@@ -141,17 +143,18 @@ def tiers(n,*,show_regions=False,trial=False,leaves=None,revision=None,lite=Fals
     if notify and not (lite or combined or metal):
         review_hint(ordered, trial=trial)
     if show_regions:
-        yield from regions(ordered)
-        return
+        return regions(ordered)
     layout=ordered['printed_layout']
     readings = {}
+    independent = {}
     if lite or combined or metal:
         if metal:
             estimated = ordered if trial and leaves is None and revision is None else None
             cached = metal_comparison(raw, folder, estimated=estimated)
         else:
             cached = json.loads((AHEAD/f'{n}.json').read_bytes())
-        readings = lite_readings(ordered,cached)
+        independent = lite_readings(ordered,cached)
+        readings = independent.copy()
         if combined:
             from rapidfuzz.distance import Levenshtein
             if __package__:
@@ -166,29 +169,97 @@ def tiers(n,*,show_regions=False,trial=False,leaves=None,revision=None,lite=Fals
                     original = ordered['raw_text'][start:row['end']]
                     readings[start] = combine(original,readings[start],rules,Levenshtein.opcodes,
                                               crops[row['ocr_boxes'][0]])
-    entries=[e for e in load_catalog(profile)['entries'] if e['page']==n]
-    positions=locate(raw,entries,layout['leaves'],layout.get('box_order'))
-    offsets={i:r['start'] for r in layout['mapping'] for i in r['ocr_boxes']}
-    headings=[[] for _ in range(3*len(layout['leaves']))]
-    for entry,pos in zip(entries,positions,strict=True):
-        assert entry['key']==pos['index_id']
-        offset=offsets.get(pos.get('box'),'?')
-        kana=entry['reading']
-        form='/'.join(h for h in entry['headwords'] if h!=kana)
-        headings[pos['tier']].append(f"{offset}:{kana}:{entry['part_of_speech']}:{form}")
-    for i,group in enumerate(headings):
-        lines=[f"[{r['start']}]"+ordered['raw_text'][r['start']:r['end']]
-               for r in layout['mapping'] if r['tier']==i]
-        block=' '.join(group)+'\n'+''.join(lines)
-        if lite or combined or metal:
-            changes=[f"[{r['start']}]"+readings[r['start']] for r in layout['mapping']
-                     if r['tier']==i and r['start'] in readings
-                     and readings[r['start']]!=ordered['raw_text'][r['start']:r['end']]]
-            label = 'Genkai combined' if combined else 'NDLOCR-Lite'
-            if metal:
-                label += ' Metal'
-            block+=f'\n{label} (differences only) '+' '.join(changes)
-        yield block
+    label = None
+    if lite or combined or metal:
+        label = 'Genkai combined' if combined else 'NDLOCR-Lite'
+        if metal:
+            label += ' Metal'
+    entries = review_entries(profile, n)
+    return Review(raw, ordered, entries, independent, readings, label, combined)
+
+
+class Review:
+    """One verified snapshot. Queries never mix sources from different loads."""
+    def __init__(self, raw, ordered, entries, independent, readings, label, combined):
+        self.raw = raw
+        self.ordered = ordered
+        self.entries = entries
+        self.independent = independent
+        self.readings = readings
+        self.label = label
+        self.combined = combined
+
+    @cached_property
+    def checks(self):
+        if __package__:
+            from .ocr_check import LineChecks
+        else:
+            from ocr_check import LineChecks
+        return LineChecks(self.ordered, self.independent, self.readings if self.combined else None)
+
+    @cached_property
+    def headings(self):
+        layout = self.ordered['printed_layout']
+        positions = locate(self.raw, self.entries, layout['leaves'], layout.get('box_order'))
+        offsets = {i: r['start'] for r in layout['mapping'] for i in r['ocr_boxes']}
+        headings = [[] for _ in range(3 * len(layout['leaves']))]
+        for entry, pos in zip(self.entries, positions, strict=True):
+            if entry['key'] != pos['index_id']:
+                raise ValueError('Unexpected Genkai heading order')
+            offset = offsets.get(pos.get('box'), '?')
+            kana = entry['reading']
+            form = '/'.join(h for h in entry['headwords'] if h != kana)
+            headings[pos['tier']].append(f"{offset}:{kana}:{entry['part_of_speech']}:{form}")
+        return headings
+
+    def blocks(self, tier=None):
+        text = self.ordered['raw_text']
+        for i, group in enumerate(self.headings):
+            if tier is not None and tier != i:
+                continue
+            lines, changes = [], []
+            for row in self.ordered['printed_layout']['mapping']:
+                if row['tier'] != i:
+                    continue
+                start = row['start']
+                original = text[start:row['end']]
+                lines.append(f'[{start}]{original}')
+                if start in self.readings and self.readings[start] != original:
+                    changes.append(f'[{start}]{self.readings[start]}')
+            block = ' '.join(group) + '\n' + ''.join(lines)
+            if self.label:
+                block += f'\n{self.label} (differences only) ' + ' '.join(changes)
+            yield block
+
+
+def tiers(n, *, show_regions=False, **options):
+    review = load_review(n, show_regions=show_regions, **options)
+    yield from review if show_regions else review.blocks()
+
+
+def session(load):
+    review = load()
+    print('Snapshot commands: all, 0–5, check [tier], reload, quit', file=sys.stderr, flush=True)
+    for line in sys.stdin:
+        args = line.split()
+        if args == ['quit']:
+            return
+        if args == ['reload']:
+            review = load()
+            print('Reloaded', file=sys.stderr, flush=True)
+            continue
+        check = args[:1] == ['check']
+        if check:
+            args = args[1:] or ['all']
+        bands = range(3 * len(review.ordered['printed_layout']['leaves']))
+        if len(args) != 1 or args[0] not in ('all', *map(str, bands)):
+            print('Expected all, a tier number, check [tier], reload or quit', file=sys.stderr)
+            continue
+        tier = None if args[0] == 'all' else int(args[0])
+        if check:
+            print(review.checks.report(tier), flush=True)
+        else:
+            print(*review.blocks(tier), sep='\n', flush=True)
 
 
 if __name__=='__main__':
@@ -196,6 +267,8 @@ if __name__=='__main__':
     parser.add_argument('page',type=int)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--tier',type=int,choices=range(6))
+    mode.add_argument('--session', action='store_true', help='Query one verified spread repeatedly on stdin')
+    parser.add_argument('--check', action='store_true', help='Rank line differences with Lispect')
     mode.add_argument('--regions',action='store_true',help='Show box IDs, rectangles and excluded OCR')
     parser.add_argument('--preview',action='store_true',help='Inspect an unregistered image without writing')
     readings=parser.add_mutually_exclusive_group()
@@ -209,9 +282,24 @@ if __name__=='__main__':
         parser.error('Reading comparisons require tier output')
     if (args.leaves is not None or args.revision) and not args.preview:
         parser.error('--leaves and --revision require --preview')
-    revision=json.loads(args.revision.read_bytes()) if args.revision else None
-    for i,block in enumerate(tiers(args.page,show_regions=args.regions,trial=args.preview,
-                                   leaves=args.leaves,revision=revision,lite=args.lite,combined=args.combined,
-                                   metal=args.metal,notify=True)):
-        if args.tier in (i,None):
+    if (args.check or args.session) and not (args.lite or args.metal or args.combined):
+        parser.error('Choose --lite, --metal or --combined for OCR checking')
+    if args.check and (args.regions or args.session):
+        parser.error('Use --check with a tier or a whole page')
+
+    def load():
+        revision = json.loads(args.revision.read_bytes()) if args.revision else None
+        return load_review(args.page, show_regions=args.regions, trial=args.preview,
+                           leaves=args.leaves, revision=revision, lite=args.lite,
+                           combined=args.combined, metal=args.metal, notify=True)
+
+    if args.session:
+        session(load)
+    elif args.regions:
+        for region_line in load():
+            print(region_line)
+    elif args.check:
+        print(load().checks.report(args.tier))
+    else:
+        for block in load().blocks(args.tier):
             print(block)

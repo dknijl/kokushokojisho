@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+if [ "$#" -lt 1 ]; then
+  echo 'Usage: scripts/register-facsimile-review approved.json [--apply REHEARSAL_SHA256]' >&2
+  exit 2
+fi
+case "$1" in
+  /*) batch=$1 ;;
+  *) batch="$PWD/$1" ;;
+esac
+shift
+cd "$(dirname "$0")/.."
+export DOCKER_CONTEXT="${DOCKER_CONTEXT:-colima}"
+folder=$(dirname "$batch")
+name=$(basename "$batch")
+docker run --rm --network container:kojimaru-editorial-qa \
+  -v "$PWD/scripts:/workspace/scripts:ro" -v "$PWD/data/sources.yml:/workspace/data/sources.yml:ro" \
+  -v "$folder:/review:ro" -e DATABASE_URL=postgresql://postgres@127.0.0.1/kojimaru_editorial_qa \
+  --entrypoint python kojimaru-etl:0.1.0 -B -m scripts.register_facsimile_review "/review/$name" "$@"

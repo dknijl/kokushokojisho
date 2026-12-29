@@ -64,9 +64,27 @@ def red_points(path):
         raise ValueError("Unexpected IIIF image size or color encoding")
     rgb = np.frombuffer(pixels, dtype=np.uint8).reshape(h, w, 3)
     red = rgb[:, :, 0].astype(np.int16)
-    ys, xs = np.nonzero((red >= 120) & (red-rgb[:, :, 1] >= 55) & (red-rgb[:, :, 2] >= 62))
-    remaining = set(zip(xs.tolist(), ys.tolist()))
+    mask = (red >= 120) & (red-rgb[:, :, 1] >= 55) & (red-rgb[:, :, 2] >= 62)
+    try:
+        import cv2
+    except ImportError:
+        components = python_red_components(mask)
+    else:
+        # The existing extraction used eight-neighbour connectivity and
+        # centres the bounding box, independent of the pixel centroid.
+        _, _, stats, _ = cv2.connectedComponentsWithStats(mask.view(np.uint8), connectivity=8)
+        components = stats[1:].tolist()
     marks = []
+    for x, y, width, height, area in components:
+        if (area >= 56 and 8 <= width <= 21 and 7 <= height <= 20
+                and .65 <= width/height <= 1.7 and area >= .48*width*height):
+            marks.append([(2*x+width)*2, (2*y+height)*2, area])
+    return sorted(marks, key=lambda m: (-m[0], m[1]))
+
+
+def python_red_components(mask):
+    ys, xs = mask.nonzero()
+    remaining = set(zip(xs.tolist(), ys.tolist()))
     while remaining:
         todo = [remaining.pop()]
         component = []
@@ -81,11 +99,8 @@ def red_points(path):
         if len(component) < 56:
             continue
         a, b = zip(*component)
-        width, height = max(a)-min(a)+1, max(b)-min(b)+1
-        if (8 <= width <= 21 and 7 <= height <= 20 and .65 <= width/height <= 1.7
-                and len(component) >= .48*width*height):
-            marks.append([(max(a)+min(a)+1)*2, (max(b)+min(b)+1)*2, len(component)])
-    return sorted(marks, key=lambda m: (-m[0], m[1]))
+        x, y = min(a), min(b)
+        yield x, y, max(a)-x+1, max(b)-y+1, len(component)
 
 
 def scan(p):

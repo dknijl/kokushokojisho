@@ -163,6 +163,8 @@ def resolve(item, images, metrics, markers):
     pid = item['pid']
     image = images[f"{pid}/{item['page']}"]
     base = dict(key=item['key'], receipt=item['receipt'], sha=image['sha'])
+    if item.get('reason') == 'registration_hold':
+        return dict(base, action='hold', reasons=['再保留箇所は原画で再照合']), {}
     if pid == '992954':
         parts, edits, holds = propose_genkai(item, images, metrics)
         if not holds:

@@ -2,6 +2,238 @@
 
 Run from the repository root. The reader and database continue to use the original NDL text and original offsets. These commands generate separate, unreviewed readings for comparison. They use the local scans, manifests, provider OCR and inspected spreads in [printed-layout.json](../config/extraction/printed-layout.json). The supported books are Genkai (`992954`) and Jirin (`863016`).
 
+## Using the installed Mac app
+
+Open **Lispect OCR** in your home Applications folder. Choose Genkai,
+Genkai preview or Jirin. Enter a scan number and press Return, or use
+the arrows to skip to the next available scan. Compare the original image
+with Text, Checks or Genkai Tiers. Use Command-S to save the displayed
+result as UTF-8 text. Command-R runs fresh recognition.
+
+The installed command runs from any folder. Shell redirection writes to
+the folder where you started the command.
+
+```sh
+lispect-ocr --list
+lispect-ocr genkai 401 > genkai-401.txt
+lispect-ocr genkai 556 --preview --session
+lispect-ocr jirin 52 --json
+```
+
+The app includes a fixed snapshot of 561 dictionary scans, their verified
+layouts and the model files. It works offline and independently of this
+checkout. It accepts the listed scan numbers only. The command in
+`~/.local/bin/lispect-ocr` expects the app in `~/Applications/Lispect OCR.app`.
+Rebuilding the checkout does not update that copy.
+
+## Lispect OCR on Apple silicon
+
+The [Lispect application](../scripts/lispect_ocr/main.lisp) runs the fresh
+Metal path from a pinned JPEG to text, JSON, ranked checks or interactive
+tier review. It uses the [encoder and decoder](../scripts/lispect_ocr/model.lisp),
+[batch and retry logic](../scripts/lispect_ocr/recognize.lisp),
+[Genkai correction model](../scripts/lispect_ocr/domain.lisp)
+and [review functions](../scripts/lispect_ocr/review.lisp) written in Lispect.
+The application links no OCR-specific C++ code and starts no Python process.
+Lispect's optional C++ runtime provides MLX tensor operations, TurboJPEG,
+JSON and native memory management. It compiles the interpolation functions
+from Lispect. Each recognition run decodes the original JPEG and recomputes
+the activations. MLX can reuse a compiled encoder graph within the process.
+
+Run from the repository root with Metal available.
+
+```sh
+make ocr-lispect
+.runtime/lispect-ocr genkai 401
+.runtime/lispect-ocr genkai 354 401 421 499 --json --pipeline --time
+.runtime/lispect-ocr genkai 556 --preview --check
+.runtime/lispect-ocr genkai 556 --preview --session
+.runtime/lispect-ocr jirin 52 --json
+```
+
+The same output options and snapshot restrictions as the native reader
+below apply. The build expects the extended Lispect checkout at
+`../lispect` or `LISPECT_SRC=/path/to/lispect`. Run `make mlx` there to
+build just the compiler. The extension is documented in that checkout's
+`docs/mlx.md`. Use `tools/lispect-mlx` for builds. The installed global
+Lispect CLI does not need to change.
+
+The runtime takes already converted SafeTensors weights and verified layout
+snapshots as inputs. The first build on a new machine still needs the Python
+exporter described below to provision those inputs. Model training, the
+provider-assisted fusion experiment, reference scoring and publishing remain
+separate Python workflows. The previous reader remains available for parity
+checks.
+
+### Lispect runtime optimizations and matched timings
+
+Both readers use the same MLX GPU operations. The earlier test below charged
+layout loading and JPEG verification only to Lispect. It also restarted Lispect
+every 12 spreads while Python retained its initialized models. The
+[matched benchmark](../scripts/benchmark_lispect_runtime.py) reads the same
+pinned layouts and scans, checks both hashes, decodes the JPEG, runs all model
+passes and produces line readings for each reader. It rotates execution order
+in blocks of 12. Each reader first recognizes the first page of the block
+once outside the timer. Every timed recognition starts again from the JPEG.
+The timing excludes initial model loading, output serialization and reference
+scoring. JPEG pipelining was off.
+
+| Fresh Genkai recognition, 146 spreads | Earlier Lispect | Optimized Lispect | Python |
+| --- | ---: | ---: | ---: |
+| Median per spread | 219.2 ms | 210.6 ms | 211.7 ms |
+| Total | 31.868 s | 30.591 s | 30.563 s |
+
+[All results](evidence/ndlocr-lispect-runtime.json) matched across 52,401
+Genkai rows, 4,009 preview rows and 653 Jirin rows. The new runtime was
+faster than its predecessor on 143 of 146 evaluation spreads. It reduced
+total time by 4.0%. The total time difference from Python was under 0.1%.
+
+A separate diagnostic run synchronized the GPU after the encoder and decoder
+to isolate their costs. It timed two passes of scans 354, 401, 421 and 499
+after a warm-up pass. These means include instrumentation and extra waits.
+
+- Encoder and decoder together averaged 179 ms in Lispect and 177 ms in Python.
+  The Lispect input load, verification and JPEG decode took another 21 ms.
+  A 500× improvement on the matched Python median would require 0.42 ms for
+  the whole spread.
+- Lispect now resizes independent crops concurrently into disjoint output
+  planes. Crop preparation fell from 5.51 to 1.25 ms. Python took 2.63 ms.
+- The runtime stores native payloads directly in garbage-collected objects,
+  reads JSON scalars without allocating temporary nodes, and can collect
+  during outstanding GPU work. Preparing correction features fell from
+  6.14 to 3.16 ms. Correction and text decoding together still cost about
+  5.7 ms in Lispect versus 2.5 ms in Python.
+
+Run from the repository root after building the extended compiler and reader.
+The optional previous binary must be a separate copy of the earlier build
+beside the same asset directory. Omit the option for a two-way comparison.
+
+```sh
+.runtime/lite-env/bin/python scripts/benchmark_lispect_runtime.py genkai --previous .runtime/baseline-lispect-ocr
+.runtime/lite-env/bin/python scripts/benchmark_lispect_runtime.py genkai {556..567} 632 --preview
+.runtime/lite-env/bin/python scripts/benchmark_lispect_runtime.py jirin
+```
+
+### Earlier Lispect timings before runtime optimization
+
+The [per-page comparison](evidence/ndlocr-lispect-reader.json) matched
+57,063 complete rows, including unadapted and corrected Genkai v3 output.
+It checked every row against a new Python Metal run. The comparators alternated
+order in blocks of 12, with JPEG pipelining off. The Lispect timer includes
+reading the layout snapshot and checking the JPEG hash. The Python timer
+starts after source verification and layout preparation. Neither includes
+model loading or terminal output.
+
+| Sample | Identical rows | Python median | Lispect median |
+| --- | ---: | ---: | ---: |
+| 146 Genkai evaluation spreads | 52,401 | 200.9 ms | 212.3 ms |
+| 13 preview spreads | 4,009 | 186.8 ms | 189.8 ms |
+| Two Jirin spreads | 653 | 192.0 ms | 201.4 ms |
+
+Across eight single-spread CLI launches including startup and output,
+the median fell from 632.9 ms to 294.3 ms (2.15×). The prepared bundle
+avoids loading ONNX and rebuilding the layout each time. With models
+loaded, Genkai recognition was 5.6% slower. A 500× speedup over 200.9 ms
+would require about 0.40 ms per spread. Identical predictions on these
+scans establish sample parity, without certifying unseen scans or other
+MLX versions.
+
+```sh
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py genkai --lispect
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py genkai {556..567} 632 --preview --lispect
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py jirin --lispect
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py genkai --launch --lispect
+```
+
+## Native Apple silicon OCR
+
+Run from the repository root on a Mac with Metal access. The local executable
+reads fresh JPEGs. It writes text to stdout by default and leaves existing OCR
+receipts, previews and publications untouched.
+
+```sh
+.runtime/kojimaru-ocr genkai 401
+.runtime/kojimaru-ocr genkai 354 401 421 499 --json --pipeline --time
+.runtime/kojimaru-ocr genkai 556 --preview --check
+.runtime/kojimaru-ocr genkai 556 --preview --session
+.runtime/kojimaru-ocr jirin 52 --json
+```
+
+- `--json` writes one JSON object per spread, including both Genkai v3 readings,
+  source hashes, model identifiers, crop geometry and original offsets.
+- `--preview` uses the estimated Genkai layout and fresh Metal v2 read-ahead.
+  The exported snapshot covers 70–97 and 505–632. Without this option the
+  executable requires registered layouts. The local build includes 455
+  registered Genkai spreads and two Jirin spreads.
+- `--check` ranks differences against the original NDL text. On Genkai v3
+  the comparison uses the unadapted recognition and also shows the correction.
+  `--tiers` displays Genkai index headings and line offsets. In a one-page
+  Genkai `--session`, enter `check`, `check 0`, `all`, a tier number, `reload`
+  or `quit`. Reload runs fresh inference from the pinned scan.
+- `--pipeline` verifies and decodes one following JPEG while the GPU processes
+  the current spread. `--time` writes page number, line count and milliseconds
+  to stderr. It excludes initial model loading, formatting and terminal I/O.
+
+### Build and verify
+
+The build uses the local Lite environment described below, Clang with C++20,
+Lispect 0.7, Z3 and the Homebrew `jpeg-turbo` and `json-c` packages under
+`/opt/homebrew`. It requires the retained sources, pinned index and scans for
+the layouts being exported. Run the export with Metal access.
+
+```sh
+make ocr-native
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py genkai
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py genkai {556..567} 632 --preview
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py jirin
+```
+
+The [build exporter](../scripts/export_native_ocr.py) verifies the source
+inputs and converts ONNX weights, calibration, character classes, layouts
+and display headings once. It stores no model predictions. Run
+`make ocr-export && make ocr-native` after changing source objects, model
+files, layout inputs or index data. The executable verifies the exported
+manifest against its compiled digest, checks the selected weights and layout,
+and verifies the original JPEG on every run. It uses the exported snapshot
+until rebuilt. Keep `.runtime/ocr-native/` beside `.runtime/kojimaru-ocr`.
+This includes the native MLX library and Metal shaders. No Python interpreter
+or Lispect compiler runs during recognition.
+
+Lispect compiles the [crop arithmetic and retry rules](../scripts/native_ocr/recognize.lisp),
+[encoder schedule](../scripts/ocr_inference.lisp) and
+[line priorities](../scripts/ocr_check.lisp). The native C++ bridge handles
+JPEG and JSON I/O, MLX tensor operations, Unicode text and orchestration.
+The Python tools remain available for CPU Lite, the original NDLOCR CLI,
+fusion with `--combined`, custom layout revisions, training, HTML review,
+immutable receipt storage and reference evaluation.
+
+### Native performance and output checks
+
+The [paired benchmark](evidence/ndlocr-native.json) compared fresh model
+output, source fields, offsets, crops and both v3 readings. All 57,063 rows
+matched. The timers below exclude model setup. The native timer includes
+layout loading and JPEG verification. The Python timer starts after layout
+and source validation. Both include fresh image decoding and all retries.
+JPEG pipelining was disabled.
+
+| Sample | Identical rows | Python median | Native median |
+| --- | ---: | ---: | ---: |
+| 146 Genkai evaluation spreads | 52,401 | 204.7 ms | 206.5 ms |
+| 13 Genkai previews | 4,009 | 206.0 ms | 221.6 ms |
+| Two Jirin spreads | 653 | 203.1 ms | 205.2 ms |
+
+The benefit was in single-spread command latency. Over eight process launches
+on Genkai 354, 401, 421 and 499, the median fell from 614.8 ms to 278.1 ms
+(2.21×). This includes startup and output. The native command uses prepared
+weights and layouts and returns JSON to stdout. The Python command loads
+ONNX weights, prepares the layout and checks the existing immutable JSON
+after recognition. Neither uses saved predictions as model inputs. The
+launch benchmark requires those four existing Metal v3 receipts.
+
+```sh
+.runtime/lite-env/bin/python scripts/benchmark_native_ocr.py genkai --launch
+```
+
 ## Fresh OCR on Metal
 
 On Apple silicon, install the Lite environment below, then add the Metal dependencies and run the following commands from a session with GPU access.
@@ -62,6 +294,43 @@ Metal v3 starts crops shorter than five times their width with a ten-position de
 | Edits per pass, 29,485 reference characters | 2,665 | 1,310 |
 
 The median improvement was modest and varied with load. The v3 mean was slower in the 13-spread batch comparison. The two complete v3 evaluation passes had median intervals of 197 and 353 ms per spread. Both returned the same error counts. The v2 full pass measured 382 ms. Use the paired results for comparisons and the complete runs for accuracy.
+
+### Lispect scheduling for fresh Metal inference
+
+Build the optional library from the repository root using Lispect 0.7,
+Clang and Z3. The Metal reader automatically uses it on subsequent inference
+runs, including read-ahead. Without the library the original schedule remains
+available. Run the comparison from a GPU-enabled session with local scans.
+
+```sh
+make ocr-inference
+.runtime/lite-env/bin/python scripts/benchmark_fresh_ocr.py metal --compare-lispect
+```
+
+The [Lispect scheduler](../scripts/ocr_inference.lisp) splits the encoder
+work into small contiguous groups. MLX submits each group asynchronously
+and rejoins its features in crop order before the original decoder runs.
+Only slice boundaries are cached. The proof checks that each step advances,
+stays within the batch and handles at most 2,304 image patches. The proof
+does not cover floating-point results. The benchmark checks both original
+and corrected predictions, coordinates and offsets on every run.
+
+The [paired run on this Mac](evidence/ndlocr-lispect.json) covered all
+146 evaluation spreads. Each schedule read every JPEG independently,
+alternating which ran first. Timings include image decoding, all crops,
+GPU completion, retries and row construction. They exclude model loading,
+source validation, reference scoring and file writes. JPEG pipelining was off.
+
+| Fresh Genkai Metal v3 | Original | Lispect |
+| --- | ---: | ---: |
+| Median per spread | 271.7 ms | 231.1 ms |
+| Total recognition time | 40.09 s | 33.90 s |
+| Edits against 331,479 AI reference characters | 15,055 | 15,055 |
+
+All 52,401 rows matched exactly. Total throughput improved by 1.18×.
+The 500× target for this baseline would require 0.54 ms per spread.
+The review session timings below measure a separate operation on existing
+readings.
 
 ### Previous Metal v2 workflow
 
@@ -236,6 +505,76 @@ The recognizers receive only image regions. For the original CLI and CPU Lite co
 
 After recognition, the review script matches the stored AI transcriptions in `config/extraction/*-section.json` to complete OCR regions. It excludes held entries and partial regions. It preserves Unicode letters, numbers and 〓, ignoring whitespace, punctuation and editorial delimiters. The character error rate is the sum of per-entry Levenshtein distances divided by total reference characters. Different historical glyphs still count as differences. These are development comparisons with AI readings, without independent human verification.
 
+## Checking Genkai OCR with Lispect
+
+Build the native checker once from the repository root with Lispect 0.7,
+Clang and Z3 on the path. These commands use an existing Metal preview.
+They work without GPU access and leave the published text and receipts intact.
+
+```sh
+make ocr-check
+.venv/bin/python scripts/genkai_review_tiers.py 556 --preview --metal --check
+.runtime/lite-env/bin/python scripts/genkai_review_tiers.py 556 --preview --metal --combined --session
+```
+
+In the session, enter `check` for the ranked list, `check 2` for one tier,
+`2` for the original tier sheet, or `all` for every tier. The session keeps
+one snapshot in memory. Enter `reload` after changing a scan, layout, revision,
+or prediction to revalidate the inputs and discard the previous snapshot.
+Enter `quit` to exit. Use `--lite` for a CPU preview or omit `--preview` for
+inspected layouts. Ordinary tier sheets require no Lispect build.
+
+Each flag shows the tier, offset in the ordered NDL text, provider box IDs,
+scan rectangle, and both readings. With `--combined`, the existing fusion
+suggestion appears alongside them. The checker compares the independent
+readings even if fusion chose the provider text. Inspect the original scan
+before accepting any suggestion.
+
+| Priority | Meaning |
+| --- | --- |
+| missing | No independent reading for this box |
+| blank | The second reading lost all scored characters |
+| gap | Either reading contains 〓 or �, even when both agree |
+| major | Levenshtein distance is at least 25% of the longer scored reading |
+| text | Smaller changes to letters or numbers |
+| marks | Only unscored characters differ |
+| agree | Identical text without a gap, counted in the summary only |
+
+The first applicable rule wins. The [Lispect function](../scripts/ocr_check.lisp)
+classifies 16 lines per batch. Its proof checks that each result stays within
+its four bits and that the agreement code cannot hide a reported change,
+missing reading, edit or gap. Python prepares the Unicode strings, edit
+distances and input buffers. The proof does not cover those steps or certify
+transcription accuracy.
+
+### Measured review performance
+
+On this Mac, the median over scans 556–562 with `--preview --metal --combined`
+fell from 525.7 ms to 184.4 ms per standalone sheet (2.85×). The new command
+checks the full NINJAL file digest and parses just the selected headings for
+the pinned edition. All 559 spreads returned the same headings in the same
+order as the full parser.
+
+A session took 171.1 ms to return its first sheet. Repeating `all` took
+0.084 ms, about 6,200× faster than restarting the previous command. The
+first `check` after that sheet took 1.45 ms and repeat checks took 0.061 ms.
+These are medians of 50 round trips per spread over pipes. Repeat checks
+reuse the validated snapshot and edit distances, then rerun the native
+classifier. Startup, input validation and fresh image recognition receive
+no such speedup. The benchmark checks the original sheets byte for byte.
+
+On registered scans 541–555, 430 of 433 entries whose highest priority was
+missing, blank or gap differed from the saved AI transcription. Two of the
+seven entries with complete OCR agreement also differed. The comparison
+covered 855 complete entries and excluded 28 holds. These references are
+AI readings and may contain errors.
+
+```sh
+git show fcf6d7f:scripts/genkai_review_tiers.py > .runtime/tiers-original.py
+.runtime/lite-env/bin/python scripts/benchmark_ocr_check.py --baseline .runtime/tiers-original.py {556..562}
+.runtime/lite-env/bin/python scripts/benchmark_ocr_check.py --audit {541..555}
+```
+
 ## Preparing upcoming Genkai spreads
 
 Use Metal for Genkai read-ahead on this Mac. The [verified batch](evidence/genkai-metal-read-ahead.json) covers 70–97 and 505–632, with 54,383 lines across 156 scans. Spreads 505–540 use the original Metal reader. The other 120 use v2. The final scan has one printed leaf, with text only in the first two tiers. The blank tier exception requires the exact image, OCR and region sets on 632.
@@ -247,6 +586,30 @@ Use Metal for Genkai read-ahead on this Mac. The [verified batch](evidence/genka
 ```
 
 Read-ahead preserves CPU previews and stores Metal results separately in `data/processed/ndlocr/ahead-metal/992954`. Rerunning validates completed rows against the matching decoder, weights, calibration and crop geometry before skipping them. Missing rows require a GPU. The comparison maps the readings back by provider box ID even after the reading order changes. Direct `ndlocr.py --engine metal` runs still perform fresh recognition.
+
+For a fresh read-ahead benchmark, supply a new output directory instead of the
+default receipts. Repeat in a new process with a different new directory for
+each timed run:
+
+```sh
+work=$(mktemp -d)
+/usr/bin/time -p .runtime/lite-env/bin/python scripts/genkai_read_ahead.py \
+  556 567 --engine metal --fresh-output "$work/result"
+```
+
+This runs recognition from the original local images and does not read previous
+OCR results. It does not flush the macOS filesystem cache. Compare output
+JSON byte-for-byte and use matched page ranges when reporting performance.
+
+For Genkai Metal read-ahead, squat crops can take a shorter initial decoding
+pass. A crop is accepted on that pass only when both the greedy prefix and
+the refined output reach end-of-sequence. The remaining crops run the normal
+decoder and long-line retries; the crop order, model weights and calibration
+do not change. On all-new runs, source-receipt checks overlap model startup,
+but the checks must finish before any result is written.
+The decoder may queue one following Metal batch while the previous batch
+returns its tokens. This keeps the queue bounded and does not reorder
+the recognized crop results.
 
 On scans 401, 499 and 500 the measured median recognition time was 2.357 seconds on CPU, 0.237 seconds on Metal and 0.364 seconds on Metal v2. Against 6,028 AI-transcribed characters the corresponding edit counts were 654, 534 and 514. These timings cover recognition only. Image review, dictionary extraction and PostgreSQL publication are separate steps.
 

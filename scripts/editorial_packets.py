@@ -14,6 +14,7 @@ PRIORITY = {
 
 
 def rows(path):
+    decode = json.JSONDecoder().decode
     with path.open() as stream:
         for line in stream:
-            yield json.loads(line)
+            yield decode(line)
