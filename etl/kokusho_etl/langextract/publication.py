@@ -213,7 +213,7 @@ def ocr_intersects(detail, record, page_texts, pid):
     return False
 
 
-def write_publication(conn, items, snapshot):
+def write_publication(conn, items, snapshot, *, supplement_fields=False):
     """Atomically publish details/search/forms/examples, retaining prior context."""
     conn.execute('CREATE TEMP TABLE lx_public(id bigint,detail jsonb,forms text[],search_text text,summary text,lookup_forms jsonb,replace_summary boolean) ON COMMIT DROP')
     with conn.cursor().copy('COPY lx_public FROM STDIN') as copy:
@@ -265,16 +265,22 @@ def write_publication(conn, items, snapshot):
         conn.execute('''UPDATE published.entry_documents d SET headword=s.detail->>'headword',
           part_of_speech=s.detail->>'part_of_speech',search_text=s.search_text
           FROM lx_public s WHERE d.lexeme_id=s.id AND s.id=%s''',(int(detail['id']),))
-    conn.execute('''INSERT INTO published.entry_documents(lexeme_id,headword,reading,part_of_speech,forms,summary,search_text,sort_key,source_count)
+    # For checked field supplements, keep the search metadata and text in
+    # the same tuple update. Other importers retain existing editorial fields.
+    metadata = ('''reading=EXCLUDED.reading, part_of_speech=EXCLUDED.part_of_speech,
+                   sort_key=EXCLUDED.sort_key,''' if supplement_fields else '')
+    documents = conn.execute(f'''INSERT INTO published.entry_documents(lexeme_id,headword,reading,part_of_speech,forms,summary,search_text,sort_key,source_count)
       SELECT id,detail->>'headword',detail->>'reading',detail->>'part_of_speech',forms,summary,search_text,
       coalesce(detail->>'reading',detail->>'headword'),1 FROM lx_public
-      ON CONFLICT(lexeme_id) DO UPDATE SET forms=EXCLUDED.forms,
+      ON CONFLICT(lexeme_id) DO UPDATE SET forms=EXCLUDED.forms, {metadata}
       summary=CASE WHEN (SELECT s.replace_summary FROM lx_public s WHERE s.id=EXCLUDED.lexeme_id)
         THEN EXCLUDED.summary ELSE published.entry_documents.summary END,
       search_text=CASE WHEN (SELECT s.detail->'machine_extraction'->'image_correction' ?| array['misbinding','joined']
         FROM lx_public s WHERE s.id=EXCLUDED.lexeme_id) THEN EXCLUDED.search_text
         WHEN position(EXCLUDED.search_text in published.entry_documents.search_text)>0
         THEN published.entry_documents.search_text ELSE published.entry_documents.search_text||E'\n'||EXCLUDED.search_text END''')
+    if supplement_fields and documents.rowcount != len(items):
+        raise ValueError('Field supplements were not all indexed')
     conn.execute('INSERT INTO published.entry_details SELECT id,detail FROM lx_public ON CONFLICT(lexeme_id) DO UPDATE SET detail=EXCLUDED.detail')
     conn.execute('''INSERT INTO published.lookup_forms(lexeme_id,surface,match_key,form_type,conjugation,provenance)
       SELECT id,f->>'text',published.word_key(f->>'text'),f->>'type',f->>'conjugation',

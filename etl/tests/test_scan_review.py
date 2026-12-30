@@ -229,6 +229,59 @@ class ScanCleanupTests(TestCase):
                   patch('builtins.print')):
                 cleanup.restore_originals([folder / '1.jpg'])
             self.assertEqual((folder / '1.jpg').read_bytes(), bodies[urls[1]])
+            with (patch.object(cleanup, 'ROOT', root), patch.object(cleanup, 'scan_client') as remote,
+                  patch('builtins.print') as reported):
+                cleanup.restore_originals([folder / '1.jpg', folder / '1.jpg'])
+                reported.assert_called_once_with((folder / '1.jpg').relative_to(root), flush=True)
+                with self.assertRaisesRegex(ValueError, 'Cached scan differs from its receipt'):
+                    cleanup.restore_originals([folder / '7.jpg'])
+                remote.assert_not_called()
+                self.assertEqual((folder / '7.jpg').read_bytes(), b'XXXXXX')
+
+            previous = root / 'previous-review'
+            previous.mkdir()
+            (previous / 'copy.jpg').write_bytes(bodies[urls[1]])
+            approval = previous / 'approved.json'
+            approval.write_text(json.dumps({'images':[{'file':'copy.jpg', 'sha256':receipts[1]['sha256']}]}))
+            (folder / '1.jpg').unlink()
+            with (patch.object(cleanup, 'ROOT', root), patch.object(cleanup, 'scan_client') as remote,
+                  patch('builtins.print')):
+                cleanup.restore_originals([folder / '1.jpg'], [approval])
+                remote.assert_not_called()
+            self.assertEqual((folder / '1.jpg').read_bytes(), bodies[urls[1]])
+
+            digest = receipts[1]['sha256']
+            archive = root / 'blobs'
+            original = archive / digest[:2] / digest
+            original.parent.mkdir(parents=True)
+            original.write_bytes(bodies[urls[1]])
+            (previous / 'copy.jpg').write_bytes(bodies[urls[4]])
+            (folder / '1.jpg').unlink()
+            with (patch.object(cleanup, 'ROOT', root), patch.object(cleanup, 'scan_client') as remote,
+                  patch('builtins.print')):
+                cleanup.restore_originals([folder / '1.jpg'], [approval], [archive])
+                remote.assert_not_called()
+            self.assertEqual((folder / '1.jpg').read_bytes(), bodies[urls[1]])
+
+            from urllib.error import URLError
+
+            (folder / '1.jpg').unlink()
+            transient = Mock()
+            transient.get.side_effect = [URLError(ConnectionResetError()), (bodies[urls[1]], {})]
+            with (patch.object(cleanup, 'ROOT', root), patch.object(cleanup, 'scan_client', return_value=transient),
+                  patch('builtins.print')):
+                cleanup.restore_originals([folder / '1.jpg'])
+            self.assertEqual(transient.get.call_count, 2)
+            self.assertEqual((folder / '1.jpg').read_bytes(), bodies[urls[1]])
+
+            (folder / '1.jpg').unlink()
+            (folder / '5.jpg').unlink()
+            with (patch.object(cleanup, 'ROOT', root), patch.object(cleanup, 'scan_client', return_value=client),
+                  patch('builtins.print') as reported, self.assertRaisesRegex(OSError, 'network unavailable')):
+                cleanup.restore_originals([folder / '5.jpg', folder / '1.jpg'], blob_stores=[archive])
+            reported.assert_called_once_with((folder / '1.jpg').relative_to(root), flush=True)
+            self.assertEqual((folder / '1.jpg').read_bytes(), bodies[urls[1]])
+            self.assertFalse((folder / '5.jpg').exists())
 
 
 class VisualOCRTests(TestCase):

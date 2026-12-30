@@ -22,10 +22,55 @@ def placed_below(point, box):
     return x - 25 <= point['x'] <= x + w + 25 and -135 <= point['y'] - y <= 65
 
 
-def index_headings(publication):
+class HeadingLayout:
+    """Bucket possible marker locations without changing citation order."""
+
+    def __init__(self):
+        self.rows = 0
+        self.buckets = defaultdict(list)
+
+    def add(self, row):
+        self.rows += 1
+        for cite in row['headword_citations']:
+            if cite['source_id'] != SOURCE or not cite.get('bbox'):
+                continue
+            box = cite['bbox']
+            entry = (row['id'], row['head'], row['engine'], cite['evidence_kind'], box)
+            y = box[1]
+            for band in range(int((y-135)//200), int((y+65)//200)+1):
+                self.buckets[cite['page'],cite['canvas_id'],band].append(entry)
+
+    def nearby(self, page, canvas, point):
+        candidates = self.buckets.get((page,canvas,int(point['y']//200)), ())
+        return {key:(head,engine,kind) for key,head,engine,kind,box in candidates
+                if placed_below(point,box)}
+
+
+def index_headings(publication, *, layout=None):
     indexed = defaultdict(list)
     by_mark = defaultdict(list)
     for row in map(json.loads, publication.splitlines()):
+        if layout is not None:
+            layout.add(row)
+        for attestation in row.get('attestation_reviews', []):
+            point = attestation.get('marker_point')
+            cite = attestation.get('marker_citation')
+            if (not point or not cite or cite not in row['headword_citations']
+                    or cite['source_id'] != SOURCE
+                    or cite['page'] != attestation['page'] or not cite.get('bbox')):
+                continue
+            if cite['quote'] != row['head']:
+                # A continuation mark can point to a later segment of a
+                # reviewed heading. Pin the entire ordered citation chain.
+                heading = attestation.get('heading_citations')
+                if (heading != row['headword_citations']
+                        or ''.join(part['quote'] for part in heading) != row['head']):
+                    continue
+            x, y = point
+            page = cite['page']
+            marker_key = f'kagakushu:{SOURCE}_{page}:red:{x}:{y}'
+            by_mark[marker_key, page, cite['canvas_id']].append(
+                (row, cite['bbox'], attestation['image_sha256']))
         if row['engine'] != 'editorial-registration':
             continue
         images = {r['page']: r['image_sha256'] for r in row.get('attestation_reviews', [])}

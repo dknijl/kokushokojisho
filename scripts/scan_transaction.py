@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from kokusho_etl.storage import canonical, digest, load_json
+from kokusho_etl.storage import digest, load_json
 from scripts import stage_editorial_registration as stage
 from scripts.check_editorial_registration_http import check
 
@@ -52,6 +52,29 @@ def changed_lines(prior, plan, batch):
     return b''.join(delta)
 
 
+def verify_delta(conn, changed, registered):
+    # verify_replayed_search checks api.get_entry and every canonical digest
+    # in one anonymous SELECT. Reuse those same details within its role scope.
+    def capture(connection, details):
+        nonlocal checks
+
+        def call(method, **params):
+            if method == 'get_entry' and params['entry_id'] in details:
+                return details[params['entry_id']]
+            return anonymous(connection, method, **params)
+
+        release = dict(plan_sha256=digest(changed), registered=registered)
+        checks = check(call, changed, release, workers=1)
+        if checks['failures'] or checks['found_entries'] != len(registered):
+            raise ValueError(f"Anonymous search failed: {checks['failures'][:4]}")
+
+    checks = None
+    stage.verify_replayed_search(conn, registered, capture=capture)
+    if checks is None:
+        raise ValueError('Missing anonymous verification')
+    return checks
+
+
 def process(plan, prior, receipt, batch, *, apply_sha=None):
     sha = digest(plan)
     if apply_sha is not None and apply_sha != sha:
@@ -76,20 +99,7 @@ def process(plan, prior, receipt, batch, *, apply_sha=None):
             del plan
             verify_scope(report, receipt, batch)
             written = perf_counter()
-            stage.verify_replayed_search(conn, report['registered'])
-            conn.execute('SET LOCAL ROLE kokusho_anon')
-            def call(method, **params):
-                return anonymous(conn, method, **params)
-            # Only additive decisions can reach this path. Retained records
-            # were already compared to the stored base release in verify_scope.
-            checks = check(call, changed, dict(plan_sha256=digest(changed), registered=report['registered']), workers=1)
-            if checks['failures'] or checks['found_entries'] != len(report['registered']):
-                raise ValueError(f"Anonymous search failed: {checks['failures'][:4]}")
-            for row in report['registered']:
-                detail = call('get_entry', entry_id=row['id'])
-                if digest(canonical(detail)) != row['detail_sha256']:
-                    raise ValueError(f"Incorrect anonymous detail: {row['id']}")
-            conn.execute('RESET ROLE')
+            checks = verify_delta(conn, changed, report['registered'])
         elapsed = perf_counter() - start
         if apply_sha is None and conn.execute(
                 'SELECT 1 FROM published.provisional_releases WHERE source_id=%s',

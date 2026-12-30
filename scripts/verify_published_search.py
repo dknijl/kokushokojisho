@@ -12,6 +12,19 @@ from kokusho_etl.storage import digest
 
 
 KAGAKUSHU_SOURCE = '2538644'
+SETSUYO_SOURCE = '3439535'
+IROHA_SOURCES = {'3438233','3438234','3438235'}
+DAINIHON_SOURCES = {'1870620', '1870644', '1870670', '1870700', '1870727'}
+
+
+def use_generic_plan(sources, *, single_character_lookup=False):
+    # These editions have very short readings. A custom plan for a single
+    # kana can spend seconds scanning entries while the writer lock is held.
+    return bool(sources) and (
+        sources <= {KAGAKUSHU_SOURCE, SETSUYO_SOURCE}
+        or sources <= IROHA_SOURCES
+        or (sources <= DAINIHON_SOURCES and single_character_lookup)
+    )
 
 
 def json_argument(value):
@@ -49,9 +62,9 @@ def verification_query(entries):
     for serial, search in enumerate(searches, 1):
         search['serial'] = serial
 
-    # Generic plans avoid costly parameter-specific plans for this edition's
-    # short headings and senses. Mixed and other source batches keep auto.
-    plan = 'SET LOCAL plan_cache_mode = force_generic_plan;\n' if sources == {KAGAKUSHU_SOURCE} else ''
+    single_character_lookup = any(s['sense_id'] is None and len(s['term'].strip()) == 1 for s in searches)
+    plan = 'SET LOCAL plan_cache_mode = force_generic_plan;\n' if use_generic_plan(
+        sources, single_character_lookup=single_character_lookup) else ''
     query = f'''BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 {plan}SET LOCAL ROLE kokusho_anon;
 WITH RECURSIVE items AS (
@@ -59,58 +72,55 @@ WITH RECURSIVE items AS (
 ), wanted AS (
   SELECT * FROM jsonb_to_recordset({json_argument(searches)})
     AS w(id text, source_id text, term text, sense_id text, serial integer)
-), first_terms AS (
-  SELECT DISTINCT source_id, term, sense_id IS NOT NULL AS is_sense FROM wanted
-), first_hits AS MATERIALIZED (
-  SELECT t.*, a.ids, a.sense_ids, a.hits
-    FROM first_terms t
-   CROSS JOIN LATERAL (
-     SELECT array_agg(h.id) AS ids, array_agg(h.sense_id) AS sense_ids, count(*) AS hits
-     FROM (
-       SELECT e.id, NULL::text AS sense_id
-         FROM api.search_entries(t.term, 'literal', 12, 0, ARRAY[t.source_id]) e
-        WHERE NOT t.is_sense
-       UNION ALL
-       SELECT s.id, s.sense_id
-         FROM api.search_senses(t.term, false, 12, 0, ARRAY[t.source_id]) s
-        WHERE t.is_sense
-     ) h
-   ) a
 ), search_pages AS (
-  SELECT w.*, 0 AS page_offset,
-         EXISTS (SELECT 1 FROM unnest(h.ids, h.sense_ids) AS p(id,sense_id)
-                 WHERE p.id = w.id AND p.sense_id IS NOT DISTINCT FROM w.sense_id) AS found,
-         h.hits, 1 AS step
-    FROM wanted w JOIN first_hits h ON h.source_id = w.source_id AND h.term = w.term
-                                 AND h.is_sense = (w.sense_id IS NOT NULL)
+  SELECT source_id, term, sense_id IS NOT NULL AS is_sense,
+         -1 AS page_offset, true AS has_next,
+         jsonb_agg(jsonb_build_object('serial', serial, 'id', id, 'sense_id', sense_id)) AS pending,
+         NULL::integer[] AS found
+    FROM wanted GROUP BY source_id, term, sense_id IS NOT NULL
   UNION ALL
-  SELECT p.id, p.source_id, p.term, p.sense_id, p.serial, probe.page_offset,
-         coalesce(a.found, false), a.hits, least(p.step + 1, 2)
+  SELECT p.source_id, p.term, p.is_sense, probe.page_offset,
+         a.hits > probe.page_size AND probe.page_offset < 5000, matches.pending, matches.found
     FROM search_pages p
-    -- The API returns page_size+1 rows. Include the lookahead in the match
-    -- and advance past it, so a broader search does not repeat checked rows.
+    -- All target IDs for the same query share each API page. The extra API
+    -- lookahead row counts as examined and as evidence that more may follow.
     CROSS JOIN LATERAL (
-      SELECT least(p.page_offset + CASE WHEN p.step < 2 THEN 13 ELSE 101 END, 5000) AS page_offset,
-             100 AS page_size
+      SELECT CASE p.page_offset WHEN -1 THEN 0 WHEN 0 THEN 13
+                               ELSE least(p.page_offset + 101, 5000) END AS page_offset,
+             CASE WHEN p.page_offset = -1 THEN 12 ELSE 100 END AS page_size
     ) probe
     CROSS JOIN LATERAL (
-      SELECT bool_or(h.id = p.id AND h.sense_id IS NOT DISTINCT FROM p.sense_id) AS found,
+      SELECT array_agg(h.id) AS ids, array_agg(h.sense_id) AS sense_ids,
              count(*) AS hits
         FROM (
           SELECT e.id, NULL::text AS sense_id
             FROM api.search_entries(p.term, 'literal', probe.page_size, probe.page_offset, ARRAY[p.source_id]) e
-           WHERE p.sense_id IS NULL
+           WHERE NOT p.is_sense
           UNION ALL
           SELECT s.id, s.sense_id
             FROM api.search_senses(p.term, false, probe.page_size, probe.page_offset, ARRAY[p.source_id]) s
-           WHERE p.sense_id IS NOT NULL
+           WHERE p.is_sense
         ) h
     ) a
-   WHERE NOT p.found AND p.page_offset < 5000
-     AND p.hits > CASE WHEN p.step < 2 THEN 12 ELSE 100 END
+    CROSS JOIN LATERAL (
+      SELECT array_agg(serial) FILTER (WHERE found) AS found,
+             jsonb_agg(target) FILTER (WHERE NOT found) AS pending
+        FROM (
+          SELECT to_jsonb(w) AS target, w.serial, EXISTS (
+            SELECT 1 FROM unnest(a.ids, a.sense_ids) AS h(id, sense_id)
+             WHERE h.id = w.id AND h.sense_id IS NOT DISTINCT FROM w.sense_id
+          ) AS found
+          FROM jsonb_to_recordset(p.pending) AS w(serial integer, id text, sense_id text)
+        ) targets
+    ) matches
+   WHERE p.pending IS NOT NULL AND p.has_next
 ), matched AS (
-  SELECT serial, bool_or(found) AS found, max(page_offset) AS last_offset
-    FROM search_pages GROUP BY serial
+  SELECT serial, true AS found, page_offset AS last_offset
+    FROM search_pages CROSS JOIN LATERAL unnest(found) AS t(serial)
+  UNION ALL
+  SELECT serial, false, page_offset
+    FROM search_pages CROSS JOIN LATERAL jsonb_to_recordset(pending) AS t(serial integer)
+   WHERE NOT has_next
 )
 SELECT jsonb_build_object(
   'role', current_user,
@@ -123,8 +133,10 @@ ROLLBACK;
     return query, searches
 
 
-def verify(paths):
+def verify(paths, *, per_receipt=False):
+    """Validate the union once and optionally report each receipt separately."""
     entries = {}
+    members = {}
     fingerprints = {}
     for path in paths:
         signed = path.read_bytes()
@@ -134,6 +146,8 @@ def verify(paths):
                 or not details or len(details) != receipt['entries']):
             raise ValueError(f'Expected a complete anonymous verification receipt: {path}')
         fingerprints[str(path)] = digest(signed)
+        if per_receipt:
+            members[str(path)] = {row['entry']['id'] for row in details}
         for row in details:
             entry = row['entry']
             reference = (row['source_id'], entry)
@@ -158,11 +172,19 @@ def verify(paths):
     for search in expected:
         if not searches.get(search['serial'], {}).get('found'):
             raise ValueError(f'Published search differs: {search["id"]} {search["term"]!r}')
-    return dict(status='passed', role=actual['role'], exact_details=len(details),
-                verified_ids=sorted(details), searches=len(searches),
-                bounded_sense_queries=sum(search.get('bounded', False) for search in expected),
-                paged_searches=sum(row['last_offset'] > 0 for row in searches.values()),
-                receipt_sha256=fingerprints, seconds=perf_counter()-started)
+    elapsed = perf_counter()-started
+
+    def report(ids, hashes):
+        probes = [q for q in expected if q['id'] in ids]
+        return dict(status='passed', role=actual['role'], exact_details=len(ids),
+                    verified_ids=sorted(ids), searches=len(probes),
+                    bounded_sense_queries=sum(q.get('bounded', False) for q in probes),
+                    paged_searches=sum(searches[q['serial']]['last_offset'] > 0 for q in probes),
+                    receipt_sha256=hashes, seconds=elapsed)
+
+    if per_receipt:
+        return {path: report(ids, {path:fingerprints[path]}) for path, ids in members.items()}
+    return report(entries.keys(), fingerprints)
 
 
 def main():

@@ -12,6 +12,8 @@ scripts/prepare-genkai-proofs "$profile" "$out"
 
 ローカルの PostgreSQL から未登録索引と公開引用を読み取り専用の同一トランザクションで取得する。索引と校正ファイルの両方の範囲を調べ、旧IDを共有する項目を一つの群にまとめる。旧語義が複数ある場合、全語義の引用が同一のときだけ一組として扱う。現代語訳、用例、活用形、校訂済み語義のある旧項目は通常の分割対象から外す。
 
+画像転写の引用を原OCRとの重複判定に使うのは、引用に原OCRの文字範囲が記録されている場合に限る。転写本文内の文字位置は重複判定から除き、原画像と公開出典は登録前に確認する。
+
 - `queue/routes.jsonl` に全項目の判定、旧ID、割り当てた引用領域を保存する。複数の旧ID、引用の欠落や重複、証跡不一致は群ごとに保留する。
 - `queue/group-live.json` と `queue/profile.jsonl` は分割候補の選別に使う。群内の全キーを一緒に確認する。独立項目は `independent` で抽出できる。
 - `sheets/ページ番号/` の画像と packets.json の同じ番号を照合する。各カードの draft_text は既存の校訂案で、要約を含む。body_differences の各要素は OCR 本文中の開始・終了位置、原OCR、校訂案の順。終了位置は含まない。
@@ -38,3 +40,11 @@ scripts/prepare-genkai-proofs "$profile" "$out"
 | 同一ページの画像ハッシュ計算を共有 | 1981.98 | 348.86 |
 | 画像検証を4並列化 | 361.85 | 98.06 |
 | 校正用ファイル一式の生成と一致確認 | 3139.91 | 784.74 |
+
+## 複数の旧項目にまたがる引用の一括登録
+
+一つの旧OCR項目に複数の別見出しの引用が混入している場合は、原画像で確認した帰属先ごとに旧引用を記録する。登録時は参照先の項目を先に組み立て、旧引用の全範囲が各項目または欄外記録に一度ずつ割り当てられることを確認する。関係する旧項目と公開語義を同じ取引で更新する。
+
+208コマでは、絎・草枯・臭木・剉碓・楔の5項を本登録し、旧4行の引用27範囲を照合した。旧ID4件の転送と、匿名検索24件を別接続で確認した。 [旧引用の帰属と原OCR照合](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/genkai-208-connected-1712/archive-verification.json) [公開検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/genkai-208-connected-1712/verified.json)
+
+76・426・504コマは、旧4項の引用を原画で7見出しに配分し、一度の取引で本登録した。504コマの「被告」の先行OCR行に含まれていた傍訓「カニカク」は、字の位置から隣の「牽（ひこじろふ）」に結び付けた。旧4IDの転送と新7項の匿名検索31件を確認した。 [登録と公開検索](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1833/genkai-connected/verified.json)

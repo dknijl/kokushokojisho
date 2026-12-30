@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from bisect import bisect_left
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
@@ -10,6 +11,10 @@ import json
 
 from PIL import Image, ImageDraw
 from kokusho_etl.langextract.corpus import load_profile, source_pages
+from scripts.editorial_jpeg import decode_region
+
+SCAN_DIR = Path('data/processed/genkai-992954')
+
 
 def reading_bands(rects, size, split):
     if not split:
@@ -83,9 +88,9 @@ def make_batch(rank, output, split, workers, resume=False):
             result = make_page_packets(target, page, folder, split)
             return dict(result=result, page=number)
         recipe = crop_recipe(target, page, split)
-        image = Path('data/processed/genkai-992954') / f'{number}.jpg'
-        image_hash = sha256(image.read_bytes()).hexdigest()
-        sidecar_hash = sha256(image.with_suffix('.iiif.json').read_bytes()).hexdigest()
+        source = read_scan(number)
+        _, image_hash, sidecar = source
+        sidecar_hash = sha256(sidecar).hexdigest()
         witness = cache.get(str(number))
         if (witness and (witness['recipe'], witness['image'], witness['sidecar'])
                 == (recipe, image_hash, sidecar_hash)):
@@ -94,7 +99,7 @@ def make_batch(rank, output, split, workers, resume=False):
                     return dict(witness, reused=True)
             except FileNotFoundError:
                 pass
-        result = make_page_packets(target, page, folder, split)
+        result = make_page_packets(target, page, folder, split, source=source)
         return dict(page=number, result=result, recipe=recipe, image=image_hash,
                     sidecar=sidecar_hash, files=sheet_digests(folder, result['sheets']))
 
@@ -119,40 +124,54 @@ def nearby_boxes(bounds, lines, sorted_x):
     return sorted(found)
 
 
-def make_page_packets(target, page, output, split):
+def read_scan(number):
+    path = SCAN_DIR / f'{number}.jpg'
+    raw = path.read_bytes()
+    return raw, sha256(raw).hexdigest(), path.with_suffix('.iiif.json').read_bytes()
+
+
+def make_page_packets(target, page, output, split, *, source=None):
     number = target['page']
     assert page['page'] == number
     lines = page['line_regions']
     by_range = {(a,b):i for i,(a,b,*_) in enumerate(lines)}
     sorted_x = tuple(zip(*sorted((line[2], i) for i, line in enumerate(lines))))
     raw = page['raw_text']
-    path = Path('data/processed/genkai-992954') / f'{number}.jpg'
-    image_hash = sha256(path.read_bytes()).hexdigest()
-    sidecar = json.loads(path.with_suffix('.iiif.json').read_bytes())
-    assert (image_hash,page['iiif_canvas_id'],page['input_sha256']) == (
-        sidecar['sha256'],sidecar['canvas'],sidecar['ocr_sha256'])
+    encoded, image_hash, metadata = source or read_scan(number)
+    sidecar = json.loads(metadata)
+    if (image_hash, page['iiif_canvas_id'], page['input_sha256']) != (
+            sidecar['sha256'], sidecar['canvas'], sidecar['ocr_sha256']):
+        raise ValueError(f'Original image or OCR changed for page {number}')
     output.mkdir(parents=True,exist_ok=True)
     records = []
     tiles = {}
-    with Image.open(path) as scan:
-        for slot,row in enumerate(target['items'],1):
+    with Image.open(BytesIO(encoded)) as original:
+        # Determine the union before decoding. Use exactly the same rectangles
+        # for cropping, preserving full-page coordinates in the review record.
+        crops_by_slot = []
+        for row in target['items']:
             cited = set()
-            rects=[]
             for cite in row['citations']:
                 a,b=cite['start'],cite['end']
                 assert (cite['page'],cite['canvas_id'],cite['quote']) == (number,sidecar['canvas'],raw[a:b])
                 box=by_range[a,b]
                 assert list(lines[box][2:])==cite['xyxy']
                 cited.add(box)
-                rects.append(cite['xyxy'])
-            groups = reading_bands(rects, scan.size, split)
-            bounds = tuple(crop_bounds(group, scan.size) for group in groups)
+            rects = [cite['xyxy'] for cite in row['citations']]
+            groups = reading_bands(rects, original.size, split)
+            bounds = tuple(crop_bounds(group, original.size) for group in groups)
             for crop_box, group in zip(bounds, groups, strict=True):
                 assert all(crop_box[0]<=l<r<=crop_box[2] and crop_box[1]<=t<b<=crop_box[3] for l,t,r,b in group)
+            crops_by_slot.append((bounds, cited))
+        rectangles = [box for bounds, _ in crops_by_slot for box in bounds]
+        region = decode_region(encoded, original.size, rectangles) if rectangles and original.mode == 'RGB' else None
+        scan, dx, dy = region or (original, 0, 0)
+        for slot,row in enumerate(target['items'],1):
+            bounds, cited = crops_by_slot[slot - 1]
             if bounds not in tiles:
                 crops = []
-                for crop_box in bounds:
-                    with scan.crop(crop_box).convert('RGB') as crop:
+                for l, t, r, b in bounds:
+                    with scan.crop((l-dx, t-dy, r-dx, b-dy)).convert('RGB') as crop:
                         pane = Image.new('RGB', (crop.width + 12, crop.height + 25), 'white')
                         pane.paste(crop, (6, 25))
                         crops.append((pane, sha256(crop.tobytes()).hexdigest()))

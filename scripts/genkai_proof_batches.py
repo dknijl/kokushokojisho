@@ -17,12 +17,15 @@ from kokusho_etl.langextract.corpus import load_profile, source_pages
 from scripts.plan_genkai_review_batches import checked_ranges, legacy_routes, simple_ranges, write_jsonl
 
 
-def snapshot(path):
+def snapshot(path, *, checksum=None):
     pending, old = {}, {}
     end = None
-    with path.open() as stream:
+    decode = json.JSONDecoder().decode
+    with path.open('rb') as stream:
         for line in stream:
-            kind, *row = json.loads(line)
+            if checksum is not None:
+                checksum.update(line)
+            kind, *row = decode(line.decode('utf-8'))
             if end is not None:
                 raise ValueError('Trailing snapshot rows')
             if kind == 'end':
@@ -251,22 +254,29 @@ def image_hashes(scans, numbers, workers):
 
 def plan(args):
     start = perf_counter()
-    pending, old = snapshot(args.snapshot)
+    checksum = sha256()
+    pending, old = snapshot(args.snapshot, checksum=checksum)
     rows = profiles(args.profile, pending)
     numbers = {v[0] for v in pending.values()} | {s['page'] for v in pending.values() for s in v[-1]}
     pages = {p['page']: p for p in source_pages(load_profile('genkai'), sorted(numbers))}
     tasks = tasks_for(pending, rows, pages)
     groups = list(legacy_routes({0: tasks}, overlaps(tasks, old)))
     routed = perf_counter()
-    read = cache(lambda name: receipt(args.receipts / name))
+    # Group by receipt to release each decoded record set before reading the next.
+    by_receipt = defaultdict(list)
+    for key, row in rows.items():
+        by_receipt[row['receipt']].append(key)
     boxes = cache(lambda n: box_index(pages[n]))
     bindings = {}
-    for k, row in rows.items():
-        if verified(row, pending[k], read):
-            n = row['page']
-            found = bind(row, pages[n], boxes(n))
-            if found:
-                bindings[k] = found
+    for keys in by_receipt.values():
+        read = cache(lambda name: receipt(args.receipts / name))
+        for k in keys:
+            row = rows[k]
+            if verified(row, pending[k], read):
+                n = row['page']
+                found = bind(row, pages[n], boxes(n))
+                if found:
+                    bindings[k] = found
     hashes = image_hashes(args.scans, (rows[k]['page'] for k in bindings), args.workers)
     bindings = {k: v for k, v in bindings.items() if hashes[rows[k]['page']] == rows[k]['image_sha256']}
     counts = Counter()
@@ -296,7 +306,7 @@ def plan(args):
     summary = dict(pending=len(pending), overlap=sum(len(g['keys']) for g in groups if g['previous']),
                    checked=len(bindings), partitions=len(partitions), suggestions=len(suggestions),
                    routes=counts, routing_seconds=routed-start, seconds=perf_counter()-start,
-                   snapshot_sha256=sha256(args.snapshot.read_bytes()).hexdigest())
+                   snapshot_sha256=checksum.hexdigest())
     (out/'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 

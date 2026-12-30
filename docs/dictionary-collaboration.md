@@ -1,5 +1,1048 @@
 # 辞書の校訂・登録の分担台帳
 
+### 09:43 JST 出典競合の検査を高速化
+
+公開DBに 057・058 の索引を並行作成。共通処理は巻とページで候補を抽出してから、原OCRの範囲と画像の座標を検査する。索引未導入の環境では従来の検査を使う。下學集の3バッチは既存19項に19語義を追補し、公開詳細19項・匿名検索52件が一致した。担当分と重複計上しない。[下學集の照合記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/kagaku-verified.json)
+
+4辞書7バッチの通常登録・追補で競合先と根拠を比較し、14条件で一致。言海100ページでの検査は2.54秒から0.37秒になり、競合7,201件が一致した。[比較記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0930/comparison.json) [広範囲の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0930/wide.log) [ETLテスト](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0930/final-tests.log)
+
+新しい出典付け替えは scripts.reassign_publication.write_reassigned_owners を使用。下學集の承認用データは scripts.supplement_facsimile_fields.save_approved_fields で原画像の検証を通してから保存する。
+
+### 09:41 JST 大日本国語辞典・言海・下學集の本登録
+
+Codexが大日本国語辞典の42項に46語義を追補。うち8項は別の公開見出しに混じった引用を原画像に従って分離した。元の8公開IDと残りの出典を保存し、匿名取得の詳細50件と検索152件を再確認。復元120コマ組の担当残りは58項。
+
+言海192コマの「聞蕩」「ききとれる」に索引語義を補った。「きく」に混じった4原OCR引用を分離し、本来の6語義・旧ID転送を確認。下學集は全公開見出し3,015項と小字の位置から302行を抽出し、原画で確定した19項の語義を追補。同じ抽出で残った212見出しをCodexが担当する。
+
+09:41:52 JSTの本番残数は大日本334語義欄、言海375項、節用集154朱点。下學集の語義空欄は2,836項で、原本に本文がない項目も含む。 [公開集計と照合記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/progress-proof.json) [大日本の匿名照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/dain-verified.json) [言海の匿名照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/genkai-verified.json) [下學集の匿名照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/kagaku-verified.json)
+
+### 09:22 JST 確定欄の本登録と匿名検索の短縮
+
+09時台のここまでに、Codexが大日本国語辞典の既存80項に99語義を追補。既存ID80件と匿名検索258件を再照合した。次便の原画120コマは取得済み証跡のSHA-256で7.214秒で復元し、146項の確認票は1.483秒で作成。追加47項を反映し、この確認票の残り99項はCodexが引き続き担当する。
+
+言海は「功」と「惡意」の索引2項に原義を追補し、「いさをし」の誤帰属を訂正。旧OCRのID4件を各索引項に転送し、惡意の異表記「悪意」と従来の現代語義の下書きを保持。匿名詳細3件と検索13件を照合した。
+
+09:22:33 JSTの本番残数は大日本376項、言海377項、節用集163朱点。Dotの節用集は公開見出し7,349項を本番で確認。
+
+大日本国語辞典の一字見出しを含む匿名検索56件の中央値は2.69秒から0.17秒。公開詳細・検索結果・到達ページが一致。ETLテスト903件のうち900件成功、3件スキップ。 [公開件数と出典](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0914/progress-proof.json) [大日本の匿名照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0914/dain-verified.json) [言海の匿名照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0914/genkai-verified.json) [検索の比較計測](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0914/bench-search.json)
+
+### 09:11 JST 大日本国語辞典と言海の本登録
+
+Codexが大日本国語辞典の120コマ組から33項・38語義を追補。内訳は先行31項と追加2項。旅團司令部は語義の原画座標を訂正、井筒は脱落した原文を補い、いずれも元の公開IDを維持。競合した鎧付は保留。この組の残り31件はCodexが担当する。
+
+言海97コマで名詞「功」に語義を補い、形容詞「いさをし」の二語義を訂正。両索引IDと検索語形を維持し、旧OCRの二つの転送を原文上の各項へ結び付けた。09:10:56 JSTの本番残数は大日本423、言海378、節用集の朱点175。 [大日本の追補](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0847/dain/publish-e.log) [出典の訂正](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0904/dain-repair/published.json) [言海の移管](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0904/genkai/published.json)
+
+### 09:00 JST 7辞書の公開件数
+
+09:00:13 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 語義付き120,609／既登録見出し121,065 | 公開語義空欄456項、うち旧保留フラグなし109項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き39,030／39,409 | 語義残379項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,456／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,319／8,498朱点 | 7,333見出し | 朱点保留179箇所 |
+| 下學集 | 3,343／3,343朱点を判定 | 3,015／全巻の目標総数は未集計 | 全巻調査で原画像優先0箇所、帰属未確定0箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+辞林の親候補は公開IDへの対応が3,213／26,478件、未対応23,265件。
+
+8時台のCodexは、大日本国語辞典の既存261項を追補・訂正し、新規0項を登録。言海は索引31項の語義を登録。辞林0項、色葉字類抄0項、節用集0項、下學集1項を本登録した。全辞書の既存項の追補・訂正は263項。
+
+Dotは大日本国語辞典の既存5項に語義を追補。本登録した新規項目は大日本国語辞典0項、言海の語義0項、辞林0項、色葉字類抄0項、節用集28項、下學集39項。既存項の追補・訂正は7項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0900.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0900.json)
+
+### 08:57 JST 大日本国語辞典147項、言海13項を本登録し下學集の全朱点を再照合
+
+大日本国語辞典は原画220コマを受領記録から復元し、147項に170語義を追補。隣接項の引用を分離した12項は旧本文と公開IDを保持した。公開語義120,609／121,065項、空欄456項。100コマ便の保留は9項。120コマ便の次の確認範囲は64項。 [100コマ便の保留](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0834/active-scope.json) [120コマ便の次の範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0847/active-scope.json)
+
+言海は「目切・目付・愛子・滅」と「無・六」など13索引の語義を本登録。旧9 IDの全文・引用・検索形を保存し、正しい索引への転送を検証した。語義付き39,030／39,409項、残379項。公開詳細172項、匿名検索540件、原OCR引用728範囲、原画だけで転写した2範囲が一致。 [本番照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0834/evidence-closeout.json)
+
+下學集はDotの最終便を含めて、本番の公開3,015項から全3,343朱点の判定を独立に再現し、朱点保留は0箇所。8時台のDotの新規39見出し・既存訂正2項の匿名照合も完了。公開詳細には読み欄空欄1,332項、語義欄空欄2,855項がある。節用集はDotの直近28新規項の匿名検索を確認した。 [下學集の全朱点照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0834/kagaku-closed/summary.json)
+
+### 08:31 JST 二便の大日本国語辞典・言海・下學集を本登録
+
+大日本国語辞典は原画120コマを既存の受領記録から復元し、99項に114語義を追補。過物・淸吏・詩的は隣接する旧項から誤引用を分離した。二便の保留21項は担当範囲に保存。公開語義120,462／121,065項、空欄603項。 [第1便の保留](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0802/active-scope.json) [第2便の保留](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0821/active-scope.json)
+
+言海は18索引に21語義を本登録。旧12 IDの全文・出典・検索形を保存して転送し、物憂と他動詞「止」は旧現代語義と活用形5件を保存した。語義付き39,017／39,409項、残392項。
+
+下學集は「啘」を新規登録。Dotの同じ時間帯の27見出しは別の公開IDとして匿名再検証した。小字・句読点の重複判定2箇所を一度だけ数え、全3,343朱点中3,329判定済み、残14箇所、公開3,003項。節用集の既存承認16項は匿名検索24件と一致。 [朱点集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0802/kagaku-closeout/summary.json) [Dotの27項](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/hourly-20261230-0900/dot-kagaku-preflight/verified.json) [節用集の再照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0802/setsuyo/already-published.json)
+
+今回の本登録・訂正123公開詳細、匿名検索399件、原OCR引用494範囲を照合。9時集計は全辞書の件数と下學集の出典を一つの本番スナップショットで取得する。 [本登録の最終証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0802/evidence-final.json) [同時取得の試験結果](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0802/hour-counts.csv)
+
+### 08:00 JST 7辞書の公開件数
+
+08:00:21 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄707項、うち旧保留フラグなし211項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,999／39,409 | 語義残410項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,456／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,291／8,498朱点 | 7,305見出し | 朱点保留207箇所 |
+| 下學集 | 3,298／3,343朱点を判定 | 2,975／全巻の目標総数は未集計 | 全巻調査で原画像優先42箇所、帰属未確定3箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+辞林の親候補は公開IDへの対応が3,213／26,478件、未対応23,265件。
+
+7時台のCodexの本登録は、大日本国語辞典0項、言海の語義14項、辞林0項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は185項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義0項、辞林0項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は54項。うち大日本国語辞典の語義追補は54項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0800.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0800.json)
+
+### 07:59 JST 大日本国語辞典の語義追補3項
+
+拡大した原画でからめる・木地鉢・劍帶の4語義を追加。大日本国語辞典は同じ担当範囲で計81項・90語義を本登録し、11項を保留した。言海4項と隣接項目の訂正を含め、公開詳細88項、匿名検索269件、出典321範囲を確認した。 [最終の本番照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0742/evidence-final.json) [保留範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0742/active-scope.json)
+
+### 07:56 JST 大日本国語辞典78項と言海4項の本登録
+
+大日本国語辞典は既存原画90コマから92候補の照合票を1.08秒で作成し、78項に86語義を追補。思廻・食逸のOCR引用が付いていた思睦・食放題の公開IDを保持し、旧全文と移した引用を保存した。担当範囲の原画境界や字形が残る14候補を保留。公開語義は120,355／121,065項、残710項。
+
+言海はかなぐる・鐵扱・風韻・笛を本登録。笛の段またぎを確認し、旧「風題」IDから風韻に転送できることを確認した。かなぐつに混入した2項の出典を分離し、残りの引用を保持。語義付き38,999／39,409項、残410項。
+
+公開詳細85項、匿名検索260件、本文引用308範囲を照合。 [本登録と検索確認](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0742/evidence.json) [確認票と座標](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0742/dain/summary.json) [保留範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0742/active-scope.json)
+
+### 07:38 JST 大日本国語辞典54項と言海6項の本登録
+
+大日本国語辞典は54項に58語義を追補。寒九雨・近所合壁・あでうの出典を隣の旧項から分離した。公開語義空欄は810項。今回担当した79件のうち25件は保留中。馬獨活・かはらふぢ・黑支度の旧OCR項は、残る引用の公開先を確認できるまで分離保留。
+
+言海は宅神・軈・芽出・幼心・をさなし・幼名を本登録。名詞「芽出」の語義が入っていた形容詞「めだし」を原画で訂正し、両項の検索形と旧IDの転送先を修正した。語義付き38,995／39,409項、残414項。
+
+下學集の「七死脈」は71・72コマにまたがる見出しを保持して、72コマに列記された七語を追補。公開詳細65項、匿名検索207件、原OCR引用453範囲、七死脈の原画2範囲を照合した。 [本登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0716/evidence.json)
+
+### 07:14 JST 大日本国語辞典・言海・下學集の原画照合
+
+大日本国語辞典は36項に41語義を追補。一日千秋・大北方・大筈者の出典3範囲を旧項から履歴付きで分離し、「書立」の改欄箇所を「目錄書。」に訂正。公開語義空欄は887項。
+
+言海の高料・密封・滅相・割前を本登録。旧公開ID2件の転送と旧詳細の保存、既存の別項からの出典7範囲の付け替えを確認。語義付き38,989／39,409項、残420項。
+
+下學集70コマの十善に、続く細字の語義を原画像から追補。旧承認に語義保留の欄がない項も、旧承認のSHA-256・既存ID・原画出典を固定して追補できるようにした。
+
+公開詳細46項、匿名検索140件、原OCR引用333範囲を照合。 [本登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0701/evidence.json)
+
+### 07:04 JST 本登録の処理時間と選考順
+
+06:56作業分の大日本国語辞典は、既存の原画像60枚を0.52秒で照合して121項の校訂票を作成。最初の2バッチは23項25語義、匿名検索69件を再確認した。担当者の集計に含める。[公開詳細と検索の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0655/verified.json)
+
+次回の接続には priority-editorial-0656/dain/local_db.py を、集計には scripts.editorial_counts.sense_counts_sql を利用できる。全件集計では空配列と欠損を分け、登録後の集計と毎時報告で同じ条件を使う。[接続の実測](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0655/measure.log) [集計の比較](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0655/check_counts.log)
+
+大日本国語辞典のページ索引は、全巻の原本照合を通したバッチだけに適用する。データ更新時は通常の全巻読み込みに戻る。索引を作り直すにはリポジトリ直下で `PYTHONPATH=.:etl .venv/bin/python -m scripts.review_page_index` を実行する。[全2,749ページの一致と所要時間](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0655/pages.log)
+
+### 07:00 JST 7辞書の公開件数
+
+07:00:16 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄932項、うち旧保留フラグなし228項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,985／39,409 | 語義残424項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,456／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,291／8,498朱点 | 7,305見出し | 朱点保留207箇所 |
+| 下學集 | 3,298／3,343朱点を判定 | 2,975／全巻の目標総数は未集計 | 全巻調査で原画像優先42箇所、帰属未確定3箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+辞林の親候補は公開IDへの対応が3,213／26,478件、未対応23,265件。
+
+6時台のCodexの本登録は、大日本国語辞典0項、言海の語義8項、辞林0項、色葉字類抄0項、節用集0項、下學集1項。既存項の追補・訂正は306項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義0項、辞林91項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は14項。うち大日本国語辞典の語義追補は14項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0700.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0700.json)
+
+### 06:54 JST 大日本国語辞典の第2便と節用集傍訓
+
+第2便は60コマから56項67語義を本登録。桔梗結で原OCRに欠けた「の」を原画像どおり追補し、果報負の出典1範囲を果報者から履歴付きで移した。2便の合計は大日本国語辞典110項126語義。公開語義空欄は941項。2便で残る10項は引き続き保留。
+
+節用集は23コマの誓文「チカゴト」、58コマの莖立「クヽタチ」を既存IDへ追補。果李は原画像に沿って出典枠の上余白を除いた。
+
+2便と関連する公開詳細121項、匿名検索367件、原OCR引用554範囲が一致した。 [公開・検索・出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0644/evidence.json)
+
+### 06:50 JST 大日本国語辞典の画像復元と登録検査
+
+06:44作業分の最初の3バッチは桔梗結の後続訂正を含め、48項56語義、匿名検索148件を再確認。担当側の登録数と重複して数えない。[匿名検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0639/verified.json)
+
+次回の復元は priority-editorial-0644/restoration/restore.py の選定処理を使用。未選定の手元の原画像を優先し、過去の候補は優先度だけ下げる。実データで通信を止めた試験では60枚の選定と照合に0.375秒。全枚取得が必要な回は引き続き通信待ちがあり、06:44は60枚28.96秒。[手元の画像の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0639/local-summary.json)
+
+校訂票と拡大票は同じページからまとめて作る。登録時は保留で再度照合対象になった旧項を検査し、DBのスナップショットが変化した場合は全体を再検査する。[再検査の実測](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0639/recheck_final.log)
+
+### 06:42 JST 大日本国語辞典と言海588コマ
+
+大日本国語辞典は復元した60コマのうち54項に59語義を追補した。炊殿・かまつか・甘露餅・草毟で旧項に混入した出典4範囲を履歴付きで分離し、公開語義空欄は1,008項。復元画像で確認できなかった6項は原画校訂を保留した。
+
+言海588コマのモルモツト・漏洩を本登録。旧「もる」の3語義に混在していた9範囲を分離し、旧公開IDとその履歴を保持した。語義付き38,985／39,409項、残424項。
+
+今回の公開詳細61項、匿名検索185件、原OCR引用319範囲が一致した。登録前の試験と適用は `--preview-and-apply` で通し、原画と承認の読み込みを一度にした。 [本番・照合・計測の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0633/evidence.json)
+
+### 06:38 JST 登録処理の更新
+
+06:33作業分の言海2項と旧項1件、大日本国語辞典の最初の2バッチ43項で匿名詳細46件・検索141件の成功を確認。件数は各担当の登録分に含む。[本登録の検証記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0624/applied.json)
+
+言海の次バッチは06:33の genkai/split.py と promote.py を参照。履歴保存と索引更新は scripts.genkai_registration_batch.promote_index に集約。節用集・色葉字類抄の匿名検索は scripts.verify_published_search と scripts.register_facsimile_review で実行計画を切り替える。原画像の出典競合は節用集で8ページ以上のときだけ巻単位に切り替え、大日本国語辞典はページ単位を維持する。[匿名検証の実測](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0624/final_live.log) [出典検査の実測](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/register-audit-0624/pages.log)
+
+### 06:29 JST 5辞書の原画照合を本番へ反映
+
+大日本国語辞典55項に66語義を追補。典殿・船方・圓熟で旧項に入っていた引用3範囲を元の履歴を保持して分離した。鰯汁は190・191コマにまたがる語義を確定。公開語義空欄は1,062項。
+
+言海の碼・兒と589コマの谷・八・乎・耶を本登録。旧「囹」の21引用範囲を4項に配分し、旧公開IDは谷への転送と全履歴を検証。語義付き38,983／39,409項。
+
+節用集は傍訓8項を既存IDへ追補。色葉字類抄は加護・草子の傍訓を追加し、降伏・笄子の出典枠を原画に沿って限定。下學集は改欄を含む上表の見出し・傍訓・語義を本登録し、朱点保留45箇所。
+
+公開詳細78項、匿名検索236件、原OCR264範囲が一致。 [本番登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0603/evidence.json)
+
+### 06:22 JST 大日本国語辞典の選考漏れ119項を完了
+
+旧キャッシュのまま再選考から外れた119項すべてに162語義を本番登録。七襲・紙變・いつつしに混入した出典も原画像で切り分けた。既存IDを維持し、鎺金の読みを「はばき-がね」、夜畫の表記を「夜晝」に訂正。匿名詳細122項一致、検索388件成功。登録記録の作成時刻で分けると、5時台が12項、6時台が107項と隣項訂正3項。[対象一覧](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/recheck-119-0551/results.tsv) [一括検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/recheck-119-0551/final-check.json)
+
+校訂待ち抽出は scripts/export_facsimile_pending_fields.sql のトランザクション設定ごと実行。担当中の項目は active-scope.json で一時除外し、完了後は空配列に戻す。言海の group589・yard・child で全件の変更検査を scripts.publication_version_check.check_versions に移行。旧行・変更対象以外の欠落や変更は引き続き拒否する。
+
+### 06:05 JST 大日本国語辞典・節用集・言海の担当
+
+Codexは復元した大日本国語辞典60コマのうちDotの担当と重ならない60項、節用集の傍訓保留35項、言海の碼・兒を担当。 [大日本国語辞典の対象](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0603/outcomes.json) [節用集の対象](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0603/ruby/scope.json)
+
+### 06:00 JST 7辞書の公開件数
+
+06:00:54 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄1,224項、うち旧保留フラグなし294項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,977／39,409 | 語義残432項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,365／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,291／8,498朱点 | 7,305見出し | 朱点保留207箇所 |
+| 下學集 | 3,297／3,343朱点を判定 | 2,974／全巻の目標総数は未集計 | 全巻調査で原画像優先43箇所、帰属未確定3箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+5時台のCodexの本登録は、大日本国語辞典0項、言海の語義6項、辞林0項、色葉字類抄0項、節用集0項、下學集3項。既存項の追補・訂正は375項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義0項、辞林12項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は138項。うち大日本国語辞典の語義追補は138項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0600.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0600.json)
+
+### 05:59 JST 大日本国語辞典の語義をさらに15項追補
+
+今回の合計は226項256語義。公開語義空欄は1,224項。公開詳細240項、匿名検索740件、原OCR773範囲を照合した。 [本登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0530/evidence-0559.json)
+
+### 05:57 JST 大日本国語辞典211項・言海6項・下學集1見出しを公開
+
+大日本国語辞典の既存公開211項に241語義を追補。別項に混入していた5範囲の出典を元の公開IDと履歴を保持して付け替えた。原画像108コマを取得記録と照合して復元した。公開語義空欄は1,251項。
+
+言海は「疾垂」「ら」「ラアケン」「四日」「やうやう」「亂鬢」の6項を本登録。旧公開項に混入した10範囲を正しい索引へ移し、二つの旧重複IDを履歴に退避した。語義付きは38,977／39,409項。
+
+下學集43コマの「烏亂」を本登録し、78コマの「塞翁馬」本文中の朱色を非見出しと判定。3,297／3,343朱点を判定した。節用集の85・87コマで細字注にある朱点2箇所を非見出しとして確定した。
+
+公開詳細225項、匿名検索696件、原OCR734範囲が一致した。 [本登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0530/evidence.json)
+
+### 05:51 JST 大日本国語辞典の次の復元原画像
+
+取得記録と一致した48コマ95項をCodexが担当。最新のDot担当IDと競合する0項を除いた。 [対象項目とコマ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0550/dain/active-scope.json)
+
+### 05:38 JST 言海の担当
+
+Codexは589・595・596・602・607・609コマの未語義11項を原画像で照合。旧OCRの帰属が混在する項は公開前に分離する。 [対象の索引IDと原画像座標](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0530/genkai/selected.json)
+
+### 05:34 JST 大日本国語辞典の復元原画像
+
+取得記録と一致した60コマの120項をCodexが担当。最新のDot担当IDと競合する0項を除いた。 [対象項目とコマ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0530/restored/active-scope.json)
+
+### 05:30 JST 大日本国語辞典と下學集の担当
+
+Codexは原本キャッシュの大日本国語辞典36コマ109項、および下學集の未確定朱点を担当。大日本国語辞典は直近のDot担当IDを候補から除外した。 [対象項目とコマ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0530/cached/scope.json)
+
+### 05:00 JST 7辞書の公開件数
+
+05:00:20 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄1,739項、うち旧保留フラグなし331項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,971／39,409 | 語義残438項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,353／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,289／8,498朱点 | 7,305見出し | 朱点保留209箇所 |
+| 下學集 | 3,293／3,343朱点を判定 | 2,971／全巻の目標総数は未集計 | 全巻調査で原画像優先47箇所、帰属未確定3箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+4時台のCodexの本登録は、大日本国語辞典0項、言海の語義4項、辞林0項、色葉字類抄0項、節用集0項、下學集3項。既存項の追補・訂正は239項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義0項、辞林0項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は288項。うち大日本国語辞典の語義追補は288項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0500.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0500.json)
+
+### 05:25 JST 大日本国語辞典139項と下學集2見出しを公開
+
+大日本国語辞典139項に151語義を追加。「四十八手」は段の続きの「裏表」を同じ公開IDで復元して2語義を登録し、別項に混入していた原OCR3範囲を正しい出典へ戻した。今回復元した60コマの120候補のうち118項を公開し、前回復元分も残りの21項をすべて公開した。「次錯酸鉛液」は定義の冒頭を採録し、用法の記述は保留。公開語義空欄は1,494項。
+
+下學集の「十善」は改欄、「七死脈」は改ページの大字をつないで本登録した。3,295／3,343朱点を判定し、未確定48箇所。公開見出し2,973項。
+
+公開144項、匿名検索431件、原OCR554範囲を照合した。原画像60コマの取得記録との照合は28.79秒、120候補の確認票を1.14秒で生成した。 [本登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0502/evidence.json)
+
+### 05:05 JST 大日本国語辞典60コマの担当
+
+Codexは取得記録と照合して復元した60コマの120項を担当。Dotの先行担当と公開済みの語義を照合した。 [対象項目とコマ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0502/restored/active-scope.json)
+
+### 04:00 JST 7辞書の公開件数
+
+04:00:08 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄2,258項、うち旧保留フラグなし356項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,967／39,409 | 語義残442項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,353／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,289／8,498朱点 | 7,305見出し | 朱点保留209箇所 |
+| 下學集 | 3,287／3,343朱点を判定 | 2,968／全巻の目標総数は未集計 | 全巻調査で原画像優先53箇所、帰属未確定3箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+3時台のCodexの本登録は、大日本国語辞典0項、言海の語義1項、辞林0項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は316項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義0項、辞林37項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は408項。うち大日本国語辞典の語義追補は408項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0400.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0400.json)
+
+### 04:58 JST 復元した大日本国語辞典27項を公開
+
+復元済み24コマの48候補から27項に28語義を追補し、21候補は確認待ち。今回の下學集3項を含め、公開30項と匿名検索86件が一致し、大日本国語辞典の原OCR73範囲を照合した。 [公開と出典の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0447/combined-evidence.json)
+
+### 04:54 JST 下學集3項の本登録と朱点6箇所の確定
+
+下學集の「晶」「蛣蜣」「鉇」を原画像に基づき本登録。「晶」と「鉇」は傍訓も保存した。傍注・写り3箇所を非見出しと判定。全3,343朱点のうち3,293箇所を判定済み、未確定50箇所。公開2,971見出し、今回の詳細3項と匿名検索5件が一致した。
+
+大日本国語辞典の原画像24コマを保存時のハッシュで照合して復元。48候補の確認票から、公開済みまたはDot担当の0項を除いた48項をCodexが担当する。 [本登録と原画像の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0447/evidence.json) [担当一覧](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0447/dain/scope.json)
+
+### 04:53 JST 下學集の朱点確認
+
+Codexは未判定の56朱点を原画像で再確認。大字と傍注が区別できた範囲から、17・33・57コマの見出し3箇所と45・46・62コマの傍注・写り3箇所を先行。 [朱点と原画像の照合票](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0447/kagaku/scope.json)
+
+### 04:46 JST 大日本国語辞典100項と言海4項を公開更新
+
+大日本国語辞典100項に113語義を追補。「器業」を原画像に従って「嚚業」に同じIDで訂正し、「剃掛」と「鍛」の原OCR2範囲を正しい出典に戻した。「取筆尻」は49・50コマをつないだ。今回の102候補のうち2項は保留。公開語義空欄は1,836項。
+
+言海は「ぶ」「ぷ」「門鑑」「文句」の4索引を公開。518コマの4引用を正しい索引へ戻し、586・587コマは旧IDの転送と旧引用3範囲の保存を確認。語義付き38,971／39,409項、残438項。「モルモツト」と「漏洩」は旧項の出典の分離を保留した。
+
+公開107項、匿名検索323件、原OCR413範囲が一致。重複検査を同じ取引で繰り返せるように修正し、言海の本登録と節用集の再実行で検証した。 [本登録・出典・検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0424/evidence.json)
+
+### 04:23 JST 大日本国語辞典104項の語義を公開更新
+
+34コマの107項を確認し、先行登録済みの3項を除いた104項に132語義を追補。別項に混入していた原OCR6範囲を、5項の正しい出典に戻した。4コマの原画像を復元し、改ページを含む5項を登録。小手返は冒頭の短い語義を収録し、詳説の扱いを保留した。
+
+公開109項、匿名検索343件、原OCR456範囲が一致。公開語義空欄は2,025項。確認票の表示範囲を107項中80項で広げ、34コマの生成中央値は約1.08秒。ETL 874テストのうち871件成功、3件スキップ。 [本登録・出典・速度比較](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0403/evidence.json)
+
+### 04:25 JST 大日本国語辞典 追加の34コマ
+
+Codexは復元済み原画像から34コマの102項を担当。Dotの最新担当と公開済みの語義を照合した。 [対象コマと公開ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0424/dain/scope.json)
+
+### 04:38 JST 言海の指定6索引
+
+Codexは言海518・586・587・588コマの指定6索引を確認。Dotの作業中の大日本国語辞典とは別の担当。 [担当索引と公開ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0424/genkai/scope.json)
+
+### 04:04 JST 大日本国語辞典 34コマの担当追加
+
+Codexは原画像復元済みの34コマ107項を担当。04:02のDot担当32項と過去の確認済み候補を除外した。 [対象コマと公開ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0403/dain/scope.json)
+
+### 03:59 JST 大日本21項の語義を追加公開
+
+直前の集計後に大日本国語辞典21項へ23語義を追加。03:44以降のCodex分は大日本71項77語義と言海1項。公開72項と匿名検索214件が一致した。復元済み96候補の今回の確認票では、前回の登録を含め88項を追補し、8候補が次の確認対象。 [公開と確認票の照合記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0345/evidence-final.json)
+
+### 03:56 JST 大日本50項と言海「押柄」を公開更新
+
+大日本国語辞典50項に54語義を追補。「婆羅門敎」は444・445コマの本文をつなげて既存IDに追補した。大日本の語義空欄は2,279項。言海83コマの「押抦」は原画像に従い「押柄」に訂正し、既存索引IDで語義を公開。旧OCRの引用5範囲と旧IDの転送を検証した。言海は語義付き38,967／39,409項、残442項。
+
+公開51項・匿名検索151件・原OCR188範囲を照合した。 [本登録・出典・検索の記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0345/evidence.json)
+
+### 03:43 JST 大日本112項の語義と5組の出典を公開更新
+
+大日本国語辞典112項に123語義を追補。「燗壜」「鑑別」「錯節」「信賞必罰」「龜卜」は、別の項に混入していた原OCR9範囲を戻し、公開IDを維持した。「水產組合聯合會」は243・244コマの異表記と語義を同じ仮名見出しに追補。公開117項、匿名検索346件、新たに追補した項の原OCR409範囲を確認した。大日本の本番語義空欄は2,444項。
+
+取得を再開して原画176コマを取得記録と照合し、422候補に対応。381コマに403が返った時点で停止し、取得待ちは741コマ。別に403の2コマを保留。追加復元分から32コマ96候補を0.78秒で確認票にし、最初の17項を公開した。 [本登録・出典・原画復元の記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0331/evidence.json)
+
+### 03:27 JST 大日本126項の語義と出典を公開更新
+
+空欄だった大日本国語辞典126項に143語義を追補。221コマの「打廻」「氏女」「打目」の既存IDを維持し、8つの原OCR範囲を正しい項目に移した。「氏女」「打目」の読みも訂正。大日本の公開語義空欄は2,713項。今回の本番更新128項、匿名検索376件、原OCR449範囲を照合した。
+
+旧保留印が残る語義公開済み132項を抽出対象から外した。登録直前に既に確定していた3項も除外し、同じ入稿の20項を本番登録。公開確認を同じ入稿から再開し、18項の匿名検索54件を0.44秒で再確認できた。
+
+取得記録と一致する原画像182コマを復元し、622候補に対応。取得先が1コマで403を返した時点で外部取得を停止。復元済みの28コマ112候補は0.82秒で確認票を作成した。495コマの「龜卜」は既存「かめいばら」との出典競合を保留。 [本登録・検索・復元の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0303/evidence.json)
+
+### 03:00 JST 7辞書の公開件数
+
+03:00:07 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄2,975項、うち旧保留フラグなし393項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,966／39,409 | 語義残443項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,316／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,289／8,498朱点 | 7,305見出し | 朱点保留209箇所 |
+| 下學集 | 3,287／3,343朱点を判定 | 2,968／全巻の目標総数は未集計 | 全巻調査で原画像優先53箇所、帰属未確定3箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+2時台のCodexの本登録は、大日本国語辞典0項、言海の語義0項、辞林0項、色葉字類抄0項、節用集0項、下學集4項。既存項の追補・訂正は309項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義10項、辞林264項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は0項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0300.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0300.json)
+
+### 02:58 JST 大日本149項の語義と下學集2朱点を公開
+
+大日本国語辞典は復元したコマの136候補すべてに語義を追補し、次の復元分も13項を確定。合計149項に168語義を追補し、語義空欄は2,975項。「しがー」は16・17コマをつなぎ、422コマで旧2項に混入した9範囲は正しい3項へ戻した。次の36コマは14.40秒で復元し、163候補の確認票を1.28秒で作成した。
+
+下學集では「二業所感」を「一業所感」に同じ公開IDで訂正。「生蘇味」は二つの出典の順序と現行の公開出典を照合し、改段先の朱点を確定した。朱点の未確定は56箇所。公開153項と匿名検索451件、原OCR838範囲を確認した。 [本登録と出典の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0239/evidence-0258.json)
+
+### 02:37 JST 大日本56項の語義と下學集の左右4官職を公開
+
+大日本国語辞典56項へ66語義を追補し、空欄は3,124項。残件を調べ、2,324項の原画像が手元のキャッシュにないと確認。密集24コマを取得記録のSHA-256で照合して12.04秒で復元し、既照合IDを除いた136候補の確認票を用意した。
+
+下學集の「鯛」「相副」を原画像と傍訓に従い「鯱」「相圖」に同じ公開IDで訂正。既存21朱点の帰属を確認し、10項に傍訓を追補。4朱色を非見出しと判定した。22コマでは引き線が合流する大字の出典を再利用し、左京大夫・右京大夫・左近衞大將・右近衞大將を独立項として本登録。近衛大将と東宮学士の出典枠も分けた。朱点の未確定は58箇所。公開83項・匿名検索217件・原OCR271範囲を照合した。 [本登録と出典の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0209/evidence-0237.json)
+
+### 02:17 JST 大日本59項・下學集13項・色葉字類抄3項を公開更新
+
+大日本国語辞典59項に73語義を追補し、語義空欄は3,180項。確認票に段・見開きの続きの候補を出す機能を加え、既に原画で確定した7箇所を再現。次の58候補と補助画像12枚を0.60秒で準備した。
+
+下學集13項に朱点証跡を付け、うち9項に傍訓を追補。別見出しに対応しない朱色6箇所を判定し、未確定は87箇所。色葉字類抄は「造物所」と「寓直」に傍訓を追補し、「臥內」の大字出典を実際の筆画に限定した。公開75項、匿名検索216件、原OCR248範囲を照合した。 [本登録・出典・残件の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0200/evidence-0217.json)
+
+### 02:02 JST 大日本「馬寮御監」と「めれん」の出典を分離
+
+278コマの原画像で、旧「馬寮御監」の本文に次項「めれん」の品詞が混入していた範囲を確定。2項の公開IDを維持し、「馬寮御監」の原文語義と北山抄の引用を分け、「めれん」に品詞「名」を配置した。直前の追補を含め、公開64項と匿名検索157件を照合した。 [出典の訂正と公開確認](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0200/boundary/evidence.json)
+
+### 02:00 JST 7辞書の公開件数
+
+02:00:20 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,065／全巻の目標総数は未集計 | 公開語義空欄3,239項、うち旧保留フラグなし409項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,956／39,409 | 語義残453項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,052／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,289／8,498朱点 | 7,305見出し | 朱点保留209箇所 |
+| 下學集 | 3,237／3,343朱点を判定 | 2,964／全巻の目標総数は未集計 | 全巻調査で原画像優先57箇所、帰属未確定49箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+1時台のCodexの本登録は、大日本国語辞典1項、言海の語義0項、辞林0項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は366項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義25項、辞林75項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は0項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0200.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0200.json)
+
+### 01:58 JST 大日本43項の語義と下學集20箇所の朱点証跡を公開
+
+大日本国語辞典43項に50語義を追補し、語義空欄は3,239項。「めん」は278コマで「めれん」と確認し、同じ公開IDで見出し・語義・検索キーを訂正。品詞は「馬寮御監」の旧引用と重複したため保留。
+
+下學集10・20・25・31・53・56・74コマの20朱点を既存項に結び付け、7項に傍訓を追補。残りは原画優先57箇所と既存項への帰属保留49箇所。別接続で公開63項と匿名検索154件を確認し、原OCR162範囲を検証した。 [本登録と全巻監査](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0143/evidence.json)
+
+### 01:45 JST 大日本39項の語義と下學集26項の朱点証跡を公開
+
+大日本国語辞典の39項に50語義を追補。うち8項は、隣の縦列や次の段に続く原文を追って確定した。語義空欄は3,282項。次の45項は手元の8コマにまとめ、0.58秒で確認票を作成した。
+
+下學集14・38・44・46・50・52コマの26朱点を既存公開IDに結び付け、16項に傍訓を追補。46コマ「訃音」の隣で別の朱点とされていた赤色1箇所を、前項を囲む朱枠の一部と確認。未確定は126箇所。2辞書の公開65項、匿名検索168件、原OCR159範囲を確認した。 [本登録と全巻の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0133/evidence.json)
+
+### 01:34 JST 大日本42項・下學集24項・節用集3項を公開更新
+
+大日本国語辞典は8コマの原画像から42項の52語義を本登録。うち15項は旧データで語義の保留印がなく、空欄として抽出し直したもの。語義空欄は3,321項。次の48項を手元の8コマにまとめ、0.63秒で確認票を作成した。
+
+下學集19・22・26・27コマの24朱点を既存公開IDに結び付け、うち11項に原画像の傍訓を追補。全巻監査の未確定は153箇所。節用集5・9コマの「斑鳩」「硫磺」「英」は大字の出典枠に限定した。近接7朱点の原画像と保留理由を記録し、判定待ちは209箇所。
+
+3辞書の公開69項、匿名検索171件、原OCR157範囲を確認。 [登録・出典・残件の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0119/evidence.json)
+
+### 01:23 JST 大日本「學窻」を本登録、下學集27朱点の帰属を確定
+
+大日本国語辞典では「學」に混入していた独立見出し「學窻」を原画像で確認し、別項として公開。既存44項の語義空欄を解消し、「交」「學」の出典を訂正した。語義空欄は3,363項。次の63項をキャッシュ済みの8コマにまとめ、0.70秒で確認票を作成した。
+
+下學集17・28・60コマで、既存27項に朱点証跡を保存し、うち16項に傍訓を追補。全巻の朱点3,343箇所のうち、既存項との帰属未確定は120箇所、別に原画像優先57箇所。2辞書の公開74項、匿名検索186件、原OCR205範囲を確認した。 [本登録・出典・残件](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0110/evidence.json)
+
+### 01:13 JST 大日本69項の語義と下學集25朱点の証跡を公開
+
+大日本国語辞典の69項に70語義を追補し、語義空欄は3,407項。裁縫・箔置の本文を隣の既存項から分離し、「白鷗」「たち-ぬかぼ」の表記と旧OCR検索キーを同じ公開IDで訂正した。
+
+下學集21・37コマの25朱点を既存の公開見出しに結び付け、うち11項に傍訓を追補した。全巻3,343朱点の照合では、既存見出しとの帰属が未確定の箇所は172から147、別に原画像優先57箇所。原画像と現行の出典が一致する証跡を再利用できるようにした。
+
+2辞書の公開96項、匿名検索246件、原OCR295範囲を確認。 [本登録・出典・残件](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0058/evidence.json)
+
+### 01:00 JST 7辞書の公開件数
+
+01:00:33 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 121,064／全巻の目標総数は未集計 | 公開語義空欄3,476項、うち旧保留フラグなし425項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き38,931／39,409 | 語義残478項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 37,977／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 傍訓追補は下の担当別集計 |
+| 育徳財団本節用集 | 8,289／8,498朱点 | 7,305見出し | 朱点保留209箇所 |
+| 下學集 | 朱点抽出済み77／77コマ | 2,964／全巻の目標総数は未集計 | 前回全巻調査の原画像優先64箇所 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+0時台のCodexの本登録は、大日本国語辞典0項、言海の語義0項、辞林0項、色葉字類抄0項、節用集4項、下學集0項。既存項の追補・訂正は262項。
+
+Dotの本登録は、大日本国語辞典0項、言海の語義26項、辞林49項、色葉字類抄0項、節用集0項、下學集0項。既存項の追補・訂正は0項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0100.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0100.json)
+
+### 00:57 JST 大日本59項・色葉12項を追補、節用集「黃」を本登録
+
+大日本国語辞典の59項に語義を追補し、隣項の本文を取り込んでいた既存5項の出典も訂正。語義空欄は3,476項。色葉字類抄12項に傍訓を追補。色葉字類抄の公開4,473項の内訳は原画像由来3,213項、既存公開翻刻1,260項。
+
+節用集84コマの「黃」を登録し、既存「義理」の出典枠を大字に限定。朱点は8,289／8,498箇所を判定済み、残209箇所。3辞書の公開78項、匿名検索216件、原OCR242範囲を確認した。手元の原画像を外部取得より先に復元するよう変更し、外部取得が失敗する試験で、保管済みの原画像9コマを先に復元できた。 [本登録・出典・残件](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0043/evidence.json)
+
+### 00:40 JST 大日本66項・色葉16項を追補、節用集3見出しを本登録
+
+大日本国語辞典では複数の文を含む語義を中心に66項を追補し、語義空欄は3,535項。色葉字類抄16項の傍訓を追加し、「閽人」の出典を「豪物」の傍訓から分離した。
+
+節用集28・35コマの「鳥居」「鶴羽」「篝」は、別丁の同表記を原画像で照合したうえで公開。既存の「音聲」「負」「數」「健」の出典枠も原画像の字に合わせて訂正した。朱点は8,288／8,498箇所を判定済み、残210箇所。3辞書の公開92項、匿名検索246件、原OCR326範囲を確認した。 [本登録・出典・残件](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0022/evidence.json)
+
+### 00:21 JST 大日本66項の語義と色葉25項の傍訓を追補
+
+大日本国語辞典では原画で参照を確認した61項と、隣項の本文混入を分離した5項に語義を追補。語義空欄は3,601項。色葉字類抄は退避原画像5コマを取得記録のSHA-256で照合し、同じ公開IDの25項に傍訓を追補。曖昧な傍訓と末尾は保留した。公開96項、匿名検索259件、原OCR185範囲が一致した。
+
+言海はDotの公開分を含め38,916／39,409項、残493項。1時集計は対象時間内の入稿と公開詳細を直接照合する方式に移行し、既存時点の再計算で新しい集計が止まる依存を解消した。 [公開詳細・試験・集計の記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0004/evidence.json)
+
+### 00:00 JST 7辞書の公開件数
+
+大日本国語辞典121,064、下學集2,964、類聚名義抄32,607、色葉字類抄4,473、節用集7,301、辞林37,928項。言海は語義付き38,905／39,409項。大日本国語辞典の未登録OCR候補751件、節用集は朱点8,285／8,498箇所判定、残213箇所、下學集の原画優先64箇所。
+
+29日23時台の公開確認はCodexが大日本国語辞典0項、言海の語義1項、下學集0項、節用集0項、色葉字類抄3項。Dotが辞林22項、下學集4項、色葉字類抄0項、節用集0項、言海の語義37項。既存項目の辞林への語義追補は0項。ほかの既存項目の語義追補・訂正は402項。 [7辞書の0時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-0000.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-0000.json)
+
+### 23:55 JST 大日本国語辞典の語義追補を119項に拡大
+
+見出しOCRの異読がある項目も旧入稿の出典と文字範囲で特定し、新たに56項の語義を原画像から本登録。23:50の63項と合わせて語義空欄119項を解消した。色葉字類抄を含む公開128項、匿名検索381件、原OCR346範囲を確認した。大日本国語辞典の語義空欄は3,667項、うち旧保留フラグがないものは425項。 [公開・出典・残りの集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2351/evidence.json)
+
+### 23:50 JST 大日本63項の語義を追補し、色葉「長行」「上下」を本登録
+
+大日本国語辞典の保留フラグがなかった63項に語義を追補。「時代」を「時杙」に、柔の読みを「やはし」に訂正し、隣項に混入していた5組の引用を各出典へ分離した。色葉字類抄は「長行（チヤウカウ）」「上下（シヤウケ）」を本登録し、既存「頂戴」「勝負」の傍訓に元OCR範囲を補った。2辞書の公開72項、匿名検索214件、原OCR191範囲を照合。
+
+大日本国語辞典の語義空欄3,723項のうち保留フラグ未付与は481項。旧入稿と同じ画像をキャッシュに復元する72コマの試験は0.175秒、外部通信0件で全画像のSHA-256が一致した。言海はDotの反映を含め38,905／39,409項。 [公開・出典・復元の記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2341/evidence.json)
+
+### 23:39 JST 大日本国語辞典の語義空欄128項を解消
+
+Codexは35項の保留フラグ漏れを含む128項の語義を原画像で確認して追補した。「止喉」の旧OCR誤読、磯蓮華・御飾・片炊飯の隣項混入を同じIDで訂正し、旧引用を保存した。公開の既存131項、匿名検索393件、原OCR377範囲が一致した。
+
+既存の語義空欄は3,786項。保留フラグ未付与で一覧から漏れていた579項を拾い直し、35項本登録後の残り544項を他の空欄とともに集計する。旧入稿の原本証跡は579項すべて所在とハッシュを確認した。言海は別担当の反映を含め38,899／39,409項、残510項。 [本登録・検索・残件の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2323/evidence.json)
+
+### 23:20 JST 大日本・色葉・言海の公開147項を確認
+
+Codexは大日本国語辞典の既存144項に146語義を追補し、語義保留は3,335項。色葉字類抄22コマ「籠鳥（ロウテウ）」を本登録し、隣の「露膽」の注記「朋友」を原画どおりの範囲に訂正。言海519コマ「鱶」の語義を本登録し、旧IDの転送を確認。3辞書の147項、原OCR420範囲、匿名検索440件を一括検証した。
+
+節用集の41・47・77・93コマは原寸で確認した20枠の保留理由と画像ハッシュを保存。朱点残213枠。下學集はDotの新規4見出しを別集計し、言海は両者の本登録を合わせて語義付き38,886／39,409項、残523項。 [本登録・判定・検索の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2257/evidence.json)
+
+### 23:00 JST 7辞書の公開件数
+
+大日本国語辞典121,064、下學集2,960、類聚名義抄32,607、色葉字類抄4,470、節用集7,301、辞林37,906項。言海は語義付き38,867／39,409項。大日本国語辞典の未登録OCR候補751件、節用集は朱点8,285／8,498箇所判定、残213箇所、下學集の原画優先64箇所。
+
+22時台の公開確認はCodexが大日本国語辞典1項、言海の語義4項、下學集0項、節用集0項、色葉字類抄0項。Dotが辞林0項、下學集7項、色葉字類抄0項、節用集0項、言海の語義50項。既存項目の辞林への語義追補は200項。ほかの既存項目の語義追補・訂正は289項。 [7辞書の23時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-2300.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-2300.json)
+
+### 22:56 JST 大日本・言海・色葉の150項を本登録し辞林の空欄解消を確認
+
+大日本国語辞典では143項の語義を追補し、別見出し「潮水」を登録、「鹽水」の旧引用混入を訂正。語義保留は3,479項。言海336コマ「𥢶」を本登録し、語義付き38,865／39,409項、残544項。色葉字類抄の「不朽」「滴瀝」の傍訓を公開し、「浮華」「田實」の矩形を各大字に限定。節用集の傍注1枠を判定し、朱点残213枠。
+
+並行校訂を合わせて公開327項・匿名検索1,028件・原OCR914範囲を照合。辞林の語義空欄162項の解消と既存15項の訂正を同じ公開詳細で確認した。入稿生成の巻別の原OCR共有は、同じ入稿の中央値を3.78秒から2.50秒に短縮。 [本登録・検索・速度の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2236/evidence.json)
+
+### 22:45 JST 辞林の語義空欄162項を解消
+
+原画と引用を照合して再校訂134項に176語義、通常の抽出を外れた28項に34語義、計210語義を本登録。既存の15項で隣欄から混入した語義・出典を訂正し、旧IDと変更前の記録を保持した。匿名詳細177項、匿名検索577件を再照合。辞林37,906項の語義空欄0項。22:35に確認した68項はこの162項に含む。新規見出しの増加は0項。空欄解消後も複数語義の未採録分と旧OCR誤読は別途確認対象。[登録語義一覧](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-recheck-2218/results.html) [公開ID・出典・確認記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-recheck-2218/evidence.json) [訂正前後](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-recheck-2218/batch-08/snapshot.json)
+
+### 22:35 JST 3辞書の公開141項と節用集2枠の判定を確認
+
+大日本国語辞典70項を語義追補し、語義保留は3,622項。言海の211・212・223コマで3項・4語義を本登録し、旧3IDの転送を検証。言海は38,846／39,409項、残563項。節用集は55・106コマの2枠を非見出しと確定し、朱点残214枠。辞林の並行校訂では3バッチ68項を個別の登録証跡で確認。3辞書計141項、匿名検索450件、原OCR380範囲を一括照合した。
+
+確定入稿と同じ資料・候補ID・見出し・原OCRの全文字が一致する未関連候補を、登録工程で公開IDに関連付ける。ロールバック試験の135候補中42件を関連付け、残る93件は不一致として保留。 [本登録と処理の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2218/evidence.json)
+
+### 22:29 JST 辞林の再校訂範囲
+
+Codexが辞林の語義空欄162項を担当。対象は jirin-recheck-2218 の再校訂134項と、本文境界・別コマの確認待ち28項。原画確認後に予行、本登録、匿名検索の順で検証する。
+
+### 22:20 JST 辞林の保留134項を再校訂に戻した
+
+22:18の本DBで語義空欄162項を確認。以前の確認票に載ったため選外になっていた134項を37コマ、6組に分けた。[画像とOCRの再校訂票](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-recheck-2218/index.html) と [再校訂待ち一覧](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-recheck-2218/queue.json) の batch-01 から順に、各組の manifest.json、wide-fragments.json、wide-sheet-*.jpg を使う。各組で番号が1から始まる。担当時に公開済みIDと先行担当を照合し、確認済みの語義だけを登録する。残り28項は本文境界・次見出し・別コマの確認が必要。確認票を作成しただけの項目を完了扱いしない。大日本国語辞典の原OCRは scripts.review_sources.decision_fragments で巻ごとに取得する。
+
+### 22:17 JST 語義・傍訓94項を本登録し、公開後の検索を一括確認
+
+Codexは大日本国語辞典70項に72語義（語義保留残3,692項）、辞林23項に23語義（語義空欄残162項）を追補。節用集61コマ「屋祢」に傍訓ヤネを追加。3辞書の既存ID94項、原OCR237範囲と匿名検索283件を確認。大日本国語辞典2項は小字参照、辞林2項は次コマに続くため保留。Dotの下學集7見出しは別の入稿証跡と匿名検索で確認。
+
+検索検証は同じ資料・語・種別のページを共有し、複数ページを照合した試験の中央値を2.37秒から0.41秒に短縮。 [本登録と検索の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2205/evidence.json)
+
+### 22:00 JST 7辞書の公開件数
+
+大日本国語辞典121,063、下學集2,953、類聚名義抄32,607、色葉字類抄4,470、節用集7,301、辞林37,906項。言海は語義付き38,813／39,409項。大日本国語辞典の未登録OCR候補751件、節用集は朱点8,282／8,498箇所判定、残216箇所、下學集の原画優先64箇所。
+
+21時台の公開確認はCodexが大日本国語辞典0項、言海の語義6項、下學集4項、節用集8項、色葉字類抄5項。Dotが辞林0項、色葉字類抄1項、節用集1項、言海の語義15項。既存項目の辞林への語義追補は30項。ほかの既存項目の語義追補・訂正は185項。 [7辞書の22時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-2200.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-2200.json)
+
+### 21:58 JST 公開96項の校訂と検索処理の検証
+
+大日本国語辞典は短文語義の候補1,086項を抽出、先行72項を原画像で照合し71項に語義を追補。残3,762項。辞林15項を追補し、残185項。両辞書の原OCR224範囲を照合。言海は行在・あつに・干支・椒4項を本登録。全体38,813／39,409項、残596項。節用集は屋祢・鵶を本登録し、鴉・鴨・貝・蟹の4つの旧引用枠を各大字に限定。朱点残216枠。今回の公開96項と匿名検索282件を確認。
+
+検索表示、語義検索の実行計画、検索画面の通信順序を修正して比較試験を実施。 [校訂・検索の試験結果](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2135/evidence.json)
+
+### 21:34 JST 6辞書の142項を本登録・追補・訂正
+
+大日本国語辞典は104項に参照語義を追補、残3,833項。辞林は15項に語義を追補、残200項。2辞書で一致した原OCRは255範囲。公開142項と匿名検索395件を検証。
+
+言海は金・韓の全7語義を本登録し、両者の合計で38,807／39,409項、残602項。節用集は6項を本登録、旧5項の出典枠を訂正、1枠を非見出しと判定。全体8,280／8,498枠、残218枠。下學集は贍・棗・被袖・嘲を本登録し、櫁の語義出典を訂正。3枠を非見出しと判定し、原画優先残64枠。色葉字類抄は出典枠が近接する原画を照合し、不朽・嬰兒・滴瀝・拔刀・鐵鍋を本登録し、鐵鍋の傍訓カナヘを採録。 [出典と検索の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2104/evidence.json)
+
+### 21:07 JST 節用集と既存語義欄の照合範囲
+
+節用集9・12・16・18・19・23・24・30・32・69・71・103コマの未判定枠と、辞林・大日本国語辞典の指定IDをCodexが担当。言海は前回担当表の174・186コマの「金」「韓」を継続。 [節用集](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2104/setsuyo/scope.json) [辞林](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2104/jirin/scope.json) [大日本国語辞典](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2104/dain/scope.json)
+
+### 21:02 JST 節用集13コマの出典訂正と慈尊の本登録
+
+玉帝花を原文の玉帶花に訂正。玉帶花・庭櫻の既存IDと出典原記録を保全し、引用矩形を各見出しに限定した。同コマの慈尊を独立見出しとして本登録。朱点残230枠。今回の185項・匿名検索551件を検証。 [公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/followup/final-evidence.json)
+
+### 21:00 JST 7辞書の公開件数
+
+大日本国語辞典121,063、下學集2,949、類聚名義抄32,607、色葉字類抄4,464、節用集7,292、辞林37,906項。言海は語義付き38,792／39,409項。大日本国語辞典の未登録OCR候補751件、節用集は朱点8,268／8,498箇所判定、残230箇所、下學集の原画優先71箇所。
+
+20時台の公開確認はCodexが大日本国語辞典0項、言海の語義9項、下學集6項、節用集4項、色葉字類抄0項。Dotが辞林0項、色葉字類抄0項、節用集4項、言海の語義38項。既存項目の辞林への語義追補は46項。ほかの既存項目の語義追補・訂正は344項。 [7辞書の21時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-2100.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-2100.json)
+
+### 20:57 JST 辞林17項を追加し公開182項を再検証
+
+辞林53項のうち50項にOCRの見出しと本文の間の空白1字があった。従来の抽出では対象0項。空白を許容して36項を抽出し、24項を原画像で照合した。追加17項に19語義を追補し、辞林の残る語義空欄は215項。節用集13・81コマの3枠を非見出しと判定、残231枠。慈尊は玉帝花・庭櫻の旧出典枠と競合し保留。玉帝花の版面上の表記は玉帶花と確認した。今回の全182項と匿名検索548件を一括検証。 [確認票、出典、残件の記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/followup/evidence.json)
+
+### 20:51 JST 5辞書165項を本登録・追補
+
+大日本国語辞典143項に150語義を追補し、語義保留は3,937項。辞林11項に語義を追補し、残232項。両辞書の原OCR388範囲と全バッチの匿名検索495件を確認。
+
+言海は押掛・後・冠を本登録し、両者の合計で語義付き38,777／39,409項、残632項。節用集の柵・佑を本登録し、4枠を非見出しと判定。8,264／8,498枠を判定済み、残234枠。下學集は16・29・34・40・53・78コマの6項を本登録、43・78コマの2枠を非見出しと判定。原画優先は71枠。箕・鷓鴣は他コマの同表記も照合して出典位置を区別した。 [検証記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/evidence.json)
+
+### 20:36 JST 節用集22枠・辞林24項・大日本国語辞典の語義欄を確認開始
+
+節用集53・65・68・73・79・82・84・87・88・90・95・105コマの22枠と、辞林・大日本国語辞典の指定IDをCodexが担当。言海は既存の指定16索引から先行照合済みの残範囲を継続。 [節用集](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/setsuyo-scope.json) [辞林](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/jirin/scope.json) [大日本国語辞典](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/dain/scope.json)
+
+### 20:32 JST 5辞書の公開221項を検証
+
+大日本国語辞典は当初の159項と短い参照35項、計194項に203語義を追補。原OCRの566範囲を照合し、語義保留は4,080項。短い参照は2,899項を位置で照合して候補192件を抽出し、36件の確認票作成まで2.48秒。九品臺1項は既存の旧引用との競合で保留。
+
+辞林はOCR句点を選定の必須条件から外し、残っていた候補115項から24項を再確認。既存18項に19語義を追補し、残る語義空欄は243項。
+
+言海は6項を本登録し、語義付き38,767／39,409項、残642項。節用集は勝余を本登録、3枠を非見出しと判定。判定8,258／8,498枠、残240枠。色葉字類抄は機感の出典を大字の枠に限定し、機緣の傍訓「キエン」を公開。匿名検索686件を確認。 [本登録と残件の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/evidence.json)
+
+### 20:24 JST 大日本国語辞典の短い参照36項の原画を確認
+
+見出しの直後にある短い参照語義を5巻から位置で抽出し、指定36項をCodexが担当。 [公開IDと範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/dain/reference-scope.json)
+
+### 20:18 JST 辞林の既存24項を照合開始
+
+辞林の225・242・246・252コマから、原文語義が空の既存24項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/jirin/scope.json)
+
+### 20:07 JST 節用集9コマ・言海16索引・大日本国語辞典42項を確認開始
+
+節用集8・42・49・55・56・57・66・74・76コマの未判定枠、言海の指定16索引、大日本国語辞典の119・483コマ42項をCodexが担当。 [節用集](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/setsuyo-scope.json) [言海](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/genkai/scope.json) [大日本国語辞典](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/dain/scope.json)
+
+### 20:05 JST 大日本国語辞典「袖留木」を本登録
+
+「香（めたる）」は「袖留木」の語義から生じた誤抽出と原画像で確認。旧ID・検索形2件・旧引用5範囲を保全し、「袖留木」の既存IDへ転送。公開121,063項、語義保留4,274項。次の159項を原画像8コマにまとめ、確認票生成は1.49秒。 [旧ID保全と確認票](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1954/after-2000.json)
+
+### 20:00 JST 7辞書の公開件数
+
+大日本国語辞典121,064、下學集2,943、類聚名義抄32,607、色葉字類抄4,464、節用集7,284、辞林37,906項。言海は語義付き38,745／39,409項。大日本国語辞典の未登録OCR候補751件、節用集は朱点8,249／8,498箇所判定、残249箇所、下學集の原画優先79箇所。
+
+19時台の公開確認はCodexが大日本国語辞典0項、言海の語義31項、下學集5項、節用集2項、色葉字類抄19項。Dotが辞林0項、色葉字類抄0項、節用集3項、言海の語義57項。既存項目の辞林への語義追補は65項。ほかの既存項目の語義追補・訂正は125項。 [7辞書の20時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-2000.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-2000.json)
+
+### 19:59 JST 大日本国語辞典の既存22項に語義を追補
+
+367コマの「袖」に関する22項へ23語義を本登録。原OCR62範囲と匿名検索67件を検証。語義保留4,275項。「袖留木」の末尾が別の旧公開項「香」の引用に含まれるため1項は保留。節用集では15・31コマの2枠を小書きと確認。朱点候補8,249／8,498枠判定済み、残249枠。 [本登録と残件](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1954/evidence.json)
+
+### 19:56 JST 節用集6コマの朱点を照合開始
+
+節用集の15・31・33・34・35・61コマにある19枠をCodexが担当。 [担当範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1954/setsuyo-scope.json)
+
+### 19:53 JST 語義・見出し109項を本番に反映
+
+言海は15項に語義を登録。289コマの「弑虐」「撿」「秋海棠」は旧2IDの16引用を保持し、欄外柱2箇所の帰属と旧ID転送を確認した。語義付き38,735／39,409項、残674項。
+
+節用集は9コマ36枠のうち8枠を細字・反復符号と判定。朱点候補8,247／8,498枠判定済み、残251枠。下學集は左馬頭・螘・蚣梁・坐・礎の5項を追加し、朱点2枠を除外。全公開2,943項、原画優先79箇所。
+
+色葉字類抄は大字19項と傍訓7件を登録。「機緣」の傍訓は「機感」の既存出典枠と競合。大日本国語辞典は既存47項に53語義を追加、語義保留4,297項。辞林は既存23項に32語義を追補、語義が空の項目261項。公開詳細109項と匿名検索359件を確認。 [本DBと原OCR引用の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1930/evidence.json)
+
+### 19:44 JST 辞林の既存23項を照合開始
+
+辞林の217・220・238・244・245・255・256・257・260・277・279・280・282・285・286・288・297・300コマから、原文語義が空の既存23項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1930/jirin/scope.json)
+
+### 19:42 JST 言海289コマの旧引用を再分割
+
+Codexが「撿」「秋海棠」の原画像と旧OCRの全4引用を照合。 [担当索引](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1930/genkai-p289/scope.json)
+
+### 19:31 JST 節用集36朱点・言海18索引・色葉字類抄28項を照合開始
+
+節用集の10・21・28・36・37・52・63・78・80コマの対象朱点と言海の指定索引をCodexが担当。大日本国語辞典246コマの既存項と、色葉字類抄の既存公開出典と競合しなかった候補も確認する。 [節用集](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1930/setsuyo-scope.json) [言海](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1930/genkai-independent/scope.json) [色葉字類抄](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1930/iroha/scope.json)
+
+### 19:30 JST 言海8項・節用集2項を本登録
+
+言海は「長官」「河原蓬」の次段を含む8項に語義を登録。原OCRの45範囲を確認。語義付き38,699／39,409項、残710項。
+
+節用集は「利見」「陶」を登録し、注記・朱線5枠と「壺」の重複検出1枠を判定。重複検出枠を含む候補台帳の判定は8,239／8,498枠、残259枠。残候補を同じコマの公開済み朱点と一括照合し、枠の重複は追加0件。
+
+大日本国語辞典は既存26項に28語義を追補、語義欄の保留4,344項。辞林は既存20項に29語義を追補、語義が空の既存は284項。更新56項と既存「壺」の公開詳細、匿名検索190件を確認。 [公開と残件の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1914/evidence.json)
+
+### 19:22 JST 辞林の既存24項を照合開始
+
+辞林の223・228・236・240・249・259・274・289コマから、原文語義が空の既存24項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1914/jirin/scope.json)
+
+### 19:16 JST 節用集7コマ・言海12索引の照合を開始
+
+節用集の6・20・22・44・46・77・106コマの未確定朱点、言海の73・94・96・102・133・148・176・180・182・184・187・289コマの指定12索引をCodexが担当。 [節用集の担当コマ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1914/setsuyo-scope.json) [言海の担当索引](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1914/genkai-independent/scope.json)
+
+### 19:11 JST 言海11項・大日本国語辞典26項・辞林22項の原文語義を本登録
+
+言海74・75コマをまたいだ旧OCRを「論」「揚豆腐」「明荷」に分割し、欄外柱と旧引用を保全。447コマの「就中」「眺」は、「霖」の原画傍訓を同じ公開出典に関連付けて分割。独立6項も本登録し、語義付きは38,667／39,409項、残742項。
+
+節用集は91・98・99コマの10朱点を非見出しと確定。原画像判定は8,229／8,498朱点、本登録7,257、非見出し972、残269。96コマ「大失正理」は先行の見出し境界保留を維持。
+
+大日本国語辞典335コマの既存26項に27語義を追加し、語義欄の保留は4,370項。辞林の既存22項に33語義を追加し、原OCRの56範囲を照合。語義欄が空の既存項は304項。公開詳細59項と匿名検索205件を確認。 [公開と残件の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1854/evidence.json) [19時の7辞書集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1900.md)
+
+### 19:09 JST 辞林の既存24項を照合開始
+
+辞林の218・222・227・237・262・290コマから、原文語義が空の既存24項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-overview-first-senses-1818/first/scope.json)
+
+### 19:04 JST 言海の独立11索引を原画像照合
+
+89〜541コマの11索引をCodex担当に追加。Dotの直近担当コマを除外。 [索引IDと出典](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1854/genkai-independent/scope.json)
+
+### 19:00 JST 7辞書の公開件数
+
+大日本国語辞典121,064、下學集2,938、類聚名義抄32,607、色葉字類抄4,445、節用集7,279、辞林37,906項。言海は語義付き38,657／39,409項。大日本国語辞典の未登録OCR候補751件、節用集は朱点8,226／8,498箇所判定、残272箇所、下學集の原画優先86箇所。
+
+18時台の公開確認はCodexが大日本国語辞典0項、言海の語義32項、下學集2項、節用集3項、色葉字類抄16項。Dotが辞林0項、色葉字類抄0項、節用集7項、言海の語義20項。既存項目の辞林への語義追補は44項。ほかの既存項目の語義追補・訂正は139項。 [7辞書の19時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1900.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1900.json)
+
+### 18:54 JST 節用集91・93・96・98・99コマを照合開始
+
+節用集の残る朱点をCodexが担当。各コマの公開済み項目と過去の非見出し判定は照合済みとして除外。 [対象コマ](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1854/setsuyo-scope.json)
+
+### 18:51 JST 言海25項と節用集3項を本登録
+
+言海は原画像で25項に語義を追補。旧OCRの連結を分割し、旧14 IDからの転送、旧引用・検索語形の保持を確認した。公開語義付き38,648／39,409項、残761項。残件の一括照合から、158コマ316項の確認票171枚を1.53秒で生成した。
+
+節用集は「大臣殿」「山門」「難」を本登録し、既存5項の大字の引用矩形を原画に沿って限定した。旧公開ID・引用文字列・OCR文字範囲・検索語形を保持。45・60・70・72コマの8朱点は非見出しと確定した。朱点の判定8,215／8,498箇所、本登録7,256箇所、非見出し959箇所、残283箇所。Dot分を含む本DBの集計。公開詳細33項と匿名検索119件を確認。 [本登録と残件の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1833/evidence.json)
+
+### 18:35 JST 言海の短い語義15項を照合開始
+
+76〜504コマから担当を索引IDで指定。Dotの直近担当範囲を除外。 [原画と対象索引](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1833/genkai-short/scope.json)
+
+### 18:33 JST 節用集45・47・60・70・72コマを照合開始
+
+Dotが進める11・12・23・29・41コマを除き、Codexは45・47・60・70・72コマの未確定朱点を担当。 [対象範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1833/setsuyo-scope.json)
+
+### 18:31 JST 節用集と言海の完了を優先
+
+節用集は朱点の判定8,202／8,498箇所。本登録7,252箇所、非見出し950箇所、残296箇所。Codexの64・102・104コマでは7箇所を非見出しと確認。102コマ「難」の大字は既存「標」「言」と引用枠が競合して保留。すでに公開済みの57候補を同じ原画像と朱点の公開IDに関連付け、未登録候補との同一ID重複は0件。匿名検索80件を検証。
+
+言海は74・83コマの「鐙」「惡對」「扇拍子」「芥」4項に原文語義を追加。旧4項を出典付きで保全し、公開IDへの転送を検証。語義付きは38,623／39,409項、残786項。Dotの登録も合算済み。
+
+大日本国語辞典の既存134項に152語義、辞林の既存44項に60語義を追補。色葉字類抄16項と下學集2項を新規登録。5辞書の公開詳細200項と匿名検索602件を検証。 [本登録と現在の件数](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1821/evidence.json)
+
+### 18:24 JST 言海74・83コマの8項を照合開始
+
+属するコマの全体ではなく、この8索引をCodexが担当。既存の作業範囲195〜252コマと併行し、直近のDot担当コマと重複しない。 [対象索引と原画](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1821/genkai-74-83/scope.json)
+
+### 18:22 JST 節用集の64・102・104コマを照合開始
+
+節用集と言海の完了を優先。節用集64・102・104コマの未確定朱点はCodex担当。Dotが直前に確認中の4・30・40コマと19コマを除く。 [担当範囲](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1821/setsuyo-scope.json)
+
+### 18:06 JST 辞林の既存54項を照合開始
+
+辞林の228・229・234・239・247・248・253・258・263・264・291・292コマから、原文語義が空の既存54項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-overview-first-senses-1755/second/scope.json)
+
+### 18:00 JST 7辞書の公開件数
+
+大日本国語辞典121,064、下學集2,936、類聚名義抄32,607、色葉字類抄4,429、節用集7,269、辞林37,906項。言海は語義付き38,605／39,409項。大日本国語辞典の未登録OCR候補751件、節用集の未解決260件、下學集の原画優先91箇所。
+
+17時台の公開確認はCodexが大日本国語辞典213項、言海の語義5項、下學集0項、節用集0項、色葉字類抄32項。Dotが辞林0項、色葉字類抄0項、言海の語義43項。既存項目の辞林への語義追補は136項。ほかの既存項目の語義追補・訂正は19項。 [7辞書の17時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1800.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1800.json)
+
+### 17:58 JST 辞林の語義を追加
+
+3コマで確認した16項に18語義を本登録。原OCRの27範囲と匿名検索50件が一致。語義欄が空の既存項は370件。 [登録と原OCR引用の検証](.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1758/evidence.json)
+
+### 17:58 JST 辞林の既存18項を照合開始
+
+辞林の224・241・292コマから、原文語義が空の既存18項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-overview-first-senses-1755/first/scope.json)
+
+### 17:56 JST 色葉字類抄32項を本登録
+
+原画から大字32項を本登録し、5項は傍訓からも検索可能。大字・欄境界の4候補と、既存の出典枠と重なる草子の傍訓は保留。辞林の次の72項は14コマにまとめて準備した。 今回分の公開詳細254項と匿名検索652件を検証。 [公開検証](.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1756/evidence.json)
+
+### 17:51 JST 大日本国語辞典の現行OCR候補を全件判定
+
+未照合121件と保留40件を原画で照合し、新規135項・86語義を本登録。2候補は読み・出典を既存公開IDに追補し、24候補は本文・用例・図注として除外。本DB上に残る751候補は全件を原画で対象外と確認し、現行台帳の未照合・保留は0件。公開121,064項。旧15項の誤配引用32箇所を原画に沿って移管し、既存の詳細と検索フォームを履歴に保存した。OCRから漏れた見出しと、すでに登録した欄の残る精査は全巻照合で扱う。
+
+辞林の既存70項に88語義を本登録し、原OCRの154範囲を照合。語義が空の既存項は456件から386件。公開詳細222項と匿名検索615件で登録結果を確認。 [登録と残候補の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1751/evidence.json)
+
+### 17:38 JST 辞林の既存72項を照合開始
+
+辞林の219・226・231・233・235・243・246・251・252コマから、原文語義が空の既存72項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-overview-first-senses-1711/scope.json)
+
+### 17:32 JST 大日本国語辞典の残る未照合121件を準備
+
+Dotの過去の担当をコマ全体で除く代わりに、同じ候補IDを照合した。未照合121件は重複せず、75コマの原画像から確認票を3.43秒で作成。Codexの照合範囲とする。 [候補IDと担当](.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-all-open-originals-1732/scope.json)
+
+### 17:30 JST 大日本国語辞典78項、言海5項を本登録
+
+大日本国語辞典の新規78項・62語義を本登録し、同一の原画位置にある9候補を既存の公開IDに関連付けた。第3巻412コマでは旧項目2件の引用を原画に沿って訂正し、新規2項の読みとして登録した。座標由来のID照合を241候補で94.82秒から0.18秒に短縮し、広域照会で得た4一致を再現。原画像131コマから残候補154件の確認票を作成。現在の残候補は未照合121件、保留40件。
+
+辞林は既存50項に61語義を追加し、元OCRの106範囲を照合。既存の語義未登録は456項。言海208コマは5項を本登録し、旧4行の27引用を保持。旧ID4件の公開転送を検証。 公開詳細144項と匿名検索426件を確認。 [本番検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1730/evidence.json)
+
+### 17:03 JST 辞林の既存54項を照合開始
+
+辞林の225・227・230・232・242・254コマから、原文語義が空の既存54項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-overview-first-senses-1657/second/scope.json)
+
+### 17:00 JST 7辞書の公開件数
+
+大日本国語辞典120,851、下學集2,936、類聚名義抄32,607、色葉字類抄4,397、節用集7,268、辞林37,906項。言海は語義付き38,557／39,409項。大日本国語辞典の未登録OCR候補975件、節用集の未解決260件、下學集の原画優先91箇所。
+
+16時台の公開確認はCodexが大日本国語辞典304項、言海の語義3項、下學集6項、節用集1項、色葉字類抄65項。Dotが辞林0項、色葉字類抄0項、言海の語義104項。既存項目の辞林への語義追補は172項。ほかの既存項目の語義追補・訂正は3項。 [7辞書の16時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1700.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1700.json)
+
+### 16:58 JST 辞林18項の語義を追加
+
+辞林は抽出範囲を最初の語義までに絞り、照合対象72項を7コマに集約。先行した2コマの18項に20語義を本登録し、原OCRの29範囲を照合した。残る語義未登録の既存見出しは506項。色葉字類抄の銚子に原画の傍訓テウシを追補し、今回の傍訓追加は計8項。大日本国語辞典は次の候補100件を83コマから3.99秒で準備した。 3辞書の公開詳細160項、匿名検索454件が一致。 [本番検証の証跡](.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1658/evidence.json)
+
+### 16:58 JST 辞林の既存18項を照合開始
+
+辞林の242・250コマから、原文語義が空の既存18項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-overview-first-senses-1657/first/scope.json)
+
+### 16:53 JST 大日本国語辞典65項、色葉字類抄28項を本登録
+
+大日本国語辞典は65項・66語義を本登録し、公開は120,851項。候補144件中、本文・引用・図の断片64件を原画で除外し、15件を保留。既存出典との重複が認められた2件は、確定した欄を先に登録した。残るOCR候補975件は座標キャッシュを再利用して0.150秒で照合した。内訳は原画で除外済み649件、未照合295件、保留31件。
+
+色葉字類抄は原画の大字28項を本登録し、うち7項は傍訓を追加。8候補と既存出典に重なる傍訓2件を保留。辞林は既存49項に73語義を追加し、元の引用131範囲を検証。語義が空の既存項は573件から524件。3辞書の公開詳細142項と匿名検索397件で一致。 [本番検証の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1653/evidence.json)
+
+### 16:44 JST 辞林の既存54項を照合開始
+
+辞林の217・219・226・228・229・233・234・238・239・241・243・246・249・252・253・254・255・258・264コマから、原文語義が空の既存54項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-wide-sense-reuse-1641/scope.json)
+
+### 16:40 JST 大日本国語辞典140項、色葉字類抄33項を本登録
+
+大日本国語辞典は144候補から140項・159語義を本登録。公開120,786項。未登録OCR候補1,040件を既存の判定と照合し、原画像で本文・引用・図注と確認済みの585件を分けた。未照合375件、保留80件。色葉字類抄は33項を追加し、うち7項は原画像の傍訓からも検索できる。公開4,369項。
+
+辞林は既存52項に71語義を追補し、原OCRの140範囲を確認。語義欄が空の既存見出しは625項から573項。言海の杵と黍に語義を登録し、別項のきねときびの該当語義を元の索引IDで復元。原OCRの引用と旧検索情報を保存し、旧OCRの重複1項も転送を確認した。 公開詳細229項と匿名検索661件が一致。 [本番検証の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1640/evidence.json)
+
+### 16:21 JST 辞林の既存54項を照合開始
+
+辞林の222・223・225・227・231・232・235・242・243・251・257コマから、原文語義が空の既存54項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-wide-sense-reuse-1621/scope.json)
+
+### 16:19 JST 大日本国語辞典99項、色葉字類抄4項、下學集6項、節用集1項を本登録
+
+大日本国語辞典の140候補は99項・126語義を本登録。本文・引用・図注37件を除外し、見出し2件と出典競合2件を保留した。公開120,646項、未登録OCR候補1,180件。
+
+辞林は54候補から既存53項に79語義を追補し、原OCRの158範囲を照合。語義が空の既存見出しは678項から625項。色葉字類抄の4項のうち「不肖」は72・110コマの別項を匿名検索で照合。公開4,336項。下學集は朱点6箇所を本登録し、公開2,936項、原画優先91箇所。
+
+節用集103コマの青闈は、同じ版面の朱点なし官名7項の原画範囲と別の位置にあると確認し、本登録した。公開7,268項、未解決260件。版241は scripts/verify-editorial 241 --since 240 を通過。言海212コマの蝮は混入した隣項の傍訓を旧引用に保管し、本登録と旧IDの転送を確認した。 公開詳細165項と匿名検索522件が一致。 [本番検証の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1618/evidence.json)
+
+### 16:07 JST 辞林の既存54項を照合開始
+
+辞林の224・230・231・236・247・248・250コマから、原文語義が空の既存54項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-wide-sense-reuse-1607/scope.json)
+
+### 16:00 JST 7辞書の公開件数
+
+大日本国語辞典120,547、下學集2,930、類聚名義抄32,607、色葉字類抄4,332、節用集7,267、辞林37,906項。言海は語義付き38,450／39,409項。大日本国語辞典の未登録OCR候補1,279件、節用集の未解決261件、下學集の原画優先97箇所。
+
+15時台の公開確認はCodexが大日本国語辞典513項、言海の語義6項、下學集0項、節用集0項、色葉字類抄20項。Dotが辞林0項、色葉字類抄0項、言海の語義149項。既存項目の辞林への語義追補は135項。ほかの既存項目の語義追補・訂正は2項。 [7辞書の16時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1600.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1600.json)
+
+### 15:56 JST 隔離検証済みの大日本国語辞典3項を本登録
+
+過去の検証済みレシートと現行の未登録候補を0.53秒で突合し、13項を抽出。以呂波假名・濟口證文・取附環の3項・3語義を本登録し、出典が競合した10件は保留した。公開120,547項、未登録OCR候補1,279件。今回の公開詳細は336項、匿名検索は1,020件。 [登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1556/evidence.json)
+
+### 15:54 JST 化學の「なふとーる」へ語義を追補
+
+今回公開した化學見出しに、隔離検証済みの語義1件を追補。同形の植物見出しは別ID・別出典で保全した。大日本国語辞典の今回の237項に含め、公開件数への加算は一度。大日本・辞林・言海の公開詳細333項と匿名検索1,011件が一致した。 [本番確認](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1554/evidence.json)
+
+### 15:50 JST 大日本国語辞典237項、言海の語義3項を本登録
+
+大日本国語辞典は取得済みの原画像から288候補を照合し、237項・255語義を公開。本文・引用・図注45件を除外し、字形2件と登録時の出典競合4件を保留した。公開120,544項、未登録OCR候補1,282件。以下／已下などの4項は同じ公開IDのまま異表記5件でも検索可能にした。
+
+辞林は94候補のうち既存93項へ100語義を追補し、出典競合1件を保留した。原OCRの181範囲が一致し、見出し確定済みで語義欄が空の対象は771項から678項。言海199コマの筋・磬・きんは、交差していた旧引用を対象の項目ごとに分け、旧ID2件からの転送を確認。公開詳細333項と匿名検索1,010件が一致。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1547/evidence.json)
+
+### 15:43 JST 辞林の既存46項を照合開始
+
+辞林の218・219・220・221・229・239・249・255・257・258・260・261・262・263・264・274・278・284・286・287・290・292・300コマから、原文語義が空の既存46項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-confirmed-heading-senses-1541/scope.json)
+
+### 15:34 JST 辞林の既存48項を照合開始
+
+辞林の226・227・228・231・238・240・242・245・254・259・289コマから、原文語義が空の既存48項をCodexが担当。Dotの先行範囲と照合した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-confirmed-heading-senses-1530/scope.json)
+
+### 15:29 JST 大日本国語辞典135項、色葉字類抄20項、言海の語義3項を本登録
+
+大日本国語辞典の144候補は公開135項、本文・引用9件。金葉と薩摩琵琶は別項として新規公開し、禁厭とさつまはぜは既存IDを保って語義の境界を訂正した。下鬘は拡大画像で字形を訂正し、同じIDで語義も公開。公開120,307項、未登録OCR候補1,519件。
+
+辞林は48候補のうち42項に43語義を追補。公開IDを保持し、原OCRの出典80範囲が一致した。見出し確定済みで語義欄が空の対象は813項から771項。言海は叩・杖・河豚の3項・10語義を公開し、原OCRの23範囲を照合。語義付きは38,416／39,409項。
+
+色葉字類抄の47候補は公開20項、分類標18箇所、保留9件。別出典の既存同表記10項と新規20項を匿名検索。公開4,332項。今回の本番反映340項と既存同表記10項の公開詳細を照合した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1529/evidence.json)
+
+### 15:10 JST 大日本国語辞典138項を本登録、辞林の48項を照合開始
+
+取得済み18コマの146候補は公開138項・212語義、本文・引用5件、字形保留2件、見出し競合1件。未登録OCR候補1,654件。公開詳細138項と匿名検索480件が一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1511/evidence.json)
+
+辞林の219・222・223・230・241・247・250・256コマのうち、見出しと読みが公開済みで語義が未登録の48項をCodexが担当。Dotの先行作業に含まれない項目IDを照合票に固定した。 [対象コマと項目ID](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-confirmed-heading-senses-1510/scope.json)
+
+### 15:00 JST 7辞書の公開件数
+
+大日本国語辞典120,034、下學集2,930、類聚名義抄32,607、色葉字類抄4,312、節用集7,267、辞林37,906項。言海は語義付き38,295／39,409項。大日本国語辞典の未登録OCR候補1,792件、節用集の未解決261件、下學集の原画優先97箇所。
+
+14時台の公開確認はCodexが大日本国語辞典837項、言海の語義5項、下學集4項、節用集2項。Dotが辞林0項、色葉字類抄0項、言海の語義143項。既存項目の辞林への語義追補は0項。ほかの既存項目の語義追補・訂正は125項。 [7辞書の15時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/hourly-20261229-1500/report-corrected.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/hourly-20261229-1500/report-corrected-proof.json)
+
+今回の更新全体では公開詳細616項と匿名検索1,522件が一致。次の146候補は取得済み18コマを再利用し、照合票を1.39秒で生成した。 [今回の公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1458/verified-turn.json)
+
+### 14:58 JST 大日本国語辞典130項を本登録
+
+取得済み22コマの145候補のうち130項・97語義を公開。本文・引用10件を除外し、欄境界1件と出典競合4件を保留した。未登録OCR候補1,792件。公開詳細130項と匿名検索347件を0.86秒で確認した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1458/evidence.json)
+
+### 14:53 JST 大日本国語辞典111項、言海の語義3項、下學集3項を本登録
+
+大日本国語辞典の128候補は公開111項、本文・引用15件、字形保留2件。言海の島・萎・ひじはは原画15箇所を照合し、既存索引IDを保持して旧ID2件の転送も検証した。下學集は関板・搗栗・別コマの梅花を公開し、公開2,930項、原画優先97箇所。公開詳細117項と匿名検索273件を1.26秒で照合した。
+
+大日本国語辞典の未登録OCR候補は1,922件。過去41回分の校訂票から判定636件を現行OCRに0.41秒で結び直し、うち本文・引用194件を再確認の対象から外した。次の145候補は取得済みの22コマから選び、照合票を1.61秒で生成した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1453/evidence.json)
+
+### 14:42 JST 大日本国語辞典333項、節用集「可準」を本登録
+
+大日本国語辞典の390候補は本登録333項、本文・引用53件、字形・欄境界保留4件。曲庵は隣の項目から分け、摩醯首羅天王の見出しと語義を既存IDで訂正した。既存34項に34語義を追補し、出典が競合した7件は保留した。未登録OCR候補2,033件のうち305件は同じOCR範囲ですでに本文・引用等と判定済み。
+
+節用集95コマの「可準」を登録し、公開7,267項、未解決261件。傍訓は保留。版240は `scripts/verify-editorial 240 --since 239` を通過。今回の公開詳細369項と匿名検索902件を3.21秒で照合した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1442/evidence.json)
+
+### 14:24 JST 大日本国語辞典159項、言海2項、下學集1項を公開
+
+大日本国語辞典の190候補は、公開159項、本文・引用など30件、字形保留1件。煮賣・煮賣酒屋を欄順に分け、既存の煮賣はIDを保持して読みと語義を訂正した。未登録OCR候補は2,366件。言海は橘・ひめの2項に語義を登録し、出典15箇所と旧ID1件の転送が一致した。下學集は茹物を追加し、公開2,927項・原画優先100箇所。
+
+今回の公開詳細356項と匿名検索1,088件が2.93秒で一致した。OCRの見出し幅などで確認順を付け直し、既判定の5組を順に検証に回したところ、上位412件の公開可能数は379件から402件に増えた。この順序で次の135コマ・218候補の照合票を8.62秒で生成した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1424/evidence.json)
+
+### 14:11 JST 大日本国語辞典104項を本登録し、89項を更新
+
+60コマの120候補から104項・109語義を本登録した。本文・引用15件を除外し、字形1件を保留。未登録OCR候補は2,525件。先行公開済み87項に原文126語義を追補し、他項の出典と競合した2項を保留した。別の2項は原画像の欄またぎを確認して祖母子結・三割劒酸漿草に訂正し、既存IDを保持した。
+
+公開詳細193項と匿名検索607件が一致した。次の原画像100コマ・190候補の照合票を5.93秒で生成した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1410/evidence.json)
+
+### 14:02 JST 節用集「杖」を本登録
+
+82コマの朱点直下にある「杖」を原画像で確認して本登録した。傍訓は保留。公開7,266項、未解決262件。版239は `scripts/verify-editorial 239 --since 238` を通過した。
+
+大日本国語辞典・言海・下學集・節用集の今回の公開詳細499項と匿名検索1,171件をまとめて照合し、すべて一致した。大日本国語辞典は先行公開した見出しのうち、語義追補候補108項・原画像48コマの照合票を用意した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/setsuyo-fields-1358/evidence.json)
+
+### 14:00 JST 7辞書の公開件数
+
+大日本国語辞典119,197、下學集2,926、類聚名義抄32,607、色葉字類抄3,052、節用集7,265、辞林37,906項。言海は語義付き38,147／39,409項。大日本国語辞典の未登録OCR候補2,629件、節用集の未解決263件、下學集の原画優先101箇所。
+
+13時台の公開確認はCodexが大日本国語辞典966項、言海の語義15項、下學集5項、節用集0項。Dotが辞林0項、色葉字類抄0項、言海の語義116項。既存項目の辞林への語義追補は0項。ほかの既存項目の語義追補・訂正は56項。 [7辞書の14時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1400.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1400.json)
+
+### 13:57 JST 大日本国語辞典111項を追加公開
+
+追加60コマの120候補から111項・77語義を本登録した。字形と出典競合は各1件を保留し、本文・引用の7件を除外した。全巻の未登録OCR候補は2,629件。13時35分以降に反映した3辞書の公開詳細498項と匿名検索1,170件はすべて一致した。
+
+原画像ごとに一度だけ展開し、候補ごとの出典、見出し一覧、拡大一覧をまとめて生成した。同じ60コマ・120候補を交互に3回測定し、出力10ファイルの全バイト一致を確認。生成時間の中央値は7.54秒から3.19秒に短縮した。 [本登録と速度計測の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1357/evidence.json)
+
+### 13:50 JST 大日本国語辞典346項、言海5項、下學集1項を反映
+
+大日本国語辞典の追加173コマで394候補を照合し、346項・93語義を本登録した。16候補は字形・境界・出典競合で保留し、32候補は本文や引用として対象外とした。先行公開済み35項に原文48語義を既存IDで追補し、競合した10項は保留した。全巻の未登録OCR候補は2,740件。過去の判定と原OCRハッシュを照合し、うち200件は対象外の記録を再利用、134件は保留と確認した。
+
+言海は担当範囲の5項に原文語義を追加し、出典20箇所と旧公開ID5件の転送を照合した。下學集は51コマの膾（ナマス）を本登録し、32コマの鱠（ナマス）の詳細が一致することを確認した。全巻の原画優先箇所は101。3辞書の公開詳細387項と匿名検索881件が5.78秒で一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1350/evidence.json)
+
+### 13:32 JST 大日本国語辞典40項、言海5項を追加し、大日本国語辞典21項に語義を追補
+
+大日本国語辞典の拡大照合で40項・28語義を本登録し、全巻の未登録OCR候補は3,086件。原画像150コマの421候補は公開337項、字形・境界の保留28件、出典競合1件、本文・引用など対象外55件。先行公開した21項には原文28語義を既存IDで追補した。次の148コマ・344候補の照合票を作成し、NDLが再試行時も取得を拒否した2コマの4候補は保留した。
+
+言海は既存索引5項に6語義を本登録し、原文出典26箇所と旧公開ID5件の転送を確認した。今回の3辞書の公開詳細471項と匿名検索1,221件が追補後の状態で一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1331/evidence.json)
+
+### 13:21 JST 大日本国語辞典297項、下學集4項を追加公開
+
+大日本国語辞典は原画像150コマの421候補を判定し、297項・161語義を本登録した。うち179項は見出しなど確定欄を先行公開した。字形・項目境界は68件、既存出典との競合は1件を保留し、本文・引用など55件を除外した。全巻の未登録OCR候補は3,126件。
+
+下學集は五臟・師子身中虫・鬭諍・文庫（アゼクラ）の4項を本登録した。文庫は27・28コマの両方で印刷位置を照合し、先に公開した28コマの出典を保持した。全巻の朱点3,343箇所を照合し、公開2,925項、原画優先102箇所。前便を含めた3辞書の公開詳細426項と匿名検索1,064件は全件一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1320/evidence.json)
+
+### 13:08 JST 大日本国語辞典120項、言海5項を追加公開
+
+大日本国語辞典の残り150候補から120項・81語義を本登録した。うち57項は見出しなど確定欄を先行公開した。この300候補の内訳は公開233項、保留49件、本文・引用で対象外18件。全巻の未登録OCR候補は3,423件。
+
+言海は索引5項に8語義を追加し、出典31箇所を照合。本登録時点は語義付き38,004／39,409項。2辞書の公開詳細125項と匿名検索340件が一致した。次の大日本国語辞典421候補は150コマから照合票を作成した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1307/evidence.json)
+
+### 13:01 JST 大日本国語辞典52項を追加公開
+
+13時集計の後、追加52項・30語義を本登録した。原画像100コマの300候補中、判定済み150件は公開113項、保留25件、本文・引用で対象外12件。残る150候補は照合票を準備済み。全巻の未登録OCR候補は3,543件。
+
+今回の作業で大日本国語辞典589項・210語義、言海6項・9語義を追加した。公開詳細595項と匿名検索1,356件が全件一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1301/evidence.json)
+
+### 13:00 JST 7辞書の公開件数
+
+大日本国語辞典118,231、下學集2,921、類聚名義抄32,607、色葉字類抄3,052、節用集7,265、辞林37,906項。言海は語義付き37,984／39,409項。大日本国語辞典の未登録OCR候補3,595件、節用集の未解決263件、下學集の原画優先106箇所。
+
+12時台の公開確認はCodexが大日本国語辞典1101項、言海の語義23項、下學集0項、節用集0項。Dotが辞林0項、色葉字類抄0項、言海の語義191項。既存項目の辞林への語義追補は0項。ほかの既存項目の語義追補・訂正は0項。 [7辞書の13時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1300.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1300.json)
+
+### 12:57 JST 大日本国語辞典85項を追加公開
+
+拡大再照合で保留24項・21語義を本登録した。別の1候補は既存項目の見出しと引用範囲が一致したため登録から除外した。新規100コマの300候補を準備し、先頭76候補から61項・25語義を追加した。そのほか10件は確認待ち、5件は本文・引用で対象外。次の224候補は照合票を作成した。全巻の未登録OCR候補は3,595件。
+
+今回の作業で大日本国語辞典537項・180語義、言海6項・9語義を追加した。公開詳細543項と匿名検索1,227件は全件一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1256/evidence.json)
+
+### 12:52 JST 大日本国語辞典265項を追加公開
+
+新規100コマの317候補を判定し、265項・77語義を本登録した。204項は見出しなど確定欄を先行公開した。字形・項目境界は29件保留、本文・引用・図注は23件除外。出典が重なる欄は保留し、同じ項目にある確定見出しを公開した。全巻の未登録OCR候補は3,680件。
+
+直前の大日本国語辞典187項・言海6項と合わせ、公開詳細458項と匿名検索1,028件を3.18秒で照合し、全件一致した。 [本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1251/evidence.json)
+
+### 12:45 JST 大日本国語辞典187項、言海6項を追加公開
+
+大日本国語辞典は新規60コマの208候補を判定し、187項・57語義を本登録した。139項は見出しなど確定欄を先行公開した。本文・引用は18件、字形・境界の保留は3件。全巻の未登録OCR候補は3,945件。
+
+言海は原画像の確定6項に9語義を登録し、原OCR出典20箇所が一致した。本登録時の語義付き公開は37,950／39,409項。大日本国語辞典と合わせた193項の公開詳細と匿名検索446件が一致した。
+
+次の317候補を原画像100コマでまとめて準備した。原画像の取得前に同じ巻のIIIFキャンバス情報をまとめる処理へ変更した。100コマの画像URL・OCRハッシュ・巻・画像寸法が全件一致し、メタデータ照合は中央値0.756秒から0.629秒になった。 [今回の本登録と照合の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1239/evidence.json)
+
+### 12:30 JST 大日本国語辞典126項、言海10項を追加公開
+
+保存済みの原画像を拡大し、大日本国語辞典の保留から126項・66語義を本登録した。うち75項は見出しなど確定欄を先行公開した。全巻の未登録OCR候補は4,132件。言海は10項・13語義を追加し、原本の出典31箇所を照合した。隣接する公開済み6項の詳細は前後で一致した。
+
+言海の事前照合は、画像だけの転写本文内の文字位置を原OCRの範囲として扱わないよう修正した。同一スナップショットで担当57項を比較すると、独立候補は0件から35件、分割候補は2件から17件に増えた。確定した5項を本登録し、残りは原画像の照合票を生成した。今回の公開詳細136項と匿名検索365件は全件一致した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1230/evidence.json)
+
+### 12:15 JST 大日本国語辞典383項、言海6項を追加公開
+
+大日本国語辞典は380候補と270候補の判定を終えた。380候補は公開271項、270候補は公開167項。12時01分の報告以降は383項・88語義を追加し、うち302項は見出しなど確定欄を先行公開した。2組に残る212候補は字形・境界の要確認156件、既存出典との競合2件、本文・引用の文字列54件。全巻の未登録OCR候補は4,258件。
+
+言海は散樂・手纒・玉箒・團子火矢・飄石・火取玉の6項に原文7語義を追加し、出典14箇所の一致を確認した。2辞書の詳細389項と匿名検索840件が一致した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1215/evidence.json)
+
+### 12:01 JST 大日本国語辞典55項、言海1項を追加公開
+
+新たに取得した95コマの380候補から、先頭81候補を判定した。55項・5語義を本登録し、残る299候補の照合票を用意した。全五巻で未登録のOCR候補は4,641件。言海の「撫子」は原文2語義を本登録し、出典9箇所を確認した。
+
+11時55分の大日本国語辞典466項を含む今回の公開詳細522項、匿名検索1,154件を一括で照合した。12時の集計は別に固定した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1201/evidence.json)
+
+### 12:00 JST 7辞書の公開件数
+
+大日本国語辞典117,130、下學集2,921、類聚名義抄32,607、色葉字類抄3,052、節用集7,265、辞林37,906項。言海は語義付き37,770／39,409項。大日本国語辞典の未登録OCR候補4,696件、節用集の未解決263件、下學集の原画優先106箇所。
+
+11時台の公開確認はCodexが大日本国語辞典2198項、言海の語義5項、下學集16項、節用集3項。Dotが辞林0項、色葉字類抄0項、言海の語義216項。既存項目の辞林への語義追補は0項。ほかの既存項目の語義追補・訂正は0項。 [7辞書の12時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1200.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1200.json)
+
+### 11:55 JST 大日本国語辞典466項を追加公開
+
+原画像115コマの802候補すべてを判定した。7便で655項・200語義を本登録し、前回の報告以降は466項・131語義を追加した。追加分の336項は、見出しや読みなど原画で確定した欄を先行公開した。802候補のうち残る147件は字形・境界の再確認125件、既存出典との競合1件、本文・引用の文字列21件。全巻の未登録OCR候補は4,696件。
+
+新規466項の公開詳細と匿名検索1,048件を一括で照合し、全件一致した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1155/evidence.json)
+
+### 11:49 JST 大日本国語辞典189項、節用集3項を追加公開
+
+全五巻の原画像115コマを追加し、802候補の照合票を作成した。先頭234候補から189項・69語義を本登録し、うち127項は見出し欄を先行公開した。字形・境界の再確認40件、既存出典との競合1件、本文・引用の文字列4件。残る568候補の照合票は用意済み。全巻の未登録OCR候補は5,162件。
+
+節用集の奧藏、絳、粧粉を版238で本登録し、公開7,265項、未解決263件。「粧粉」は17コマのベニと別に、93コマのシャウフンを出典付きで登録した。大日本国語辞典の先行分と下學集も含め、3辞書の公開詳細636項と匿名検索1,410件をまとめて照合した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1150/evidence.json)
+
+### 11:41 JST 大日本国語辞典440項、下學集4項を追加公開
+
+保存済みの48コマを使って大日本国語辞典483候補を確認した。3便で440項・100語義を本登録し、うち350項は見出し、読みなど確定欄を先行公開した。残る43候補は字形・境界の再確認28件、出典・重複の競合6件、本文・引用の文字列9件。候補ID・原画像・座標を記録した。全五巻の未登録OCR候補は5,351件。原OCR位置の再照合は0.254秒。
+
+下學集は蛇・舄・通玄寺・筍干の4項を本登録し、公開2,921項、原画優先106箇所。2辞書の公開詳細444項と匿名検索975件を一括で検証した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1145/evidence.json)
+
+### 11:30 JST 大日本国語辞典974項、言海5項、下學集8項を追加公開
+
+大日本国語辞典は213コマの1,285候補を判定し、9便で1,103項・304語義を本登録。うち799項は見出し欄を先行公開した。11時08分の報告後は974項・251語義を追加。字形・境界などの保留97件、出典・重複の競合5件、本文・引用の文字列80件を、候補IDと画像座標付きで記録した。未登録OCR候補は5,791件。
+
+更新版の言海校訂コマンドで、担当範囲の14候補を13枚の原画像にまとめた。確定した5項・10語義を本登録し、原本引用29箇所と旧公開ID5件の転送を確認。下學集は朱点の見出し8項を本登録し、公開2,917項、原画優先110箇所。3辞書の詳細987項と匿名検索2,192件を一括検証した。6辞書の校訂一覧を更新し、既存の公開語義との関連738件を照合した。 [登録と確認の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1130/evidence.json)
+
+### 11:08 JST 大日本国語辞典129項、下學集4項を追加公開
+
+大日本国語辞典は次の候補群の先頭146件を照合し、129項・53語義を本登録。76項は確認済みの見出し欄を先行公開した。未登録OCR候補は6,765件。次の候補群は取得済み213コマから1,285候補を用意し、短い画像で見出しが切れる可能性のある484候補は広い画像も生成した。取得できなかった2コマの10候補は別に記録した。
+
+下學集は鰹・柚子・諡号・蛾を本登録し、公開2,909項。朱点の原画優先箇所は118、既存見出し近傍の確認候補は172箇所。10時59分の言海6項は11時集計に含めた。3辞書の公開詳細139項と匿名検索315件をまとめて確認。 [公開検証と残件](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1105/evidence.json)
+
+### 11:00 JST 7辞書の公開件数
+
+大日本国語辞典114,932、下學集2,905、類聚名義抄32,607、色葉字類抄3,052、節用集7,262、辞林37,906項。言海は語義付き37,500／39,409項。大日本国語辞典の未登録OCR候補6,894件、節用集は版237の未解決266件、下學集の原画優先122箇所。11時の集計表は版236の268件を表示したため、公開済みの版237の2項を照合して台帳を訂正した。 [節用集の版差分](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/hourly-20261229-1100/setsuyo-v237-reconciliation.json)
+
+10時台の公開確認はCodexが大日本国語辞典1888項、言海の語義65項、節用集2項。Dotが辞林0項、色葉字類抄0項、言海の語義163項。既存項目の辞林への語義追補は0項。ほかの既存項目の語義追補・訂正は0項。 [7辞書の11時集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261229-1100.md) [出典と集計の検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261229-1100.json)
+
+### 10:55 JST 大日本国語辞典909候補を処理し755項を本登録
+
+5巻175コマの909候補を欄別に確認し、755項・225語義を本登録。うち530項は見出し欄を先行公開し、語義を保留した。字形・境界などの再確認98件、既存出典または同便内の競合6件、本文・引用の文字列50件を、候補ID・原画像・座標付きで記録。公開詳細755項、同じIDが返る匿名検索1,696件を確認。未登録OCR候補は6,894件で、原OCR上の座標は全件照合済み。 [候補ごとの判定と公開検証](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1055/evidence.json)
+
 ### 10:41 JST 大日本国語辞典650項、言海27項、節用集2項を追加公開
 
 大日本国語辞典は保存済み原画像252コマの847候補を判定し、6便で785項・184語義を本登録。うち601項は見出し欄を先行公開し、語義を保留した。原字・境界の再確認40件、既存出典との競合1件、本文中の文字列21件を、候補ID・原画像・座標付きで記録。10時22分の135項以降に650項・153語義を追加し、未登録OCR候補は7,649件。
@@ -2583,3 +3626,57 @@ Dot: 傍訓分離・隣項への正しい帰属・語義順序復元を18項で�
 - 09:34 JST Dot：原画像照合済11項を追加、旧重複10件退避、実検索11/11一致。37,056/39,409、残2,353。疑わしい隣接傍訓・難読は保留し、次バッチは隣項傍訓のある群を後回し。
 
 - 09:38 JST Dot：14項照合・本番登録、新規接続実検索14/14、旧重複11件退避。言海37,096/39,409（残2,313）。次回候補選別を総文字数だけでなく1項あたりのOCR断片数優先に変更、実処理速度は次回測る。
+
+
+### 2026-12-30 10:00 JST 7辞書の公開件数
+
+10:00:22 JSTの公開スナップショットで、CodexとDotの登録IDを照合。大日本国語辞典は語義付き120,789／121,065、残276項。言海は39,036／39,409、残373項。育徳財団本節用集は8,348／8,498朱点判定済み、保留150、公開7,362項。下學集はこの1時間に既存37項へ語義を追補し、全3,343朱点の判定を再確認。
+
+Codexの直近作業は、大日本国語辞典29項・34語義の追補と既存項2件の出典訂正、言海2項・3語義、下學集18項・18語義。廻筒簺博奕は原本の字形に訂正し、旧表記の検索を維持した。公開詳細51項・匿名検索155件を照合。
+
+[7辞書の毎時報告](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-1000.md) [本番集計と重複検査](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-1000.json) [公開照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0944/progress-proof.json)
+
+
+### 2026-12-30 10:26 JST 原画像の語義と傍訓を本登録
+
+大日本国語辞典36項に46語義を追補し、出典が混じっていた既存5項は元の公開IDを維持して訂正。言海135コマの「えばる」「鱏」は別々の索引項として本登録し、旧OCRの全文と転送を保存。下學集は既存7項に小字語義を追加した。
+
+色葉字類抄の既存17項に原画像の傍訓を追補。旧入稿に保留印がない項も、既存見出しの承認SHA-256と原画像の一致を確認して受け付ける。呵嘖の傍訓と隣の勘責の引用上端を原画像で区分。別の翻刻に同じ読みがある筑紫は同形競合として保留。四辞書の公開詳細68項、匿名検索191件を照合。ETLテスト910件は907件成功、3件スキップ。
+
+10:26:09 JSTの残件は大日本国語辞典225項、言海371項、節用集143朱点。色葉字類抄は原画像由来3,213項のうち1,205項に傍訓欄あり。 [本番集計と検索の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1003/progress-proof.json)
+
+
+### 2026-12-30 10:56 JST 語義・用例・傍訓・注記の本登録
+
+下學集11項に11語義、言海「牙儈」「説破」に2語義、大日本国語辞典5項に9語義を本登録。大日本の「なんにも」は用例2件を原画像から採録し、語義の冒頭「なににも」を誤って見出しにした旧IDを転送した。言海では隣接項と混じった旧2項の出典を分離し、旧項の残りの本文と公開IDを保存した。
+
+色葉字類抄は41コマの原画像から小字候補の確認票72項を1.49秒で作成し、傍訓1件・注記10件を本登録。武德門の注記と敷政門の見出しが重なった出典範囲を原画像で分離した。4辞書の公開詳細32項と匿名検索75件が一致。大日本の出典検索は同じ結果で1.70〜1.88倍に短縮。ETLテストは912件中909件成功、3件スキップ。
+
+10:55:45 JST時点の残件は大日本169項、言海369項、節用集139朱点。 [本番と計測の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1030/progress-proof.json)
+
+
+### 2026-12-30 11:00 JST 7辞書の公開件数
+
+11:00:27 JSTの公開DBを取得。原OCR取得済みは7辞書・5,532コマ。
+
+| 辞書 | 原画像で確認した範囲 | 公開登録済み／対象総数 | 保留・残件 |
+|---|---|---|---|
+| 大日本国語辞典 | 五巻の旧未登録OCR候補751／751件を判定済み | 語義付き120,915／既登録見出し121,064 | 公開語義空欄149項、うち旧保留フラグなし50項 |
+| 言海 | 一次校訂9,012／9,012候補 | 語義付き39,040／39,409 | 語義残369項 |
+| 辞林 | 全巻の確定集計8,080〜8,209／31,934候補 | 38,456／全巻の目標総数は未集計 | 公開語義空欄0項 |
+| 色葉字類抄 | 全巻の確定数は未集計 | 4,473項（原画像由来3,213、公開翻刻1,260）／全巻の目標総数は未集計 | 原画像由来の項の傍訓欄あり1,206／3,213 |
+| 育徳財団本節用集 | 8,360／8,498朱点 | 7,374見出し | 朱点保留138箇所 |
+| 下學集 | 3,343／3,343朱点を判定 | 3,015／全巻の目標総数は未集計 | 全巻調査で原画像優先0箇所、帰属未確定0箇所。公開欄の傍訓空欄1,332項、語義空欄2,800項 |
+| 類聚名義抄 | 固定版10／10巻 | 32,607／32,607 | 0項 |
+
+辞林の親候補は公開IDへの対応が3,213／26,478件、未対応23,265件。
+
+10時台のCodexは、大日本国語辞典の既存46項を追補・訂正し、新規0項を登録。言海は索引4項の語義を登録。辞林0項、色葉字類抄0項、節用集0項、下學集0項を本登録した。全辞書の既存項の追補・訂正は95項。
+
+Dotは大日本国語辞典の既存86項に語義を追補し、別の7項の出典境界を訂正。本登録した新規項目は大日本国語辞典0項、言海の語義0項、辞林0項、色葉字類抄0項、節用集12項、下學集0項。既存項の追補・訂正は101項。
+ [7辞書の公開集計](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-report-20261230-1100.md) [件数と出典の証跡](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-hourly-source-proof-20261230-1100.json)
+
+
+### 2026-12-30 11:01 JST 辞林の担当範囲
+
+Codexは辞林の0633-lexical確認票25〜48（24候補）の原画像照合と登録を担当。Dotの大日本国語辞典・節用集の作業と並行する。候補IDは[分担記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1101/jirin/active-review.json)に固定。

@@ -1882,7 +1882,13 @@ def finalize_partitions(items,hold):
 
 def verified_legacy_forms(old, forms, detail, audit):
     """Account for every archived surface and the provenance of inflections."""
-    expected = {(old[k],k):(None,{'artifact_id':old['artifact_id']}) for k in ('headword','reading')}
+    provenance = {'artifact_id': old['artifact_id']}
+    if 'previous_entry_key' in audit:
+        key = audit['previous_entry_key']
+        if not key or key != old.get('extraction_id'):
+            return False
+        provenance['entry_key'] = key
+    expected = {(old[k], k): (None, provenance) for k in ('headword', 'reading')}
     if old.get('forms'):
         paradigm = audit.get('retained_paradigm', {})
         retained_paradigm = (audit.get('method') == 'image_verified_same_printed_entry'

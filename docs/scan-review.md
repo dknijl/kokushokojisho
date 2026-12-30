@@ -48,7 +48,61 @@ PYTHONPATH=.:etl .venv/bin/python -m scripts.genkai_transcription_hints \
 
 大日本国語辞典の校訂票では、候補を特定した原OCRの文字範囲と矩形を `candidate_heading_anchor` に保存する。登録前に、見出しか読みの出典が同じコマ・原OCR文字列・位置に重なることを検査する。OCRの誤字を原画像で訂正した場合も、引用に元のOCR文字列が残るため同じ検査を通せる。別の欄にある同音見出しは、それぞれの位置に結び付ける。
 
+同じ項目に併記された「以下／已下」のような異表記は、見出しと `variants` に分け、各表記に同じコマの原画像出典を付ける。公開後は各表記の匿名検索が同じ項目IDを返すことを確認する。
+
+過去の隔離検証で確定した欄は、入稿のSHA-256と公開DBの未登録候補IDが一致するものから再利用する。13候補を照合し、現行の重複・出典検査を通過した3項を入力し直さず本登録した。出典が競合した10件は保留した。 [照合と本登録の記録](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1556/evidence.json)
+
 校訂済み候補の除外は、公開IDと候補IDで照合する。同じコマに未確認項目があれば校訂一覧に残し、作業範囲がコマ単位で指定されているものはその範囲を守る。本番の同一スナップショットを比較したところ、24コマの38候補が一覧に戻り、うち「篠葉分」「近戰」など7項を原画で確認して本登録した。 [候補の比較と選定記録](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-candidate-coverage-2250/selection-summary.json)
+
+対象外の判定を再利用する場合は、候補IDと原OCRのコマ別SHA-256の両方を照合する。2026年12月29日17時51分の大日本国語辞典の本DBでは、未登録のOCR候補751件すべてを原画で本文・用例・図注などと確認済み。現行台帳の未照合・保留は各0件。OCRで見出し枠が得られなかった箇所は、別途原画像から拾う。 [候補別の判定記録](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1751/remaining-candidate-dispositions.jsonl)
+
+残候補を原画に回す前に、`scripts.check_dainihon_candidate_owners --anchors-only` で座標由来の候補IDと公開IDを照合する。出典の原OCRハッシュ、引用文字列と範囲、公開中の見出しや読みの矩形を確認する。241候補の広域照会で94.82秒かかった同位置の確認を、公開DBの抽出ID索引で0.18秒に短縮した。既存の一致4件を再現し、承認原画と照合して公開済みのIDに関連付けた。第3巻412コマでは、別の見出しに誤配されていた2引用を原画に沿って移し、既存の出典とIDを維持して新規2項を登録した。 [照合結果と計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1718/dain-heading-owners-indexed.json) [引用の訂正と本登録](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-412-citation-transfer-1723/published.json)
+
+見出しを公開済みの項目は、`scripts/export_facsimile_pending_fields.sql` で語義などの保留欄を抽出する。大日本国語辞典では語義が空の4,530項に、公開中の見出しから引ける原画座標があった。候補密度が高い4コマの137項について、元OCRと原画像を確認し、本文と隣の見出しを含む確認票を1.16秒で作成した。各コマの原画像は一度読み込む。 [語義保留の集計](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1758/published-pending-field-counts.json) [原画と引用の確認票](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-dense-definition-review-1801/packet.json)
+
+大日本国語辞典の旧登録には、原画確認済みの見出しがあり、語義が空でも `pending_fields` に語義がない項目が579件あった。保留一覧はこれらも出典とともに出力する。原画像で確定した語義を追補しても、元の登録証跡と他の保留欄は保持する。語義の残件集計は公開済みの全項目を対象に、実際の語義欄から数える。
+
+語義とその出典欄がすでに公開され、旧入稿に保留印が残る場合は、保留一覧から語義だけを外す。2026年12月30日の本番照会では132項が該当した。確認票を作った後に別の作業で確定した欄は登録直前にも検査する。全欄がそろった3項を除外し、同じ組の20項を追補できた。
+
+`scripts.supplement_facsimile_fields` は、適用時に匿名確認用の公開内容を保存し、そのSHA-256を登録トランザクションに記録する。公開後の確認が中断した場合は、同じ承認ファイル・出力先・`--apply` の値で再実行できる。登録済みの証跡と照合した上で、公開詳細と匿名検索を検証する。18項を実登録した回は0.83秒、同じ入稿を再実行して54件の匿名検索を確認した回は0.44秒だった。
+
+承認ファイルが揃った追補は `PYTHONPATH=.:etl .venv/bin/python -m scripts.supplement_facsimile_fields 承認ファイル 出力先 --preview-and-apply` で処理できる。画像と承認ファイルを一度照合し、試験をロールバックした後、別トランザクションで同一の証跡を照合して本登録する。同じ出力先で再実行すると既存の試験証跡から再開できる。大日本国語辞典28項の事前準備を交互に7回ずつ測り、結果のハッシュが一致したまま中央値が17.03ミリ秒から8.33ミリ秒になった。この計測は画像照合と承認データの準備を対象とする。[比較計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0633/bench-preparation.json)
+
+下學集の旧登録で語義の保留欄がなく、原画像に本文がある場合は、新しい承認に `prior_definition_receipt` として既存見出しを登録した承認ファイルのSHA-256を付ける。現在の公開ID・見出し出典・旧承認が一致し、語義が空欄の場合に追補する。70コマの「十善」は、改欄した見出しの出典を保ったまま、続く細字の語義と匿名検索を確認した。[公開の証跡](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0701/kagaku/published.json)
+
+言海の公開語義と印刷見出しの帰属は `scripts.audit_genkai_heading_bindings` で点検できる。公開中の承認に記録された印刷見出しが、同じコマの未語義索引と一致した箇所を原画像確認に回す。579コマで名詞「芽出」の語義が形容詞「めだし」に入っていた記録を再現し、修正後のスナップショットでは全39,409索引のうち印刷見出しを持つ8,374項を0.15秒で照合した。[全巻の照合結果](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0716/genkai/whole-review/binding-audit-v2.json) [旧IDの転送と匿名検索](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0716/genkai/medashi/published.json)
+
+異表記がコマ末から次のコマに続く場合は、起点のコマから連続する出典を並べ、続きの原画と切り出しを固定する。大日本国語辞典の「水產組合聯合會」は243・244コマから異表記と語義を組み立て、仮名見出しと同じ公開IDに追補した。仮名・漢字・語義の匿名検索を確認した。
+
+`scripts.prepare_dainihon_definition_packets` に保留欄のJSONLと原画像キャッシュを渡すと、語義を保留している既存項を密度順にコマ単位で抽出する。`--skip-packet` を繰り返し指定して、確認票を作成済みのIDを除ける。出力は原画の確認票と、公開ID・元OCRの文字範囲・座標・画像ハッシュを記録した `packet.json`。8コマ196項を1.45秒で準備し、383コマで確定した25項に27語義を追補した。 [確認票の作成結果](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-dense-definition-review-1820/summary.json)
+
+大日本国語辞典では、見出し後の連続した原OCRから二文以上につながる候補261項を絞り、72項を46コマの確認票にまとめた。原画像の準備後、候補選別と確認票生成は1.48秒。別の欄に混じった断片を原画像で読み順に戻し、番号のある語義を分けている。境界がわかる64項の67語義を本登録し、さらに競合した2組は既存の誤帰属も訂正した。 [確認票と登録証跡](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0022/evidence.json)
+
+短文候補の確認票を使い切った後は、現行の語義空欄をコマごとに数え直し、原画像が手元にあるコマのうち未処理項目が多いものから確認する。次の確認票では63項を8コマにまとめ、生成は0.70秒。前の45項は45コマに分散していた。 [コマ別の候補数と計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0119/dain/summary.json)
+
+確定した語義の入稿ファイルを組み立てる際は、対象コマを巻ごとにまとめて原OCRを読む。41コマ・71項の実入稿を各5回組み立てた試験では、入稿ファイルのSHA-256が一致し、生成時間の中央値は3.78秒から2.50秒に短縮した。 [実入稿での計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2236/dain/compile-benchmark-final.json)
+
+原画像の復元を再実行した場合、手元のJPEGが取得記録のSHA-256と一致すればその場で再利用する。復元済み39コマの再確認は外部通信0件で、5回の中央値0.039秒。 [キャッシュの再確認結果](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2323/dain/restore-proof.json)
+
+別の入稿先に残る原画像は、復元時に `--reuse-review` で指定できる。旧入稿に記載されたJPEGの現物を取得記録のSHA-256と照合し、一致した画像をキャッシュに復元する。候補の旧入稿は繰り返し指定できる。大日本国語辞典の新しい保存先に72コマを復元した試験は、外部通信0件で0.175秒、全画像のSHA-256が既知の原本と一致した。 [72コマの照合結果](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2341/legacy/reuse-proof.json)
+
+```sh
+PYTHONPATH=.:etl .venv/bin/python scripts/cleanup_scan_images.py \
+  --restore scans/1870620/143.jpg \
+  --reuse-review approved.json
+```
+
+原画像をSHA-256で並べた保管先は `--reuse-blobs FOLDER` で指定できる。配置は `FOLDER/ハッシュの先頭2字/ハッシュ全文`。ローカルキャッシュにない画像のうち、辞林483コマ・色葉字類抄67コマ・大日本国語辞典1コマがこの保管先にあり、取得記録との一致を確認した。色葉字類抄67コマの復元試験は外部通信0件で0.28秒。 [保管先からの復元記録](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2351/blob-reuse-proof.json)
+
+原画像をまとめて復元するときは、確認済みの手元の画像を先に出力する。色葉字類抄の実画像9コマと外部取得が必要な1コマを混ぜた試験では、最初の外部取得が失敗しても、手元にあった9コマは約0.02秒で照合・復元できた。 [復元試験](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0043/counts/cache-benchmark.json)
+
+大日本国語辞典の「前條に同じ」などの短い参照は、公開済み見出しのOCR位置から同じ縦列の本文冒頭を探す。2,899項から参照候補192件を抽出し、選んだ36件の原画確認票を含めて2.48秒。原画で照合した35項を本登録し、既存引用が競合した九品臺は保留。 [抽出と確認票の計測](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/dain/reference-summary.json)
+
+短い参照と見出し密度で選んだ範囲を同じ公開IDで照合し、両方に含まれた瀧瀨・瀧戶は一度ずつ追補した。短い参照156候補の抽出と36項の確認票作成は2.18秒、別の原画像8コマ116項の確認票作成は1.42秒。既存143項に150語義を追補した。 [候補・公開ID・出典の照合](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/evidence.json)
+
+復元に必要なコマは、画像が手元にない場合も取得記録と既存のOCR引用から選べる。大日本国語辞典の短い参照では、画像の存在を最初の条件にすると1項だった候補が67項になった。選んだ60項に必要な原画像59コマを取得記録のSHA-256で復元し、58項の語義を本登録した。 [抽出・復元・公開の記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2104/evidence.json)
+
+辞林の既存見出しに語義を補うときは、同じコマの語をまとめ、長い項でも先頭側の欄を原画像に沿って切り出す。末尾まで読めた語義に原OCRの文字範囲と原画像の座標を付け、既存IDを維持して追補する。72項の確認票を7コマから作成し、そのうち18項の20語義を本登録した。 [原OCRと本登録の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-1658/evidence.json)
 
 見出し・語義・用例が次コマに続く場合は、続くコマの原画像と切り出し、座標、原OCRのSHA-256を `continuations` に添える。続きの引用は欄の読む順に並べる。下學集「柳營」は18コマ末の「柳」から19コマ頭の「營」へつながり、公開詳細で両方の座標を確認できる。大日本国語辞典「淸御酒」は、86コマ末の「せ」と87コマ冒頭の「いしゆ。」を両コマの出典付きで検索できる。
 
@@ -60,11 +114,17 @@ PYTHONPATH=.:etl .venv/bin/python -m scripts.genkai_transcription_hints \
 
 語義検索はAPIの上限に合わせ、改行を空白に替えた先頭最大16語・512文字で同じ語義IDが返ることを確かめる。詳細の照合では、改行・末尾・出典を含む原文全体を比較する。
 
+同じ資料・検索語・検索種別に複数の対象IDがある場合は、各ページの匿名検索を共有する。公開DBの実データから複数ページにまたがる34件を照合したところ、未検出1件を含む判定と到達ページがすべて一致し、中央値は2.37秒から0.41秒に短縮した。実登録の確認票96項・282件では、全結果が一致し、中央値は0.55秒から0.51秒だった。
+
+大日本国語辞典で一字の見出し・読みを照合するときは、匿名照合のトランザクションだけで汎用クエリ計画を使う。登録後の異表記検索にも適用する。一字見出しを含む16項の検索56件で、詳細・検索結果・到達ページが一致し、中央値は2.69秒から0.17秒に短縮した。一字検索を含まない別の20項・64件では、両計画とも中央値は約0.18秒だった。 [匿名照合の実測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0914/bench-search.json)
+
 ```sh
 PYTHONPATH=.:etl .venv/bin/python -m scripts.verify_published_search qa-anonymous.json
 ```
 
 重複検査では候補ID・旧ID・見出しをそれぞれの索引で照合する。出典の検査では引用コマの索引で候補を絞り、資料IDとOCRの文字範囲で実際の重なりを調べる。対象が複数ある場合は、すべての競合候補IDをまとめて表示する。
+
+原画像から登録した項目は、同じ資料・候補IDの未関連OCR候補と登録処理の中で照合する。見出し、既存候補の読み、引用の全原OCR文字が一致した候補だけを公開IDに関連付ける。確認済みの引用が見出し・読み・語義に分かれていても、文字位置を合わせて比較する。135候補のロールバック試験では、42件の関連付けを約6ミリ秒で再現し、残る93件は保留した。
 
 大日本国語辞典・色葉字類抄・下學集の登録試験は、見出しの重複と引用範囲の競合に、該当する既存項目IDまたは同じ入稿バッチ内の候補IDを付ける。下學集32コマから拾った「鮓」は、別の朱点を持つ51コマの「鮓」を試験結果のIDで特定し、両方の出典を照合して登録した。 [下學集の競合記録](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/cloud-kagaku-unlinked-20-32-34-57-68-73/conflicts-new.json)
 
@@ -74,7 +134,42 @@ PYTHONPATH=.:etl .venv/bin/python -m scripts.verify_published_search qa-anonymou
 
 同じ原画像で確認した大字に対応するOCR見出し枠がない場合は、文字範囲を空配列で記録し、原画像の座標と逐字引用を保持する。登録時に同じ出典コマのハッシュを検証し、既存引用や同じバッチの別見出しと画像範囲が重なる場合は保留する。下學集では朱点一覧から枠のない箇所を選び、原画像の大字と小字を目視で分けている。
 
+下學集の語義追補は、公開見出しの矩形と原OCRの小字行を同じコマで突き合わせる。大字の直下や隣の列にあり、別の見出しとの境界が判別しやすい箇所を先に表示する。公開3,015項から302行を抽出し、上位30項の原画確認票を0.86秒で作成した。原本で本文と所属を確認した19項の語義を既存IDに追補した。候補と原画で確認した本文は別々に記録する。 [候補一覧](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/kagaku/initial-cards.json) [本登録の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0925/kagaku-verified.json)
+
+色葉字類抄では、既登録の大字と傍訓の位置を照らし合わせ、傍訓が空の項の直下にある片仮名を原画像確認の候補にする。35コマから16項の確認票を0.22秒で作成した。旧入稿に読みの保留印がない項には、原画像で確定した読みの承認に既存見出しの入稿SHA-256を `prior_reading_receipt` として添える。公開中の見出し・出典・入稿との一致と読みの空欄を確認してから、既存IDに傍訓だけを追補する。12項の傍訓と隣接1項の出典枠を本登録で照合した。 [傍訓の確認票](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1003/iroha/cards.json) [本登録の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1003/iroha-verified.json)
+
+OCRで拾えなかった小字は、原画像の大字直下にある墨の位置から照合候補を絞る。41コマから72項の確認票を1.49秒で作成した。原画像で判読した傍訓1件と注記10件を追補し、注記と重なった隣項の出典枠1件を訂正した。保留印のない既存項に注記を追補する場合は、`prior_annotation_receipt` に元の入稿SHA-256を指定する。 [抽出の計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1030/iroha/preparation.json) [境界訂正の本番検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1030/iroha-gate/boundary-published.json)
+
+下學集の朱点が既存のOCR見出しに対応する場合は、原画像で全字を照合し、同じ公開IDに確認した朱点・画像ハッシュ・出典を保存する。`scripts.reconcile_kagaku_headings` は、現行の見出し出典と原画像がこの証跡に一致する箇所を既存項に結び付ける。21・37コマでは25朱点をまとめて照合し、うち11項に傍訓を追補した。 [全巻監査と公開照合](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0058/evidence.json)
+
 言海の分割では、元のコマに混じった次コマの傍訓を、受け取る索引項目の原画像・引用範囲・元のOCR文字列に照合する。420コマ「鳥目」の旧OCRに混じった「スヂスヂ」は、421コマ「條目」の「條條」に付く傍訓として出典を結び直した。 [原画像の判定](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/cloud-genkai-0400-tails/review.json)
+
+節用集は、未確定の朱点候補を同じコマの公開済み朱点矩形と先に照合する。46コマの「壺」は原画像上の一つの朱点を二つの枠が捉えており、既存IDを保って片方の枠を重複判定した。残り259枠と公開済み矩形の重なりを0.047秒で調べ、追加の該当は0枠だった。 [朱点矩形の比較](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-setsuyo-genkai-1914/setsuyo-duplicate-overlap.json)
+
+辞林の既存261項では、OCRに句点がないことを除外条件とすると新規の確認票を作れなかった。条件を外して候補115項を抽出し、24項の原画像を隣接列まで広げて照合。18項に19語義を追補した。 [句点条件を見直した照合結果](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2006/evidence.json)
+
+辞林の見出しと本文の原OCR範囲の間に空白1字がある場合は、空白を飛ばして次の文字枠を候補にする。この条件を足すと、0項だった候補が36項になり、原画確認で17項に19語義を追補できた。 [範囲の比較と公開確認](/Users/dkc/Sites/Src/kojimaru/.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-2035/followup/evidence.json)
+
+### 辞林の保留を再校訂する
+
+[再校訂票（134項）](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/jirin-recheck-2218/index.html) は37コマを6組に分けた。組ごとの `manifest.json` が確認対象、`wide-fragments.json` が引用候補、`wide-sheet-*.jpg` が一覧、`wide-*.png` が原寸の確認画像。番号は組ごとに振り直す。担当時には分担台帳と公開済みのIDを照合する。確認票を作っただけの項目、未確定の項目、出典が競合した項目は、語義が空欄であれば次の抽出にも残す。
+
+次の例では公開DBから現在の空欄を読み取り、以前の `seen` に残ったIDだけを選ぶ。全空欄を扱うときは `--triage` を外す。同じ出力先は再利用しない。
+
+```sh
+set -eu
+base=.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227
+out=$(mktemp -d "$base/jirin-recheck-XXXXXXXX")
+docker --context colima exec -i kojimaru-db-1 psql -XqAt -v ON_ERROR_STOP=1 -U postgres -d kokusho \
+  < scripts/export_jirin_pending.sql > "$out/live.jsonl"
+PYTHONPATH=.:etl .venv/bin/python -m scripts.jirin_recheck "$out/live.jsonl" "$out" \
+  --triage "$base/priority-editorial-2205/jirin/triage.json" \
+  --publisher "$base/priority-editorial-2205/jirin"
+```
+
+`queue.json` に確認待ちの公開IDと組・番号を記録する。画像不足や本文境界の不確定分は `triage.json` に別記する。手動判定は各組の `visible.py` で `definitions` と `holds` に分ける。既存の `publish_fields.py` は `scripts.jirin_recheck.proposals_for` で原画と引用を照合してから登録予行に進む。予行と本登録は別のトランザクションなので、それぞれで現在の原画を照合する。全IDの公開と匿名検査が済んだ組だけ、猶予期間後に確認画像の自動整理対象となる。
+
+大日本国語辞典の校訂では `scripts.review_sources.decision_fragments(packet, decisions)` が対象コマを巻ごとに読み、`short_definition_tiles(chosen)` が短文の確認画像をコマ単位で作る。票の順序と原OCRの位置は保持する。
 
 ## 同じ校訂一覧から複数回切り出す
 
@@ -371,20 +466,25 @@ scripts/register-jirin-review approved.json --apply SHA256
 macOSでは、リポジトリのルートから次のコマンドを実行すると、ログイン中のユーザーの LaunchAgent が毎日午前4時にキャッシュを整理する。
 
 ```sh
-python3 scripts/cleanup_scan_images.py --install
+python3 scripts/cleanup_scan_images.py --install --days 1
 ```
 
-最終参照時刻と更新時刻の両方が7日より前の画像を整理する。
+最終参照時刻と更新時刻の両方が24時間より前の画像を整理する。中間ファイルは次の条件で同じジョブが整理する。
+
+- 辞書の作業フォルダ直下の `final-evidence.json`、`evidence.json`、`published.json` の優先順で公開結果を確認する。`status` が `published_exact` で、最後のファイル更新から24時間を過ぎた作業だけ、再生成できる確認画像と候補一覧を削除する。新しい作業で使う共有原画像は保持する。完了した作業内の参照だけで共有キャッシュ `scans/<資料ID>/<コマ>.jpg` を保持し続けることはない。
+- 新しい版の適用後は、旧版の確認用HTMLと候補一覧も対象になる。登録時の作業用判定表と受領記録は、適用済みで保存版とバイト単位で一致する複製だけを削除する。言海の速度試験用画像も整理する。作業中のフォルダに `.keep`、個別のファイルには末尾に `.keep` を加えた空ファイルを置くと保護できる。
+- ログの `intermediates` が中間ファイルの件数と論理バイト数を示す。台帳、公開記録、原画像の取得記録、登録の正本は削除しない。
+
 
 - 縮小画像は `.runtime/scan-review/previews` と `.runtime/scan-review/speed/{cpu,metal,opencv}/previews` にあるハッシュ名のJPEGが対象。同じ版の一覧を `--renderer` 付きで作り直すと再生成できる。
-- 原画像は `data/processed` と `.runtime/dictionary-editorial-*` にある、国立国会図書館のPDM資料のIIIF取得記録が揃ったJPEGが対象。校訂台帳・検証資料・作業記録にファイルのパスやSHA-256が載っている画像は保持する。リポジトリ外で証拠として使っている画像は、隣に `123.jpg.keep` のような空ファイルを置いて保持を指定できる。
+- 原画像は `data/processed` と `.runtime/dictionary-editorial-*` にある、国立国会図書館のPDM資料のIIIF取得記録が揃ったJPEGが対象。上記の完了済み作業内だけの共有キャッシュ参照を除き、校訂台帳・検証資料・作業記録にファイルのパスやSHA-256が載っている画像は保持する。リポジトリ外で証拠として使っている画像は、隣に `123.jpg.keep` のような空ファイルを置いて保持を指定できる。
 - 原画像の削除前に、NDLから取得したJPEGとローカルのJPEGがどちらも取得記録のSHA-256に一致することを確認する。取得エラーや内容の変更があれば画像を残す。`.iiif.json`、校訂票、OCR、判定記録は保持する。
 
-引数なしで候補の件数とサイズを確認できる。実際に削除する場合は既存のETL仮想環境で `--apply` を実行する。定期実行でも同じ環境と `ripgrep` を使用する。保持日数は `--days N` で調整でき、定期実行に反映するときは `--install --days N` で再登録する。定期実行の結果は `.runtime/scan-image-cleanup.log` に記録される。
+`--days 1` で定期実行と同じ条件の候補件数とサイズを確認できる。実際に削除する場合は既存のETL仮想環境で `--apply` を実行する。定期実行でも同じ環境と `ripgrep` を使用する。保持日数を変更する場合は `--install --days N` で再登録する。定期実行の結果は `.runtime/scan-image-cleanup.log` に記録される。
 
 ```sh
-python3 scripts/cleanup_scan_images.py
-PYTHONPATH=.:etl .venv/bin/python scripts/cleanup_scan_images.py --apply
+python3 scripts/cleanup_scan_images.py --days 1
+PYTHONPATH=.:etl .venv/bin/python scripts/cleanup_scan_images.py --apply --days 1
 ```
 
 削除済みの原画像は元のパスを指定して再取得できる。残してある取得記録のSHA-256を照合してから保存する。
@@ -586,6 +686,8 @@ PYTHONPATH=.:etl .venv/bin/python -m scripts.check_dainihon_candidate_owners \
 
 40候補959範囲を0.69秒で照会し、「上薰」のOCR案に混入した「上差箭」の引用を特定した。「上揃」と「上差箭」の公開IDを維持してそれぞれの本文を訂正し、「上薰」を独立登録した。次の48候補1,398範囲は0.90秒で照会した。 [重複照会](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/after-0317/dain-window-owners.json) [上薰の本番確認](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-uhataki-split-0313/published-joined.json)
 
+現在の処理は出典とコマの複合索引で候補を絞り、原OCR引用と文字範囲を照合する。索引のない環境でも同じコマと引用範囲で照会できる。同じ本番スナップショットで両経路を交互に7回測定した。1,652範囲の中央値は0.908秒から0.483秒、1,789範囲は1.008秒から0.593秒に短縮し、重複の相手と不一致の一覧は全回一致した。 [出典検索の比較計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1030/owners-benchmark.json)
+
 改頁先が当日の画像一覧にない場合は、`scripts.render_dainihon_continuations` の `--cached-originals` に原画像のキャッシュを渡す。指定コマの受領記録と原OCRが合えば画像を切り出せる。48候補で別コマ2枚を検証し、25枚186引用を0.86秒で生成した。 [改頁先の記録](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/cloud-dain-all-0319/continuations-complete/continuations.json)
 
 ### 朱点の近接と活字の改ページ
@@ -607,3 +709,45 @@ PYTHONPATH=.:etl .venv/bin/python -m scripts.check_dainihon_candidate_owners \
 原画像照合済みの承認ファイルを `scripts.register_facsimile_review` の `--partition` に渡すと、照合先のDBで候補ID・見出し・読み・出典範囲をまとめて検査する。競合がなかった項目の承認ファイルは元のファイルと同じディレクトリに作り、原画の参照先を維持する。同じ束の項目同士が競合した場合は両方を保留する。登録時にも同じ出典検査を取引内で再実行する。
 
 大日本国語辞典12候補の検査では、斗桶と品詞の出典が重なった土桶船を1件保留し、11項を0.96秒で取り出した。187コマを開き直し、斗桶に誤って付いていた品詞と参照先を正しい出典から分け、斗桶の公開IDを維持して土桶船を独立登録した。下學集45候補では1.21秒で既存の椎を1件特定し、44見出し・4語義を本登録した。 [大日本の競合判定](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/cloud-dain-all-0411/third/conflict-partition.json) [斗桶と土桶船の公開確認](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/dain-to-oke-split-0446/published-joined.json) [下學集の公開確認](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/kagaku-all-marks-0442/publication/published-direct.json)
+
+旧IDから転送を受ける項も、承認した公開IDへの追補なら同じ出典を更新できる。「なんにも」の本登録後に、同じ承認データで既存項の追補は通り、新規登録は重複で止まることを確認した。 [旧ID転送の重複検査](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-1030/dain/nan/redirect-replacement-check.json)
+
+### 大日本国語辞典の確認票は必要な画像領域を展開する
+
+コマごとに見出しの座標を検証してから、確認票で使う領域だけを展開する。既存のJPEG切り出しが使えない画像はPillowで処理する。変更前後を交互に5回ずつ計測し、8コマ45候補は0.222秒から0.166秒、32コマ155候補は1.165秒から0.946秒になった。原画像・座標・原OCR範囲を含む確認票のJSONと、すべてのJPEGがバイト単位で一致した。更新後の処理で、次の12コマ60候補を0.607秒で抽出した。 [比較計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0143/performance/benchmark.json) [次の確認票](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0200/dain/summary.json)
+
+### 段と見開きの境界も確認票に出す
+
+大日本国語辞典の確認票生成で `--edge-context` を付けると、見出しの原OCR範囲を起点に文字列順と座標が大きく切り替わる箇所を探し、続きの候補画像を出す。同じ画像範囲を参照する候補は一枚にまとめ、各候補との対応・座標・画像ハッシュを `edge-context.json` に保存する。補助画像を見て見出しの帰属と続く本文を確認する。
+
+60候補で検証し、採録した続き7箇所が補助画像に入った。通常の確認票12枚と候補一覧は追加機能の有無でバイト単位に一致。次の14コマ58候補では、補助画像12枚を含め0.60秒で用意できた。 [原画像範囲の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0200/edge-verification.json)
+
+本文と改段先の画像範囲を先に求め、同じJPEGをコマごとに一度だけ展開する。変更前後を交互に7回ずつ測った中央値は、36コマ109項で1.112秒から1.026秒、60コマ120項で0.771秒から0.711秒になった。候補一覧、出典範囲、JPEGを含む151ファイルが全回バイト単位で一致した。 [比較計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0530/decode-alternating.json)
+
+### 見出しより上にある語義を確認票に含める
+
+縦書きの辞書では、見出しの直後の語義が左隣の列の頭に続く。近くの長いOCR列の上端が揃う位置から段頭を推定し、主画像を上に広げる。34コマ107項で検証し、80項の表示範囲を拡張した。全項の公開ID・原画像ハッシュ・見出し出典と、改段用の補助画像の記録が一致した。確認票生成を変更前後で5回ずつ測った中央値はいずれも約1.08秒。 [比較計測と出典照合](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0403/row-proof.json)
+
+### 出典を移した直後に重複検査を繰り返す
+
+重複検査で使う一時表を、結果を取り出した時点で削除する。言海で旧項目に混ざったOCR範囲を移す際、移動前と直後の検査を同じ取引で実行した。「ぶ」「ぷ」の4範囲を既存の索引へ移し、公開3項と匿名検索8件を照合した。節用集の朱点でも、同じ取引内の2回の検査で同じ競合を検出した。 [本登録と再実行の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0424/evidence.json)
+
+### 下學集で左右の官職名が大字を共用する場合
+
+同じコマで「左」「右」の各朱点から引き線が一つの大字列に合流するときは、見出しの出典を左右の一字と共用部分の二つに分ける。既存の共用部分の公開IDと詳細のハッシュを `shared_heading` に記録する。登録時に両方のOCR範囲を照合し、共用部分の文字範囲・座標・コマが現行の公開出典と一致した場合に限り、新しい左右の一字を出典の重複検査にかける。公開詳細には共用部分への引用も保存する。
+
+22コマで左京大夫・右京大夫・左近衞大將・右近衞大將を本登録し、4朱点を確認済みとした。既存の近衛大将と東宮学士は出典枠を原画像に沿って限定した。 [本登録と出典の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0226/kagaku-original/offices-published.json)
+
+### 改段先の朱点は見出しの出典を順に照合する
+
+下學集「生蘇味」は、段末の「生」と次段頭の「蘇味」が一つの見出しを構成する。次段の朱点を記録するときは、候補の出典だけでなく見出し全体の引用を読む順で固定する。現在公開されている引用一覧と一致し、連結した文字列が見出しに一致するときに改段先の朱点を確定する。引用の一部の欠落、順序の変更、文字の改変はすべて保留になることを試験した。 [改段先の本番検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0239/kagaku-final-near/su-published.json)
+
+### 既存見出しに確認済みの傍訓を追補する
+
+節用集では、本登録済みの見出しの出典記録と原画像のハッシュを照合し、読みが保留の項目に傍訓だけを追補する。大字の引用と公開IDを保持し、傍訓の座標を別に記録する。既存の読みを上書きせず、競合のある出典は保留にする。8項で本登録し、見出しと読みの匿名検索を確かめた。 [本登録の検証](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0603/ruby/published.json)
+
+現行の不足フィールド抽出では公開詳細の部分索引を使う。同じ本番読取スナップショットで全件走査と各7回比較し、1,289項の順序と内容が全回一致した。抽出時間の中央値は6.151秒から0.444秒になった。 [実行計画と比較計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0603/pending-explain.json)
+
+### 採録したOCR行だけ登録用に展開する
+
+同じコマの判定が使う行番号をまとめ、登録データに必要な原OCRの文字範囲と座標だけを展開する。大日本国語辞典78候補で52,362行から269行に絞り、引用抽出の中央値は0.216秒から0.173秒になった。11回とも引用の文字列と座標が一致し、登録に使った承認ファイルもバイト単位で一致した。 [比較計測](../.runtime/dictionary-editorial-20261220/codex-all-dictionary-review-20261227/priority-editorial-0742/dain/fragment-benchmark.json)

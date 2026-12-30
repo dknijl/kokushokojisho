@@ -18,10 +18,11 @@ from kokusho_etl.langextract.publication import extracted_senses, public_citatio
 from kokusho_etl.providers import source_config
 from kokusho_etl.storage import canonical, digest
 from scripts.import_coordinates import verify_search
+from scripts.editorial_citation_index import AVAILABLE
 from scripts.prepare_editorial_registration import (
     GENKAI_CORRECTED_MERGES, GENKAI_INDEXED_TAIL_SPLITS, GENKAI_LEGACY_PARTITIONS, GENKAI_REGISTRATION_MERGES,
     SETSUYO_REGISTRATION_HOLDS,
-    SETSUYO_NOTE_SUPPLEMENTS, SETSUYO_READING_SUPPLEMENTS, genkai_citation_position, read_rows,
+    SETSUYO_NOTE_SUPPLEMENTS, SETSUYO_READING_SUPPLEMENTS, genkai_citation_position, genkai_partition_peer_pins, read_rows,
     setsuyo_note_parts, setsuyo_note_segments,
 )
 
@@ -114,6 +115,7 @@ def check_source_pages(conn, ready):
         split = row.get('indexed_tail_split') or row.get('legacy_ocr_partition', {})
         marks = split.get('archived_page_marks', [])
         old_spans = legacy_source_segments(row) + marks + split.get('archived_peer_citations', [])
+        old_spans.extend(span for group in split.get('archived_peer_citation_groups', []) for span in group)
         source_id = SOURCE_IDS[row['dictionary']]
         segments = intervals(row) + headings
         checks.append((row['key'], source_id, segments, old_spans))
@@ -150,14 +152,17 @@ def setsuyo_marker_conflicts(conn, candidates):
             if row['dictionary'] == 'setsuyo':
                 x, y, w, h = row['marker_bbox']
                 stream.write_row((row['key'], row['page'], x + w // 2, y + h // 2, intended_id))
-    return conn.execute("""WITH prior AS MATERIALIZED (
+    matches = conn.execute("""WITH prior AS MATERIALIZED (
         SELECT lexeme_id, coalesce(detail#>>'{machine_extraction,citations,0,page}',
                                    detail#>>'{senses,0,citations,0,page}')::int AS page,
                detail#>'{machine_extraction,red_mark}' AS mark,
                regexp_match(detail->>'extraction_id','^3439535_[0-9]+_([0-9]+)_([0-9]+)$') AS legacy
         FROM published.entry_details
-        WHERE detail#>>'{machine_extraction,citations,0,source_id}'='3439535'
-           OR detail#>>'{senses,0,citations,0,source_id}'='3439535'
+        WHERE (detail#>>'{machine_extraction,citations,0,source_id}'='3439535'
+           OR detail#>>'{senses,0,citations,0,source_id}'='3439535')
+          AND coalesce(detail#>>'{machine_extraction,citations,0,page}',
+                       detail#>>'{senses,0,citations,0,page}')::int
+              IN (SELECT page FROM editorial_setsuyo_marks)
     ), located AS (
         SELECT lexeme_id, page, coalesce((mark->>0)::int+(mark->>2)::int/2, legacy[1]::int) AS x,
                                 coalesce((mark->>1)::int+(mark->>3)::int/2, legacy[2]::int) AS y
@@ -166,7 +171,9 @@ def setsuyo_marker_conflicts(conn, candidates):
         JOIN located p ON p.page=s.page AND p.lexeme_id<>s.intended_id
         AND (p.x IS NULL OR p.y IS NULL OR (abs(p.x-s.x)<=12 AND abs(p.y-s.y)<=12))
       UNION SELECT a.key,b.key FROM editorial_setsuyo_marks a JOIN editorial_setsuyo_marks b
-        ON a.page=b.page AND a.key<>b.key AND abs(a.x-b.x)<=12 AND abs(a.y-b.y)<=12""")
+        ON a.page=b.page AND a.key<>b.key AND abs(a.x-b.x)<=12 AND abs(a.y-b.y)<=12""").fetchall()
+    conn.execute('DROP TABLE pg_temp.editorial_setsuyo_marks')
+    return matches
 
 
 def conflicts(conn, candidates):
@@ -196,10 +203,18 @@ def conflicts(conn, candidates):
     # Image transcriptions use their own character offsets. Only use their
     # explicit retained OCR ranges for overlap, never the transcription offsets.
     pids = list(SOURCE_IDS.values())
-    pages = [row['page'] for row in conn.execute('SELECT DISTINCT page FROM editorial_intervals ORDER BY page')]
+    targets = conn.execute(f'''SELECT DISTINCT pid,page,{AVAILABLE} AS indexed
+        FROM editorial_intervals ORDER BY pid,page''').fetchall()
+    pages = sorted({row['page'] for row in targets})
     params = (pids, pids)
     page_filter = ''
-    if 0 < len(pages) <= 32:
+    if not targets:
+        page_filter = 'AND FALSE'
+    elif targets[0]['indexed']:
+        probes = {f"{row['pid']}:{suffix}" for row in targets for suffix in (row['page'],'*')}
+        page_filter = "AND published.editorial_citation_keys(detail) && %s::text[]"
+        params += (sorted(probes),)
+    elif len(pages) <= 32:
         # Match the citation-pages index for small batches. Historical rows
         # use both numbers and strings for the same page.
         page_filter = """AND (jsonb_path_query_array(detail,'$.senses[*].citations[*].page')
@@ -231,6 +246,7 @@ def conflicts(conn, candidates):
     if any(row['dictionary'] == 'setsuyo' for row, _ in candidates):
         for pair in setsuyo_marker_conflicts(conn, candidates):
             held[pair['key']].add(pair['other'])
+    conn.execute('DROP TABLE pg_temp.editorial_intervals')
     return {key: sorted(values) for key, values in held.items()}
 
 
@@ -1170,18 +1186,27 @@ def prepare_indexed_tail_splits(conn, pending, held, index, plan, pins):
         if (len(previous['senses']) < len(old_senses) - reassigned
                 or any(s['citations'] != old_citations for s in old_senses)):
             raise ValueError(f'Genkai indexed split needs separate proof for the earlier senses: {old_id}')
+        retained_count = len(initial)
+        if pin.get('retained_ocr_at_end') is True:
+            if not initial or pin.get('incoming_ocr') or pin.get('outgoing_to'):
+                raise ValueError(f'Genkai indexed split cannot isolate the final retained citation: {old_id}')
+            previous_citations = retained_citations[-retained_count:]
+            following_citations = retained_citations[:-retained_count]
+        else:
+            previous_citations = retained_citations[:retained_count]
+            following_citations = retained_citations[retained_count:]
         if (previous['key'] != pin['previous_index_id'] or previous['part_of_speech'] != old['part_of_speech']
                 or digest(canonical(initial)) != pin['retained_ocr']['old_source_sha256']
-                or not legacy_citations_match(initial, retained_citations[:len(initial)])):
-            raise ValueError(f'Genkai indexed split lost its preceding entry: {old_id}')
+                or not legacy_citations_match(initial, previous_citations)):
+            raise ValueError(f'Genkai indexed split lost its retained entry: {old_id}')
         before = make_item(previous, dict(old, senses=[]), plan)
         fragments = [before]
-        consumed = len(initial)
+        consumed = 0
         for key in order:
             row = selected[key]
             proof = row['indexed_tail_split']
             parts = proof['source_segments']
-            old_tail = retained_citations[consumed:consumed + len(parts)]
+            old_tail = following_citations[consumed:consumed + len(parts)]
             if (proof['audit_sha256'] != sha or proof['previous'] != previous or proof['previous_ocr'] != initial
                     or digest(canonical(parts)) != pin['following'][key]['old_source_sha256']
                     or not legacy_citations_match(parts, old_tail)):
@@ -1192,15 +1217,15 @@ def prepare_indexed_tail_splits(conn, pending, held, index, plan, pins):
             fragments.append(new)
             consumed += len(parts)
         if pin.get('outgoing_to'):
-            indexed_tail_transfer(pins, groups, old_id, retained_citations[consumed:])
-            consumed = len(retained_citations)
-        if (consumed != len(retained_citations)
+            indexed_tail_transfer(pins, groups, old_id, following_citations[consumed:])
+            consumed = len(following_citations)
+        if (consumed != len(following_citations)
                 or ''.join(c['quote'] for c in old_citations) != comparable_genkai_legacy_text(old['original_text'], True)):
             raise ValueError(f'Genkai indexed split would lose an OCR citation: {old_id}')
         if initial:
-            before['detail']['original_text'] = '\n'.join(c['quote'] for c in retained_citations[:len(initial)])
+            before['detail']['original_text'] = '\n'.join(c['quote'] for c in previous_citations)
             before['detail']['machine_extraction']['fields'].append(
-                dict(name='citations', values=[dict(text=before['detail']['original_text'], citations=retained_citations[:len(initial)])]))
+                dict(name='citations', values=[dict(text=before['detail']['original_text'], citations=previous_citations)]))
         else:
             before['detail']['original_text'] = before['detail']['machine_extraction']['raw_text']
         if incoming := pin.get('incoming_ocr'):
@@ -1264,17 +1289,18 @@ def genkai_partition_order(groups, partitions, held, index):
     overlaps = defaultdict(set)
     owners = {}
     for old_id in groups:
-        peer = partitions[old_id].get('archived_peer', {}).get('indexed_peer', {})
-        owner = peer.get('partition_legacy_previous_id')
-        if owner not in groups:
-            dependencies.add(old_id)
-            continue
-        key = peer['index_id']
-        if key not in groups[owner] or index[key]['id'] != peer['id']:
-            raise ValueError(f'Genkai neighbouring partition does not own the cited heading: {old_id}')
-        dependencies.add(old_id, owner)
-        overlaps[key].add(old_id)
-        owners[key] = owner
+        dependencies.add(old_id)
+        for proof in genkai_partition_peer_pins(partitions[old_id]):
+            peer = proof['indexed_peer']
+            owner = peer.get('partition_legacy_previous_id')
+            if owner not in groups:
+                continue
+            key = peer['index_id']
+            if key not in groups[owner] or index[key]['id'] != peer['id']:
+                raise ValueError(f'Genkai neighbouring partition does not own the cited heading: {old_id}')
+            dependencies.add(old_id, owner)
+            overlaps[key].add(old_id)
+            owners[key] = owner
     order = list(dependencies.static_order())
     for key, donors in overlaps.items():
         owner = owners[key]
@@ -1282,6 +1308,15 @@ def genkai_partition_order(groups, partitions, held, index):
             raise ValueError(f'Genkai neighbouring partition has unaccounted overlaps: {key}')
         held[key] = [owner]
     return order
+
+
+def genkai_partition_peer_groups(pin, source):
+    peers = genkai_partition_peer_pins(pin)
+    single = source.get('archived_peer_citations', [])
+    groups = source.get('archived_peer_citation_groups', [])
+    if (single and groups) or len(peers) != (1 if single else len(groups)) or (groups and len(groups) < 2):
+        raise ValueError('Genkai archive has different neighbour and citation groups')
+    return zip(peers, [single] if single else groups, strict=True)
 
 
 def prepare_legacy_partitions(conn, rows, held, index, plan, partitions, tail_pins, staged_peers=None):
@@ -1345,9 +1380,9 @@ def prepare_legacy_partitions(conn, rows, held, index, plan, partitions, tail_pi
                     or digest(canonical(spans)) != mark['old_source_sha256']):
                 raise ValueError(f'Genkai archived page mark conflicts with an entry: {old_id}')
             assigned.update(marks_by_interval)
-        peer_proof = None
-        if peer := pin.get('archived_peer'):
-            spans = rows_by_key[keys[0]]['legacy_ocr_partition']['archived_peer_citations']
+        peer_proofs = []
+        reviewed = rows_by_key[keys[0]]['legacy_ocr_partition']
+        for peer, spans in genkai_partition_peer_groups(pin, reviewed):
             peer_pin = peer['indexed_peer']
             peer_citations, _ = genkai_peer_citations(citations, peer_pin)
             staged = (staged_peers or {}).get(old_id)
@@ -1362,7 +1397,7 @@ def prepare_legacy_partitions(conn, rows, held, index, plan, partitions, tail_pi
                     or digest(canonical(spans)) != peer['old_source_sha256']):
                 raise ValueError(f'Genkai OCR partition lost the indexed neighbour’s citations: {old_id}')
             assigned.update(peer_spans)
-            peer_proof = dict(id=related['id'], index_id=peer['indexed_peer']['index_id'], citations=peer_citations)
+            peer_proofs.append(dict(id=related['id'], index_id=peer_pin['index_id'], citations=peer_citations))
         if (len(assigned) != len(citations) or set(citation_keys) != assigned.keys()
                 or not legacy_citations_match([assigned[k][0] for k in citation_keys], citations)
                 or ''.join(c['quote'] for c in citations) != comparable_genkai_legacy_text(old['original_text'], True)):
@@ -1379,8 +1414,10 @@ def prepare_legacy_partitions(conn, rows, held, index, plan, partitions, tail_pi
             audit['indexed_recipient'] = receiver
         if mark:
             audit['archived_page_marks'] = [c for k, c in zip(citation_keys, citations) if k in marks_by_interval]
-        if peer_proof:
-            audit['archived_peer_citations'] = peer_proof
+        if len(peer_proofs) == 1:
+            audit['archived_peer_citations'], = peer_proofs
+        elif peer_proofs:
+            audit['archived_peer_citation_groups'] = peer_proofs
         members = []
         for key in keys:
             candidate = rows_by_key[key]
@@ -1414,25 +1451,30 @@ def prepare_legacy_partitions(conn, rows, held, index, plan, partitions, tail_pi
         staged_partition_members.update((item['record']['source_entry_key'], item['detail']) for item in confirmed)
         staged_groups.add(old_id)
     for old_id in groups:
-        owner = partitions[old_id].get('archived_peer', {}).get('indexed_peer', {}).get('partition_legacy_previous_id')
-        if owner in groups and (owner in staged_groups) != (old_id in staged_groups):
-            raise ValueError(f'Genkai neighbouring partitions must be staged together: {old_id}')
+        for proof in genkai_partition_peer_pins(partitions[old_id]):
+            owner = proof['indexed_peer'].get('partition_legacy_previous_id')
+            if owner in groups and (owner in staged_groups) != (old_id in staged_groups):
+                raise ValueError(f'Genkai neighbouring partitions must be staged together: {old_id}')
     return items
 
 
 def check_public_search(conn, items):
     verify_search(conn, items)
+    readings = []
     for item in items:
         detail = item['detail']
-        if 'reading_supplement' not in detail.get('machine_extraction', {}).get('editorial_receipt', {}):
-            continue
-        reading = detail['reading']
-        if not conn.execute('''SELECT 1 FROM published.entry_documents e
-            JOIN published.lookup_forms f USING (lexeme_id)
-            WHERE e.lexeme_id=%s AND e.reading=%s AND e.sort_key=%s AND %s=ANY(e.forms)
-              AND f.form_type='reading' AND f.surface=%s AND f.match_key=published.word_key(%s)''',
-                            (int(detail['id']), reading, reading, reading, reading, reading)).fetchone():
-            raise ValueError(f"Missing verified Setsuyo search reading: {detail['id']}")
+        if 'reading_supplement' in detail.get('machine_extraction', {}).get('editorial_receipt', {}):
+            readings.append((int(detail['id']), detail['reading']))
+    if readings:
+        missing = conn.execute('''SELECT w.id FROM unnest(%s::bigint[],%s::text[]) w(id,reading)
+            WHERE NOT EXISTS (
+                SELECT 1 FROM published.entry_documents e JOIN published.lookup_forms f USING (lexeme_id)
+                WHERE e.lexeme_id=w.id AND e.reading=w.reading AND e.sort_key=w.reading
+                  AND w.reading=ANY(e.forms) AND f.form_type='reading' AND f.surface=w.reading
+                  AND f.match_key=published.word_key(w.reading))
+            LIMIT 1''', tuple(map(list, zip(*readings, strict=True)))).fetchone()
+        if missing:
+            raise ValueError(f"Missing verified Setsuyo search reading: {missing['id']}")
     conn.execute('SET LOCAL ROLE kokusho_anon')
     try:
         for offset in range(0, len(items), 256):
@@ -1548,25 +1590,20 @@ def apply(conn, items, plan, withdrawals):
     conn.execute('''CREATE TEMP TABLE editorial_before ON COMMIT DROP AS
         SELECT lexeme_id, tableoid AS rel, ctid AS pos, xmin AS version FROM published.entry_details''')
     write_publication(conn, items, dict(id=plan, parameters=dict(profile=dict(dictionary='editorial'))))
-    for item in items:
-        if item.get('added_reading'):
-            detail = item['detail']
-            reading = detail['reading']
-            result = conn.execute('''UPDATE published.entry_documents SET reading=%s,sort_key=%s
-                WHERE lexeme_id=%s AND reading IS NULL''', (reading, reading, int(detail['id'])))
-            if result.rowcount != 1:
-                raise ValueError(f"Existing search reading changed: {detail['extraction_id']}")
+    readings = [(int(i['detail']['id']),i['detail']['reading']) for i in items if i.get('added_reading')]
+    if readings:
+        result = conn.execute('''UPDATE published.entry_documents e SET reading=v.reading, sort_key=v.reading
+            FROM unnest(%s::bigint[],%s::text[]) v(id,reading)
+            WHERE e.lexeme_id=v.id AND e.reading IS NULL''', tuple(map(list,zip(*readings,strict=True))))
+        if result.rowcount != len(readings):
+            raise ValueError('Existing search reading changed')
     move_legacy(conn, items)
     if withdrawn:
         removed = conn.execute('DELETE FROM published.entry_documents WHERE lexeme_id=ANY(%s)', (withdrawn,))
         if removed.rowcount != len(withdrawn):
             raise ValueError('Incomplete Setsuyo withdrawal in the isolation database')
-    if conn.execute('''SELECT b.lexeme_id FROM editorial_before b LEFT JOIN published.entry_details d USING (lexeme_id)
-        WHERE NOT b.lexeme_id=ANY(%s)
-        AND (d.lexeme_id IS NULL OR (NOT b.lexeme_id=ANY(%s)
-            AND (b.rel<>d.tableoid OR b.pos<>d.ctid OR b.version<>d.xmin))) LIMIT 1''',
-                    (withdrawn + archived, sorted(updated))).fetchone():
-        raise ValueError('An existing entry disappeared or changed outside the target set')
+    from scripts.publication_version_check import check_versions
+    check_versions(conn, 'editorial_before', withdrawn + archived, updated)
     conn.execute('''UPDATE published.sources SET detail=jsonb_set(detail,'{entry_count}',
         to_jsonb((detail->>'entry_count')::int+%s)) WHERE id=3439535''', (len(added) - len(withdrawn),))
     if archived:
@@ -1705,15 +1742,20 @@ def check_legacy_merge_archives(conn, rows, registered_rows):
             if (digest(canonical(original)) != mark['old_source_sha256']
                     or not legacy_citations_match(original, archive['audit'].get('archived_page_marks', []))):
                 raise ValueError(f'Genkai OCR partition archive lost a page mark: {old_id}')
-        if proof := pin.get('archived_peer'):
-            spans = rows_by_key[keys[0]]['legacy_ocr_partition']['archived_peer_citations']
+        reviewed = rows_by_key[keys[0]]['legacy_ocr_partition']
+        expected_peers = []
+        for proof, spans in genkai_partition_peer_groups(pin, reviewed):
             citations = archive['previous_detail']['senses'][0]['citations']
             peer, _ = genkai_indexed_peer(conn, proof, citations)
             related, _ = genkai_peer_citations(citations, proof['indexed_peer'])
-            expected = dict(id=peer['id'], index_id=proof['indexed_peer']['index_id'], citations=related)
-            if (archive['audit'].get('archived_peer_citations') != expected
-                    or not legacy_citations_match(spans, related) or digest(canonical(spans)) != proof['old_source_sha256']):
+            if not legacy_citations_match(spans, related) or digest(canonical(spans)) != proof['old_source_sha256']:
                 raise ValueError(f'Genkai OCR partition archive lost the indexed neighbour’s citations: {old_id}')
+            expected_peers.append(dict(id=peer['id'], index_id=proof['indexed_peer']['index_id'], citations=related))
+        saved_peers = archive['audit'].get('archived_peer_citation_groups', [])
+        if single := archive['audit'].get('archived_peer_citations'):
+            saved_peers = [single, *saved_peers]
+        if saved_peers != expected_peers:
+            raise ValueError(f'Genkai OCR partition archive changed linked neighbours: {old_id}')
         confirmed += 1
     return confirmed
 

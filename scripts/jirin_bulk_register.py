@@ -1,7 +1,9 @@
 """Load a batch of image-verified Jirin senses into the editorial QA database."""
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
+from hashlib import file_digest
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -13,7 +15,9 @@ from kokusho_etl.database import connect
 from kokusho_etl.langextract.publication import extracted_senses, public_citations, record_forms, write_publication
 from kokusho_etl.providers import source_config
 from kokusho_etl.storage import canonical, digest
+from scripts.editorial_citation_index import AVAILABLE
 from scripts.import_coordinates import verify_search
+from scripts.link_reviewed_candidates import link_candidates
 from scripts.verify_published_search import sense_search_term
 
 SOURCE_ID = '863016'
@@ -52,28 +56,41 @@ def checked_receipt(path, raw, batch):
     if len({row['key'] for row in rows}) != len(rows):
         raise ValueError('Duplicate Jirin review keys')
 
-    @cache
-    def file_hash(file):
-        return digest(file.read_bytes())
+    filenames = dict.fromkeys(row[kind] for row in rows for kind in ('image', 'crop'))
+    if any(not name or Path(name).name != name for name in filenames):
+        raise ValueError('Expected a local image or crop filename')
+
+    def file_hash(name):
+        with (path.parent / name).open('rb') as stream:
+            return file_digest(stream, 'sha256').hexdigest()
+
+    if len(filenames) < 6:
+        hashes = {name: file_hash(name) for name in filenames}
+    else:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            hashes = dict(zip(filenames, pool.map(file_hash, filenames), strict=True))
 
     @cache
     def decisions(file):
+        raw = file.read_bytes()
         indexed = defaultdict(list)
-        for decision in json.loads(file.read_bytes()).values():
+        for decision in json.loads(raw).values():
             if decision.get('action') == 'register':
                 key = decision['headword'], decision['reading'], decision.get('part_of_speech', '名')
                 indexed[key].append(decision)
-        return indexed
+        return digest(raw), indexed
 
     for row in rows:
         for kind in ('image', 'crop'):
             name = row[kind]
-            if Path(name).name != name or file_hash(path.parent / name) != row[f'{kind}_sha256']:
+            if hashes[name] != row[f'{kind}_sha256']:
                 raise ValueError(f'Source image or crop changed for {row["key"]}')
-        decision = path.parent / (row['arm'].replace('_', '-') + '-decisions.json')
+        if row['arm'] not in ('priority', 'page_order'):
+            raise ValueError(f'Missing original-image decision for {row["key"]}')
+        checksum, indexed = decisions(path.parent / (row['arm'].replace('_', '-') + '-decisions.json'))
         groups = definition_groups(row)
         numbered = 'numbered_definitions' in row
-        if (row['arm'] not in ('priority', 'page_order') or file_hash(decision) != row['receipt']
+        if (checksum != row['receipt']
                 or row['part_of_speech'] not in ('名', '名、副')
                 or not groups or not all(group['segments'] for group in groups) or not row['note'].strip()):
             raise ValueError(f'Missing original-image decision for {row["key"]}')
@@ -82,7 +99,7 @@ def checked_receipt(path, raw, batch):
                          or any(not group['marker']['raw_text'].strip() for group in groups)):
             raise ValueError(f'Invalid original sense labels for {row["key"]}')
         key = row['headword'], row['reading'], row['part_of_speech']
-        values = decisions(decision).get(key, ())
+        values = indexed.get(key, ())
         if numbered:
             expected = [dict(label=group['marker']['raw_text'], text=segment_text(group['segments'])) for group in groups]
             values = [r for r in values if r.get('definitions') == expected and r.get('candidate_id') == row['key']]
@@ -142,7 +159,7 @@ def build_items(rows, origin, identity, filename):
     return items
 
 
-def validate_batch(conn, rows, items):
+def validate_batch(conn, rows, items, *, indexed=None):
     conn.execute('''CREATE TEMP TABLE jirin_review_spans
         (key text,page int,a int,b int,quote text,page_hash text,claimed boolean) ON COMMIT DROP''')
     with conn.cursor().copy('COPY jirin_review_spans FROM STDIN') as copy:
@@ -180,7 +197,15 @@ def validate_batch(conn, rows, items):
      UNION SELECT a.key FROM wanted a JOIN wanted b ON a.key<>b.key AND a.reading=b.reading
       AND published.word_key(a.head)=published.word_key(b.head)
      ORDER BY key''',tuple(map(list,zip(*names,strict=True)))).fetchall()
-    overlaps = conn.execute('''WITH pages AS MATERIALIZED (
+    if indexed is None:
+        indexed = conn.execute(f'SELECT {AVAILABLE} AS available').fetchone()['available']
+    # The index spans all dictionaries. Filter by source and page before
+    # inspecting the exact OCR citation ranges on each candidate.
+    candidate = (
+        "published.editorial_citation_keys(s.detail) && ARRAY['863016:'||p.page::text,'863016:*'] AND"
+        if indexed else ""
+    )
+    overlaps = conn.execute(f'''WITH pages AS MATERIALIZED (
      SELECT DISTINCT page FROM jirin_review_spans WHERE claimed
     ), old AS MATERIALIZED (
      SELECT p.page, d.lexeme_id, d.detail FROM pages p
@@ -191,14 +216,14 @@ def validate_batch(conn, rows, items):
          || jsonb_path_query_array(s.detail,'$.machine_extraction.citations[*].page')
          || jsonb_path_query_array(s.detail,'$.headword_index.citations[*].page')
          || jsonb_path_query_array(s.detail,'$.source_transcription.citations[*].page') AS cited_pages) x
-       WHERE x.cited_pages @> jsonb_build_array(p.page)
-          OR x.cited_pages @> jsonb_build_array(p.page::text)
+       WHERE {candidate} (x.cited_pages @> jsonb_build_array(p.page)
+          OR x.cited_pages @> jsonb_build_array(p.page::text))
        OFFSET 0
      ) d JOIN published.entry_rank r ON r.lexeme_id=d.lexeme_id AND r.sources ? '863016'
     ), citations AS (
      SELECT old.lexeme_id, old.page, c FROM old CROSS JOIN LATERAL jsonb_array_elements(
        jsonb_path_query_array(detail,'$.senses[*].citations[*]') ||
-       coalesce(detail#>'{machine_extraction,citations}','[]'::jsonb)) c
+       coalesce(detail#>'{{machine_extraction,citations}}','[]'::jsonb)) c
      WHERE c->>'source_id'='863016' AND (c->>'page')::int=old.page
     )
      SELECT DISTINCT t.key,citations.lexeme_id FROM citations
@@ -262,6 +287,7 @@ def register(conn, identity, rows, filename, write):
             return dict(result,status='verified_replay',seconds=perf_counter()-start)
         validate_batch(conn, rows, items)
         write_publication(conn, items, dict(id=identity,parameters=dict(profile=dict(dictionary='jirin'))))
+        link_candidates(conn, ((SOURCE_ID, item['detail']) for item in items))
         updated = conn.execute('''UPDATE published.sources
           SET detail=jsonb_set(detail,'{entry_count}',to_jsonb((detail->>'entry_count')::int+%s)) WHERE id=863016''',(len(items),))
         if updated.rowcount!=1:

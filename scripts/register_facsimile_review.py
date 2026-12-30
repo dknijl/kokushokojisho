@@ -1,8 +1,10 @@
 """Register reviewed Dainihon, Kagakushu, and Iroha fields in the isolated database."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from itertools import groupby
 from pathlib import Path
 import json
+import re
 
 from psycopg.types.json import Jsonb
 
@@ -11,18 +13,22 @@ from kokusho_etl.langextract.publication import extracted_senses, public_citatio
 from kokusho_etl.providers import source_config
 from kokusho_etl.storage import canonical, digest, save_immutable
 from scripts.import_coordinates import verify_search
-from scripts.verify_published_search import KAGAKUSHU_SOURCE, sense_search_term
+from scripts.editorial_citation_index import AVAILABLE
+from scripts.link_reviewed_candidates import link_candidates
+from scripts.reconcile_kagaku_headings import placed_below
+from scripts.verify_published_search import IROHA_SOURCES, KAGAKUSHU_SOURCE, sense_search_term, use_generic_plan
 
 
 SOURCES = {'1870620', '1870644', '1870670', '1870700', '1870727', '2538644', '3438233', '3438234', '3438235'}
 DATABASE = 'kojimaru_editorial_qa'
-FIELDS = ('headword', 'reading', 'part_of_speech', 'definition', 'annotations', 'printed_context')
+FIELDS = ('headword', 'reading', 'part_of_speech', 'definition', 'annotations', 'printed_context', 'variants')
+IROHA_PRIOR_FIELDS = {'prior_reading_receipt': 'reading', 'prior_annotation_receipt': 'annotations'}
 DAINIHON_READING_SEPARATORS = str.maketrans('', '', '-‐‑‒–—―－')
 
 
-def load_review(path):
+def load_review(path, *, supplement=False):
     data = path.read_bytes()
-    return checked_review(path, data, json.loads(data))
+    return checked_review(path, data, json.loads(data), supplement=supplement)
 
 
 def check_candidate_heading_anchor(row):
@@ -58,16 +64,29 @@ def check_candidate_heading_anchor(row):
     raise ValueError(f'Original headword or reading misses the candidate heading anchor: {row["key"]}')
 
 
-def checked_review(path, data, batch):
+def checked_review(path, data, batch, *, supplement=False):
     root = path.parent.resolve()
+    sources = SOURCES | {'3439535'} if supplement else SOURCES
     images = {}
+    locations = {}
     for image in batch['images']:
         key = image['source_id'], image['page']
         location = (root / image['file']).resolve()
-        if (key in images or key[0] not in SOURCES or not location.is_relative_to(root)
-                or digest(location.read_bytes()) != image['sha256']):
+        if key in images or key[0] not in sources or not location.is_relative_to(root):
             raise ValueError(f'Image differs from the review: {key}')
         images[key] = image
+        locations[key] = location
+
+    def verify_image(key):
+        if digest(locations[key].read_bytes()) != images[key]['sha256']:
+            raise ValueError(f'Image differs from the review: {key}')
+
+    if len(images) < 3:
+        for key in images:
+            verify_image(key)
+    else:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(verify_image, images))
     entries = batch['entries']
     if not entries or len({r['key'] for r in entries}) != len(entries):
         raise ValueError('Empty or duplicate reviewed entries')
@@ -85,6 +104,17 @@ def checked_review(path, data, batch):
                        or not isinstance(reason, str) or not reason.strip()
                        for name, reason in pending.items())):
             raise ValueError(f'Invalid pending fields: {r["key"]}')
+        if 'prior_definition_receipt' in r:
+            prior = r['prior_definition_receipt']
+            if (not supplement or r['source_id'] != KAGAKUSHU_SOURCE or 'definition' not in r['fields']
+                    or not isinstance(prior, str) or not re.fullmatch(r'[0-9a-f]{64}', prior)):
+                raise ValueError(f'Invalid prior definition receipt: {r["key"]}')
+        for proof, field in IROHA_PRIOR_FIELDS.items():
+            if proof in r:
+                prior = r[proof]
+                if (not supplement or r['source_id'] not in IROHA_SOURCES or field not in r['fields']
+                        or not isinstance(prior, str) or not re.fullmatch(r'[0-9a-f]{64}', prior)):
+                    raise ValueError(f'Invalid prior {field} receipt: {r["key"]}')
         frames = {r['page']: (image, r['crop_bounds'])}
         for page, proof in enumerate(r.get('continuations', []), r['page'] + 1):
             if proof['page'] != page or (r['source_id'], page) not in images:
@@ -106,10 +136,10 @@ def checked_review(path, data, batch):
             for value in values:
                 if not value['text'].strip() or value['text'] != ''.join(c['raw_text'] for c in value['source_segments']):
                     raise ValueError(f'Displayed field differs from its transcribed lines: {r["key"]} {name}')
-                if name == 'headword':
-                    heading_pages = [page for page, _ in groupby(c['page'] for c in value['source_segments'])]
-                    if heading_pages != list(range(r['page'], r['page'] + len(heading_pages))):
-                        raise ValueError(f'Heading does not follow original page order: {r["key"]}')
+                if name in ('headword', 'variants'):
+                    spelling_pages = [page for page, _ in groupby(c['page'] for c in value['source_segments'])]
+                    if spelling_pages != list(range(r['page'], r['page'] + len(spelling_pages))):
+                        raise ValueError(f'Heading or variant does not follow original page order: {r["key"]}')
                 for c in value['source_segments']:
                     x,y,w,h = c['image_region']
                     page = c['page']
@@ -163,10 +193,18 @@ def prepare(rows, identity, filename):
                 crop_rgb_sha256=row['crop_rgb_sha256']))
         if 'homograph' in row:
             extraction['editorial_receipt']['homograph'] = row['homograph']
+        if 'homographs' in row:
+            extraction['editorial_receipt']['homographs'] = row['homographs']
+        if 'shared_heading' in row:
+            extraction['editorial_receipt']['shared_heading'] = row['shared_heading']
         if row.get('continuations'):
             extraction['editorial_receipt']['continuations'] = row['continuations']
         if row.get('pending_fields'):
             extraction['editorial_receipt']['pending_fields'] = row['pending_fields']
+        if 'prior_definition_receipt' in row:
+            extraction['editorial_receipt']['prior_definition_receipt'] = row['prior_definition_receipt']
+        for proof in IROHA_PRIOR_FIELDS.keys() & row.keys():
+            extraction['editorial_receipt'][proof] = row[proof]
         detail = dict(id=str(int(digest(key.encode())[:15],16)), extraction_id=key, artifact_id=identity,
                       headword=head, reading=read, part_of_speech=pos, original_text=text,
                       publication_status='provisional', forms=record_forms(record, 'coordinate'),
@@ -196,38 +234,45 @@ def source_ranges(rows):
                         yield (*prefix, a, b, o['raw_text'], name)
 
 
-def bound_homographs(conn, rows, items):
-    """Accept a same-form entry only with a pinned, distinct printed heading."""
-    peers = {}
-    for row, item in zip(rows, items, strict=True):
-        if 'homograph' not in row:
-            continue
-        pin = row['homograph']
-        detail = item['detail']
-        peer = conn.execute('''
+def bound_homograph(conn, row, detail, pin):
+    peer = conn.execute('''
             SELECT d.detail FROM published.entry_details d JOIN published.entry_rank r USING(lexeme_id)
             WHERE d.lexeme_id=%s AND r.sources ? %s
               AND d.detail->>'reading' IS NOT DISTINCT FROM %s
               AND EXISTS (SELECT 1 FROM published.lookup_forms f WHERE f.lexeme_id=d.lexeme_id
                 AND f.form_type='headword' AND f.match_key=published.word_key(%s))
             FOR SHARE OF d''',(pin['existing_id'],row['source_id'],detail['reading'],detail['headword'])).fetchone()
-        if not peer or str(pin['existing_id']) == detail['id'] or digest(canonical(peer['detail'])) != pin['detail_sha256']:
-            raise ValueError(f'Existing homograph changed: {row["key"]}')
-        previous = peer['detail']
-        citations = [c for sense in previous['senses'] for c in sense['citations']]
-        for field in ('headword_index','machine_extraction','source_transcription'):
-            citations.extend((previous.get(field) or {}).get('citations', []))
-        bbox = pin['bbox']
-        printed = pin['quote']
-        if row['source_id'].startswith('1870') and previous['headword'] != printed:
-            printed = printed.translate(DAINIHON_READING_SEPARATORS)
-        if printed != previous['headword'] or not any(
-                   c.get('source_id') == row['source_id'] and str(c.get('page')) == str(pin['page'])
-                   and c.get('bbox') == bbox and c.get('quote') == pin['quote'] for c in citations):
-            raise ValueError(f'Existing homograph heading has no cited location: {row["key"]}')
-        if published_heading_overlap(row, pin['page'], bbox):
-            raise ValueError(f'Homograph headings overlap: {row["key"]}')
-        peers[row['key']] = pin['existing_id']
+    if not peer or str(pin['existing_id']) == detail['id'] or digest(canonical(peer['detail'])) != pin['detail_sha256']:
+        raise ValueError(f'Existing homograph changed: {row["key"]}')
+    previous = peer['detail']
+    citations = [c for sense in previous['senses'] for c in sense['citations']]
+    for field in ('headword_index','machine_extraction','source_transcription'):
+        citations.extend((previous.get(field) or {}).get('citations', []))
+    bbox = pin['bbox']
+    printed = pin['quote']
+    if row['source_id'].startswith('1870') and previous['headword'] != printed:
+        printed = printed.translate(DAINIHON_READING_SEPARATORS)
+    if printed != previous['headword'] or not any(
+               c.get('source_id') == row['source_id'] and str(c.get('page')) == str(pin['page'])
+               and c.get('bbox') == bbox and c.get('quote') == pin['quote'] for c in citations):
+        raise ValueError(f'Existing homograph heading has no cited location: {row["key"]}')
+    if published_heading_overlap(row, pin['page'], bbox):
+        raise ValueError(f'Homograph headings overlap: {row["key"]}')
+    return pin['existing_id']
+
+
+def bound_homographs(conn, rows, items):
+    """Accept a same-form entry only with pinned, distinct printed headings."""
+    peers = {}
+    for row, item in zip(rows, items, strict=True):
+        if 'homograph' in row and 'homographs' in row:
+            raise ValueError(f'Conflicting homograph proofs: {row["key"]}')
+        pins = [row['homograph']] if 'homograph' in row else row.get('homographs', [])
+        if pins:
+            ids = [bound_homograph(conn, row, item['detail'], pin) for pin in pins]
+            if len(set(ids)) != len(ids):
+                raise ValueError(f'Repeated homograph proof: {row["key"]}')
+            peers[row['key']] = ids
     return peers
 
 
@@ -239,13 +284,51 @@ def published_heading_overlap(row, page, bbox):
                for l,t,rw,rh in [c['image_region']])
 
 
-def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
-    replacements = {int(identifier) for identifier in replaced_ids}
-    if replaced_id is not None:
-        replacements.add(int(replaced_id))
-    if replacements - {int(i['detail']['id']) for i in items}:
-        raise ValueError('Replacement ID is missing from the reviewed entries')
-    replacements = sorted(replacements)
+def shared_heading_spans(conn, rows):
+    """Allow a reviewed left/right office to cite a shared printed suffix."""
+    owners = {}
+    for row in rows:
+        pin = row.get('shared_heading')
+        if pin is None:
+            continue
+        key, source, page = row['key'], row['source_id'], row['page']
+        segments = row['fields']['headword'][0]['source_segments']
+        point = row.get('marker_point')
+        if (source != KAGAKUSHU_SOURCE or len(segments) != 2 or not point
+                or key != f'kagakushu:{source}_{page}:red:{point[0]}:{point[1]}'):
+            raise ValueError(f'Invalid shared-heading marker: {key}')
+        prefix, suffix = segments
+        if (prefix['raw_text'] not in ('左', '右') or prefix['page'] != page or suffix['page'] != page
+                or not placed_below(dict(x=point[0], y=point[1]), prefix['image_region'])
+                or prefix['image_region'][1] >= suffix['image_region'][1]):
+            raise ValueError(f'Invalid shared-heading prefix: {key}')
+        owner_id = pin['owner_id']
+        if owner_id not in owners:
+            match = conn.execute('''SELECT detail FROM published.entry_details
+                WHERE lexeme_id=%s FOR SHARE''', (int(owner_id),)).fetchone()
+            owners[owner_id] = match['detail'] if match else None
+        owner = owners[owner_id]
+        if not owner or digest(canonical(owner)) != pin['detail_sha256']:
+            raise ValueError(f'Shared-heading owner changed: {key}')
+        ranges = suffix.get('ocr_ranges', [suffix])
+        if len(ranges) != 1:
+            raise ValueError(f'Shared heading must refer to one original OCR range: {key}')
+        span, = ranges
+        a, b, quote = (span[k] for k in ('char_start', 'char_end', 'raw_text'))
+        citations = [cite for field in owner.get('machine_extraction', {}).get('fields', [])
+                     if field['name'] == 'headword' for value in field['values'] for cite in value['citations']]
+        if not any((cite['source_id'], cite['page'], cite['canvas_id'], cite['bbox'],
+                    cite['span_start'], cite['span_end'], cite['quote'], cite['evidence_kind'])
+                   == (source, page, suffix['iiif_canvas_id'], suffix['image_region'], a, b, quote, 'ndl_ocr')
+                   and owner['headword'] == quote for cite in citations):
+            raise ValueError(f'Shared heading does not match the published original range: {key}')
+        l, t, w, h = suffix['image_region']
+        yield key, source, page, l, t, l+w, t+h, a, b, quote
+
+
+def stage_review_spans(conn, rows):
+    # Only stage the immutable approval here. All reads of published data
+    # and every conflict check still run under the publication lock.
     conn.execute('''CREATE TEMP TABLE facsimile_spans
         (key text,source_id text,page int,page_hash text,
          l double precision,t double precision,r double precision,bot double precision,
@@ -253,6 +336,20 @@ def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
     with conn.cursor().copy('COPY facsimile_spans FROM STDIN') as copy:
         for span in source_ranges(rows):
             copy.write_row(span)
+
+
+def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
+    stage_review_spans(conn, rows)
+    return staged_conflicts(conn, rows, items, replaced_id, replaced_ids=replaced_ids)
+
+
+def staged_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=(), recheck_ids=None):
+    replacements = {int(identifier) for identifier in replaced_ids}
+    if replaced_id is not None:
+        replacements.add(int(replaced_id))
+    if replacements - {int(i['detail']['id']) for i in items}:
+        raise ValueError('Replacement ID is missing from the reviewed entries')
+    replacements = sorted(replacements)
     bad = conn.execute('''WITH pages AS MATERIALIZED (
       SELECT p.source_id,p.page,p.raw_text,encode(sha256(convert_to(p.raw_text,'UTF8')),'hex') hash
       FROM published.ocr_pages p JOIN (SELECT DISTINCT source_id,page FROM facsimile_spans) t
@@ -264,14 +361,22 @@ def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
       LIMIT 1''').fetchone()
     if bad:
         raise ValueError(f'Original OCR citation changed: {bad["key"]}')
+    # Keep the reused text in the review and public citation. Its current
+    # owner is pinned separately, so only the new prefix claims the source.
+    for span in shared_heading_spans(conn, rows):
+        removed = conn.execute('''DELETE FROM facsimile_spans WHERE field='headword'
+            AND (key,source_id,page,l,t,r,bot,a,b,quote)=(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)''', span).rowcount
+        if removed != 1:
+            raise ValueError(f'Expected one shared heading span: {span[0]}')
     homographs = bound_homographs(conn, rows, items)
-    wanted = [(r['source_id'],i['detail']['id'],r['key'],i['detail']['headword'],i['detail']['reading'],homographs.get(r['key']))
+    wanted = [(r['source_id'],i['detail']['id'],r['key'],i['detail']['headword'],i['detail']['reading'],
+               ','.join(map(str, homographs.get(r['key'], []))))
               for r,i in zip(rows,items,strict=True)]
     # Independent equality joins use the primary, extraction, and form
     # indexes. An OR across identity columns repeatedly scans entry_details.
     duplicates = conn.execute('''WITH wanted AS (
-      SELECT * FROM unnest(%s::text[],%s::bigint[],%s::text[],%s::text[],%s::text[],%s::bigint[])
-        w(source_id,id,key,head,reading,homograph_id)
+      SELECT * FROM unnest(%s::text[],%s::bigint[],%s::text[],%s::text[],%s::text[],%s::text[])
+        w(source_id,id,key,head,reading,homograph_ids)
     ), replaced AS (SELECT unnest(%s::bigint[]) AS id)
     SELECT w.key,d.lexeme_id::text AS existing_id,NULL::text AS other_key
     FROM wanted w JOIN published.entry_details d ON d.lexeme_id=w.id
@@ -287,22 +392,50 @@ def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
       FROM wanted w JOIN published.entry_redirects a ON a.previous_id=w.id
     UNION SELECT w.key,a.current_id::text,NULL::text
       FROM wanted w JOIN published.entry_redirects a ON a.current_id=w.id
+      WHERE NOT EXISTS (SELECT 1 FROM replaced approved WHERE approved.id=a.current_id)
     UNION SELECT w.key,d.lexeme_id::text,NULL::text FROM wanted w JOIN published.lookup_forms f
       ON f.match_key=published.word_key(w.head) AND f.form_type='headword'
     JOIN published.entry_rank r ON r.lexeme_id=f.lexeme_id AND r.sources ? w.source_id
     JOIN published.entry_details d ON d.lexeme_id=f.lexeme_id
     WHERE (d.detail->>'reading') IS NOT DISTINCT FROM w.reading
       AND NOT EXISTS (SELECT 1 FROM replaced a WHERE a.id=d.lexeme_id)
-      AND d.lexeme_id IS DISTINCT FROM w.homograph_id
+      AND d.lexeme_id <> ALL(string_to_array(w.homograph_ids, ',')::bigint[])
     UNION SELECT a.key,NULL::text,b.key FROM wanted a JOIN wanted b ON a.key<>b.key AND a.source_id=b.source_id
       AND published.word_key(a.head)=published.word_key(b.head)
       AND a.reading IS NOT DISTINCT FROM b.reading
     ORDER BY key,existing_id,other_key''',(*map(list,zip(*wanted,strict=True)),replacements)).fetchall()
+    # LLVM compilation outweighed the actual checks on review-sized batches.
+    # Restore the caller's setting before any subsequent publication queries.
+    settings = conn.execute(f"SELECT current_setting('jit') AS mode, {AVAILABLE} AS indexed").fetchone()
+    previous_jit = settings['mode']
+    conn.execute('SET LOCAL jit = off')
+    try:
+        overlap = citation_overlaps(conn, replacements, recheck_ids=recheck_ids, indexed=settings['indexed'])
+    finally:
+        if conn.info.transaction_status.name != 'INERROR':
+            conn.execute("SELECT set_config('jit', %s, true)", (previous_jit,))
+    if not (duplicates or overlap):
+        return {}
+    conflicts = {}
+    for kind, matches in (('duplicate', duplicates), ('overlap', overlap)):
+        conflicts[kind] = sorted({r['key'] for r in matches})
+        pairs = dict.fromkeys((r['key'],r['existing_id'],r['other_key']) for r in matches)
+        conflicts[f'{kind}_with'] = [
+            {k: v for k, v in zip(('key','existing_id','other_key'), pair, strict=True) if v is not None}
+            for pair in pairs
+        ]
+    if overlap:
+        conflicts['overlap_evidence'] = overlap
+    return conflicts
+
+
+def citation_overlaps(conn, replacements, *, recheck_ids=None, indexed=False):
     # For the compact editions, read each source's entries once. Looking up
     # each page separately also fetches citations from unrelated dictionaries.
-    overlap = conn.execute('''WITH wanted AS MATERIALIZED (SELECT DISTINCT source_id,page FROM facsimile_spans),
-    small_sources AS MATERIALIZED (
-      SELECT DISTINCT source_id FROM wanted WHERE source_id IN ('2538644','3438233','3438234','3438235')
+    prior = '''small_sources AS MATERIALIZED (
+      SELECT source_id FROM wanted GROUP BY source_id
+      HAVING source_id IN ('2538644','3438233','3438234','3438235')
+          OR (source_id='3439535' AND count(*) >= 8)
     ), small_entries AS MATERIALIZED (
       SELECT w.source_id,d.lexeme_id,d.detail,
           jsonb_path_query_array(d.detail,'$.senses[*].citations[*].page')
@@ -334,9 +467,45 @@ def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
             OR evidence.pages @> jsonb_build_array(w.page::text))
         OFFSET 0
       ) d
-      JOIN published.entry_rank r ON r.lexeme_id=d.lexeme_id AND r.sources ? w.source_id
+      -- Probe just the IDs on this page instead of hashing the entire volume per page.
+      JOIN LATERAL (
+        SELECT 1 FROM published.entry_rank r WHERE r.lexeme_id=d.lexeme_id AND r.sources ? w.source_id
+        OFFSET 0
+      ) matched_source ON true
       WHERE NOT EXISTS (SELECT 1 FROM small_sources small WHERE small.source_id=w.source_id)
-    ), citations AS (
+    )'''
+    params = (replacements, replacements)
+    if recheck_ids is not None:
+        # Only these previous owners were absent from the first pass.
+        # The actual citation predicates below are shared by both queries.
+        prior = '''old AS MATERIALIZED (
+          SELECT w.source_id,w.page,d.lexeme_id,d.detail
+          FROM published.entry_details d JOIN published.entry_rank r USING(lexeme_id)
+          JOIN wanted w ON r.sources ? w.source_id
+          WHERE d.lexeme_id=ANY(%s::bigint[])
+        )'''
+        params = (recheck_ids,)
+    elif indexed:
+        # Each probe now selects one volume and page. Keep the exact checks
+        # below, including string and numeric pages and image-only citations.
+        prior = '''old AS MATERIALIZED (
+          SELECT w.source_id,w.page,d.lexeme_id,d.detail FROM wanted w
+          CROSS JOIN LATERAL (
+            SELECT s.lexeme_id,s.detail FROM published.entry_details s
+            WHERE published.editorial_citation_keys(s.detail) &&
+                  ARRAY[w.source_id||':'||w.page::text,w.source_id||':*']
+              AND s.lexeme_id <> ALL(%s::bigint[])
+            OFFSET 0
+          ) d
+          JOIN LATERAL (
+            SELECT 1 FROM published.entry_rank r
+            WHERE r.lexeme_id=d.lexeme_id AND r.sources ? w.source_id OFFSET 0
+          ) ranked ON true
+        )'''
+        params = (replacements,)
+    return conn.execute('''WITH wanted AS MATERIALIZED (
+      SELECT DISTINCT source_id,page FROM facsimile_spans
+    ), ''' + prior + ''', citations AS (
       SELECT old.lexeme_id,old.detail->>'headword' AS headword,c
       FROM old CROSS JOIN LATERAL jsonb_array_elements(
         jsonb_path_query_array(detail,'$.senses[*].citations[*]') ||
@@ -344,14 +513,17 @@ def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
         coalesce(detail#>'{headword_index,citations}','[]'::jsonb) ||
         coalesce(detail#>'{source_transcription,citations}','[]'::jsonb)) c
       WHERE c->>'source_id'=old.source_id AND (c->>'page')::int=old.page
+    ), spans AS MATERIALIZED (
+      SELECT citations.*,s
+    FROM citations CROSS JOIN LATERAL jsonb_array_elements(CASE
+      WHEN jsonb_typeof(c->'ocr_ranges')='array' THEN c->'ocr_ranges'
+      ELSE jsonb_build_array(jsonb_build_object('char_start',c->>'span_start','char_end',c->>'span_end')) END) s
     ), matches AS (
     SELECT t.key,citations.lexeme_id::text AS existing_id,NULL::text AS other_key,
       t.source_id,t.page,t.field,t.l,t.t,t.r,t.bot,t.a,t.b,
       c->'bbox' AS competing_bbox,c->>'quote' AS competing_quote,headword AS existing_headword,
       (s->>'char_start')::int AS competing_start,(s->>'char_end')::int AS competing_end,'ocr' AS basis
-    FROM citations CROSS JOIN LATERAL jsonb_array_elements(CASE
-      WHEN jsonb_typeof(c->'ocr_ranges')='array' THEN c->'ocr_ranges'
-      ELSE jsonb_build_array(jsonb_build_object('char_start',c->>'span_start','char_end',c->>'span_end')) END) s
+    FROM spans citations
     JOIN facsimile_spans t ON c->>'source_id'=t.source_id AND (c->>'page')::int=t.page
       AND t.a<(s->>'char_end')::int AND (s->>'char_start')::int<t.b
     UNION SELECT t.key,citations.lexeme_id::text,NULL::text,
@@ -384,20 +556,7 @@ def find_conflicts(conn, rows, items, replaced_id=None, *, replaced_ids=()):
       'competing_start',competing_start,'competing_end',competing_end
     )) AS evidence
     FROM numbered WHERE sample_number<=3 ORDER BY key,existing_id,other_key,sample_number
-    ''',(replacements,replacements)).fetchall()
-    if not (duplicates or overlap):
-        return {}
-    conflicts = {}
-    for kind, matches in (('duplicate', duplicates), ('overlap', overlap)):
-        conflicts[kind] = sorted({r['key'] for r in matches})
-        pairs = dict.fromkeys((r['key'],r['existing_id'],r['other_key']) for r in matches)
-        conflicts[f'{kind}_with'] = [
-            {k: v for k, v in zip(('key','existing_id','other_key'), pair, strict=True) if v is not None}
-            for pair in pairs
-        ]
-    if overlap:
-        conflicts['overlap_evidence'] = overlap
-    return conflicts
+    ''',params,prepare=False).fetchall()
 
 
 def validate(conn, rows, items, replaced_id=None, *, replaced_ids=()):
@@ -483,16 +642,16 @@ def partition_review(conn, path, output, *, keep_confirmed_fields=False):
 
 
 def search_hit(conn, function, term, source, identifier, sense_id=None):
-    # PostgreSQL returns one more row when another search page is available.
-    offset = 0
+    # verify already checked 12 hits plus the API lookahead row.
+    offset = 13
     page_size = 100
     while True:
         results = conn.execute(function,(term,page_size,offset,[source])).fetchall()
         if any(r['id'] == identifier and (sense_id is None or r['sense_id'] == sense_id) for r in results):
             return True
-        if len(results) <= page_size:
+        if len(results) <= page_size or offset == 5000:
             return False
-        offset += page_size
+        offset = min(offset + len(results), 5000)
 
 
 def verify(conn, rows, items):
@@ -502,7 +661,9 @@ def verify(conn, rows, items):
                 Jsonb([dict(id=s['id'], body=sense_search_term(s['definition_original'])) for s in d['senses']]))
                for row,d in expected.values()]
     previous_plan = None
-    if {row['source_id'] for row in rows} == {KAGAKUSHU_SOURCE}:
+    single_character_lookup = any(len(term.strip()) == 1 for _, _, heading, reading, _ in queries
+                                  for term in (heading, reading) if term)
+    if use_generic_plan({row['source_id'] for row in rows}, single_character_lookup=single_character_lookup):
         previous_plan = conn.execute("SELECT current_setting('plan_cache_mode') AS mode").fetchone()['mode']
         conn.execute('SET LOCAL plan_cache_mode = force_generic_plan')
     conn.execute('SET LOCAL ROLE kokusho_anon')
@@ -558,6 +719,7 @@ def register(conn, rows, items, identity, apply):
             return dict(result,status='verified_replay')
         validate(conn, rows, items)
         write_publication(conn,items,dict(id=identity,parameters=dict(profile=dict(dictionary='coordinate'))))
+        link_candidates(conn, ((row['source_id'], item['detail']) for row, item in zip(rows, items, strict=True)))
         for pid in sorted({r['source_id'] for r in rows}):
             n = sum(r['source_id'] == pid for r in rows)
             changed = conn.execute("""UPDATE published.sources SET detail=jsonb_set(detail,'{entry_count}',

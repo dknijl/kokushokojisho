@@ -168,3 +168,37 @@ test("late search completion cannot replace the page reached by navigation", asy
     page.getByRole("heading", { name: "該当することばは見つかりませんでした" }),
   ).toHaveCount(0);
 });
+
+test("search starts while release metadata is still pending", async ({ page }) => {
+  let releaseMetadata!: () => void;
+  const metadataGate = new Promise<void>((resolve) => {
+    releaseMetadata = resolve;
+  });
+  await page.route("**/api/rpc/get_release_info", async (route) => {
+    await metadataGate;
+    await route.fulfill({
+      json: {
+        version: "test",
+        entry_count: 0,
+        sense_count: 0,
+        example_count: 0,
+        published_at: null,
+        schema_version: 1,
+        sources: [],
+      },
+    });
+  });
+  await page.route("**/api/rpc/search_entries", (route) => route.fulfill({ json: [] }));
+
+  try {
+    await Promise.all([
+      page.waitForRequest("**/api/rpc/search_entries", { timeout: 5000 }),
+      page.goto("/search?q=parallel-search&mode=literal", { waitUntil: "domcontentloaded" }),
+    ]);
+  } finally {
+    releaseMetadata();
+  }
+  await expect(
+    page.getByRole("heading", { name: "該当することばは見つかりませんでした" }),
+  ).toBeVisible();
+});

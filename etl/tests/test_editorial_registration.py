@@ -85,6 +85,24 @@ class EditorialRegistrationTests(unittest.TestCase):
             genkai_partition_order(groups, partitions, held, index)
         self.assertEqual(held[key], ['donor', 'other', 'owner'])
 
+    def test_genkai_partition_waits_for_both_neighbouring_partitions(self):
+        first, second = 'GENKAI:010069', 'GENKAI:010091'
+        groups = {'donor': {'GENKAI:010089': {}}, 'first': {first: {}}, 'second': {second: {}}}
+        index = {first: {'id': '5'}, second: {'id': '7'}}
+        partitions = {'donor': {'archived_peers': [
+            {'indexed_peer': dict(index_id=first, id='5', partition_legacy_previous_id='first')},
+            {'indexed_peer': dict(index_id=second, id='7', partition_legacy_previous_id='second')},
+        ]}, 'first': {}, 'second': {}}
+        held = {first: ['donor', 'first'], second: ['donor', 'second']}
+        order = genkai_partition_order(groups, partitions, held, index)
+        self.assertEqual(set(order[:-1]), {'first', 'second'})
+        self.assertEqual(order[-1], 'donor')
+        self.assertEqual(held, {first: ['first'], second: ['second']})
+
+        held = {first: ['donor', 'first'], second: ['second']}
+        with self.assertRaisesRegex(ValueError, 'unaccounted overlaps'):
+            genkai_partition_order(groups, partitions, held, index)
+
     @patch('scripts.prepare_editorial_registration.genkai_scan_fields')
     @patch('scripts.prepare_editorial_registration.genkai_reviewed_legacy_source')
     def test_genkai_partition_verifies_multi_page_marks_in_legacy_order(self, source, review):
@@ -804,6 +822,19 @@ class EditorialRegistrationTests(unittest.TestCase):
             genkai_archived_inflections(dict(row, reading='いぞぐ'), dict(forms=forms), pin)
         with self.assertRaisesRegex(ValueError, 'disagree with the printed table'):
             genkai_archived_inflections(row, dict(forms=forms[:-1]), pin)
+
+    def test_coordinate_archive_requires_the_original_entry_key_in_each_lookup(self):
+        old = dict(headword='なににも', reading='なににも', artifact_id='ocr:262',
+                   extraction_id='1870700_262_3566_2316', forms=[])
+        provenance = dict(artifact_id=old['artifact_id'], entry_key=old['extraction_id'])
+        lookup = [dict(surface=old[kind], form_type=kind, conjugation=None, provenance=provenance)
+                  for kind in ('headword', 'reading')]
+        audit = dict(previous_entry_key=old['extraction_id'])
+        self.assertTrue(verified_legacy_forms(old, lookup, {}, audit))
+        self.assertFalse(verified_legacy_forms(old, lookup, {}, {}))
+        self.assertFalse(verified_legacy_forms(old, lookup, {}, dict(previous_entry_key='another-entry')))
+        lookup[1] = dict(lookup[1], provenance=dict(provenance, entry_key='another-entry'))
+        self.assertFalse(verified_legacy_forms(old, lookup, {}, audit))
 
     def test_genkai_archived_inflections_keep_the_form_indexed_before_joined_ocr_endings_were_read(self):
         printed, ocr = 'うしろめた・し・キ・ケレ・ク・ク', 'うしろめたし·キケレ·ク·ク'

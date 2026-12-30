@@ -28,8 +28,11 @@ SELECT json_build_array('old',lexeme_id::text,owner,heading,reading,kind,
         json_build_array(c->'page',null,null,null,false,
           (SELECT json_agg(json_build_array(r->'char_start',r->'char_end'))
            FROM jsonb_array_elements(c->'ocr_ranges') r))
+       -- Without explicit OCR ranges, image transcriptions use character offsets
+       -- within their own text. Those offsets cannot intersect source OCR.
+       WHEN coalesce(c->>'evidence_kind','ndl_ocr') <> 'ndl_ocr' THEN NULL
        ELSE json_build_array(c->'page',c->'span_start',c->'span_end',c->'quote',
-           CASE WHEN kind='legacy' AND coalesce(c->>'evidence_kind','ndl_ocr')='ndl_ocr'
+           CASE WHEN kind='legacy'
                 THEN json_build_array(c->'bbox',c->'source_url',c->'canvas_id') END,null)
        END) FROM jsonb_array_elements(CASE WHEN kind='legacy' THEN first_citations ELSE citations END) c))
 FROM prior WHERE jsonb_array_length(citations)>0 ORDER BY lexeme_id;

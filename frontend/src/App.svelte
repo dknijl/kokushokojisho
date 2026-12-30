@@ -66,48 +66,64 @@
   let generation = 0;
   let main: HTMLElement;
 
+  async function loadRoute(route: ReturnType<typeof readLocation>, signal: AbortSignal) {
+    if (route.path === "/search" && route.q.trim()) {
+      const result = await searchEntries(
+        route.q,
+        route.mode,
+        route.page,
+        signal,
+        dictionaries.find(d => d.key === route.dictionary)?.ids,
+        route.target,
+      );
+      return { kind: "search", ...result } as const;
+    }
+    if (/^\/(?:entry|entries)\/[^/]+$/.test(route.path)) {
+      const detail = await getEntry(route.path.split("/")[2], signal, route.q, route.mode);
+      return { kind: "entry", detail } as const;
+    }
+    if (route.path === "/sources") {
+      const [structured, ocr] = await Promise.all([getSources(signal), getOcrSources(signal)]);
+      return { kind: "sources", structured, ocr } as const;
+    }
+    return null;
+  }
+
   async function load() {
     controller?.abort();
-    controller = new AbortController();
+    const request = new AbortController();
+    controller = request;
     const current = ++generation;
-    const signal = controller.signal;
+    const signal = request.signal;
     loading = true;
     error = "";
     rows = [];
     entry = null;
     hasMore = false;
     try {
-      const info = await getRelease(signal);
+      const [info, result] = await Promise.all([
+        getRelease(signal),
+        loadRoute(location, signal),
+      ]);
       if (current !== generation) return;
       release = info;
-      if (location.path === "/search" && location.q.trim()) {
-        const result = await searchEntries(
-          location.q,
-          location.mode,
-          location.page,
-          signal,
-          dictionaries.find(d=>d.key===location.dictionary)?.ids,
-          location.target,
-        );
-        if (current !== generation) return;
+      if (result?.kind === "search") {
         rows = result.rows;
         hasMore = result.hasMore;
-      } else if (/^\/(?:entry|entries)\/[^/]+$/.test(location.path)) {
-        const result = await getEntry(location.path.split("/")[2], signal, location.q, location.mode);
-        if (current !== generation) return;
-        entry = result;
-      } else if (location.path === "/sources") {
-        const [result, ocr] = await Promise.all([getSources(signal), getOcrSources(signal)]);
-        if (current !== generation) return;
-        sources = result;
-        ocrSources = ocr;
+      } else if (result?.kind === "entry") {
+        entry = result.detail;
+      } else if (result?.kind === "sources") {
+        sources = result.structured;
+        ocrSources = result.ocr;
       }
     } catch (cause) {
-      if (current === generation && !signal.aborted)
+      if (current === generation && !signal.aborted) {
+        request.abort();
         error =
           cause instanceof ApiError
             ? cause.message
             : "読み込みに失敗しました。再試行してください。";
+      }
     } finally {
       if (current === generation) loading = false;
     }

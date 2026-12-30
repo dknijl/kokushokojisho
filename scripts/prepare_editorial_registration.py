@@ -628,6 +628,33 @@ def genkai_original_scan(scan):
     return {k: v for k, v in scan.items() if k not in ('image_note_amendment', 'citation_frame_amendment')}
 
 
+def genkai_partition_peer_pins(group):
+    peer = group.get('archived_peer')
+    peers = group.get('archived_peers', [])
+    if not peers:
+        return [peer] if peer else []
+    if (peer or len(peers) < 2
+            or len({p['indexed_peer']['index_id'] for p in peers}) != len(peers)
+            or any(not p['indexed_peer'].get('partition_legacy_previous_id') for p in peers)):
+        raise ValueError('Genkai archived peer group must identify distinct reviewed partitions')
+    return peers
+
+
+def genkai_partition_peer_citations(group, key, scan, fields, reviews, transcriptions, pages, scans,
+                                    source_positions=None):
+    citations = []
+    for peer in genkai_partition_peer_pins(group):
+        peer_scan, peer_fields = scan, fields
+        if peer_key := peer.get('reviewed_by'):
+            if peer_key != peer['indexed_peer']['index_id']:
+                raise ValueError(f'Genkai archived peer uses an unrelated image review: {key}')
+            peer_scan = genkai_original_scan(transcriptions[peer_key])
+            peer_fields = genkai_scan_fields(peer_scan, reviews[peer_key], pages, scans,
+                                             source_positions=source_positions)
+        citations.append(genkai_reviewed_legacy_source(peer, peer_scan, peer_fields, pages))
+    return citations
+
+
 def genkai_partition_page_marks(mark, key, group, fields, reviews, transcriptions, pages, scans):
     spans = []
     for proof in mark.get('image_reviews', [mark]):
@@ -779,16 +806,14 @@ def verify_genkai(dot, receipts, *, additions=None, only_additions=False):
                 if key == group['parts'][0] and (mark := group.get('archived_page_marks')):
                     fields['legacy_ocr_partition']['archived_page_marks'] = genkai_partition_page_marks(
                         mark, key, group, fields, reviews, scan_transcriptions, pages, scans)
-                if key == group['parts'][0] and (peer := group.get('archived_peer')):
-                    peer_scan, peer_fields = scan_transcription, fields
-                    if peer_key := peer.get('reviewed_by'):
-                        if peer_key != peer['indexed_peer']['index_id']:
-                            raise ValueError(f'Genkai archived peer uses an unrelated image review: {key}')
-                        peer_scan = genkai_original_scan(scan_transcriptions[peer_key])
-                        peer_fields = genkai_scan_fields(peer_scan, reviews[peer_key], pages, scans,
-                                                         source_positions=source_positions)
-                    fields['legacy_ocr_partition']['archived_peer_citations'] = genkai_reviewed_legacy_source(
-                        peer, peer_scan, peer_fields, pages)
+                if key == group['parts'][0]:
+                    citations = genkai_partition_peer_citations(
+                        group, key, scan_transcription, fields, reviews, scan_transcriptions, pages, scans,
+                        source_positions=source_positions)
+                    if len(citations) == 1:
+                        fields['legacy_ocr_partition']['archived_peer_citations'], = citations
+                    elif citations:
+                        fields['legacy_ocr_partition']['archived_peer_citation_groups'] = citations
             if key in indexed_tail_by_key:
                 fields['indexed_tail_split'] = genkai_indexed_tail_evidence(
                     indexed_tail_by_key[key], key, scan_transcription, fields, catalog, pages, scans)
